@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Any
 
 from deep_explains.cleanup_posted import record_published_episode
+from deep_explains.copyright_guard import evaluate_copyright_and_ypp
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.security import ROOT_DIR, inspect_oauth_credentials
 
@@ -54,6 +55,12 @@ def create_approval(
             f"Cannot approve '{episode.get('episode_id')}': QC failed (score {qc.score}/100). "
             "Fix all QC errors before approving."
         )
+    c_guard = evaluate_copyright_and_ypp(episode)
+    if not c_guard.copyright_safe or not c_guard.ypp_safe:
+        raise UploadBlockedError(
+            f"Cannot approve '{episode.get('episode_id')}': Copyright/YPP Shield failed ({c_guard.score}/100). "
+            + "; ".join(f.message for f in c_guard.findings if f.severity == "error")
+        )
 
     episode_id = str(episode["episode_id"])
     target = approval_manifest_path(episode_id, approvals_dir=approvals_dir)
@@ -87,6 +94,11 @@ def verify_approval(
     if not qc.passed:
         raise UploadBlockedError(
             f"Upload BLOCKED: QC failed for '{episode_id}' (score {qc.score}/100)."
+        )
+    c_guard = evaluate_copyright_and_ypp(episode)
+    if not c_guard.copyright_safe or not c_guard.ypp_safe:
+        raise UploadBlockedError(
+            f"Upload BLOCKED: Copyright/YPP Shield failed for '{episode_id}' ({c_guard.score}/100)."
         )
 
     manifest_path = approval_manifest_path(episode_id, approvals_dir=approvals_dir)
@@ -203,6 +215,18 @@ def upload_video(
     media = MediaFileUpload(str(video_file), mimetype="video/mp4", resumable=True)
     response = youtube.videos().insert(part="snippet,status", body=payload, media_body=media).execute()
     video_id = str(response.get("id", ""))
+
+    # Best-effort custom 1280x720 PNG thumbnail upload (if rendered next to MP4)
+    thumbnail_status = "not_found"
+    thumb_candidate = video_file.parent / "thumbnail.png"
+    if video_id and thumb_candidate.exists():
+        try:
+            thumb_media = MediaFileUpload(str(thumb_candidate), mimetype="image/png")
+            youtube.thumbnails().set(videoId=video_id, media_body=thumb_media).execute()
+            thumbnail_status = "uploaded"
+        except Exception as exc:
+            thumbnail_status = f"skipped ({exc})"
+
     receipt_path = record_published_episode(
         episode_id=str(episode["episode_id"]),
         video_id=video_id,
@@ -216,6 +240,7 @@ def upload_video(
         "video_id": video_id,
         "url": f"https://www.youtube.com/watch?v={video_id}",
         "privacy_status": privacy_status,
+        "thumbnail_status": thumbnail_status,
         "published_receipt": str(receipt_path),
         "auto_cleanup_note": "Scheduled for automatic GitHub artifact/media cleanup 24 hours after upload.",
     }

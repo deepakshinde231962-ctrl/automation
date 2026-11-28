@@ -1,0 +1,138 @@
+name: Daily Content Factory (Auto-Topic + Script + SEO + Copyright Shield + MP4)
+
+on:
+  schedule:
+    # Runs automatically every day at 09:00 AM IST (03:30 UTC)
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+    inputs:
+      format:
+        description: "Content format (auto = Shorts Mon/Tue/Thu/Fri/Sat & Long-Form Wed/Sun)"
+        required: false
+        default: "auto"
+        type: choice
+        options:
+          - auto
+          - short
+          - long
+      episode_dir:
+        description: "Optional: specific episode folder to prepare (leave empty for automatic daily pick)"
+        required: false
+        default: ""
+      fps:
+        description: "Video FPS (24 recommended)"
+        required: false
+        default: "24"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  daily_prepare:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Free Render & Hindi TTS Dependencies
+        run: pip install --no-cache-dir imageio-ffmpeg resvg-py pillow edge-tts
+
+      - name: Decide Today's Format (Shorts 5x/wk + Long-Form Wed/Sun for 4000 Watch Hours)
+        id: plan
+        env:
+          INPUT_FMT: ${{ inputs.format || 'auto' }}
+        run: |
+          if [ "${INPUT_FMT}" = "auto" ]; then
+            DOW="$(date -u +%u)" # 3=Wed, 7=Sun
+            if [ "${DOW}" = "3" ] || [ "${DOW}" = "7" ]; then
+              echo "format=long" >> "$GITHUB_OUTPUT"
+            else
+              echo "format=short" >> "$GITHUB_OUTPUT"
+            fi
+          else
+            echo "format=${INPUT_FMT}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Generate/Select Episode, Enforce QC + 100% Copyright Shield & Render MP4
+        id: build
+        env:
+          PYTHONPATH: src
+          TARGET_FMT: ${{ steps.plan.outputs.format }}
+          EXPLICIT_DIR: ${{ inputs.episode_dir }}
+          TARGET_FPS: ${{ inputs.fps || '24' }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          RUN_ID: ${{ github.run_id }}
+        run: |
+          CMD=(python3 -m deep_explains daily-prepare --format "${TARGET_FMT}" --tts-provider edge-tts --render-mp4 --fps "${TARGET_FPS}" --run-url "${RUN_URL}")
+          if [ -n "${EXPLICIT_DIR}" ]; then
+            CMD+=(--episode-dir "${EXPLICIT_DIR}")
+          fi
+          "${CMD[@]}" > /tmp/daily_result.json
+          cat /tmp/daily_result.json
+          EP_ID="$(python3 -c 'import json; print(json.load(open("/tmp/daily_result.json"))["episode_id"])')"
+          TITLE="$(python3 -c 'import json; print(json.load(open("/tmp/daily_result.json"))["title"])')"
+          ART_NAME="episode-${EP_ID}-${RUN_ID}"
+          echo "episode_id=${EP_ID}" >> "$GITHUB_OUTPUT"
+          echo "title=${TITLE}" >> "$GITHUB_OUTPUT"
+          echo "artifact_name=${ART_NAME}" >> "$GITHUB_OUTPUT"
+          # Refresh review_issue.md with exact artifact name
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.copyright_guard import evaluate_copyright_and_ypp
+          from deep_explains.daily_factory import generate_review_issue_markdown
+          from deep_explains.qc_script import evaluate_episode
+
+          res = json.load(open("/tmp/daily_result.json"))
+          ep_id = res["episode_id"]
+          ep = json.loads((pathlib.Path("episodes") / ep_id / "episode.json").read_text(encoding="utf-8"))
+          qc = evaluate_episode(ep).to_dict()
+          cg = evaluate_copyright_and_ypp(ep).to_dict()
+          md = generate_review_issue_markdown(
+              episode=ep,
+              qc_report=qc,
+              copyright_report=cg,
+              render_info=res["render"],
+              artifact_name=f"episode-{ep_id}-{os.environ['RUN_ID']}",
+              run_url=os.environ["RUN_URL"],
+          )
+          (pathlib.Path("output") / ep_id / "review_issue.md").write_text(md, encoding="utf-8")
+          PY
+
+      - name: Upload Finished Video & Thumbnail Artifact (Auto-deleted 24h after post)
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ steps.build.outputs.artifact_name }}
+          path: output/${{ steps.build.outputs.episode_id }}/
+          retention-days: 3
+
+      - name: Commit Lightweight Episode Spec & Review Queue Marker (Zero MP4 in Git)
+        run: |
+          python3 scripts/security_check.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add episodes/ approvals/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: prepare daily copyright-safe episode ${{ steps.build.outputs.episode_id }} [skip ci]"
+            git push
+          fi
+
+      - name: Open Daily Review Issue (Reply 'post kro' to Publish on YouTube!)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EP_ID: ${{ steps.build.outputs.episode_id }}
+          EP_TITLE: ${{ steps.build.outputs.title }}
+        run: |
+          gh label create "ready-to-post" --color "F5B700" --description "Daily video ready for owner 'post kro' approval" --force || true
+          gh issue create \
+            --title "[READY] ${EP_TITLE}" \
+            --label "ready-to-post" \
+            --body-file "output/${EP_ID}/review_issue.md"

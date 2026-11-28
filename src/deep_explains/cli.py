@@ -9,6 +9,12 @@ import sys
 from pathlib import Path
 
 from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
+from deep_explains.copyright_guard import evaluate_copyright_and_ypp
+from deep_explains.daily_factory import (
+    extract_episode_id_from_issue_body,
+    parse_post_command,
+    prepare_daily_episode,
+)
 from deep_explains.dashboard import serve_dashboard
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.render_video import detect_render_capabilities, render_episode_mp4
@@ -276,6 +282,43 @@ def _cmd_cleanup_posted(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_copyright_check(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir)
+    ep_json = ep_dir / "episode.json" if ep_dir.is_dir() else ep_dir
+    episode = json.loads(ep_json.read_text(encoding="utf-8"))
+    report = evaluate_copyright_and_ypp(episode)
+    print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
+    return 0 if (report.copyright_safe and report.ypp_safe) else 2
+
+
+def _cmd_daily_prepare(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir) if args.episode_dir else None
+    pref_fmt = None if args.format == "auto" else args.format
+    try:
+        res = prepare_daily_episode(
+            episode_dir=ep_dir,
+            preferred_format=pref_fmt,
+            tts_provider=args.tts_provider,
+            render_mp4=args.render_mp4,
+            fps=args.fps,
+            mark_review_ready=not args.no_mark_queued,
+            artifact_name=args.artifact_name,
+            run_url=args.run_url,
+        )
+    except RuntimeError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_parse_comment(args: argparse.Namespace) -> int:
+    cmd = parse_post_command(args.comment)
+    ep_id = extract_episode_id_from_issue_body(args.issue_body) if args.issue_body else None
+    print(json.dumps({"episode_id": ep_id, **cmd}, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -356,6 +399,35 @@ def build_parser() -> argparse.ArgumentParser:
         help="owner/repo for GitHub Actions artifact cleanup (defaults to GITHUB_REPOSITORY env)",
     )
     sp_clean.set_defaults(func=_cmd_cleanup_posted)
+
+    sp_copy = sub.add_parser(
+        "copyright-check",
+        help="Run Copyright & YouTube YPP Originality Shield on an episode",
+    )
+    sp_copy.add_argument("episode_dir", help="Path to episode folder or episode.json")
+    sp_copy.set_defaults(func=_cmd_copyright_check)
+
+    sp_daily = sub.add_parser(
+        "daily-prepare",
+        help="Select/generate next daily copyright-free episode, run QC + Copyright Shield, render MP4 & review card",
+    )
+    sp_daily.add_argument("--episode-dir", default=None, help="Optional explicit episode folder")
+    sp_daily.add_argument("--format", choices=["auto", "short", "long"], default="auto")
+    sp_daily.add_argument("--tts-provider", default="dry-run", help="dry-run | edge-tts")
+    sp_daily.add_argument("--render-mp4", action="store_true", help="Render broadcast H.264/AAC MP4")
+    sp_daily.add_argument("--fps", type=int, default=24)
+    sp_daily.add_argument("--artifact-name", default=None)
+    sp_daily.add_argument("--run-url", default=None)
+    sp_daily.add_argument("--no-mark-queued", action="store_true")
+    sp_daily.set_defaults(func=_cmd_daily_prepare)
+
+    sp_parse = sub.add_parser(
+        "parse-comment",
+        help="Parse an owner GitHub Issue comment ('post kro', 'post private', 'skip') into JSON action",
+    )
+    sp_parse.add_argument("--comment", required=True)
+    sp_parse.add_argument("--issue-body", default="")
+    sp_parse.set_defaults(func=_cmd_parse_comment)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")

@@ -1,0 +1,193 @@
+name: Post Kro Trigger (Owner Comment -> Approve & Upload to YouTube)
+
+on:
+  issue_comment:
+    types: [created]
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+jobs:
+  handle_post_kro:
+    # HARD SECURITY GATE: ONLY the repository OWNER can trigger publishing via comment!
+    if: ${{ github.event.issue.pull_request == null && github.event.comment.author_association == 'OWNER' }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Parse Owner Comment ('post kro' | 'post private' | 'post unlisted' | 'skip')
+        id: cmd
+        env:
+          PYTHONPATH: src
+          COMMENT_BODY: ${{ github.event.comment.body }}
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python3 -m deep_explains parse-comment \
+            --comment "${COMMENT_BODY}" \
+            --issue-body "${ISSUE_BODY}" > /tmp/cmd.json
+          cat /tmp/cmd.json
+          ACTION="$(python3 -c 'import json; print(json.load(open("/tmp/cmd.json"))["action"])')"
+          PRIVACY="$(python3 -c 'import json; print(json.load(open("/tmp/cmd.json"))["privacy"] or "")')"
+          EP_ID="$(python3 -c 'import json; print(json.load(open("/tmp/cmd.json"))["episode_id"] or "")')"
+          echo "action=${ACTION}" >> "$GITHUB_OUTPUT"
+          echo "privacy=${PRIVACY}" >> "$GITHUB_OUTPUT"
+          echo "episode_id=${EP_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Handle 'skip' (Close Issue & Free Preview Artifact Space Immediately)
+        if: ${{ steps.cmd.outputs.action == 'skip' && steps.cmd.outputs.episode_id != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          PYTHONPATH: src
+        run: |
+          python3 - <<'PY'
+          import os
+          from deep_explains.cleanup_posted import _cleanup_github_artifacts_for_episode, _default_github_request
+          res = _cleanup_github_artifacts_for_episode(
+              github_repo=os.environ["GITHUB_REPOSITORY"],
+              token=os.environ["GITHUB_TOKEN"],
+              episode_id=os.environ["EP_ID"],
+              dry_run=False,
+              request_fn=_default_github_request,
+          )
+          print("Deleted preview artifacts:", res)
+          PY
+          gh issue comment "${ISSUE_NUM}" --body "Skipped \`${EP_ID}\` — video YouTube par upload nahi kiya gaya aur preview artifact GitHub se delete kar diya gaya hai taaki space bachi rahe."
+          gh issue close "${ISSUE_NUM}"
+
+      - name: Verify YouTube OAuth Secrets Are Configured Before Publish
+        id: secrets_check
+        if: ${{ steps.cmd.outputs.action == 'publish' && steps.cmd.outputs.episode_id != '' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || [ -z "$YOUTUBE_TOKEN_JSON" ]; then
+            gh issue comment "${ISSUE_NUM}" --body "YouTube upload start karne ke liye ek baar GitHub Repo **Settings → Secrets and variables → Actions** mein \`YOUTUBE_CREDENTIALS_JSON\` aur \`YOUTUBE_TOKEN_JSON\` add karne honge (guide: \`config/README.md\`). Secrets add karne ke baad dobara \`post kro\` comment karein!"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Install Dependencies
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Verify Security, QC & 100% Copyright Shield + Record Owner Approval
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        env:
+          PYTHONPATH: src
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
+          PRIVACY: ${{ steps.cmd.outputs.privacy }}
+          APPROVER: ${{ github.actor }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+        run: |
+          python3 scripts/security_check.py
+          python3 -m deep_explains qc "episodes/${EP_ID}"
+          python3 -m deep_explains copyright-check "episodes/${EP_ID}"
+          ALLOW_PUB=""
+          if [ "${PRIVACY}" = "public" ]; then
+            ALLOW_PUB="--allow-public"
+          fi
+          python3 -m deep_explains approve "episodes/${EP_ID}" \
+            --by "${APPROVER}" \
+            ${ALLOW_PUB} \
+            --notes "Explicit owner 'post kro' approval via GitHub Issue #${ISSUE_NUM}"
+
+      - name: Materialize Runtime OAuth Secrets (Never Committed)
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          mkdir -p config
+          printf '%s' "$YOUTUBE_CREDENTIALS_JSON" > config/credentials.json
+          printf '%s' "$YOUTUBE_TOKEN_JSON" > config/token.json
+          chmod 600 config/credentials.json config/token.json
+
+      - name: Render Broadcast MP4 & 1280x720 PNG Thumbnail
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        env:
+          PYTHONPATH: src
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
+        run: |
+          python3 -m deep_explains build "episodes/${EP_ID}" \
+            --tts-provider edge-tts \
+            --render-mp4 \
+            --fps 24
+
+      - name: Upload Video + Custom Thumbnail to YouTube
+        id: upload
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        env:
+          PYTHONPATH: src
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
+          PRIVACY: ${{ steps.cmd.outputs.privacy }}
+        run: |
+          PRIV_FLAG="--privacy ${PRIVACY}"
+          if [ "${PRIVACY}" = "public" ]; then
+            PRIV_FLAG="--public"
+          fi
+          python3 -m deep_explains upload "episodes/${EP_ID}" \
+            --video "output/${EP_ID}/${EP_ID}.mp4" \
+            ${PRIV_FLAG} --execute > /tmp/upload_result.json
+          cat /tmp/upload_result.json
+          YT_URL="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("url", ""))')"
+          THUMB_ST="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("thumbnail_status", ""))')"
+          echo "youtube_url=${YT_URL}" >> "$GITHUB_OUTPUT"
+          echo "thumbnail_status=${THUMB_ST}" >> "$GITHUB_OUTPUT"
+
+      - name: Shred Runtime OAuth Files & Runner Media Immediately
+        if: always()
+        run: |
+          rm -f config/credentials.json config/token.json
+          rm -rf output/
+
+      - name: Commit Approval + Publish Receipt (Starts 24h GitHub Space Auto-Cleanup)
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        env:
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
+        run: |
+          python3 scripts/security_check.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add approvals/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: published ${EP_ID} via owner 'post kro' (auto-cleanup in 24h) [skip ci]"
+            git push
+          fi
+
+      - name: Confirm Live YouTube Link & Close Issue
+        if: ${{ steps.secrets_check.outputs.ready == 'true' }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ISSUE_NUM: ${{ github.event.issue.number }}
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
+          YT_URL: ${{ steps.upload.outputs.youtube_url }}
+          PRIVACY: ${{ steps.cmd.outputs.privacy }}
+          THUMB_ST: ${{ steps.upload.outputs.thumbnail_status }}
+        run: |
+          PINNED="$(python3 -c "import json; print(json.load(open('episodes/${EP_ID}/episode.json')).get('pinned_comment', ''))")"
+          gh issue comment "${ISSUE_NUM}" --body "### Video Successfully Uploaded to YouTube!
+- **Episode:** \`${EP_ID}\`
+- **YouTube URL:** ${YT_URL}
+- **Visibility:** \`${PRIVACY}\`
+- **Custom Thumbnail:** \`${THUMB_ST}\`
+- **GitHub Space Auto-Cleanup:** Scheduled automatically **24 hours (1 day)** after upload!
+
+**Pinned Comment (Paste & Pin on YouTube):**
+> ${PINNED}"
+          gh issue close "${ISSUE_NUM}"

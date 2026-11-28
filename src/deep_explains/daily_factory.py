@@ -1,0 +1,503 @@
+"""Automated Daily Content Factory & 'post kro' Command Parser.
+
+Runs daily on GitHub Actions (`daily-content-factory.yml`) or locally:
+1. Selects the next unposted, unqueued episode (or materializes the next
+   100%-original episode from `episodes/daily-topic-bank.json`).
+2. Auto-generates complete SEO metadata (Title, A/B variants, Description with
+   chapters + educational disclaimer + hashtags, Tags, Pinned Comment).
+3. Enforces BOTH:
+   - Hindi Script, Pronunciation & Hook QC (`qc_script.py`)
+   - Copyright & YPP Originality Shield (`copyright_guard.py`)
+4. Builds HyperFrames storyboard, PNG thumbnail, SRT/VTT captions, and optional
+   broadcast MP4 + Hindi voiceover.
+5. Renders a clean GitHub Review Issue markdown card where the repo owner simply
+   replies `post kro` to publish on YouTube (and auto-delete from GitHub 24h later).
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import json
+import re
+from pathlib import Path
+from typing import Any
+
+from deep_explains.cleanup_posted import published_manifest_path
+from deep_explains.copyright_guard import evaluate_copyright_and_ypp
+from deep_explains.qc_script import evaluate_episode
+from deep_explains.render_video import render_episode_mp4
+from deep_explains.security import ROOT_DIR
+from deep_explains.storyboard_engine import build_episode_package
+from deep_explains.tts_provider import synthesize_narration
+
+TOPIC_BANK_PATH = ROOT_DIR / "episodes" / "daily-topic-bank.json"
+EPISODES_DIR = ROOT_DIR / "episodes"
+APPROVALS_DIR = ROOT_DIR / "approvals"
+
+
+def _fmt_mmss(seconds: float) -> str:
+    sec = max(0, int(round(seconds)))
+    return f"{sec // 60:02d}:{sec % 60:02d}"
+
+
+def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
+    """Compile a curated topic blueprint into a full 100%-QC, YPP-safe episode.json."""
+    slug = str(spec["slug"])
+    fmt = str(spec.get("format", "short"))
+    is_short = fmt == "short"
+    title = str(spec["title"])
+    tags = list(spec.get("tags", ["deep explains", "personal finance hindi"]))
+    pinned = str(spec.get("pinned_comment", "आपकी इस पर क्या राय है? कमेंट में बताएं!"))
+
+    scenes: list[dict[str, Any]] = []
+    if is_short:
+        scenes = [
+            {
+                "id": "scene1_hook",
+                "start": 0.0,
+                "end": 10.0,
+                "layout": "shock_hero",
+                "badge": str(spec.get("badge", "MONEY REALITY")),
+                "headline": str(spec["hook_headline"]),
+                "subtext": str(spec["hook_subtext"]),
+                "counter_from": int(spec.get("counter_from", 0)),
+                "counter_to": int(spec.get("counter_to", 100000)),
+                "accent": "danger",
+                "narration": str(spec["hook_narration"]),
+                "caption": str(spec["hook_caption"]),
+            },
+            {
+                "id": "scene2_compare",
+                "start": 10.0,
+                "end": 21.0,
+                "layout": "split_compare",
+                "badge": "असली गणित",
+                "headline": str(spec["compare_headline"]),
+                "left_label": str(spec["left_label"]),
+                "left_value": str(spec["left_value"]),
+                "left_pct": int(spec.get("left_pct", 50)),
+                "right_label": str(spec["right_label"]),
+                "right_value": str(spec["right_value"]),
+                "right_pct": int(spec.get("right_pct", 90)),
+                "accent": "gold",
+                "narration": str(spec["compare_narration"]),
+                "caption": str(spec["compare_caption"]),
+            },
+            {
+                "id": "scene3_reveal",
+                "start": 21.0,
+                "end": 32.0,
+                "layout": "stamp_reveal",
+                "badge": str(spec.get("reveal_badge", "HIDDEN FACT")),
+                "headline": str(spec["reveal_headline"]),
+                "stamp": str(spec["reveal_stamp"]),
+                "subtext": str(spec["reveal_subtext"]),
+                "accent": "danger",
+                "narration": str(spec["reveal_narration"]),
+                "caption": str(spec["reveal_caption"]),
+            },
+            {
+                "id": "scene4_action",
+                "start": 32.0,
+                "end": 43.0,
+                "layout": "checklist_cta",
+                "badge": "ACTION PLAN",
+                "headline": str(spec["action_headline"]),
+                "items": list(spec["action_items"]),
+                "cta": "अभी इसे सेव करें",
+                "accent": "safe",
+                "narration": str(spec["action_narration"]),
+                "caption": str(spec["action_caption"]),
+            },
+            {
+                "id": "scene5_cta",
+                "start": 43.0,
+                "end": 52.0,
+                "layout": "checklist_cta",
+                "badge": "DEEP EXPLAINS",
+                "headline": "हर रोज़ असली Money Math सीखो",
+                "items": [
+                    "100% असली भारतीय डेटा और कैलकुलेशन",
+                    "बिना हाइप — सिर्फ़ साफ़ गणित",
+                ],
+                "cta": "Deep Explains Subscribe करो",
+                "accent": "gold",
+                "narration": str(spec["cta_narration"]),
+                "caption": "Deep Explains Subscribe करो!",
+            },
+        ]
+    else:
+        cursor = 0.0
+        for ch in spec.get("chapters", []):
+            dur = float(ch.get("duration", 90.0))
+            scene = {
+                "id": str(ch["id"]),
+                "start": round(cursor, 2),
+                "end": round(cursor + dur, 2),
+                "layout": str(ch.get("layout", "split_compare")),
+                "badge": str(ch.get("badge", "CHAPTER")),
+                "headline": str(ch["headline"]),
+                "accent": str(ch.get("accent", "gold")),
+                "narration": str(ch["narration"]),
+                "caption": str(ch["caption"]),
+            }
+            for opt_key in (
+                "subtext",
+                "counter_from",
+                "counter_to",
+                "left_label",
+                "left_value",
+                "left_pct",
+                "right_label",
+                "right_value",
+                "right_pct",
+                "stamp",
+                "items",
+                "cta",
+            ):
+                if opt_key in ch:
+                    scene[opt_key] = ch[opt_key]
+            scenes.append(scene)
+            cursor += dur
+
+    # Build rich SEO description (with chapters for long-form + mandatory disclaimer + hashtags)
+    desc_lines = [
+        title,
+        "",
+        "इस वीडियो में हमने आसान हिंदी और असली भारतीय आँकड़ों (₹) के साथ पूरा गणित समझाया है — बिना किसी फालतू हाइप के।",
+        "",
+    ]
+    if not is_short and scenes:
+        desc_lines.append("Timestamps / Chapters:")
+        for sc in scenes:
+            desc_lines.append(f"{_fmt_mmss(float(sc['start']))} - {sc['headline']}")
+        desc_lines.append("")
+
+    desc_lines.extend(
+        [
+            f"कमेंट में बताएं: {pinned}",
+            "",
+            "रोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।",
+            "",
+            "Disclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।",
+            "",
+            "#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia "
+            + ("#Shorts #YouTubeShorts #FinanceShorts" if is_short else "#WealthBuildingIndia #FinancialEducationHindi"),
+        ]
+    )
+
+    return {
+        "episode_id": slug,
+        "profile": "deep-explains-finance",
+        "format": fmt,
+        "aspect_ratio": "9:16" if is_short else "16:9",
+        "resolution": [1080, 1920] if is_short else [1920, 1080],
+        "fps": 24,
+        "language": "hi-IN",
+        "title": title,
+        "ab_title_variants": list(spec.get("ab_title_variants", [title])),
+        "thumbnail": {
+            "badge": str(spec.get("badge", "DEEP EXPLAINS")),
+            "headline": str(spec["thumb_headline"]),
+            "subheadline": str(spec["thumb_subheadline"]),
+            "metric_left": spec["metric_left"],
+            "metric_right": spec["metric_right"],
+        },
+        "description": "\n".join(desc_lines),
+        "tags": tags,
+        "pinned_comment": pinned,
+        "scenes": scenes,
+    }
+
+
+def _review_marker_path(episode_id: str, approvals_dir: Path) -> Path:
+    return approvals_dir / f"{episode_id}.review_ready.json"
+
+
+def select_or_generate_next_episode(
+    preferred_format: str | None = None,
+    episodes_dir: Path | None = None,
+    approvals_dir: Path | None = None,
+    topic_bank_path: Path | None = None,
+    include_already_queued: bool = False,
+) -> tuple[Path, bool]:
+    """Return `(episode_dir, newly_generated)` for the next unposted episode.
+
+    Order:
+    1. Existing `episodes/<slug>/episode.json` that is NOT published (and not already queued).
+    2. Next uncreated topic in `episodes/daily-topic-bank.json` matching `preferred_format` (or any).
+    """
+    ep_root = episodes_dir or EPISODES_DIR
+    app_root = approvals_dir or APPROVALS_DIR
+    bank_path = topic_bank_path or TOPIC_BANK_PATH
+
+    # 1. Check existing episode folders first
+    if ep_root.exists():
+        for ep_json in sorted(ep_root.glob("*/episode.json")):
+            ep_data = json.loads(ep_json.read_text(encoding="utf-8"))
+            ep_id = str(ep_data.get("episode_id", ep_json.parent.name))
+            if preferred_format and ep_data.get("format") != preferred_format:
+                continue
+            if published_manifest_path(ep_id, app_root).exists():
+                continue
+            if not include_already_queued and _review_marker_path(ep_id, app_root).exists():
+                continue
+            return ep_json.parent, False
+
+    # 2. Materialize next topic from daily-topic-bank.json
+    if bank_path.exists():
+        bank = json.loads(bank_path.read_text(encoding="utf-8"))
+        topics = bank.get("topics", [])
+        # First try matching preferred_format, then fallback to any uncreated topic
+        candidates = [
+            t for t in topics if (not preferred_format or t.get("format") == preferred_format)
+        ] + [t for t in topics if preferred_format and t.get("format") != preferred_format]
+
+        seen: set[str] = set()
+        for spec in candidates:
+            slug = str(spec["slug"])
+            if slug in seen:
+                continue
+            seen.add(slug)
+            if published_manifest_path(slug, app_root).exists():
+                continue
+            ep_dir = ep_root / slug
+            ep_json = ep_dir / "episode.json"
+            if ep_json.exists():
+                continue
+            ep_dir.mkdir(parents=True, exist_ok=True)
+            episode = build_episode_from_topic_spec(spec)
+            ep_json.write_text(json.dumps(episode, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            return ep_dir, True
+
+    raise RuntimeError(
+        "All episodes in episodes/ and daily-topic-bank.json are already queued or published! "
+        "Add new topics to episodes/daily-topic-bank.json or run with --include-queued."
+    )
+
+
+def generate_review_issue_markdown(
+    episode: dict[str, Any],
+    qc_report: dict[str, Any],
+    copyright_report: dict[str, Any],
+    render_info: dict[str, Any],
+    artifact_name: str | None = None,
+    run_url: str | None = None,
+) -> str:
+    """Create a mobile-friendly Hinglish GitHub Issue review card with 'post kro' trigger."""
+    ep_id = str(episode["episode_id"])
+    fmt_label = "YouTube Short (9:16)" if episode.get("format") == "short" else "Long-Form Flagship (16:9)"
+    ab_list = "\n".join(f"- `{t}`" for t in episode.get("ab_title_variants", []))
+    tags_str = ", ".join(episode.get("tags", []))
+    script_lines = []
+    for i, sc in enumerate(episode.get("scenes", []), start=1):
+        script_lines.append(f"{i}. **[{sc.get('badge', sc.get('id'))}]** {sc.get('narration', '')}")
+    script_preview = "\n".join(script_lines)
+
+    artifact_section = (
+        f"- **Download Ready MP4 & Thumbnail:** [GitHub Actions Run]({run_url}) → Artifact **`{artifact_name}`**"
+        if run_url and artifact_name
+        else f"- **Local Rendered MP4:** `{render_info.get('output_mp4') or 'Rendered at publish time'}`"
+    )
+
+    return f"""<!-- deep-explains-episode: {ep_id} -->
+## Daily Video Ready for Your Approval (`post kro`)
+
+| Field | Details |
+|---|---|
+| **Episode ID** | `{ep_id}` |
+| **Format** | {fmt_label} |
+| **Hindi Script & Hook QC** | **{qc_report['score']}/100** (`{'PASS' if qc_report['passed'] else 'FAIL'}`) |
+| **Copyright & YPP Shield** | **{copyright_report['score']}/100** (`{'100% COPYRIGHT SAFE' if copyright_report['copyright_safe'] else 'BLOCKED'}` • Max overlap: `{round(copyright_report['max_similarity_ratio'] * 100, 1)}%`) |
+| **Audio / Visual Rights** | 100% Original Procedural Soundtrack + OFL Hind Fonts + Original Motion Graphics (Zero Content ID Risk) |
+| **Storage Policy** | YouTube par post hone ke **24 hours (1 day)** baad GitHub artifacts automatically delete ho jayenge |
+
+{artifact_section}
+
+---
+
+### Title
+**{episode['title']}**
+
+### A/B Test Title Variants
+{ab_list}
+
+### Description (Auto-Filled on Upload)
+```text
+{episode.get('description', '')}
+```
+
+### Tags
+`{tags_str}`
+
+### Pinned Comment (Copy After Upload)
+> {episode.get('pinned_comment', '')}
+
+<details>
+<summary>Full Hindi Script Preview ({len(episode.get('scenes', []))} scenes)</summary>
+
+{script_preview}
+
+</details>
+
+---
+
+### Aapko Kya Karna Hai? (Sirf 1 Comment!)
+Neeche comment mein bas yeh likh dein:
+- **`post kro`** → YouTube par **PUBLIC** upload + Custom Thumbnail set + 24 ghante baad GitHub se auto-delete!
+- **`post private`** → Pehle YouTube Studio mein **Private** upload (aap baad mein Public kar sakte hain)
+- **`post unlisted`** → **Unlisted** link par upload
+- **`skip`** → Is video ko skip karein aur GitHub preview artifact turant delete karein
+
+*(Security: Sirf repository OWNER ke comment par hi yeh workflow chalega — koi aur user trigger nahi kar sakta.)*
+"""
+
+
+def prepare_daily_episode(
+    episode_dir: Path | None = None,
+    preferred_format: str | None = None,
+    tts_provider: str = "dry-run",
+    render_mp4: bool = False,
+    fps: int = 24,
+    mark_review_ready: bool = True,
+    artifact_name: str | None = None,
+    run_url: str | None = None,
+    episodes_dir: Path | None = None,
+    approvals_dir: Path | None = None,
+    topic_bank_path: Path | None = None,
+) -> dict[str, Any]:
+    """End-to-end daily preparation: select/create -> QC -> Copyright Shield -> build -> review card."""
+    ep_root = episodes_dir or EPISODES_DIR
+    app_root = approvals_dir or APPROVALS_DIR
+
+    newly_generated = False
+    if episode_dir is None:
+        episode_dir, newly_generated = select_or_generate_next_episode(
+            preferred_format=preferred_format,
+            episodes_dir=ep_root,
+            approvals_dir=app_root,
+            topic_bank_path=topic_bank_path,
+        )
+
+    ep_json = episode_dir / "episode.json"
+    episode = json.loads(ep_json.read_text(encoding="utf-8"))
+    ep_id = str(episode["episode_id"])
+
+    qc = evaluate_episode(episode)
+    if not qc.passed:
+        raise RuntimeError(f"Daily prepare BLOCKED: QC failed for {ep_id} ({qc.score}/100).")
+
+    c_guard = evaluate_copyright_and_ypp(episode, episodes_dir=ep_root)
+    if not c_guard.copyright_safe or not c_guard.ypp_safe:
+        raise RuntimeError(
+            f"Daily prepare BLOCKED: Copyright/YPP guard failed for {ep_id} ({c_guard.score}/100): "
+            + "; ".join(f.message for f in c_guard.findings if f.severity == "error")
+        )
+
+    pkg = build_episode_package(episode_dir)
+    build_dir = Path(pkg["build_dir"])
+
+    tts_res = synthesize_narration(episode=episode, output_dir=build_dir, provider=tts_provider)
+    audio_path = Path(tts_res.audio_path) if tts_res.audio_path else None
+
+    render_res = render_episode_mp4(
+        episode=episode,
+        build_dir=build_dir,
+        audio_path=audio_path,
+        render_mp4=render_mp4,
+        fps=fps,
+    )
+
+    render_info = {
+        "status": render_res.status,
+        "renderer_used": render_res.renderer_used,
+        "output_mp4": render_res.output_mp4,
+        "thumbnail_png": render_res.thumbnail_png,
+        "duration_seconds": render_res.duration_seconds,
+        "size_bytes": render_res.size_bytes,
+    }
+
+    review_md = generate_review_issue_markdown(
+        episode=episode,
+        qc_report=qc.to_dict(),
+        copyright_report=c_guard.to_dict(),
+        render_info=render_info,
+        artifact_name=artifact_name,
+        run_url=run_url,
+    )
+    review_md_path = build_dir / "review_issue.md"
+    review_md_path.write_text(review_md, encoding="utf-8")
+
+    if mark_review_ready:
+        marker = _review_marker_path(ep_id, app_root)
+        marker.parent.mkdir(parents=True, exist_ok=True)
+        marker.write_text(
+            json.dumps(
+                {
+                    "episode_id": ep_id,
+                    "title": episode["title"],
+                    "format": episode.get("format", "short"),
+                    "qc_score": qc.score,
+                    "copyright_score": c_guard.score,
+                    "prepared_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+                    "status": "awaiting_post_kro_approval",
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+            + "\n",
+            encoding="utf-8",
+        )
+
+    return {
+        "episode_id": ep_id,
+        "episode_dir": str(episode_dir),
+        "title": episode["title"],
+        "format": episode.get("format", "short"),
+        "newly_generated": newly_generated,
+        "qc_score": qc.score,
+        "copyright_score": c_guard.score,
+        "copyright_safe": c_guard.copyright_safe,
+        "ypp_safe": c_guard.ypp_safe,
+        "build_dir": str(build_dir),
+        "review_issue_md": str(review_md_path),
+        "render": render_info,
+    }
+
+
+def parse_post_command(comment_body: str) -> dict[str, Any]:
+    """Parse owner's GitHub Issue comment into an explicit action.
+
+    Recognized commands (case-insensitive, Hinglish & English friendly):
+    - `post kro` / `post karo` / `post kro public` / `post public` / `publish` -> publish (public)
+    - `post private` / `post kro private` -> publish (private)
+    - `post unlisted` / `post kro unlisted` -> publish (unlisted)
+    - `skip` / `reject` / `mat post karo` / `cancel` -> skip
+    - Anything else -> ignore (never triggers upload!)
+    """
+    cleaned = re.sub(r"\s+", " ", (comment_body or "").strip().lower())
+    if not cleaned:
+        return {"action": "ignore", "privacy": None}
+
+    if re.search(r"\b(skip|reject|cancel|mat\s+post|nahi\s+post|dont\s+post|don't\s+post)\b", cleaned):
+        return {"action": "skip", "privacy": None}
+
+    is_post_cmd = bool(
+        re.search(
+            r"^(?:/?post\s+(?:kro|karo|krdo|kardo|it|now|public|private|unlisted)|/?publish|/?approve\s+and\s+post)\b",
+            cleaned,
+        )
+    )
+    if not is_post_cmd:
+        return {"action": "ignore", "privacy": None}
+
+    if "private" in cleaned:
+        return {"action": "publish", "privacy": "private"}
+    if "unlisted" in cleaned:
+        return {"action": "publish", "privacy": "unlisted"}
+    return {"action": "publish", "privacy": "public"}
+
+
+def extract_episode_id_from_issue_body(issue_body: str) -> str | None:
+    m = re.search(r"<!--\s*deep-explains-episode:\s*([a-zA-Z0-9._-]+)\s*-->", issue_body or "")
+    return m.group(1) if m else None

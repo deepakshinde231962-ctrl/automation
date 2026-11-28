@@ -1,4 +1,4 @@
-name: Deep Explains CI
+name: Deep Explains Studio CI & Safety Gate
 
 on:
   push:
@@ -16,18 +16,20 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Run Secret Hygiene Check (Zero OAuth/API key leaks)
+      - name: Enforce Zero Secret Leaks
         run: python3 scripts/security_check.py
 
-      - name: Run Unit & Integration Tests
+      - name: Run Studio Unit Tests
         env:
           PYTHONPATH: src
         run: python3 -m unittest discover -s tests -v
 
-      - name: Verify All Week-1 Episodes Pass Automated Hindi QC
+      - name: Run Hindi Script QC & Copyright/YPP Shield on All Episodes
         env:
           PYTHONPATH: src
         run: |
           for ep in episodes/*/episode.json; do
+            echo "Checking $ep ..."
             python3 -m deep_explains qc "$ep"
+            python3 -m deep_explains copyright-check "$ep"
           done
