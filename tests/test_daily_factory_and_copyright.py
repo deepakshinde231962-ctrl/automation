@@ -124,6 +124,40 @@ class TestCopyrightAndDailyFactory(unittest.TestCase):
             self.assertIn("post kro", md)
             self.assertIn(f"<!-- deep-explains-episode: {res['episode_id']} -->", md)
 
+    def test_all_github_workflows_have_valid_yaml_structure(self) -> None:
+        wf_dir = ROOT_DIR / ".github" / "workflows"
+        workflows = sorted(wf_dir.glob("*.yml"))
+        self.assertGreaterEqual(len(workflows), 6)
+        for wf in workflows:
+            text = wf.read_text(encoding="utf-8")
+            self.assertNotIn("\t", text, f"{wf.name} must not contain tabs")
+            lines = text.splitlines()
+            in_block = False
+            block_indent = 0
+            for lineno, line in enumerate(lines, 1):
+                stripped = line.lstrip(" ")
+                indent = len(line) - len(stripped)
+                if in_block:
+                    if not stripped:
+                        continue
+                    if indent < block_indent:
+                        self.assertFalse(
+                            stripped.startswith(("- **", "**", "> ")),
+                            f"{wf.name}:{lineno} has unindented content inside run: | block: {line!r}",
+                        )
+                        in_block = False
+                if not in_block and stripped == "run: |":
+                    in_block = True
+                    block_indent = indent + 2
+            try:
+                import yaml  # type: ignore
+
+                parsed = yaml.safe_load(text)
+                self.assertIsInstance(parsed, dict, f"{wf.name} did not parse as YAML mapping")
+                self.assertIn("jobs", parsed, f"{wf.name} missing jobs key")
+            except ImportError:
+                pass
+
 
 if __name__ == "__main__":
     unittest.main()
