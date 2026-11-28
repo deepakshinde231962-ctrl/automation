@@ -18,6 +18,7 @@ import os
 from pathlib import Path
 from typing import Any
 
+from deep_explains.cleanup_posted import record_published_episode
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.security import ROOT_DIR, inspect_oauth_credentials
 
@@ -201,9 +202,20 @@ def upload_video(
     youtube = build("youtube", "v3", credentials=creds)
     media = MediaFileUpload(str(video_file), mimetype="video/mp4", resumable=True)
     response = youtube.videos().insert(part="snippet,status", body=payload, media_body=media).execute()
+    video_id = str(response.get("id", ""))
+    receipt_path = record_published_episode(
+        episode_id=str(episode["episode_id"]),
+        video_id=video_id,
+        privacy_status=privacy_status,
+        retention_hours=24.0,
+        approvals_dir=approvals_dir,
+        source="youtube_api",
+    )
     return {
         "status": "uploaded",
-        "video_id": response.get("id"),
-        "url": f"https://www.youtube.com/watch?v={response.get('id')}",
+        "video_id": video_id,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
         "privacy_status": privacy_status,
+        "published_receipt": str(receipt_path),
+        "auto_cleanup_note": "Scheduled for automatic GitHub artifact/media cleanup 24 hours after upload.",
     }

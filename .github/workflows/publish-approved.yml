@@ -17,6 +17,9 @@ on:
         required: true
         default: false
 
+permissions:
+  contents: write
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -76,3 +79,25 @@ jobs:
           python3 -m deep_explains upload "${{ inputs.episode_dir }}" \
             --video "${MP4_PATH}" \
             ${PRIV_FLAG} ${EXEC_FLAG}
+
+      - name: Shred Runtime OAuth Files & Runner Media
+        if: always()
+        run: |
+          rm -f config/credentials.json config/token.json
+          rm -rf output/
+
+      - name: Record Publish Receipt (Triggers 24-Hour GitHub Auto-Cleanup)
+        if: ${{ inputs.execute_upload }}
+        run: |
+          EP_ID="$(basename "${{ inputs.episode_dir }}")"
+          RECEIPT="approvals/${EP_ID}.published.json"
+          if [ -f "${RECEIPT}" ]; then
+            python3 scripts/security_check.py
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "${RECEIPT}"
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: record YouTube publish receipt for ${EP_ID} (auto-cleanup in 24h) [skip ci]"
+              git push
+            fi
+          fi

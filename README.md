@@ -76,6 +76,24 @@ PYTHONPATH=src python3 -m deep_explains upload episodes/2026-11-short-01-credit-
   --privacy private --execute
 ```
 
+### 4. Auto-Cleanup Posted Videos After 1 Day (Save GitHub Space)
+- Rendered `.mp4`/`.mp3`/`.wav` files are already gitignored (never bloat Git history).
+- Whenever a video is uploaded via `publish-approved.yml` (or recorded manually with `mark-posted`), a tiny publish receipt (`approvals/<episode_id>.published.json`) schedules automatic cleanup **24 hours (1 day)** later.
+- `.github/workflows/cleanup-posted-videos.yml` runs automatically every 6 hours (once merged to `main`, or anytime manually via GitHub Actions) and deletes:
+  1. Matching GitHub Actions video artifacts (`episode-<episode_id>-*`) via GitHub API
+  2. Matching GitHub Release heavy media assets (`.mp4`, `.wav`, `.mp3`, `.zip`)
+  3. Local rendered `output/<episode_id>/` bundles & stray media binaries
+  - Preserves tiny `episode.json` & `.published.json` logs so scripts and YouTube links remain tracked.
+
+```bash
+# If you uploaded manually via YouTube Studio, start the 24h cleanup timer:
+PYTHONPATH=src python3 -m deep_explains mark-posted episodes/2026-11-short-01-credit-card-trap --video-id YOUR_YT_ID
+
+# Preview or run cleanup locally / via GitHub Actions:
+PYTHONPATH=src python3 -m deep_explains cleanup-posted --dry-run
+PYTHONPATH=src python3 -m deep_explains cleanup-posted --hours 24
+```
+
 ---
 
 ## Run Automated Tests

@@ -8,6 +8,7 @@ import re
 import sys
 from pathlib import Path
 
+from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
 from deep_explains.dashboard import serve_dashboard
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.render_video import detect_render_capabilities, render_episode_mp4
@@ -231,6 +232,50 @@ def _cmd_upload(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_mark_posted(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir)
+    ep_json = ep_dir / "episode.json" if ep_dir.is_dir() else ep_dir
+    if ep_json.exists():
+        episode = json.loads(ep_json.read_text(encoding="utf-8"))
+        ep_id = str(episode["episode_id"])
+    else:
+        ep_id = ep_dir.name
+
+    receipt_path = record_published_episode(
+        episode_id=ep_id,
+        video_id=args.video_id,
+        privacy_status=args.privacy,
+        retention_hours=args.hours,
+        source="manual_youtube_studio",
+    )
+    print(
+        json.dumps(
+            {
+                "status": "marked_posted",
+                "episode_id": ep_id,
+                "youtube_video_id": args.video_id,
+                "retention_hours": args.hours,
+                "receipt": str(receipt_path),
+                "note": f"GitHub video artifacts & local media for '{ep_id}' will auto-delete {args.hours}h after publish.",
+            },
+            indent=2,
+            ensure_ascii=False,
+        )
+    )
+    return 0
+
+
+def _cmd_cleanup_posted(args: argparse.Namespace) -> int:
+    res = cleanup_posted_episodes(
+        retention_hours=args.hours,
+        dry_run=args.dry_run,
+        episode_id_filter=args.episode_id,
+        github_repo=args.github_repo,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -282,6 +327,35 @@ def build_parser() -> argparse.ArgumentParser:
     sp_up.add_argument("--public", action="store_true", help="Upload as public (requires allow_public approval)")
     sp_up.add_argument("--execute", action="store_true", help="Actually execute YouTube API upload (default: dry-run)")
     sp_up.set_defaults(func=_cmd_upload)
+
+    sp_mark = sub.add_parser(
+        "mark-posted",
+        help="Mark a manually uploaded episode as posted so GitHub auto-deletes its video artifacts after 24h",
+    )
+    sp_mark.add_argument("episode_dir", help="Episode folder path or episode_id")
+    sp_mark.add_argument("--video-id", required=True, help="YouTube video ID (e.g., dQw4w9WgXcQ)")
+    sp_mark.add_argument("--privacy", choices=["private", "unlisted", "public"], default="public")
+    sp_mark.add_argument("--hours", type=float, default=24.0, help="Hours before auto-cleanup (default: 24)")
+    sp_mark.set_defaults(func=_cmd_mark_posted)
+
+    sp_clean = sub.add_parser(
+        "cleanup-posted",
+        help="Delete GitHub Actions video artifacts, Release media & local renders >=24h after YouTube post",
+    )
+    sp_clean.add_argument(
+        "--hours",
+        type=float,
+        default=None,
+        help="Override retention window in hours (default: receipt value = 24h)",
+    )
+    sp_clean.add_argument("--dry-run", action="store_true", help="Preview what would be deleted without deleting")
+    sp_clean.add_argument("--episode-id", default=None, help="Limit cleanup to one specific episode_id")
+    sp_clean.add_argument(
+        "--github-repo",
+        default=None,
+        help="owner/repo for GitHub Actions artifact cleanup (defaults to GITHUB_REPOSITORY env)",
+    )
+    sp_clean.set_defaults(func=_cmd_cleanup_posted)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")

@@ -15,6 +15,10 @@ on:
         description: "Video FPS (24 recommended for fast crisp render)"
         required: true
         default: "24"
+      artifact_retention_days:
+        description: "Max days to keep unposted artifact on GitHub (posted videos auto-delete 1 day after post)"
+        required: false
+        default: "3"
 
 jobs:
   render:
@@ -22,6 +26,12 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Resolve Episode ID
+        id: meta
+        run: |
+          EP_ID="$(basename "${{ inputs.episode_dir }}")"
+          echo "episode_id=${EP_ID}" >> "$GITHUB_OUTPUT"
 
       - name: Set up Python 3.11
         uses: actions/setup-python@v5
@@ -48,9 +58,9 @@ jobs:
             --render-mp4 \
             --fps "${{ inputs.fps }}"
 
-      - name: Upload Finished Video Artifact for Creator Review
+      - name: Upload Finished Video Artifact (Auto-deleted 24h after YouTube post)
         uses: actions/upload-artifact@v4
         with:
-          name: rendered-${{ github.run_id }}
-          path: output/
-          retention-days: 14
+          name: episode-${{ steps.meta.outputs.episode_id }}-${{ github.run_id }}
+          path: output/${{ steps.meta.outputs.episode_id }}/
+          retention-days: ${{ inputs.artifact_retention_days || '3' }}

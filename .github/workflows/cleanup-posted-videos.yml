@@ -1,0 +1,89 @@
+name: Auto-Cleanup Posted Videos (Delete from GitHub After 1 Day)
+
+on:
+  schedule:
+    # Check every 6 hours and delete rendered GitHub artifacts/media >=24h after YouTube post
+    - cron: "0 */6 * * *"
+  workflow_dispatch:
+    inputs:
+      retention_hours:
+        description: "Delete posted video artifacts older than this many hours (default: 24 = 1 day)"
+        required: false
+        default: "24"
+      dry_run:
+        description: "Preview cleanup without deleting anything"
+        type: boolean
+        required: false
+        default: false
+      episode_id:
+        description: "Optional: limit cleanup to one specific episode_id"
+        required: false
+        default: ""
+      mark_posted_episode_id:
+        description: "Optional: mark a manually uploaded episode as posted (starts 24h cleanup timer)"
+        required: false
+        default: ""
+      mark_posted_youtube_id:
+        description: "Optional: YouTube video ID for manually uploaded episode above"
+        required: false
+        default: ""
+
+permissions:
+  actions: write
+  contents: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Optionally Record Manually Posted Episode
+        if: ${{ github.event_name == 'workflow_dispatch' && inputs.mark_posted_episode_id != '' }}
+        env:
+          PYTHONPATH: src
+          MARK_EP: ${{ inputs.mark_posted_episode_id }}
+          MARK_YT_ID: ${{ inputs.mark_posted_youtube_id || 'manual-upload' }}
+          RETENTION_HOURS: ${{ inputs.retention_hours || '24' }}
+        run: |
+          python3 -m deep_explains mark-posted "episodes/${MARK_EP}" \
+            --video-id "${MARK_YT_ID}" \
+            --privacy public \
+            --hours "${RETENTION_HOURS}"
+
+      - name: Delete Posted Video Artifacts & Heavy Media Older Than 1 Day
+        env:
+          PYTHONPATH: src
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          RETENTION_HOURS: ${{ inputs.retention_hours || '24' }}
+          DRY_RUN: ${{ inputs.dry_run }}
+          FILTER_EP: ${{ inputs.episode_id }}
+        run: |
+          CMD=(python3 -m deep_explains cleanup-posted --hours "${RETENTION_HOURS}" --github-repo "${GITHUB_REPOSITORY}")
+          if [ "${DRY_RUN}" = "true" ]; then
+            CMD+=(--dry-run)
+          fi
+          if [ -n "${FILTER_EP}" ]; then
+            CMD+=(--episode-id "${FILTER_EP}")
+          fi
+          "${CMD[@]}"
+
+      - name: Verify Security & Commit Updated Cleanup Receipts
+        run: |
+          python3 scripts/security_check.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A approvals/ episodes/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: auto-cleanup posted videos older than 1 day to save GitHub space [skip ci]"
+            git push
+          else
+            echo "No repository changes to commit."
+          fi

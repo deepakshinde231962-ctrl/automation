@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
 
+from deep_explains.cleanup_posted import published_manifest_path
 from deep_explains.qc_script import evaluate_episode, evaluate_raw_script
 from deep_explains.render_video import detect_render_capabilities
 from deep_explains.security import ROOT_DIR, inspect_oauth_credentials
@@ -51,6 +52,8 @@ def list_episodes() -> list[dict[str, Any]]:
         qc = evaluate_episode(data)
         ep_id = str(data.get("episode_id", ep_json.parent.name))
         approved_file = approval_manifest_path(ep_id)
+        pub_file = published_manifest_path(ep_id)
+        pub_data = _load_json(pub_file, None) if pub_file.exists() else None
         out_dir = ROOT_DIR / "output" / ep_id
         mp4_file = out_dir / f"{ep_id}.mp4"
         png_file = out_dir / "thumbnail.png"
@@ -76,6 +79,10 @@ def list_episodes() -> list[dict[str, Any]]:
                 "has_thumbnail_png": png_file.exists(),
                 "approved": approved_file.exists(),
                 "approval_status": "APPROVED (Private Ready)" if approved_file.exists() else "LOCKED — Waiting Your Explicit Approval",
+                "published": bool(pub_data),
+                "youtube_url": pub_data.get("youtube_url") if isinstance(pub_data, dict) else None,
+                "cleanup_after_utc": pub_data.get("cleanup_after_utc") if isinstance(pub_data, dict) else None,
+                "cleaned_up": bool(pub_data.get("cleaned_up")) if isinstance(pub_data, dict) else False,
             }
         )
     return items
@@ -103,6 +110,7 @@ def get_system_status() -> dict[str, Any]:
             "default_upload_privacy": "private",
             "paid_apis_blocked_by_default": True,
             "secrets_in_git": "0 (protected by .gitignore + security_check.py)",
+            "post_publish_github_cleanup": "Auto-delete video artifacts & heavy media 24h after YouTube post",
         },
         "oauth": {
             "configured_locally": oauth.exists,
