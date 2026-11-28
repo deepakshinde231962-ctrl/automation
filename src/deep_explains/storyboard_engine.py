@@ -61,7 +61,10 @@ def generate_captions(episode: dict[str, Any]) -> tuple[str, str]:
 def generate_thumbnail_svg(episode: dict[str, Any]) -> str:
     """Generate a high-CTR, mobile-readable 1280x720 SVG thumbnail."""
     thumb = episode.get("thumbnail", {})
-    badge = html.escape(str(thumb.get("badge", "DEEP EXPLAINS")))
+    badge_raw = str(thumb.get("badge", "DEEP EXPLAINS"))
+    badge = html.escape(badge_raw)
+    badge_w = max(340, min(680, len(badge_raw) * 21 + 72))
+    badge_cx = 72 + badge_w // 2
     headline = html.escape(str(thumb.get("headline", episode.get("title", "")[:24])))
     subheadline = html.escape(str(thumb.get("subheadline", "")))
     left = thumb.get("metric_left", {"label": "LOSS", "value": "₹2,100", "tone": "danger"})
@@ -110,8 +113,8 @@ def generate_thumbnail_svg(episode: dict[str, Any]) -> str:
   </g>
 
   <!-- Top badge -->
-  <rect x="72" y="58" width="380" height="58" rx="14" fill="#FF4D5A"/>
-  <text x="262" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="2">{badge}</text>
+  <rect x="72" y="58" width="{badge_w}" height="58" rx="14" fill="#FF4D5A"/>
+  <text x="{badge_cx}" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="2">{badge}</text>
 
   <!-- Brand watermark top right -->
   <rect x="965" y="58" width="245" height="54" rx="27" fill="#141D38" stroke="#F5B700" stroke-width="2"/>

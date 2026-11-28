@@ -24,9 +24,10 @@ jobs:
           PYTHONPATH: src
         run: python3 -m unittest discover -s tests -v
 
-      - name: Verify All Ready Episodes Pass Automated Hindi QC
+      - name: Verify All Week-1 Episodes Pass Automated Hindi QC
         env:
           PYTHONPATH: src
         run: |
-          python3 -m deep_explains qc episodes/2026-11-short-01-credit-card-trap
-          python3 -m deep_explains qc episodes/2026-12-long-01-indian-middle-class-trap
+          for ep in episodes/*/episode.json; do
+            python3 -m deep_explains qc "$ep"
+          done

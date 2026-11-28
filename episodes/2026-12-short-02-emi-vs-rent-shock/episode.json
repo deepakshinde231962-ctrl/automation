@@ -1,0 +1,105 @@
+{
+  "episode_id": "2026-12-short-02-emi-vs-rent-shock",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹50 Lakh का घर = ₹93 Lakh Cost! Bank को ₹43 Lakh Extra कैसे जाता है?",
+  "ab_title_variants": [
+    "₹50 Lakh का घर = ₹93 Lakh Cost! Bank को ₹43 Lakh Extra कैसे जाता है?",
+    "₹18,000 किराया vs ₹34,700 EMI — Home Loan का छुपा सच!",
+    "Home Loan लेने से पहले ये 45-Second Math ज़रूर देख लो!"
+  ],
+  "thumbnail": {
+    "badge": "HOME LOAN MATH",
+    "headline": "₹50 LAKH का घर",
+    "subheadline": "₹93 LAKH COST?!",
+    "metric_left": { "label": "TOTAL INTEREST", "value": "₹43.3L", "tone": "danger" },
+    "metric_right": { "label": "LOAN AMOUNT", "value": "₹40.0L", "tone": "gold" }
+  },
+  "description": "₹50 लाख का घर लेने पर अगर ₹10 लाख डाउन पेमेंट और ₹40 लाख का होम लोन 8.5% ब्याज पर 20 साल के लिए लें, तो बैंक को करीब ₹43.31 लाख सिर्फ़ ब्याज में चला जाता है! यानी ₹50 लाख का घर असल में ₹93 लाख से ऊपर पड़ता है।\n\nइस 49-सेकंड Short में समझें:\n• ₹40 लाख होम लोन पर 20 साल का असली EMI और ब्याज गणित\n• Floating Interest Rate बढ़ने का छुपा झटका (RBI Rule)\n• घर खरीदने से पहले चेक करने वाले 3 स्मार्ट नियम\n\nकमेंट में बताएं — आज के भारत में Rent बेहतर है या Home Loan?\n\n⚠️ Disclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी के लिए है, व्यक्तिगत वित्तीय या रियल एस्टेट सलाह नहीं। ब्याज दर, स्टाम्प ड्यूटी और टैक्स शहर व बैंक के अनुसार अलग होते हैं।\n\n#HomeLoanMath #RentVsBuyIndia #PersonalFinanceHindi #DeepExplains #Shorts",
+  "tags": [
+    "home loan interest calculation hindi",
+    "rent vs buy house india 2026",
+    "50 lakh home loan emi math",
+    "personal finance hindi shorts",
+    "deep explains"
+  ],
+  "pinned_comment": "आपकी राय क्या है — 2026 में भारत में किराए पर रहना बेहतर है या 20 साल की EMI? 'RENT' या 'BUY' कमेंट करें!",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 7.5,
+      "layout": "shock_hero",
+      "badge": "HOME LOAN REALITY",
+      "headline": "₹50 लाख का घर…",
+      "subtext": "पर बैंक को देने पड़ते हैं ₹93 लाख से ज़्यादा?!",
+      "counter_from": 5000000,
+      "counter_to": 9331000,
+      "accent": "danger",
+      "narration": "₹50 लाख का घर खरीदने पर आपकी जेब से असल में ₹93 लाख से ज़्यादा कैसे निकल जाते हैं? चलिए 40 सेकंड में होम लोन का छुपा गणित देखते हैं!",
+      "caption": "₹50 लाख का घर — असल खर्च ₹93 लाख?!"
+    },
+    {
+      "id": "emi_split",
+      "start": 7.5,
+      "end": 19.0,
+      "layout": "split_bars",
+      "badge": "20 YEARS @ 8.5% LOAN",
+      "headline": "₹40 Lakh Loan का असली सच",
+      "bars": [
+        { "label": "आपका लोन (मूलधन)", "value": "₹40.0 Lakh", "percent": 48, "tone": "gold" },
+        { "label": "बैंक का ब्याज (Extra!)", "value": "₹43.3 Lakh", "percent": 52, "tone": "danger" }
+      ],
+      "accent": "danger",
+      "narration": "मान लीजिए ₹10 लाख डाउन पेमेंट देकर आपने ₹40 लाख का होम लोन साढ़े आठ प्रतिशत ब्याज पर 20 साल के लिए लिया। हर महीने ई-एम-आई आएगी लगभग ₹34,700 — और 20 साल में आप ₹40 लाख के बदले बैंक को ₹43 लाख से ज़्यादा सिर्फ़ ब्याज चुका देते हैं!",
+      "caption": "₹40 Lakh लोन पर ₹43.3 Lakh सिर्फ़ ब्याज!"
+    },
+    {
+      "id": "floating_shock",
+      "start": 19.0,
+      "end": 28.5,
+      "layout": "stamp_alert",
+      "badge": "HIDDEN BANK RULE",
+      "headline": "Floating Rate झटका!",
+      "stamp": "TENURE JUMPS!",
+      "subtext": "ब्याज दर 1% भी बढ़ी तो 20 साल का लोन 24+ साल खिंच सकता है!",
+      "accent": "danger",
+      "narration": "और ज़्यादातर लोग रजिस्ट्री, मेंटेनेंस और फ्लोटिंग रेट भूल जाते हैं। RBI की गाइडलाइन के अनुसार ब्याज दर थोड़ा भी ऊपर गई तो आपकी ई-एम-आई या लोन की अवधि चुपचाप बढ़ जाती है।",
+      "caption": "ब्याज दर बढ़ी तो लोन के साल चुपचाप बढ़ जाते हैं!"
+    },
+    {
+      "id": "rent_vs_emi",
+      "start": 28.5,
+      "end": 38.0,
+      "layout": "comparison_cards",
+      "badge": "MONTHLY CASHFLOW",
+      "headline": "किराया vs EMI अंतर",
+      "left": { "title": "ऐसा ही किराया", "big": "₹18,000", "sub": "शहर बदलने की आज़ादी", "tone": "safe" },
+      "right": { "title": "20-साल EMI", "big": "₹34,700", "sub": "+ रजिस्ट्री & मेंटेनेंस", "tone": "danger" },
+      "accent": "gold",
+      "narration": "जहाँ वैसा ही घर ₹18,000 किराए पर मिल सकता है, वहाँ हर महीने ₹16,700 अतिरिक्त ई-एम-आई देने से पहले पूरा हिसाब लिखना ज़रूरी है।",
+      "caption": "₹18,000 किराया vs ₹34,700 EMI — पहले पूरा हिसाब लिखो!"
+    },
+    {
+      "id": "three_rules",
+      "start": 38.0,
+      "end": 49.0,
+      "layout": "checklist_cta",
+      "badge": "3 SMART BUY RULES",
+      "headline": "घर लेने से पहले ये 3 चेक",
+      "items": [
+        "1. कम-से-कम 20% Down Payment + 6 माह Emergency Fund बचा रहे",
+        "2. EMI आपकी Monthly Income के 35% से कम हो",
+        "3. हर साल 1 Extra EMI देकर लाखों का ब्याज बचाएं"
+      ],
+      "cta": "ऐसे असली Money Math के लिए Subscribe करो 🔔",
+      "accent": "safe",
+      "narration": "घर खरीदना गलत नहीं — बस 3 नियम मानो: डाउन पेमेंट के बाद 6 महीने का आपात फंड बचा हो, ई-एम-आई कमाई के 35 प्रतिशत से कम हो, और हर साल एक एक्स्ट्रा ई-एम-आई चुकाकर लाखों का ब्याज बचाओ! Subscribe करो Deep Explains!",
+      "caption": "हर साल 1 Extra EMI = लाखों का ब्याज बचेगा! Subscribe 🔔"
+    }
+  ]
+}

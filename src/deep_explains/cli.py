@@ -69,36 +69,56 @@ def _cmd_build(args: argparse.Namespace) -> int:
     build_dir = Path(pkg["build_dir"])
 
     try:
-        tts_res = synthesize_narration(
-            episode=episode,
-            output_dir=build_dir,
-            provider=args.tts_provider,
-            allow_paid=args.allow_paid,
-        )
+        if args.voiceover:
+            audio_path = Path(args.voiceover)
+            tts_info = {
+                "provider": "external-voiceover",
+                "status": "provided" if audio_path.exists() else "missing",
+                "audio_path": str(audio_path) if audio_path.exists() else None,
+                "pronunciation_fixes": [],
+                "note": f"Using pre-synthesized Hindi voiceover: {audio_path}",
+            }
+        else:
+            tts_res = synthesize_narration(
+                episode=episode,
+                output_dir=build_dir,
+                provider=args.tts_provider,
+                allow_paid=args.allow_paid,
+            )
+            audio_path = Path(tts_res.audio_path) if tts_res.audio_path else None
+            tts_info = {
+                "provider": tts_res.provider,
+                "status": tts_res.status,
+                "audio_path": tts_res.audio_path,
+                "pronunciation_fixes": tts_res.pronunciation_fixes,
+                "note": tts_res.note,
+            }
     except PaidProviderBlockedError as exc:
         print(str(exc), file=sys.stderr)
         return 3
 
-    audio_path = Path(tts_res.audio_path) if tts_res.audio_path else None
-    render_res = render_episode_mp4(episode=episode, build_dir=build_dir, audio_path=audio_path)
+    render_res = render_episode_mp4(
+        episode=episode,
+        build_dir=build_dir,
+        audio_path=audio_path,
+        render_mp4=args.render_mp4,
+        fps=args.fps,
+    )
 
     result = {
         "episode_id": episode["episode_id"],
         "build_dir": str(build_dir),
         "qc_score": qc.score,
         "qc_passed": qc.passed,
-        "tts": {
-            "provider": tts_res.provider,
-            "status": tts_res.status,
-            "audio_path": tts_res.audio_path,
-            "pronunciation_fixes": tts_res.pronunciation_fixes,
-            "note": tts_res.note,
-        },
+        "tts": tts_info,
         "render": {
             "status": render_res.status,
             "renderer_used": render_res.renderer_used,
             "output_mp4": render_res.output_mp4,
+            "thumbnail_png": render_res.thumbnail_png,
             "player_html": render_res.player_html,
+            "duration_seconds": render_res.duration_seconds,
+            "size_bytes": render_res.size_bytes,
             "note": render_res.note,
         },
         "artifacts": pkg["artifacts"],
@@ -230,9 +250,12 @@ def build_parser() -> argparse.ArgumentParser:
     sp_qc.add_argument("episode_dir", help="Path to episode folder or episode.json")
     sp_qc.set_defaults(func=_cmd_qc)
 
-    sp_build = sub.add_parser("build", help="Build HyperFrames HTML storyboard, SVG thumbnail, SRT captions & SEO")
+    sp_build = sub.add_parser("build", help="Build HyperFrames HTML storyboard, PNG/SVG thumbnail, SRT captions & MP4")
     sp_build.add_argument("episode_dir", help="Path to episode folder")
     sp_build.add_argument("--tts-provider", default="dry-run", help="dry-run | edge-tts | omnivoice | voicestudio")
+    sp_build.add_argument("--voiceover", default=None, help="Path to existing Hindi voiceover MP3/WAV file")
+    sp_build.add_argument("--render-mp4", action="store_true", help="Encode real broadcast H.264/AAC MP4")
+    sp_build.add_argument("--fps", type=int, default=24, help="MP4 framerate (default: 24)")
     sp_build.add_argument("--allow-paid", action="store_true", help="Explicitly allow paid API providers")
     sp_build.add_argument("--force", action="store_true", help="Build draft even if QC reports errors")
     sp_build.set_defaults(func=_cmd_build)

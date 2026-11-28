@@ -51,6 +51,9 @@ def list_episodes() -> list[dict[str, Any]]:
         qc = evaluate_episode(data)
         ep_id = str(data.get("episode_id", ep_json.parent.name))
         approved_file = approval_manifest_path(ep_id)
+        out_dir = ROOT_DIR / "output" / ep_id
+        mp4_file = out_dir / f"{ep_id}.mp4"
+        png_file = out_dir / "thumbnail.png"
         items.append(
             {
                 "episode_id": ep_id,
@@ -68,6 +71,9 @@ def list_episodes() -> list[dict[str, Any]]:
                 "description": data.get("description", ""),
                 "tags": data.get("tags", []),
                 "pinned_comment": data.get("pinned_comment", ""),
+                "has_rendered_mp4": mp4_file.exists(),
+                "mp4_size_kb": round(mp4_file.stat().st_size / 1024, 1) if mp4_file.exists() else None,
+                "has_thumbnail_png": png_file.exists(),
                 "approved": approved_file.exists(),
                 "approval_status": "APPROVED (Private Ready)" if approved_file.exists() else "LOCKED — Waiting Your Explicit Approval",
             }
@@ -367,12 +373,19 @@ DASHBOARD_HTML = """<!DOCTYPE html>
     <!-- TAB 2: LIVE VIDEO PREVIEW -->
     <section id="tab-preview" class="tab-panel">
       <div class="success-box">
-        <strong>🎬 Before vs After Upgrade:</strong> We rebuilt your lowest-CTR topic (<em>Credit Card ₹3,000 Minimum Due</em> — 3 views as a 3:59 Ep 5 video) into a razor-sharp <strong>48-second 9:16 Hindi Short</strong> with HyperFrames-style animated rupee math, plus a <strong>10-minute Flagship Standalone Deep-Dive</strong>. Press <strong>▶ Play</strong> inside the stage!
+        <strong>🎬 Week-1 Launch Cannon (5 QC-100 Episodes Ready!):</strong> Select any of the <strong>3 Viral 9:16 Hindi Shorts</strong> or <strong>2 Flagship 10–12m Long-Form Videos</strong> below. Rendered episodes play directly as real voiced <strong>H.264 MP4s</strong> with download + PNG thumbnail + SRT captions!
       </div>
       <div class="ep-selector" id="episodeSelector"></div>
       <div class="grid-2">
         <div class="card">
-          <h2>🎥 Interactive HyperFrames Motion Preview</h2>
+          <h2 id="playerTitle">🎥 Video Preview</h2>
+          <div id="mp4PlayerWrap" style="display:none; margin-bottom:14px;">
+            <video id="mp4Player" controls playsinline style="width:100%; max-height:640px; border-radius:16px; background:#000; border:1px solid rgba(34,211,166,0.5);"></video>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px;">
+              <a id="mp4DownloadLink" class="btn-primary" href="" download>⬇ Download Ready-to-Upload MP4</a>
+              <button class="btn-ghost" id="toggleInteractiveBtn">Switch to Interactive Storyboard</button>
+            </div>
+          </div>
           <iframe id="playerFrame" class="player-frame" src=""></iframe>
         </div>
         <div class="card" id="episodeInspector"></div>
@@ -536,31 +549,67 @@ async function loadAll() {
 
   // 2. Episodes preview
   const sel = document.getElementById('episodeSelector');
+  let showingInteractive = false;
   function selectEp(ep) {
+    showingInteractive = false;
     document.querySelectorAll('.ep-btn').forEach(b => b.classList.toggle('active', b.dataset.id === ep.episode_id));
-    document.getElementById('playerFrame').src = '/preview/' + encodeURIComponent(ep.episode_id) + '/player.html';
+    const mp4Wrap = document.getElementById('mp4PlayerWrap');
+    const mp4El = document.getElementById('mp4Player');
+    const mp4Dl = document.getElementById('mp4DownloadLink');
+    const frameEl = document.getElementById('playerFrame');
+    const pTitle = document.getElementById('playerTitle');
+
+    frameEl.src = '/preview/' + encodeURIComponent(ep.episode_id) + '/player.html';
+    if (ep.has_rendered_mp4) {
+      const mp4Url = '/preview/' + encodeURIComponent(ep.episode_id) + '/video.mp4';
+      mp4El.src = mp4Url;
+      mp4Dl.href = mp4Url;
+      mp4Dl.download = ep.episode_id + '.mp4';
+      mp4Wrap.style.display = 'block';
+      frameEl.style.display = 'none';
+      pTitle.textContent = '🎥 Final Broadcast MP4 Ready (' + ep.mp4_size_kb + ' KB · Voice + Music + Captions)';
+      document.getElementById('toggleInteractiveBtn').textContent = 'Switch to Interactive Storyboard';
+    } else {
+      mp4Wrap.style.display = 'none';
+      mp4El.removeAttribute('src');
+      frameEl.style.display = 'block';
+      pTitle.textContent = '🎥 Interactive HyperFrames Motion Preview';
+    }
+
+    const thumbSrc = ep.has_thumbnail_png
+      ? '/preview/' + encodeURIComponent(ep.episode_id) + '/thumbnail.png'
+      : '/preview/' + encodeURIComponent(ep.episode_id) + '/thumbnail.svg';
+
     document.getElementById('episodeInspector').innerHTML = `
       <h2>📋 Episode Package & Approval Gate</h2>
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
         <span class="pill ${ep.qc_passed ? 'safe' : 'danger'}">QC SCORE: ${ep.qc_score}/100 (${ep.qc_passed ? 'PASS' : 'FAIL'})</span>
         <span class="pill ${ep.approved ? 'safe' : 'warn'}">${esc(ep.approval_status)}</span>
         <span class="pill">${esc(ep.format.toUpperCase())} · ${esc(ep.aspect_ratio)} · ${ep.duration_seconds}s</span>
+        ${ep.has_rendered_mp4 ? '<span class="pill safe">✅ MP4 RENDERED</span>' : ''}
       </div>
-      <h3>High-CTR Thumbnail Preview (SVG)</h3>
-      <img class="thumb-preview" src="/preview/${encodeURIComponent(ep.episode_id)}/thumbnail.svg" alt="Thumbnail Preview" />
+      <h3>High-CTR Thumbnail Preview (${ep.has_thumbnail_png ? '1280×720 PNG' : 'SVG'})</h3>
+      <img class="thumb-preview" src="${thumbSrc}" alt="Thumbnail Preview" />
       <h3>A/B Title Variants (Zero "Ep N"!)</h3>
       <ul style="padding-left:18px;font-size:13px;color:#E2E8F0;">
         ${(ep.ab_title_variants || [ep.title]).map(t => `<li>${esc(t)}</li>`).join('')}
       </ul>
       <h3>Pinned Comment (Engagement Hook)</h3>
       <div class="code-block">${esc(ep.pinned_comment)}</div>
-      <h3>Downloadable Captions & Approval Command</h3>
+      <h3>Download Assets</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        ${ep.has_thumbnail_png ? `<a class="btn-ghost" href="/preview/${encodeURIComponent(ep.episode_id)}/thumbnail.png" download="${esc(ep.episode_id)}-thumb.png">⬇ Thumbnail PNG</a>` : ''}
         <a class="btn-ghost" href="/preview/${encodeURIComponent(ep.episode_id)}/captions.srt" target="_blank">View Hindi SRT</a>
         <a class="btn-ghost" href="/preview/${encodeURIComponent(ep.episode_id)}/player.html" target="_blank">Open Fullscreen Player</a>
       </div>
     `;
   }
+  document.getElementById('toggleInteractiveBtn').addEventListener('click', () => {
+    showingInteractive = !showingInteractive;
+    document.getElementById('playerFrame').style.display = showingInteractive ? 'block' : 'none';
+    document.getElementById('mp4Player').style.display = showingInteractive ? 'none' : 'block';
+    document.getElementById('toggleInteractiveBtn').textContent = showingInteractive ? 'Back to Final MP4 Video' : 'Switch to Interactive Storyboard';
+  });
   sel.innerHTML = '';
   episodes.forEach((ep, i) => {
     const b = document.createElement('button');
@@ -715,6 +764,43 @@ class StudioRequestHandler(BaseHTTPRequestHandler):
                 if artifact == "captions.srt":
                     srt, _ = generate_captions(ep)
                     self._send(srt.encode("utf-8"), "text/plain; charset=utf-8")
+                    return
+                if artifact == "thumbnail.png":
+                    png_path = ROOT_DIR / "output" / Path(ep_id).name / "thumbnail.png"
+                    if png_path.exists():
+                        self._send(png_path.read_bytes(), "image/png")
+                        return
+                    self._send_json({"error": "PNG thumbnail not rendered yet"}, HTTPStatus.NOT_FOUND)
+                    return
+                if artifact == "video.mp4":
+                    safe_ep = Path(ep_id).name
+                    mp4_path = ROOT_DIR / "output" / safe_ep / f"{safe_ep}.mp4"
+                    if mp4_path.exists():
+                        data = mp4_path.read_bytes()
+                        size = len(data)
+                        rng = self.headers.get("Range")
+                        if rng and rng.startswith("bytes="):
+                            parts_r = rng.replace("bytes=", "").split("-")
+                            start = int(parts_r[0]) if parts_r[0] else 0
+                            end = int(parts_r[1]) if len(parts_r) > 1 and parts_r[1] else size - 1
+                            end = min(end, size - 1)
+                            chunk = data[start : end + 1]
+                            self.send_response(HTTPStatus.PARTIAL_CONTENT)
+                            self.send_header("Content-Type", "video/mp4")
+                            self.send_header("Accept-Ranges", "bytes")
+                            self.send_header("Content-Range", f"bytes {start}-{end}/{size}")
+                            self.send_header("Content-Length", str(len(chunk)))
+                            self.end_headers()
+                            self.wfile.write(chunk)
+                            return
+                        self.send_response(HTTPStatus.OK)
+                        self.send_header("Content-Type", "video/mp4")
+                        self.send_header("Accept-Ranges", "bytes")
+                        self.send_header("Content-Length", str(size))
+                        self.end_headers()
+                        self.wfile.write(data)
+                        return
+                    self._send_json({"error": "MP4 not rendered yet"}, HTTPStatus.NOT_FOUND)
                     return
 
         self._send_json({"error": "Not found"}, HTTPStatus.NOT_FOUND)

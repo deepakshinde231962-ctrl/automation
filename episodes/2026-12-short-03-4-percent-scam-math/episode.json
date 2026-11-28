@@ -1,0 +1,105 @@
+{
+  "episode_id": "2026-12-short-03-4-percent-scam-math",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [1080, 1920],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "'4% Month Guaranteed' स्कीम का 10-सेकंड Trap Test (SEBI Data)",
+  "ab_title_variants": [
+    "'4% Month Guaranteed' स्कीम का 10-सेकंड Trap Test (SEBI Data)",
+    "₹50,000 डालो, हर महीने ₹2,000 पक्का? Ponzi Scam का असली गणित!",
+    "Guaranteed Return वाले Scams 10 सेकंड में कैसे पकड़ें?"
+  ],
+  "thumbnail": {
+    "badge": "SCAM ALERT INDIA",
+    "headline": "4% MONTHLY",
+    "subheadline": "100% TRAP MATH!",
+    "metric_left": { "label": "PROMISED / YR", "value": "60%!", "tone": "danger" },
+    "metric_right": { "label": "F&O LOSS RATE", "value": "91%", "tone": "gold" }
+  },
+  "description": "कोई Telegram ग्रुप, दोस्त या ऐप आपसे कहे 'हर महीने 4% पक्का रिटर्न मिलेगा' — तो पैसा लगाने से पहले ये 10-सेकंड का कैलकुलेटर टेस्ट ज़रूर करें!\n\nइस Short में जानें:\n• 4% Monthly Compounding = ~60% सालाना (जो दुनिया के सबसे बड़े फंड भी गारंटी नहीं दे सकते)\n• SEBI F&O Data: 91% से ज़्यादा इंडिविजुअल ट्रेडर्स घाटे में\n• किसी भी स्कीम से पहले पूछने वाले 3 Red-Flag सवाल\n\nक्या आपको भी कभी 'Guaranteed Monthly Return' का मैसेज आया? कमेंट में बताएं!\n\n📚 Source: SEBI Study on Individual Traders in Equity Futures & Options (91%+ loss rate).\n⚠️ Disclaimer: यह वीडियो केवल शिक्षा और जागरूकता के लिए है, व्यक्तिगत निवेश या कानूनी सलाह नहीं।\n\n#ScamAlertIndia #SEBI #PersonalFinanceHindi #DeepExplains #Shorts",
+  "tags": [
+    "guaranteed return scam india",
+    "ponzi scheme math hindi",
+    "sebi 91 percent loss data",
+    "financial fraud awareness hindi",
+    "deep explains shorts"
+  ],
+  "pinned_comment": "आपको कभी Telegram या WhatsApp पर 'Guaranteed Return' वाला मैसेज आया है? कमेंट में बताएं ताकि बाकी लोग भी सतर्क हों!",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 7.0,
+      "layout": "shock_hero",
+      "badge": "SCAM MATH TEST",
+      "headline": "'4% महीना पक्का'?",
+      "subtext": "₹50,000 एक साल में ₹80,000+ कैसे दिखाते हैं?!",
+      "counter_from": 50000,
+      "counter_to": 80050,
+      "accent": "danger",
+      "narration": "कोई आपसे कहे — ₹50,000 लगाओ और हर महीने 4 प्रतिशत गारंटीड रिटर्न लो! रुक जाओ — ये 10 सेकंड का गणित आपका पूरा पैसा डूबने से बचा सकता है।",
+      "caption": "4% महीना Guaranteed? ये 10-सेकंड टेस्ट देखो!"
+    },
+    {
+      "id": "ponzi_math",
+      "start": 7.0,
+      "end": 18.0,
+      "layout": "split_bars",
+      "badge": "REALITY CHECK",
+      "headline": "4% महीना = ~60% सालाना!",
+      "bars": [
+        { "label": "Bank FD / Safe Debt (~7%)", "value": "7% / yr", "percent": 14, "tone": "safe" },
+        { "label": "4% Monthly Compounded", "value": "60.1% / yr!", "percent": 100, "tone": "danger" }
+      ],
+      "accent": "danger",
+      "narration": "4 प्रतिशत हर महीने का चक्रवृद्धि मतलब साल का 60 प्रतिशत पक्का रिटर्न! दुनिया का सबसे बड़ा बैंक या इन्वेस्टर भी बिना बड़े जोखिम 60 प्रतिशत गारंटी नहीं दे सकता। पहले 3 महीने आपको नए लोगों का पैसा देकर भरोसा जीता जाता है — और फिर ऐप गायब!",
+      "caption": "4% महीना = 60% सालाना — कोई भी पक्का नहीं दे सकता!"
+    },
+    {
+      "id": "sebi_stamp",
+      "start": 18.0,
+      "end": 28.0,
+      "layout": "stamp_alert",
+      "badge": "SEBI OFFICIAL DATA",
+      "headline": "जल्दी अमीर बनने का सच",
+      "stamp": "91% LOSE MONEY",
+      "subtext": "SEBI स्टडी: 10 में से 9 से ज़्यादा F&O ट्रेडर्स घाटे में!",
+      "accent": "danger",
+      "narration": "SEBI की ऑफिशियल स्टडी बताती है कि एफ एंड ओ ट्रेडिंग में 91 प्रतिशत से ज़्यादा लोग पैसा गंवाते हैं। फिर भी फर्जी टेलीग्राम टिप्स और 'सिर्फ़ आज का ऑफर' कहकर डर और लालच से जल्दबाज़ी कराई जाती है।",
+      "caption": "SEBI डेटा: 91%+ F&O ट्रेडर्स पैसा गंवाते हैं!"
+    },
+    {
+      "id": "three_checks",
+      "start": 28.0,
+      "end": 38.0,
+      "layout": "comparison_cards",
+      "badge": "RED FLAG vs REAL",
+      "headline": "असली निवेश vs पोंजी स्कीम",
+      "left": { "title": "Ponzi / Scam", "big": "पक्का 4%/माह", "sub": "आज की डेडलाइन + गुप्त तरीका", "tone": "danger" },
+      "right": { "title": "Regulated Option", "big": "पारदर्शी जोखिम", "sub": "SEBI / RBI पर रजिस्टर्ड", "tone": "safe" },
+      "accent": "gold",
+      "narration": "असली निवेश कभी पक्के अवास्तविक रिटर्न और आज की डेडलाइन का दबाव नहीं डालता। हर वैध विकल्प का रजिस्ट्रेशन आप खुद SEBI या RBI की वेबसाइट पर जांच सकते हैं।",
+      "caption": "SEBI / RBI की वेबसाइट पर रजिस्ट्रेशन खुद चेक करो!"
+    },
+    {
+      "id": "shield_cta",
+      "start": 38.0,
+      "end": 47.0,
+      "layout": "checklist_cta",
+      "badge": "3-QUESTION SHIELD",
+      "headline": "पैसा देने से पहले 3 सवाल",
+      "items": [
+        "1. 'Guaranteed + High Return' सुनते ही तुरंत रुक जाओ",
+        "2. SEBI / RBI रजिस्ट्रेशन खुद वेबसाइट पर चेक करो",
+        "3. जो 2 मिनट में समझ न आए, उसमें ₹1 भी मत लगाओ"
+      ],
+      "cta": "अपना पैसा बचाने के लिए Deep Explains Subscribe करो",
+      "accent": "gold",
+      "narration": "बस 3 नियम याद रखो: गारंटीड हाई रिटर्न सुनते ही रुको, रजिस्ट्रेशन चेक करो, और जो समझ न आए उसमें ₹1 भी मत लगाओ। पैसा बचाना समझदारी है — Subscribe करो Deep Explains!",
+      "caption": "3 नियम मानो, पैसा बचाओ • Subscribe Deep Explains"
+    }
+  ]
+}
