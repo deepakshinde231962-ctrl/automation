@@ -94,23 +94,32 @@ class TestApprovalAndSecurity(unittest.TestCase):
             }
         )
         # 1. Raw REFRESH_TOKEN secret string
-        tok1 = build_runtime_token_payload(creds_json, refresh_token_str="1//0test-refresh-token-value")
+        cred1, tok1 = build_runtime_token_payload(creds_json, refresh_token_str="1//0test-refresh-token-value")
+        self.assertIn("installed", cred1)
         self.assertIsNone(tok1["token"])
         self.assertEqual(tok1["refresh_token"], "1//0test-refresh-token-value")
         self.assertEqual(tok1["client_id"], "test-client-id.apps.googleusercontent.com")
         self.assertEqual(tok1["client_secret"], "test-client-secret-placeholder")
         self.assertEqual(tok1["token_uri"], "https://oauth2.googleapis.com/token")
 
-        # 2. Full tokens.json using access_token + missing client_id/client_secret backfill
-        tok2 = build_runtime_token_payload(
-            creds_json,
+        # 2. Full tokens.json using access_token + flat credentials JSON normalization
+        flat_creds = json.dumps({"client_id": "flat-cid", "client_secret": "flat-csec"})
+        cred2, tok2 = build_runtime_token_payload(
+            flat_creds,
             token_json_str=json.dumps({"access_token": "ya29.test", "refresh_token": "1//0rt-json"}),
         )
+        self.assertEqual(cred2["installed"]["client_id"], "flat-cid")
         self.assertEqual(tok2["token"], "ya29.test")
         self.assertEqual(tok2["refresh_token"], "1//0rt-json")
-        self.assertEqual(tok2["client_id"], "test-client-id.apps.googleusercontent.com")
+        self.assertEqual(tok2["client_id"], "flat-cid")
 
-        # 3. Missing both token secrets raises UploadBlockedError
+        # 3. Non-JSON single string in YOUTUBE_CREDENTIALS_JSON raises clear redacted guidance
+        with self.assertRaises(UploadBlockedError) as ctx:
+            build_runtime_token_payload("not-a-json-string", refresh_token_str="1//0rt")
+        self.assertIn("not valid JSON", str(ctx.exception))
+        self.assertNotIn("not-a-json-string", str(ctx.exception))
+
+        # 4. Missing both token secrets raises UploadBlockedError
         with self.assertRaises(UploadBlockedError):
             build_runtime_token_payload(creds_json)
 

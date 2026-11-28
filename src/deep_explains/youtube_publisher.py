@@ -129,22 +129,60 @@ def build_runtime_token_payload(
     credentials_json_str: str,
     token_json_str: str = "",
     refresh_token_str: str = "",
-) -> dict[str, Any]:
-    """Build a valid google.oauth2.credentials authorized-user dict from GitHub Secrets.
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    """Build normalized (credentials_dict, authorized_user_token_dict) from GitHub Secrets.
 
-    Supports BOTH:
-      1. YOUTUBE_CREDENTIALS_JSON + REFRESH_TOKEN (raw `1//...` string OR JSON object)
-      2. YOUTUBE_CREDENTIALS_JSON + YOUTUBE_TOKEN_JSON (full token.json or tokens.json)
-    Never prints or logs any secret values.
+    Supports:
+      - YOUTUBE_CREDENTIALS_JSON as standard Google Desktop JSON (`{"installed": {...}}`),
+        Web JSON (`{"web": {...}}`), OR flat JSON (`{"client_id": ..., "client_secret": ...}`).
+      - REFRESH_TOKEN as raw `1//...` string OR JSON object, OR YOUTUBE_TOKEN_JSON.
+    Never includes secret values in error messages.
     """
-    cred_data = json.loads(credentials_json_str)
-    client_block = cred_data.get("installed") or cred_data.get("web") or {}
+    cred_stripped = credentials_json_str.strip()
+    if not cred_stripped.startswith("{"):
+        raise UploadBlockedError(
+            "YOUTUBE_CREDENTIALS_JSON is not valid JSON (looks like a single Client ID or Client Secret string). "
+            "Open your client_secret_*.json file in Notepad and paste the ENTIRE file contents "
+            'starting with {"installed": ...} into GitHub Secret YOUTUBE_CREDENTIALS_JSON.'
+        )
+    try:
+        cred_data = json.loads(cred_stripped)
+    except json.JSONDecodeError as exc:
+        raise UploadBlockedError(
+            f"YOUTUBE_CREDENTIALS_JSON has invalid JSON syntax ({exc.msg} at line {exc.lineno}). "
+            "Copy-paste the complete client_secret_*.json file without missing braces."
+        ) from exc
+
+    if not isinstance(cred_data, dict):
+        raise UploadBlockedError("YOUTUBE_CREDENTIALS_JSON must be a JSON object.")
+
+    if isinstance(cred_data.get("installed"), dict):
+        client_block = cred_data["installed"]
+        normalized_cred = cred_data
+    elif isinstance(cred_data.get("web"), dict):
+        client_block = cred_data["web"]
+        normalized_cred = {"installed": client_block}
+    elif "client_id" in cred_data and "client_secret" in cred_data:
+        client_block = {
+            "client_id": cred_data["client_id"],
+            "client_secret": cred_data["client_secret"],
+            "auth_uri": cred_data.get("auth_uri", "https://accounts.google.com/o/oauth2/auth"),
+            "token_uri": cred_data.get("token_uri", "https://oauth2.googleapis.com/token"),
+        }
+        normalized_cred = {"installed": client_block}
+    else:
+        top_keys = sorted(str(k) for k in cred_data.keys())
+        raise UploadBlockedError(
+            f"YOUTUBE_CREDENTIALS_JSON JSON object (keys: {top_keys}) is missing 'installed' (or 'client_id'/'client_secret'). "
+            "Paste the full client_secret_*.json file downloaded from Google Cloud Console."
+        )
+
     client_id = str(client_block.get("client_id", "")).strip()
     client_secret = str(client_block.get("client_secret", "")).strip()
     token_uri = str(client_block.get("token_uri") or "https://oauth2.googleapis.com/token").strip()
     if not client_id or not client_secret:
         raise UploadBlockedError(
-            "YOUTUBE_CREDENTIALS_JSON is missing client_id or client_secret inside 'installed'/'web'."
+            "YOUTUBE_CREDENTIALS_JSON is missing non-empty client_id or client_secret inside 'installed'."
         )
 
     raw = token_json_str.strip() or refresh_token_str.strip()
@@ -154,7 +192,12 @@ def build_runtime_token_payload(
         )
 
     if raw.startswith("{"):
-        parsed = json.loads(raw)
+        try:
+            parsed = json.loads(raw)
+        except json.JSONDecodeError as exc:
+            raise UploadBlockedError(
+                f"REFRESH_TOKEN / YOUTUBE_TOKEN_JSON has invalid JSON syntax ({exc.msg} at line {exc.lineno})."
+            ) from exc
         if not isinstance(parsed, dict):
             raise UploadBlockedError("Token secret JSON must be a JSON object.")
         rt = str(parsed.get("refresh_token") or "").strip()
@@ -173,10 +216,10 @@ def build_runtime_token_payload(
             raise UploadBlockedError(
                 "Token JSON does not contain a 'refresh_token' or 'token' field."
             )
-        return payload
+        return normalized_cred, payload
 
     # Plain refresh_token string (e.g. from GitHub Secret REFRESH_TOKEN)
-    return {
+    return normalized_cred, {
         "token": None,
         "refresh_token": raw,
         "token_uri": token_uri,

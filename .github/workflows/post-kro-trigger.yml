@@ -117,20 +117,26 @@ jobs:
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: |
           python3 - <<'PY'
-          import json, os, pathlib
+          import json, os, pathlib, sys
           from deep_explains.youtube_publisher import build_runtime_token_payload
 
-          cred_raw = os.environ["YOUTUBE_CREDENTIALS_JSON"]
-          tok_payload = build_runtime_token_payload(
-              credentials_json_str=cred_raw,
-              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
-              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
-          )
+          try:
+              cred_payload, tok_payload = build_runtime_token_payload(
+                  credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+                  token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+                  refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+              )
+          except Exception as exc:
+              msg = f"OAuth Secrets Format Error: {exc}"
+              pathlib.Path("/tmp/step_error.txt").write_text(msg, encoding="utf-8")
+              print(msg, file=sys.stderr)
+              raise SystemExit(1)
+
           cfg = pathlib.Path("config")
           cfg.mkdir(parents=True, exist_ok=True)
           cred_path = cfg / "credentials.json"
           tok_path = cfg / "token.json"
-          cred_path.write_text(cred_raw, encoding="utf-8")
+          cred_path.write_text(json.dumps(cred_payload), encoding="utf-8")
           tok_path.write_text(json.dumps(tok_payload), encoding="utf-8")
           os.chmod(cred_path, 0o600)
           os.chmod(tok_path, 0o600)
@@ -160,9 +166,12 @@ jobs:
           if [ "${PRIVACY}" = "public" ]; then
             PRIV_FLAG="--public"
           fi
-          python3 -m deep_explains upload "episodes/${EP_ID}" \
+          if ! python3 -m deep_explains upload "episodes/${EP_ID}" \
             --video "output/${EP_ID}/${EP_ID}.mp4" \
-            ${PRIV_FLAG} --execute > /tmp/upload_result.json
+            ${PRIV_FLAG} --execute > /tmp/upload_result.json 2> /tmp/upload_stderr.txt; then
+            tail -n 12 /tmp/upload_stderr.txt | tee /tmp/step_error.txt >&2
+            exit 1
+          fi
           cat /tmp/upload_result.json
           YT_URL="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("url", ""))')"
           THUMB_ST="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("thumbnail_status", ""))')"
@@ -227,4 +236,18 @@ jobs:
           ISSUE_NUM: ${{ github.event.issue.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh issue comment "${ISSUE_NUM}" --body "Upload run mein error aaya hai (video upload nahi hua). Exact logs yahan dekhein: ${RUN_URL}"
+          python3 - <<'PY'
+          import os, pathlib
+          err = ""
+          p = pathlib.Path("/tmp/step_error.txt")
+          if p.exists():
+              err = p.read_text(encoding="utf-8").strip()[:1200]
+          body = (
+              "Upload run mein error aaya hai (video upload nahi hua).\n\n"
+              f"- **Logs:** {os.environ['RUN_URL']}\n"
+          )
+          if err:
+              body += f"\n**Reason:**\n```\n{err}\n```\n"
+          pathlib.Path("/tmp/fail_reply.md").write_text(body, encoding="utf-8")
+          PY
+          gh issue comment "${ISSUE_NUM}" --body-file /tmp/fail_reply.md
