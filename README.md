@@ -97,7 +97,7 @@ PYTHONPATH=src python3 -m deep_explains cleanup-posted --hours 24
 ### 5. Daily Autopilot + 1-Word `"post kro"` Publishing (Zero Copyright Risk!)
 Everything runs 24×7 on **GitHub Actions (Free Tier)** once merged to `main`:
 1. **Every Morning at 09:00 IST (`.github/workflows/daily-content-factory.yml`):**
-   - Picks the next fresh India Personal Finance topic (Shorts Mon/Tue/Thu/Fri/Sat + 10+ min Long-Form Wed/Sun from `episodes/daily-topic-bank.json` — **37 days of unique, 100/100 QC content pre-loaded!**).
+   - Picks the next fresh India Personal Finance topic (Shorts Mon/Tue/Thu/Fri/Sat + 10+ min Long-Form Wed/Sun from `episodes/daily-topic-bank.json` — **73 days of unique, 100/100 QC content pre-loaded: 60 Shorts + 13 Long-Form!**).
    - Generates full Title, A/B Title Variants, SEO Description + Chapters + Educational Disclaimer, Tags, Pinned Comment, 1280×720 PNG Thumbnail, Hindi SRT Captions & Broadcast MP4.
    - Runs **Copyright & YPP Originality Shield** (`copyright_guard.py`) — verifies 100% original procedural music/SFX, OFL Hind fonts, original SVG motion graphics, zero external clips/lyrics, and `<45%` cross-episode overlap.
    - Opens a GitHub Issue **`[READY] <Title>`** for your review — **NEVER uploads without your approval.**
