@@ -156,6 +156,13 @@ def build_runtime_token_payload(
     if not isinstance(cred_data, dict):
         raise UploadBlockedError("YOUTUBE_CREDENTIALS_JSON must be a JSON object.")
 
+    # Unwrap wrapper keys such as {"youtube": {...}} (common in multi-service config/tokens.json)
+    unwrapped_token_hint: dict[str, Any] = {}
+    if isinstance(cred_data.get("youtube"), dict) and "installed" not in cred_data and "web" not in cred_data:
+        inner = cred_data["youtube"]
+        unwrapped_token_hint = inner
+        cred_data = inner
+
     if isinstance(cred_data.get("installed"), dict):
         client_block = cred_data["installed"]
         normalized_cred = cred_data
@@ -173,8 +180,9 @@ def build_runtime_token_payload(
     else:
         top_keys = sorted(str(k) for k in cred_data.keys())
         raise UploadBlockedError(
-            f"YOUTUBE_CREDENTIALS_JSON JSON object (keys: {top_keys}) is missing 'installed' (or 'client_id'/'client_secret'). "
-            "Paste the full client_secret_*.json file downloaded from Google Cloud Console."
+            f"YOUTUBE_CREDENTIALS_JSON (keys: {top_keys}) is missing 'installed' (and 'client_id'/'client_secret'). "
+            "Looks like tokens.json was pasted instead of client_secret_*.json! "
+            "Open your downloaded client_secret_157451727630-...json file and paste its full text into YOUTUBE_CREDENTIALS_JSON."
         )
 
     client_id = str(client_block.get("client_id", "")).strip()
@@ -186,6 +194,8 @@ def build_runtime_token_payload(
         )
 
     raw = token_json_str.strip() or refresh_token_str.strip()
+    if not raw and (unwrapped_token_hint.get("refresh_token") or unwrapped_token_hint.get("token") or unwrapped_token_hint.get("access_token")):
+        raw = json.dumps(unwrapped_token_hint)
     if not raw:
         raise UploadBlockedError(
             "Missing YouTube OAuth token: configure either REFRESH_TOKEN or YOUTUBE_TOKEN_JSON in GitHub Actions Secrets."
@@ -200,6 +210,8 @@ def build_runtime_token_payload(
             ) from exc
         if not isinstance(parsed, dict):
             raise UploadBlockedError("Token secret JSON must be a JSON object.")
+        if isinstance(parsed.get("youtube"), dict) and not parsed.get("refresh_token") and not parsed.get("token") and not parsed.get("access_token"):
+            parsed = parsed["youtube"]
         rt = str(parsed.get("refresh_token") or "").strip()
         if not rt and refresh_token_str.strip() and not refresh_token_str.strip().startswith("{"):
             rt = refresh_token_str.strip()
@@ -213,8 +225,9 @@ def build_runtime_token_payload(
         if parsed.get("scopes"):
             payload["scopes"] = parsed["scopes"]
         if not payload["refresh_token"] and not payload["token"]:
+            t_keys = sorted(str(k) for k in parsed.keys())
             raise UploadBlockedError(
-                "Token JSON does not contain a 'refresh_token' or 'token' field."
+                f"Token JSON (keys: {t_keys}) does not contain a 'refresh_token' or 'token' field."
             )
         return normalized_cred, payload
 
