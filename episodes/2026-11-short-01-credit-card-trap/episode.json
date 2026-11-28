@@ -1,0 +1,106 @@
+{
+  "episode_id": "2026-11-short-01-credit-card-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [1080, 1920],
+  "fps": 30,
+  "language": "hi-IN",
+  "title": "₹60,000 Credit Card Bill: ₹3,000 भरे पर कर्ज़ सिर्फ़ ₹900 घटा?!",
+  "ab_title_variants": [
+    "₹60,000 Credit Card Bill: ₹3,000 भरे पर कर्ज़ सिर्फ़ ₹900 घटा?!",
+    "Credit Card 'Minimum Due' का छुपा जाल — Bank को 42% ब्याज कैसे मिलता है?",
+    "₹3,000 भरा, ₹2,100 ब्याज में गया! Credit Card Trap Explained in 50 Seconds"
+  ],
+  "thumbnail": {
+    "badge": "CREDIT CARD TRAP",
+    "headline": "₹3,000 भरे",
+    "subheadline": "कर्ज़ सिर्फ़ ₹900 घटा?!",
+    "metric_left": { "label": "BANK INTEREST", "value": "₹2,100", "tone": "danger" },
+    "metric_right": { "label": "ASLI KARZ GHATA", "value": "₹900", "tone": "safe" }
+  },
+  "description": "क्रेडिट कार्ड पर ₹60,000 का बिल हो और आप हर महीने सिर्फ़ ₹3,000 'Minimum Due' भरें, तो 3.5% मासिक ब्याज (लगभग 42% सालाना) पर पहले ही महीने ₹2,100 सिर्फ़ ब्याज में चला जाता है और असल कर्ज़ सिर्फ़ ₹900 घटता है!\n\nइस 50-सेकंड शॉर्ट में समझें:\n• Minimum Due का असली बैंक गणित\n• RBI नियम: पूरा बिल न भरने पर Interest-Free Period कैसे खत्म होता है\n• Credit Card Debt से निकलने के 3 तेज़ कदम\n\nकमेंट में बताएं — क्या आपने कभी सिर्फ़ Minimum Due भरा था?\n\n📚 Source: RBI Master Direction on Credit Card & Debit Card Issuance (Interest-free credit period & minimum amount due disclosures).\n⚠️ Disclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी के लिए है, व्यक्तिगत वित्तीय या कानूनी सलाह नहीं। ब्याज दर, GST और शुल्क आपके बैंक कार्ड के अनुसार अलग हो सकते हैं।\n\n#CreditCardTrap #PersonalFinanceHindi #DeepExplains #Shorts #MoneyMath",
+  "tags": [
+    "credit card minimum due trap hindi",
+    "credit card interest calculation india",
+    "personal finance hindi shorts",
+    "deep explains",
+    "rbi credit card rules hindi",
+    "money mindset india"
+  ],
+  "pinned_comment": "क्या आपने कभी Credit Card का सिर्फ़ Minimum Due भरा है? कमेंट में 'YES' या 'NO' लिखें — और अगला कौन-सा Money Trap समझना है बताएं!",
+  "scenes": [
+    {
+      "id": "hook",
+      "start": 0.0,
+      "end": 6.5,
+      "layout": "shock_hero",
+      "badge": "STOP & CHECK",
+      "headline": "₹60,000 का Bill",
+      "subtext": "₹3,000 भरे… कर्ज़ सिर्फ़ ₹900 घटा?!",
+      "counter_from": 60000,
+      "counter_to": 59100,
+      "accent": "danger",
+      "narration": "₹60,000 का क्रेडिट कार्ड बिल आया — आपने ₹3,000 'मिनिमम ड्यू' भरा, पर असल कर्ज़ सिर्फ़ ₹900 घटा! बाकी ₹2,100 कहाँ गए?",
+      "caption": "₹3,000 भरे, पर कर्ज़ सिर्फ़ ₹900 घटा?!"
+    },
+    {
+      "id": "math_split",
+      "start": 6.5,
+      "end": 16.5,
+      "layout": "split_bars",
+      "badge": "BANK MATH (3.5% / MONTH)",
+      "headline": "₹3,000 का असली बंटवारा",
+      "bars": [
+        { "label": "बैंक का ब्याज (70%)", "value": "₹2,100", "percent": 70, "tone": "danger" },
+        { "label": "असल कर्ज़ घटा (30%)", "value": "₹900", "percent": 30, "tone": "safe" }
+      ],
+      "accent": "gold",
+      "narration": "क्रेडिट कार्ड पर आम तौर पर साढ़े तीन प्रतिशत महीना यानी लगभग 42 प्रतिशत सालाना ब्याज लगता है। तो पहले ही महीने ₹60,000 पर ₹2,100 सिर्फ़ ब्याज बन जाता है — और आपका मूलधन मुश्किल से ₹900 कम होता है।",
+      "caption": "₹2,100 सिर्फ़ ब्याज — सिर्फ़ ₹900 मूलधन!"
+    },
+    {
+      "id": "hidden_trap",
+      "start": 16.5,
+      "end": 27.5,
+      "layout": "stamp_alert",
+      "badge": "RBI RULE ALERT",
+      "headline": "0-Day Free Period!",
+      "stamp": "NO GRACE PERIOD",
+      "subtext": "पूरा बिल न भरने पर हर नई ख़रीद पर DAY-1 से ब्याज चालू!",
+      "accent": "danger",
+      "narration": "और असली झटका अभी बाकी है! RBI के नियमों के अनुसार 'मिनिमम ड्यू' आपको लेट फीस से तो बचा लेता है, लेकिन आपका 45 दिन का ब्याज-मुक्त समय खत्म हो जाता है। यानी अगली हर नई खरीद पर पहले ही दिन से ब्याज चालू!",
+      "caption": "अगली हर खरीद पर Day-1 से ब्याज चालू!"
+    },
+    {
+      "id": "compare_payoff",
+      "start": 27.5,
+      "end": 37.0,
+      "layout": "comparison_cards",
+      "badge": "SMART vs TRAP",
+      "headline": "₹3,000 vs ₹10,000 / माह",
+      "left": { "title": "₹3,000 / माह", "big": "2.5+ साल", "sub": "₹30,000+ ब्याज बर्बाद", "tone": "danger" },
+      "right": { "title": "₹10,000 / माह", "big": "7 महीने", "sub": "~₹8,543 कुल ब्याज", "tone": "safe" },
+      "accent": "safe",
+      "narration": "अगर यही ₹60,000 आप सिर्फ़ ₹3,000 महीना चुकाएं तो ढाई साल से ज़्यादा लगेंगे। पर ₹10,000 महीना भरने पर यही कर्ज़ सिर्फ़ 7 महीने में खत्म हो सकता है!",
+      "caption": "₹10,000/माह = सिर्फ़ 7 महीने में कर्ज़ खत्म!"
+    },
+    {
+      "id": "action_cta",
+      "start": 37.0,
+      "end": 48.0,
+      "layout": "checklist_cta",
+      "badge": "3-STEP ESCAPE PLAN",
+      "headline": "आज से ये 3 नियम मानो",
+      "items": [
+        "1. हमेशा Total Due भरो, Minimum नहीं",
+        "2. नया खर्च रोककर सबसे महंगा कार्ड पहले खत्म करो",
+        "3. मुश्किल हो तो बैंक से कम-ब्याज EMI की बात करो"
+      ],
+      "cta": "ऐसे असली Money Math के लिए Subscribe करो 🔔",
+      "accent": "gold",
+      "narration": "तो 3 नियम याद रखो: पहला, हमेशा टोटल ड्यू भरो। दूसरा, बकाया होने पर कार्ड से नई खरीद बंद करो। तीसरा, सबसे ऊंचे ब्याज वाला कर्ज़ पहले खत्म करो। ऐसे असली मनी मैथ के लिए अभी Deep Explains को सब्सक्राइब करो!",
+      "caption": "Total Due भरो • Deep Explains Subscribe करो 🔔"
+    }
+  ]
+}

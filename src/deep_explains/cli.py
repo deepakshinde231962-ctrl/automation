@@ -1,0 +1,274 @@
+"""Unified CLI for Deep Explains YouTube Automation Studio."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+import sys
+from pathlib import Path
+
+from deep_explains.dashboard import serve_dashboard
+from deep_explains.qc_script import evaluate_episode
+from deep_explains.render_video import detect_render_capabilities, render_episode_mp4
+from deep_explains.security import ROOT_DIR, PaidProviderBlockedError, inspect_oauth_credentials
+from deep_explains.storyboard_engine import build_episode_package
+from deep_explains.tts_provider import synthesize_narration
+from deep_explains.youtube_publisher import UploadBlockedError, create_approval, upload_video
+
+
+def _cmd_doctor(_args: argparse.Namespace) -> int:
+    oauth = inspect_oauth_credentials()
+    caps = detect_render_capabilities()
+    payload = {
+        "repo_root": str(ROOT_DIR),
+        "safety_gates": {
+            "human_approval_required_before_upload": True,
+            "default_upload_privacy": "private",
+            "paid_apis_blocked_without_permission": True,
+        },
+        "oauth_local_status": {
+            "path": oauth.path,
+            "exists": oauth.exists,
+            "oauth_type": oauth.oauth_type,
+            "valid_desktop_format": oauth.valid_desktop_format,
+            "token_exists": oauth.token_exists,
+            "message": oauth.message,
+        },
+        "render_capabilities": caps,
+    }
+    print(json.dumps(payload, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_qc(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir)
+    ep_json = ep_dir / "episode.json" if ep_dir.is_dir() else ep_dir
+    episode = json.loads(ep_json.read_text(encoding="utf-8"))
+    report = evaluate_episode(episode)
+    print(json.dumps(report.to_dict(), indent=2, ensure_ascii=False))
+    return 0 if report.passed else 2
+
+
+def _cmd_build(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir)
+    ep_json = ep_dir / "episode.json"
+    episode = json.loads(ep_json.read_text(encoding="utf-8"))
+
+    qc = evaluate_episode(episode)
+    if not qc.passed and not args.force:
+        print(
+            f"BUILD BLOCKED: QC failed for '{episode['episode_id']}' (score {qc.score}/100). "
+            "Fix errors first or pass --force for draft preview.",
+            file=sys.stderr,
+        )
+        print(json.dumps(qc.to_dict(), indent=2, ensure_ascii=False), file=sys.stderr)
+        return 2
+
+    pkg = build_episode_package(ep_dir)
+    build_dir = Path(pkg["build_dir"])
+
+    try:
+        tts_res = synthesize_narration(
+            episode=episode,
+            output_dir=build_dir,
+            provider=args.tts_provider,
+            allow_paid=args.allow_paid,
+        )
+    except PaidProviderBlockedError as exc:
+        print(str(exc), file=sys.stderr)
+        return 3
+
+    audio_path = Path(tts_res.audio_path) if tts_res.audio_path else None
+    render_res = render_episode_mp4(episode=episode, build_dir=build_dir, audio_path=audio_path)
+
+    result = {
+        "episode_id": episode["episode_id"],
+        "build_dir": str(build_dir),
+        "qc_score": qc.score,
+        "qc_passed": qc.passed,
+        "tts": {
+            "provider": tts_res.provider,
+            "status": tts_res.status,
+            "audio_path": tts_res.audio_path,
+            "pronunciation_fixes": tts_res.pronunciation_fixes,
+            "note": tts_res.note,
+        },
+        "render": {
+            "status": render_res.status,
+            "renderer_used": render_res.renderer_used,
+            "output_mp4": render_res.output_mp4,
+            "player_html": render_res.player_html,
+            "note": render_res.note,
+        },
+        "artifacts": pkg["artifacts"],
+    }
+    print(json.dumps(result, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_new_episode(args: argparse.Namespace) -> int:
+    slug = re.sub(r"[^a-z0-9\-]+", "-", args.slug.lower()).strip("-")
+    if not slug:
+        print("Invalid slug.", file=sys.stderr)
+        return 1
+    ep_dir = ROOT_DIR / "episodes" / slug
+    ep_dir.mkdir(parents=True, exist_ok=True)
+    ep_json = ep_dir / "episode.json"
+    if ep_json.exists() and not args.overwrite:
+        print(f"Episode already exists: {ep_json}", file=sys.stderr)
+        return 1
+
+    is_short = args.format == "short"
+    template = {
+        "episode_id": slug,
+        "profile": args.profile,
+        "format": args.format,
+        "aspect_ratio": "9:16" if is_short else "16:9",
+        "resolution": [1080, 1920] if is_short else [1920, 1080],
+        "fps": 30,
+        "language": "hi-IN",
+        "title": args.title,
+        "ab_title_variants": [args.title],
+        "thumbnail": {
+            "badge": "DEEP EXPLAINS",
+            "headline": args.title[:22],
+            "subheadline": "असली गणित समझो!",
+            "metric_left": {"label": "BEFORE", "value": "₹0", "tone": "danger"},
+            "metric_right": {"label": "AFTER", "value": "₹1L", "tone": "safe"},
+        },
+        "description": f"{args.title}\n\n⚠️ Disclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी के लिए है, व्यक्तिगत वित्तीय सलाह नहीं।\n\n#DeepExplains #PersonalFinanceHindi",
+        "tags": ["deep explains", "hindi explainer"],
+        "pinned_comment": "इस विषय पर आपका अनुभव क्या रहा? कमेंट में बताएं!",
+        "scenes": [
+            {
+                "id": "hook",
+                "start": 0.0,
+                "end": 12.0 if is_short else 120.0,
+                "layout": "shock_hero",
+                "badge": "HOOK",
+                "headline": args.title[:30],
+                "subtext": "पहले 3 सेकंड का शॉक फैक्ट यहाँ लिखें",
+                "counter_from": 10000,
+                "counter_to": 50000,
+                "accent": "danger",
+                "narration": "₹50,000 का यह सच 90% लोग नहीं जानते — चलिए 45 सेकंड में असली हिसाब देखते हैं!",
+                "caption": "₹50,000 का यह सच 90% लोग नहीं जानते!",
+            },
+            {
+                "id": "cta",
+                "start": 12.0 if is_short else 120.0,
+                "end": 45.0 if is_short else 540.0,
+                "layout": "checklist_cta",
+                "badge": "ACTION PLAN",
+                "headline": "आज के 3 कदम",
+                "items": ["1. पहला ठोस कदम", "2. दूसरा ठोस कदम", "3. तीसरा ठोस कदम"],
+                "cta": "Deep Explains Subscribe करो 🔔",
+                "accent": "gold",
+                "narration": "ये 3 कदम आज ही लागू करें और ऐसे असली गणित के लिए Deep Explains को सब्सक्राइब करें!",
+                "caption": "Deep Explains Subscribe करो 🔔",
+            },
+        ],
+    }
+    ep_json.write_text(json.dumps(template, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Created episode template: {ep_json}")
+    return 0
+
+
+def _cmd_approve(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir)
+    ep_json = ep_dir / "episode.json"
+    try:
+        manifest_path = create_approval(
+            episode_json_path=ep_json,
+            approved_by=args.by,
+            allow_public=args.allow_public,
+            notes=args.notes,
+        )
+    except UploadBlockedError as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(f"Approved episode manifest saved: {manifest_path}")
+    return 0
+
+
+def _cmd_upload(args: argparse.Namespace) -> int:
+    ep_dir = Path(args.episode_dir)
+    privacy = "public" if args.public else args.privacy
+    dry_run = not args.execute
+    video_file = Path(args.video) if args.video else None
+    try:
+        res = upload_video(
+            episode_dir=ep_dir,
+            video_file=video_file,
+            privacy_status=privacy,
+            dry_run=dry_run,
+        )
+    except (UploadBlockedError, FileNotFoundError, RuntimeError) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
+def _cmd_dashboard(args: argparse.Namespace) -> int:
+    serve_dashboard(host=args.host, port=args.port)
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    p = argparse.ArgumentParser(
+        prog="deep-explains",
+        description="Deep Explains (@DeepExplainsOfficial) — Self-Hosted Approval-Gated YouTube Automation Studio",
+    )
+    sub = p.add_subparsers(dest="command", required=True)
+
+    sp_doc = sub.add_parser("doctor", help="Check security, OAuth format (redacted), and rendering tools")
+    sp_doc.set_defaults(func=_cmd_doctor)
+
+    sp_qc = sub.add_parser("qc", help="Run automated Hindi script, pronunciation, hook & title QC")
+    sp_qc.add_argument("episode_dir", help="Path to episode folder or episode.json")
+    sp_qc.set_defaults(func=_cmd_qc)
+
+    sp_build = sub.add_parser("build", help="Build HyperFrames HTML storyboard, SVG thumbnail, SRT captions & SEO")
+    sp_build.add_argument("episode_dir", help="Path to episode folder")
+    sp_build.add_argument("--tts-provider", default="dry-run", help="dry-run | edge-tts | omnivoice | voicestudio")
+    sp_build.add_argument("--allow-paid", action="store_true", help="Explicitly allow paid API providers")
+    sp_build.add_argument("--force", action="store_true", help="Build draft even if QC reports errors")
+    sp_build.set_defaults(func=_cmd_build)
+
+    sp_new = sub.add_parser("new-episode", help="Scaffold a new Short or Long-Form episode template")
+    sp_new.add_argument("slug", help="Episode folder slug (e.g., 2026-12-short-02-emi-trap)")
+    sp_new.add_argument("--title", required=True, help="Standalone curiosity title (no Ep N!)")
+    sp_new.add_argument("--format", choices=["short", "long"], default="short")
+    sp_new.add_argument("--profile", default="deep-explains-finance")
+    sp_new.add_argument("--overwrite", action="store_true")
+    sp_new.set_defaults(func=_cmd_new_episode)
+
+    sp_app = sub.add_parser("approve", help="Record explicit human approval for one specific episode")
+    sp_app.add_argument("episode_dir", help="Path to episode folder")
+    sp_app.add_argument("--by", required=True, help="Approver name (e.g., Deepak)")
+    sp_app.add_argument("--allow-public", action="store_true", help="Explicitly allow public visibility")
+    sp_app.add_argument("--notes", default="", help="Optional review notes")
+    sp_app.set_defaults(func=_cmd_approve)
+
+    sp_up = sub.add_parser("upload", help="Approval-gated YouTube uploader (dry-run & private by default)")
+    sp_up.add_argument("episode_dir", help="Path to episode folder")
+    sp_up.add_argument("--video", default=None, help="Path to rendered MP4 file")
+    sp_up.add_argument("--privacy", choices=["private", "unlisted"], default="private")
+    sp_up.add_argument("--public", action="store_true", help="Upload as public (requires allow_public approval)")
+    sp_up.add_argument("--execute", action="store_true", help="Actually execute YouTube API upload (default: dry-run)")
+    sp_up.set_defaults(func=_cmd_upload)
+
+    sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
+    sp_dash.add_argument("--host", default="0.0.0.0")
+    sp_dash.add_argument("--port", type=int, default=8080)
+    sp_dash.set_defaults(func=_cmd_dashboard)
+
+    return p
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    return int(args.func(args))

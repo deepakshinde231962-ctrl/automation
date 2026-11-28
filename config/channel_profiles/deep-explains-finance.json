@@ -1,0 +1,72 @@
+{
+  "profile_id": "deep-explains-finance",
+  "track_name": "Track A (Recommended): India Money Reality & Case Studies",
+  "channel": {
+    "name": "Deep Explains",
+    "handle": "@DeepExplainsOfficial",
+    "channel_id": "UCXZOHb0tH7LFTzpruj3i96w",
+    "language": "hi-IN",
+    "style": "Hinglish-friendly Hindi — conversational, sharp, visual-first storytelling",
+    "category_id": "27",
+    "category_name": "Education"
+  },
+  "positioning": {
+    "one_liner": "India के पैसे, बिज़नेस केस स्टडी और छिपे हुए Financial Traps — आसान हिंदी और असली गणित में।",
+    "avoid": [
+      "Episode/Part numbers in titles (Ep 1, Niyam 4, Part 2)",
+      "3-4 minute dead-zone horizontal uploads",
+      "Mid-script defensive legal disclaimers every 20 seconds",
+      "Unrelated devotional/music uploads on the same channel",
+      "Generic stock-footage slideshows"
+    ],
+    "pillars": [
+      {
+        "name": "Middle-Class Money Traps (Shorts + Long)",
+        "examples": [
+          "₹60,000 Credit Card Bill में Minimum Due का छुपा जाल",
+          "₹50 Lakh Home Loan: Bank को ₹43 Lakh Extra कैसे देते हैं?",
+          "Salary ₹40,000 है तो 25 की उम्र में ये 3 गलतियाँ मत करो"
+        ]
+      },
+      {
+        "name": "Indian Business & Scam Case Studies (Flagship 10-14m)",
+        "examples": [
+          "Byju's ₹1.8 Lakh Crore से Zero कैसे पहुँचा?",
+          "Guaranteed 4% Monthly Return वाले Scams कैसे काम करते हैं?",
+          "SIP vs FD vs Gold: पिछले 20 साल का असली Indian Data"
+        ]
+      },
+      {
+        "name": "1-Video Complete Book Blueprints (No 9-Part Splitting!)",
+        "examples": [
+          "The Psychology of Money — 12 Minute Complete Hindi Blueprint",
+          "Rich Dad Poor Dad vs Indian Middle-Class Reality (2026 Test)"
+        ]
+      }
+    ]
+  },
+  "cadence": {
+    "shorts_per_week": 3,
+    "shorts_target_seconds": [42, 56],
+    "longform_per_week": 1,
+    "longform_target_minutes": [9, 14]
+  },
+  "visual_brand": {
+    "palette": {
+      "bg_dark": "#0B1020",
+      "bg_card": "#141B34",
+      "accent_gold": "#F5B700",
+      "accent_danger": "#FF4D5A",
+      "accent_safe": "#22D3A6",
+      "text_primary": "#F8FAFC",
+      "text_muted": "#94A3B8"
+    },
+    "font_primary": "Noto Sans Devanagari, Hind, Inter, system-ui, sans-serif",
+    "engine": "hyperframes-html-gsap + cinematic-skill"
+  },
+  "compliance_policy": {
+    "disclaimer_placement": "description_only_plus_subtle_1s_footer",
+    "max_narration_disclaimers": 1,
+    "standard_description_disclaimer": "Disclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी के लिए है, व्यक्तिगत निवेश या कानूनी सलाह नहीं। कोई विशेष स्टॉक, फंड या स्कीम सुझाई नहीं गई है।"
+  }
+}

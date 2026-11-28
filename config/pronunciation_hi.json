@@ -1,0 +1,66 @@
+{
+  "description": "Hindi TTS phonetic replacement dictionary and stage-direction lint list for Deep Explains",
+  "phonetic_replacements": {
+    "दबासीर": "द-बा-सीर",
+    "अर्काड": "अर-काड",
+    "नोमासीर": "नो-मा-सीर",
+    "बंसीर": "बन-सीर",
+    "EMI": "ई-एम-आई",
+    "SIP": "एस-आई-पी",
+    "UPI": "यू-पी-आई",
+    "SEBI": "सेबी",
+    "RBI": "आर-बी-आई",
+    "APR": "ए-पी-आर",
+    "F&O": "एफ एंड ओ",
+    "FD": "एफ-डी",
+    "PPF": "पी-पी-एफ",
+    "NPS": "एन-पी-एस",
+    "EPF": "ई-पी-एफ",
+    "CTR": "सी-टी-आर",
+    "GDP": "जी-डी-पी",
+    "ITR": "आई-टी-आर",
+    "GST": "जी-एस-टी",
+    "CIBIL": "सिबिल",
+    "401(k)": "फोर ओ वन के",
+    "WOOP": "वूप"
+  },
+  "risky_mispronunciations": [
+    {
+      "word": "दबासीर",
+      "risk": "TTS often misreads as 'बवासीर' (observed live in Ep 4 SI_rIVo8zV4!)",
+      "replacement": "द-बा-सीर"
+    },
+    {
+      "word": "अर्काड",
+      "risk": "TTS often misreads as 'आर कार्ड' (observed in Ep 1, Ep 4, Ep 8)",
+      "replacement": "अर-काड"
+    },
+    {
+      "word": "नोमासीर",
+      "risk": "Rare proper noun — hyphenate syllables for natural Hindi TTS",
+      "replacement": "नो-मा-सीर"
+    },
+    {
+      "word": "मैड्रियन",
+      "risk": "Academic author name hurts flow in Hindi storytelling — prefer natural phrasing",
+      "replacement": "अमेरिकी रिसर्च"
+    }
+  ],
+  "forbidden_leaked_stage_directions": [
+    "अगला दृश्य",
+    "दृश्य 1",
+    "दृश्य 2",
+    "सीन 1",
+    "सीन 2",
+    "[SCENE",
+    "[B-ROLL",
+    "[SFX",
+    "[MUSIC",
+    "[PAUSE",
+    "[CUT",
+    "(PAUSE)",
+    "CAMERA:",
+    "VOICEOVER:",
+    "NARRATOR:"
+  ]
+}

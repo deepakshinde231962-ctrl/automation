@@ -1,0 +1,14 @@
+# Core studio (`src/deep_explains/`) runs on Python 3.10+ standard library with ZERO mandatory deps!
+# Install optional adapters below on your local machine when rendering MP4s or uploading approved videos:
+
+# Free neural Hindi TTS (hi-IN-MadhurNeural / hi-IN-SwaraNeural)
+edge-tts>=6.1.12
+
+# YouTube Data API v3 & Analytics OAuth (uses local untracked config/credentials.json)
+google-api-python-client>=2.150.0
+google-auth-oauthlib>=1.2.1
+google-auth-httplib2>=0.2.0
+
+# Optional headless Chromium frame capture for MP4 rendering (alternatively use HyperFrames CLI)
+playwright>=1.48.0
+pillow>=10.4.0

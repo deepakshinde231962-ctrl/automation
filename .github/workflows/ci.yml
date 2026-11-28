@@ -1,0 +1,32 @@
+name: Deep Explains CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run Secret Hygiene Check (Zero OAuth/API key leaks)
+        run: python3 scripts/security_check.py
+
+      - name: Run Unit & Integration Tests
+        env:
+          PYTHONPATH: src
+        run: python3 -m unittest discover -s tests -v
+
+      - name: Verify All Ready Episodes Pass Automated Hindi QC
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m deep_explains qc episodes/2026-11-short-01-credit-card-trap
+          python3 -m deep_explains qc episodes/2026-12-long-01-indian-middle-class-trap

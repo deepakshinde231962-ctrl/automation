@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deep-explains-studio"
+version = "1.0.0"
+description = "Self-hosted, approval-gated Hindi YouTube automation studio for Deep Explains (@DeepExplainsOfficial)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+tts = ["edge-tts>=6.1.12"]
+youtube = [
+  "google-api-python-client>=2.150.0",
+  "google-auth-oauthlib>=1.2.1",
+  "google-auth-httplib2>=0.2.0",
+]
+render = ["playwright>=1.48.0", "pillow>=10.4.0"]
+
+[project.scripts]
+deep-explains = "deep_explains.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

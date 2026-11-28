@@ -1,0 +1,209 @@
+"""Approval-Gated YouTube Publisher & Public RSS Feed Auditor.
+
+HARD SAFETY GUARANTEES:
+1. NEVER uploads any video unless a valid human-signed approval manifest exists in
+   `approvals/<episode_id>.approved.json` matching the exact SHA-256 hash of `episode.json`.
+2. NEVER uploads if automated Hindi QC fails.
+3. Defaults to `dry_run=True` and `privacy_status='private'`. Public upload requires
+   explicit `allow_public: true` in the approval record AND `--public` flag.
+4. Reads OAuth credentials ONLY from local untracked `config/credentials.json`.
+"""
+
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import os
+from pathlib import Path
+from typing import Any
+
+from deep_explains.qc_script import evaluate_episode
+from deep_explains.security import ROOT_DIR, inspect_oauth_credentials
+
+APPROVALS_DIR = ROOT_DIR / "approvals"
+
+
+class UploadBlockedError(RuntimeError):
+    """Raised when an upload attempt violates human-approval, QC, or privacy gates."""
+
+
+def compute_episode_hash(episode_json_path: Path) -> str:
+    data = episode_json_path.read_bytes()
+    return hashlib.sha256(data).hexdigest()
+
+
+def approval_manifest_path(episode_id: str, approvals_dir: Path | None = None) -> Path:
+    base = approvals_dir or APPROVALS_DIR
+    return base / f"{episode_id}.approved.json"
+
+
+def create_approval(
+    episode_json_path: Path,
+    approved_by: str,
+    allow_public: bool = False,
+    notes: str = "",
+    approvals_dir: Path | None = None,
+) -> Path:
+    """Create a cryptographic human approval manifest for one specific episode."""
+    episode = json.loads(episode_json_path.read_text(encoding="utf-8"))
+    qc = evaluate_episode(episode)
+    if not qc.passed:
+        raise UploadBlockedError(
+            f"Cannot approve '{episode.get('episode_id')}': QC failed (score {qc.score}/100). "
+            "Fix all QC errors before approving."
+        )
+
+    episode_id = str(episode["episode_id"])
+    target = approval_manifest_path(episode_id, approvals_dir=approvals_dir)
+    target.parent.mkdir(parents=True, exist_ok=True)
+
+    manifest = {
+        "episode_id": episode_id,
+        "title": episode.get("title", ""),
+        "episode_sha256": compute_episode_hash(episode_json_path),
+        "qc_score": qc.score,
+        "approved_by": approved_by,
+        "approved_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
+        "allow_private_upload": True,
+        "allow_public": bool(allow_public),
+        "notes": notes,
+    }
+    target.write_text(json.dumps(manifest, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return target
+
+
+def verify_approval(
+    episode_json_path: Path,
+    requested_privacy: str = "private",
+    approvals_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Verify approval manifest exists, matches current episode hash, and allows privacy level."""
+    episode = json.loads(episode_json_path.read_text(encoding="utf-8"))
+    episode_id = str(episode["episode_id"])
+
+    qc = evaluate_episode(episode)
+    if not qc.passed:
+        raise UploadBlockedError(
+            f"Upload BLOCKED: QC failed for '{episode_id}' (score {qc.score}/100)."
+        )
+
+    manifest_path = approval_manifest_path(episode_id, approvals_dir=approvals_dir)
+    if not manifest_path.exists():
+        raise UploadBlockedError(
+            f"Upload BLOCKED: No human approval manifest found at '{manifest_path.name}'. "
+            f"Review the video first, then run: python3 -m deep_explains approve {episode_json_path.parent}"
+        )
+
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    current_hash = compute_episode_hash(episode_json_path)
+    if manifest.get("episode_sha256") != current_hash:
+        raise UploadBlockedError(
+            f"Upload BLOCKED: '{episode_id}' was modified AFTER approval! "
+            "Re-review and re-approve the updated episode before uploading."
+        )
+
+    if requested_privacy == "public" and not manifest.get("allow_public", False):
+        raise UploadBlockedError(
+            f"Upload BLOCKED: Approval for '{episode_id}' allows PRIVATE/UNLISTED only (allow_public=false). "
+            "Re-approve with --allow-public only when you explicitly want public release."
+        )
+
+    return manifest
+
+
+def upload_video(
+    episode_dir: Path,
+    video_file: Path | None = None,
+    privacy_status: str = "private",
+    dry_run: bool = True,
+    approvals_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Upload an approved episode to YouTube via Data API v3 (defaults to dry-run + private)."""
+    episode_json = episode_dir / "episode.json"
+    if not episode_json.exists():
+        raise FileNotFoundError(f"Missing {episode_json}")
+
+    episode = json.loads(episode_json.read_text(encoding="utf-8"))
+    manifest = verify_approval(
+        episode_json, requested_privacy=privacy_status, approvals_dir=approvals_dir
+    )
+
+    oauth = inspect_oauth_credentials()
+    payload = {
+        "snippet": {
+            "title": episode["title"],
+            "description": episode.get("description", ""),
+            "tags": episode.get("tags", []),
+            "categoryId": "27",
+            "defaultLanguage": "hi",
+            "defaultAudioLanguage": "hi",
+        },
+        "status": {
+            "privacyStatus": privacy_status,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+    if dry_run:
+        return {
+            "status": "dry_run_ready",
+            "episode_id": episode["episode_id"],
+            "privacy_status": privacy_status,
+            "approved_by": manifest["approved_by"],
+            "oauth_ready_locally": oauth.valid_desktop_format,
+            "oauth_message": oauth.message,
+            "payload_preview": payload,
+            "note": "Dry-run succeeded. No video was uploaded to YouTube. Pass --execute on your local machine to upload.",
+        }
+
+    if not oauth.valid_desktop_format:
+        raise UploadBlockedError(
+            f"Cannot execute live upload: {oauth.message} "
+            "See config/README.md to place your local Desktop OAuth JSON safely."
+        )
+
+    if not video_file or not video_file.exists():
+        raise FileNotFoundError(
+            f"Rendered MP4 not found ({video_file}). Render the MP4 first before executing live upload."
+        )
+
+    # Lazy import Google API libs only during live local execution
+    try:
+        from google.auth.transport.requests import Request
+        from google.oauth2.credentials import Credentials
+        from google_auth_oauthlib.flow import InstalledAppFlow
+        from googleapiclient.discovery import build
+        from googleapiclient.http import MediaFileUpload
+    except ImportError as exc:
+        raise RuntimeError(
+            "YouTube API packages not installed. Run: pip install -r requirements.txt"
+        ) from exc
+
+    scopes = [
+        "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube.readonly",
+    ]
+    cred_path = ROOT_DIR / os.environ.get("YOUTUBE_CLIENT_SECRETS_FILE", "config/credentials.json")
+    token_path = ROOT_DIR / os.environ.get("YOUTUBE_TOKEN_FILE", "config/token.json")
+
+    creds = None
+    if token_path.exists():
+        creds = Credentials.from_authorized_user_file(str(token_path), scopes)
+    if not creds or not creds.valid:
+        if creds and creds.expired and creds.refresh_token:
+            creds.refresh(Request())
+        else:
+            flow = InstalledAppFlow.from_client_secrets_file(str(cred_path), scopes)
+            creds = flow.run_local_server(port=0)
+        token_path.write_text(creds.to_json(), encoding="utf-8")
+
+    youtube = build("youtube", "v3", credentials=creds)
+    media = MediaFileUpload(str(video_file), mimetype="video/mp4", resumable=True)
+    response = youtube.videos().insert(part="snippet,status", body=payload, media_body=media).execute()
+    return {
+        "status": "uploaded",
+        "video_id": response.get("id"),
+        "url": f"https://www.youtube.com/watch?v={response.get('id')}",
+        "privacy_status": privacy_status,
+    }
