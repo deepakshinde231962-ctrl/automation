@@ -1,0 +1,63 @@
+{
+  "profile_id": "deep-explains-mystery",
+  "track_name": "Track B (Full Niche Pivot): Hindi Real Mysteries, History & Science Documentary",
+  "channel": {
+    "name": "Deep Explains",
+    "handle": "@DeepExplainsOfficial",
+    "channel_id": "UCXZOHb0tH7LFTzpruj3i96w",
+    "language": "hi-IN",
+    "style": "Cinematic Hindi documentary narration — high-curiosity hooks, maps, timelines, archival visuals",
+    "category_id": "27",
+    "category_name": "Education"
+  },
+  "positioning": {
+    "one_liner": "दुनिया और भारत के सबसे हैरान करने वाले सच्चे किस्से, इतिहास और विज्ञान के रहस्य — आसान हिंदी में।",
+    "rationale": "2026 faceless YouTube benchmarks show Hindi Facts & Mystery (35K-38K median views, 52% faceless) and Hindi Nature/Science (11K-66K median views) have much faster raw view velocity than crowded generic book summaries, though RPM per 1,000 views is lower than Personal Finance.",
+    "pillars": [
+      {
+        "name": "Indian Unsolved History & Forgotten Engineering",
+        "examples": [
+          "Kailasa Temple: ऊपर से नीचे काटकर कैसे बनाया गया एक पूरा पहाड़?",
+          "भारत के वो 3 किले जिन्हें कोई भी सेना कभी जीत नहीं पाई"
+        ]
+      },
+      {
+        "name": "Deep Science, Space & Survival Stories",
+        "examples": [
+          "समुद्र की 11 km गहराई Mariana Trench में क्या मिला?",
+          "1984 में एक छोटी सी गलती ने पूरी दुनिया कैसे बदल दी?"
+        ]
+      },
+      {
+        "name": "Human Psychology & Dark Behavioral Experiments",
+        "examples": [
+          "भीड़ में अच्छे लोग भी गलत फैसला क्यों करते हैं? (Real Experiment)"
+        ]
+      }
+    ]
+  },
+  "cadence": {
+    "shorts_per_week": 4,
+    "shorts_target_seconds": [45, 58],
+    "longform_per_week": 1,
+    "longform_target_minutes": [12, 18]
+  },
+  "visual_brand": {
+    "palette": {
+      "bg_dark": "#0C0F14",
+      "bg_card": "#171C26",
+      "accent_gold": "#EAB308",
+      "accent_danger": "#EF4444",
+      "accent_safe": "#38BDF8",
+      "text_primary": "#F1F5F9",
+      "text_muted": "#94A3B8"
+    },
+    "font_primary": "Noto Sans Devanagari, Hind, Inter, system-ui, sans-serif",
+    "engine": "cinematic-skill + hyperframes-html-gsap"
+  },
+  "compliance_policy": {
+    "disclaimer_placement": "description_only",
+    "max_narration_disclaimers": 0,
+    "standard_description_disclaimer": "Sources & Credits: सभी ऐतिहासिक और वैज्ञानिक तथ्य सार्वजनिक स्रोतों पर आधारित हैं। शैक्षिक उद्देश्य से निर्मित।"
+  }
+}

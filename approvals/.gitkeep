@@ -1,0 +1,2 @@
+# Episode approval manifests (`<episode_id>.approved.json`) live here.
+# Uploads are blocked until the creator explicitly approves a specific episode.

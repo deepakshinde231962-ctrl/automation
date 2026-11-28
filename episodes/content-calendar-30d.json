@@ -1,0 +1,199 @@
+{
+  "calendar_name": "Deep Explains — 30-Day High-CTR Revamp Calendar",
+  "created_date": "2026-11-28",
+  "cadence": "3 Shorts (Mon/Wed/Fri) + 1 Flagship Standalone Long-Form (Sun)",
+  "tracks": {
+    "track_a_finance_recommended": [
+      {
+        "day": 1,
+        "format": "short",
+        "episode_id": "2026-11-short-01-credit-card-trap",
+        "title": "₹60,000 Credit Card Bill: ₹3,000 भरे पर कर्ज़ सिर्फ़ ₹900 घटा?!",
+        "thumbnail_text": "₹3,000 PAID = ₹900 OFF?!",
+        "hook": "₹60,000 के Credit Card बिल पर आपने ₹3,000 भरा — पर आपका कर्ज़ सिर्फ़ ₹900 कम हुआ!",
+        "target_seconds": 48,
+        "status": "ready_for_review"
+      },
+      {
+        "day": 3,
+        "format": "short",
+        "episode_id": "2026-12-short-02-emi-vs-rent-shock",
+        "title": "₹50 Lakh का घर: Bank को ₹43 Lakh Extra ब्याज कैसे जाता है?",
+        "thumbnail_text": "₹50L घर = ₹93L COST!",
+        "hook": "₹50 लाख का घर खरीदने पर बैंक आपसे असली कीमत से लगभग दोगुना पैसा कैसे ले लेता है?",
+        "target_seconds": 50,
+        "status": "planned"
+      },
+      {
+        "day": 5,
+        "format": "short",
+        "episode_id": "2026-12-short-03-4-percent-scam-math",
+        "title": "'4% Month Guaranteed' स्कीम का असली गणित — 100% Trap!",
+        "thumbnail_text": "4% MONTHLY = SCAM MATH",
+        "hook": "कोई कहे 'हर महीने 4% पक्का रिटर्न' — तो कैलकुलेटर खोलकर ये 10 सेकंड का टेस्ट कर लो!",
+        "target_seconds": 46,
+        "status": "planned"
+      },
+      {
+        "day": 7,
+        "format": "long",
+        "episode_id": "2026-12-long-01-indian-middle-class-trap",
+        "title": "₹40,000 Salary से करोड़पति क्यों नहीं बनते? Indian Middle-Class के 5 छिपे Money Traps",
+        "thumbnail_text": "₹40,000 SALARY TRAP",
+        "hook": "हर महीने सैलरी आती है, आप मेहनत भी करते हैं — फिर भी 5 साल बाद बैंक बैलेंस वहीं क्यों खड़ा है?",
+        "target_seconds": 600,
+        "status": "ready_for_review"
+      },
+      {
+        "day": 8,
+        "format": "short",
+        "episode_id": "2026-12-short-04-upi-micro-leak",
+        "title": "UPI के ₹150 रोज़ = साल का ₹54,750 गायब! (Silent Leak)",
+        "thumbnail_text": "₹150/DAY = ₹54,750!",
+        "hook": "चाय, स्विगी, ऑटो — दिन के सिर्फ़ ₹150 UPI से जाते हैं, पता भी नहीं चलता और साल में ₹54,750 उड़ जाते हैं!",
+        "target_seconds": 45,
+        "status": "planned"
+      },
+      {
+        "day": 10,
+        "format": "short",
+        "episode_id": "2026-12-short-05-sebi-91-percent-loss",
+        "title": "F&O Trading में 91% लोग पैसा क्यों हारते हैं? (SEBI Official Data)",
+        "thumbnail_text": "91% TRADERS LOSE!",
+        "hook": "SEBI के ऑफिशियल डेटा के मुताबिक 10 में से 9 F&O ट्रेडर्स पैसा गंवाते हैं — आखिर जीतता कौन है?",
+        "target_seconds": 52,
+        "status": "planned"
+      },
+      {
+        "day": 12,
+        "format": "short",
+        "episode_id": "2026-12-short-06-25-vs-35-compounding",
+        "title": "25 vs 35 की उम्र: सिर्फ़ 10 साल की देरी = ₹2.2 Crore का फर्क!",
+        "thumbnail_text": "10 साल देर = ₹2.2 Cr LOSS",
+        "hook": "दोनों ने महीने के सिर्फ़ ₹5,000 लगाए — एक ने 25 में, दूसरे ने 35 में — नतीजा देखकर चौंक जाओगे!",
+        "target_seconds": 49,
+        "status": "planned"
+      },
+      {
+        "day": 14,
+        "format": "long",
+        "episode_id": "2026-12-long-02-psychology-of-money-complete",
+        "title": "The Psychology of Money — 12 Minute Complete Hindi Blueprint (Indian Rupee Examples)",
+        "thumbnail_text": "अमीर दिमाग़ के 7 नियम",
+        "hook": "एक सफाई कर्मचारी ने करोड़ों बचा लिए और एक हार्वर्ड बैंकर दिवालिया हो गया — पैसा IQ नहीं, Behavior का खेल है।",
+        "target_seconds": 720,
+        "status": "planned"
+      },
+      {
+        "day": 15,
+        "format": "short",
+        "episode_id": "2026-12-short-07-no-cost-emi-myth",
+        "title": "'No-Cost EMI' असल में Free नहीं होती! 3 छिपे Charges जान लो",
+        "thumbnail_text": "NO-COST EMI = LIE?",
+        "hook": "0% No-Cost EMI पर फ़ोन ले रहे हो? रुक जाओ — ये 3 छिपे चार्जेज़ कोई दुकानदार नहीं बताता!",
+        "target_seconds": 48,
+        "status": "planned"
+      },
+      {
+        "day": 17,
+        "format": "short",
+        "episode_id": "2026-12-short-08-fd-inflation-truth",
+        "title": "Bank FD में ₹1 लाख रखने पर असल में पैसा घट रहा है?",
+        "thumbnail_text": "FD + TAX = NEGATIVE?",
+        "hook": "7% FD ब्याज सुनकर खुश हो रहे हो? टैक्स और महंगाई घटाने के बाद हाथ में कितना बचता है, देखो!",
+        "target_seconds": 47,
+        "status": "planned"
+      },
+      {
+        "day": 19,
+        "format": "short",
+        "episode_id": "2026-12-short-09-inflation-30k-to-129k",
+        "title": "आज का ₹30,000 खर्च 25 साल बाद ₹1.29 लाख कैसे बन जाएगा?",
+        "thumbnail_text": "₹30K → ₹1.29 LAKH!",
+        "hook": "आज आपका घर ₹30,000 में चलता है — 6% महंगाई पर 25 साल बाद उसी सामान के लिए ₹1.29 लाख लगेंगे!",
+        "target_seconds": 46,
+        "status": "planned"
+      },
+      {
+        "day": 21,
+        "format": "long",
+        "episode_id": "2026-12-long-03-indian-startup-collapse-case-study",
+        "title": "₹1.8 Lakh Crore से Zero तक: भारत की सबसे बड़ी EdTech बर्बादी की पूरी कहानी",
+        "thumbnail_text": "₹1.8 LAKH CRORE → ZERO",
+        "hook": "एक कंपनी जो इंडियन क्रिकेट टीम की जर्सी पर थी, 3 साल के अंदर दिवालिया होने के कगार पर कैसे पहुँच गई?",
+        "target_seconds": 750,
+        "status": "planned"
+      },
+      {
+        "day": 22,
+        "format": "short",
+        "episode_id": "2026-12-short-10-salary-day-3-accounts",
+        "title": "Salary आते ही करो ये '3-Account Rule' — कभी पैसे की तंगी नहीं होगी",
+        "thumbnail_text": "3-ACCOUNT SALARY RULE",
+        "hook": "सैलरी एक ही बैंक अकाउंट में रखते हो? यही वजह है कि 20 तारीख़ तक खाता खाली हो जाता है!",
+        "target_seconds": 50,
+        "status": "planned"
+      },
+      {
+        "day": 24,
+        "format": "short",
+        "episode_id": "2026-12-short-11-car-loan-20-4-10",
+        "title": "₹10 Lakh की Car लेने से पहले ये '20/4/10 Rule' ज़रूर चेक करो!",
+        "thumbnail_text": "CAR BUYING 20/4/10 RULE",
+        "hook": "गलत Car Loan एक मिडिल-क्लास इंसान को 7 साल पीछे धकेल देता है — ये 3 नंबर आपका पैसा बचाएंगे!",
+        "target_seconds": 49,
+        "status": "planned"
+      },
+      {
+        "day": 26,
+        "format": "short",
+        "episode_id": "2026-12-short-12-emergency-fund-math",
+        "title": "Emergency Fund कितना होना चाहिए? (₹30K, ₹50K, ₹1L Salary Chart)",
+        "thumbnail_text": "EMERGENCY FUND CHART",
+        "hook": "निवेश से पहले ये एक नंबर पूरा नहीं है, तो एक मेडिकल बिल आपकी सारी बचत खत्म कर सकता है!",
+        "target_seconds": 48,
+        "status": "planned"
+      },
+      {
+        "day": 28,
+        "format": "long",
+        "episode_id": "2026-12-long-04-rent-vs-buy-india-2026",
+        "title": "Rent vs Buy House in India (2026): ₹50 Lakh Flat का पूरा 20-साल का असली गणित",
+        "thumbnail_text": "RENT vs BUY: असली गणित",
+        "hook": "किराया पैसा बर्बाद करना है — या 20 साल की EMI ज़्यादा महँगी पड़ती है? चलिए असली एक्सेल गणित देखते हैं!",
+        "target_seconds": 690,
+        "status": "planned"
+      }
+    ],
+    "track_b_mystery_documentary_pivot": [
+      {
+        "day": 1,
+        "format": "short",
+        "title": "Kailasa Temple: एक पूरा पहाड़ ऊपर से नीचे कैसे काटा गया? (Zero Cement!)",
+        "thumbnail_text": "1,200 साल पुराना असंभव मंदिर",
+        "target_seconds": 52
+      },
+      {
+        "day": 3,
+        "format": "short",
+        "title": "समुद्र की 11 km गहराई Mariana Trench में इंसानों को क्या मिला?",
+        "thumbnail_text": "11 KM नीचे क्या है?!",
+        "target_seconds": 50
+      },
+      {
+        "day": 5,
+        "format": "short",
+        "title": "1983 में एक इंसान ने पूरी दुनिया को Nuclear War से कैसे बचाया?",
+        "thumbnail_text": "1 MAN SAVED EARTH",
+        "target_seconds": 54
+      },
+      {
+        "day": 7,
+        "format": "long",
+        "title": "भारत के 3 रहस्यमयी किले जिन्हें कोई भी सेना कभी जीत नहीं पाई | Historical Documentary Hindi",
+        "thumbnail_text": "अजेय भारतीय किलों का रहस्य",
+        "target_seconds": 780
+      }
+    ]
+  }
+}

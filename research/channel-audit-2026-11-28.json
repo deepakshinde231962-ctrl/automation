@@ -1,0 +1,255 @@
+{
+  "schema_version": "1.0.0",
+  "skill_methodology": "yt-research (evidence-separated observations vs hypotheses)",
+  "observation_date": "2026-11-28",
+  "channel": {
+    "name": "Deep Explains",
+    "handle": "@DeepExplainsOfficial",
+    "channel_id": "UCXZOHb0tH7LFTzpruj3i96w",
+    "url": "https://www.youtube.com/channel/UCXZOHb0tH7LFTzpruj3i96w",
+    "observed_subscribers": 194,
+    "sample_scope": "All 13 public videos present in YouTube channel RSS feed on 2026-11-28 (public metadata & transcripts only; YouTube Studio private CTR/impressions/retention unavailable without local OAuth Analytics pull)"
+  },
+  "observed_videos": [
+    {
+      "video_id": "Fo_pBFxDmsE",
+      "url": "https://www.youtube.com/watch?v=Fo_pBFxDmsE",
+      "title": "पाँच सुनहरे नियम आज भी काम करते हैं? | Richest Man in Babylon Hindi (Ep 9)",
+      "published_date": "2026-11-22",
+      "duration_seconds": 239,
+      "views": 7,
+      "likes": null,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "Series suffix '(Ep 9)' suppresses cold-viewer CTR",
+        "Dead-zone duration (3:59 — neither Short nor 8+ min long-form)",
+        "TTS grammar/audio artifacts ('उसकी बेटे', 'अपनी शब्दों में', nasal noise tag)",
+        "Multiple defensive mid-script disclaimers break narrative tension"
+      ]
+    },
+    {
+      "video_id": "V12cFB1vAGs",
+      "url": "https://www.youtube.com/watch?v=V12cFB1vAGs",
+      "title": "₹2,000 का कोर्स कमाई बढ़ाएगा? | Richest Man in Babylon Hindi (Ep 8)",
+      "published_date": "2026-11-21",
+      "duration_seconds": 223,
+      "views": 18,
+      "likes": 1,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "CRITICAL QA BUG: TTS spoke stage direction 'अगला दृश्य।' out loud mid-video!",
+        "Relatable ₹2,000 course hook got 3x-6x more views than Ep 3-6 despite '(Ep 8)' tag",
+        "Dead-zone duration (3:43)"
+      ]
+    },
+    {
+      "video_id": "FknzK-kAo4A",
+      "url": "https://www.youtube.com/watch?v=FknzK-kAo4A",
+      "title": "आज के ₹30,000, 25 साल बाद कितने? | Richest Man in Babylon Hindi (Ep 7)",
+      "published_date": "2026-11-20",
+      "duration_seconds": 236,
+      "views": 12,
+      "likes": null,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "Concrete ₹30,000 inflation hook outperformed Ep 2-6",
+        "Series suffix '(Ep 7)' & dead-zone duration (3:56)",
+        "Narration says 'यह भविष्यवाणी नहीं बस एक उदाहरण है' in the first 15 seconds (kills hook momentum)"
+      ]
+    },
+    {
+      "video_id": "l2HSYtVA020",
+      "url": "https://www.youtube.com/watch?v=l2HSYtVA020",
+      "title": "₹18,000 किराया या ₹34,713 EMI? | Richest Man in Babylon Hindi (Ep 6)",
+      "published_date": "2026-11-19",
+      "duration_seconds": 226,
+      "views": 3,
+      "likes": null,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "Strong Rent vs EMI topic buried behind '(Ep 6)' and overly specific '₹34,713' number",
+        "Mid-hook disclaimer ('यह पुणे की असली बाजार दर नहीं')",
+        "Dead-zone duration (3:46)"
+      ]
+    },
+    {
+      "video_id": "jE6cXyqGaqE",
+      "url": "https://www.youtube.com/watch?v=jE6cXyqGaqE",
+      "title": "₹3,000 भरे, कर्ज़ ₹900 ही घटा? | Richest Man in Babylon Hindi (Ep 5)",
+      "published_date": "2026-11-18",
+      "duration_seconds": 239,
+      "views": 3,
+      "likes": 1,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "YouTube sidebar recommends Hanuman Chalisa (9M) & Surah Al-Waqiah alongside this finance video — proof of audience-graph mismatch!",
+        "Tagged 'Made with AI' disclosure",
+        "Series suffix '(Ep 5)' + dead-zone duration (3:59)"
+      ]
+    },
+    {
+      "video_id": "SI_rIVo8zV4",
+      "url": "https://www.youtube.com/watch?v=SI_rIVo8zV4",
+      "title": "'गारंटीड 4% महीना' सच या धोखा? | Richest Man in Babylon Hindi (Niyam 4)",
+      "published_date": "2026-11-17",
+      "duration_seconds": 219,
+      "views": 2,
+      "likes": 1,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "CRITICAL TTS BUG: Outro mispronounced 'दबासीर' (Dabasir) as 'बवासीर की कहानी'!",
+        "Dead-zone duration (3:39) + '(Niyam 4)' suffix"
+      ]
+    },
+    {
+      "video_id": "cBvQT5-Mk0I",
+      "url": "https://www.youtube.com/watch?v=cBvQT5-Mk0I",
+      "title": "10 साल देर = लाखों का नुक़सान? | Richest Man in Babylon Hindi (Niyam 3)",
+      "published_date": "2026-11-16",
+      "duration_seconds": 221,
+      "views": 2,
+      "likes": null,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "Dead-zone duration (3:41) + '(Niyam 3)' suffix",
+        "High daily upload fatigue (uploaded back-to-back with 2 videos the day prior)"
+      ]
+    },
+    {
+      "video_id": "pGXTZVqCPEk",
+      "url": "https://www.youtube.com/watch?v=pGXTZVqCPEk",
+      "title": "हर खर्च \"ज़रूरी\" क्यों लगता है? | Richest Man in Babylon Hindi (Niyam 2)",
+      "published_date": "2026-11-15",
+      "duration_seconds": 218,
+      "views": 3,
+      "likes": null,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "Uploaded on the EXACT same day as Ep 1 (cannibalized impressions)",
+        "TTS mispronounced 'अर्काड' as 'आर कार्ड'"
+      ]
+    },
+    {
+      "video_id": "iGAzbhCIqGo",
+      "url": "https://www.youtube.com/watch?v=iGAzbhCIqGo",
+      "title": "सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है? | Richest Man in Babylon Hindi – Ep 1",
+      "published_date": "2026-11-15",
+      "duration_seconds": 236,
+      "views": 6,
+      "likes": 1,
+      "category": "Education",
+      "series": "Richest Man in Babylon",
+      "observed_issues": [
+        "Good relatable opening hook, but undercut by 3:56 duration and academic citation style ('2001 में मैड्रियन और शी')"
+      ]
+    },
+    {
+      "video_id": "I97vx1A6qME",
+      "url": "https://www.youtube.com/watch?v=I97vx1A6qME",
+      "title": "कर्ज़ और खर्चों से परेशान? 30-Day Money Reset Plan (Part 3) | Joseph Murphy Hindi",
+      "published_date": "2026-11-13",
+      "duration_seconds": 225,
+      "views": 11,
+      "likes": 4,
+      "category": "Education",
+      "series": "Joseph Murphy",
+      "observed_issues": [
+        "'(Part 3)' title limits cold clicks",
+        "Heavy English transliteration in Devanagari ('इलेक्ट्रिसिटी', 'ग्रैटीट्यूड', 'ओवरड्राफ्ट', 'रिस्ट्रक्चरिंग')"
+      ]
+    },
+    {
+      "video_id": "Ax4DU_AzVxY",
+      "url": "https://www.youtube.com/watch?v=Ax4DU_AzVxY",
+      "title": "दूसरों की Success से जलन होती है? Joseph Murphy का जवाब (Part 2) | How to Attract Money Hindi",
+      "published_date": "2026-11-12",
+      "duration_seconds": 226,
+      "views": 13,
+      "likes": 3,
+      "category": "Education",
+      "series": "Joseph Murphy",
+      "observed_issues": [
+        "'(Part 2)' limits cold clicks; mixed Hindi/English words in Devanagari sound translated rather than native Hindi"
+      ]
+    },
+    {
+      "video_id": "e2WVjDukvAo",
+      "url": "https://www.youtube.com/watch?v=e2WVjDukvAo",
+      "title": "सिर्फ सोचने से पैसा आता है? Law of Attraction का सच (Part 1) | Joseph Murphy Hindi",
+      "published_date": "2026-11-11",
+      "duration_seconds": 273,
+      "views": 26,
+      "likes": 3,
+      "category": "Education",
+      "series": "Joseph Murphy",
+      "observed_issues": [
+        "Highest-viewed finance video (26 views) because topic had contrarian curiosity ('Law of Attraction का सच') and was Part 1"
+      ]
+    },
+    {
+      "video_id": "DCzHdpg_RXk",
+      "url": "https://www.youtube.com/watch?v=DCzHdpg_RXk",
+      "title": "Hanuman Chalisa with Lyrics | हनुमान चालीसा हिंदी में",
+      "published_date": "2026-09-27",
+      "duration_seconds": 180,
+      "views": 342,
+      "likes": 11,
+      "category": "People & Blogs",
+      "series": "Devotional (Off-Niche!)",
+      "observed_issues": [
+        "CRITICAL AUDIENCE POISONING: 342 views (76% of all visible channel views!) came from devotional viewers, causing YouTube to test new finance videos on devotional subscribers who do not click!"
+      ]
+    }
+  ],
+  "summary_metrics": {
+    "total_visible_videos": 13,
+    "devotional_video_views": 342,
+    "finance_videos_count": 12,
+    "finance_videos_total_views": 106,
+    "finance_videos_median_views": 6.5,
+    "finance_videos_avg_duration_seconds": 231,
+    "shorts_count_in_recent_feed": 0
+  },
+  "observed_competitor_benchmarks_on_same_watch_page": [
+    {
+      "title": "Psychology of Money in Just 10 Minutes",
+      "channel": "MindCraft",
+      "duration": "11:08",
+      "views": 640000,
+      "takeaway": "Complete standalone 10-min explainer — NO Ep 1-9 fragmentation"
+    },
+    {
+      "title": "The Psychology of Money by Morgan Housel | Complete Book Summary",
+      "channel": "Adamverse",
+      "duration": "1:10:27",
+      "views": 598000,
+      "takeaway": "Complete value in ONE click"
+    },
+    {
+      "title": "80/20 Rule Hindi | Kam Karke Zyada Result Kaise Mile | Book Summary",
+      "channel": "Listen & Learn",
+      "duration": "50:50",
+      "views": 257000,
+      "takeaway": "Hinglish searchable title + standalone value"
+    },
+    {
+      "title": "Every Major Economic Theory Explained in 20 Minutes",
+      "channel": "Adam's Axiom",
+      "duration": "20:37",
+      "views": 1400000,
+      "takeaway": "High-density visual motion-graphics explainer"
+    }
+  ],
+  "limitations": [
+    "Private YouTube Studio metrics (Impressions, CTR %, Average View Duration, Traffic Sources) are NOT publicly accessible; pull them locally via YouTube Analytics API after placing OAuth credentials at config/credentials.json.",
+    "Public RSS exposes the latest 13 uploads; earlier deleted/unlisted videos are not included."
+  ]
+}

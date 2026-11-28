@@ -1,0 +1,16 @@
+{
+  "name": "deep-explains-automation",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Deep Explains (@DeepExplainsOfficial) YouTube Automation Studio — HyperFrames & OSS ecosystem helper scripts",
+  "scripts": {
+    "doctor": "python3 -m deep_explains doctor",
+    "qc": "python3 -m deep_explains qc episodes/2026-11-short-01-credit-card-trap",
+    "build:pilot": "python3 -m deep_explains build episodes/2026-11-short-01-credit-card-trap",
+    "dashboard": "python3 -m deep_explains dashboard --host 0.0.0.0 --port 8080",
+    "security": "python3 scripts/security_check.py",
+    "test": "python3 -m unittest discover -s tests -v",
+    "install:hyperframes": "npm install -g hyperframes",
+    "install:cinematic-skill": "npx skills add Moh4696/cinematic-skill"
+  }
+}

@@ -1,0 +1,66 @@
+name: Cloud Render Episode (Free MP4 + PNG Thumbnail + Hindi TTS)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: "Episode folder path (e.g., episodes/2026-11-short-01-credit-card-trap)"
+        required: true
+        default: "episodes/2026-11-short-01-credit-card-trap"
+      tts_provider:
+        description: "Free Hindi TTS provider (edge-tts | dry-run)"
+        required: true
+        default: "edge-tts"
+      fps:
+        description: "Video FPS (24 recommended for fast crisp render)"
+        required: true
+        default: "24"
+      artifact_retention_days:
+        description: "Max days to keep unposted artifact on GitHub (posted videos auto-delete 1 day after post)"
+        required: false
+        default: "3"
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Resolve Episode ID
+        id: meta
+        run: |
+          EP_ID="$(basename "${{ inputs.episode_dir }}")"
+          echo "episode_id=${EP_ID}" >> "$GITHUB_OUTPUT"
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Free Render & Hindi TTS Dependencies
+        run: pip install --no-cache-dir imageio-ffmpeg resvg-py pillow edge-tts
+
+      - name: Run Automated Hindi Script QC Gate
+        env:
+          PYTHONPATH: src
+        run: python3 -m deep_explains qc "${{ inputs.episode_dir }}"
+
+      - name: Render Broadcast MP4, PNG Thumbnail, SRT Captions & SEO Bundle
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m deep_explains build "${{ inputs.episode_dir }}" \
+            --tts-provider "${{ inputs.tts_provider }}" \
+            --render-mp4 \
+            --fps "${{ inputs.fps }}"
+
+      - name: Upload Finished Video Artifact (Auto-deleted 24h after YouTube post)
+        uses: actions/upload-artifact@v4
+        with:
+          name: episode-${{ steps.meta.outputs.episode_id }}-${{ github.run_id }}
+          path: output/${{ steps.meta.outputs.episode_id }}/
+          retention-days: ${{ inputs.artifact_retention_days || '3' }}

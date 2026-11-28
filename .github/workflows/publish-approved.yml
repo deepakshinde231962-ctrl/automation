@@ -1,0 +1,103 @@
+name: Publish Approved Episode to YouTube (Approval-Gated)
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: "Approved episode folder (must have approvals/<id>.approved.json)"
+        required: true
+        default: "episodes/2026-11-short-01-credit-card-trap"
+      privacy:
+        description: "YouTube visibility (private | unlisted | public — public requires allow_public=true in approval)"
+        required: true
+        default: "private"
+      execute_upload:
+        description: "Actually upload to YouTube? (false = safe dry-run)"
+        type: boolean
+        required: true
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Security Check
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize OAuth Credentials from GitHub Secrets (Runtime Only, Never Committed)
+        if: ${{ inputs.execute_upload }}
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+        run: |
+          if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || [ -z "$YOUTUBE_TOKEN_JSON" ]; then
+            echo "Missing YOUTUBE_CREDENTIALS_JSON or YOUTUBE_TOKEN_JSON in GitHub Actions Secrets!" >&2
+            exit 1
+          fi
+          mkdir -p config
+          printf '%s' "$YOUTUBE_CREDENTIALS_JSON" > config/credentials.json
+          printf '%s' "$YOUTUBE_TOKEN_JSON" > config/token.json
+          chmod 600 config/credentials.json config/token.json
+
+      - name: Render Broadcast MP4 Before Upload
+        env:
+          PYTHONPATH: src
+        run: |
+          python3 -m deep_explains build "${{ inputs.episode_dir }}" \
+            --tts-provider edge-tts \
+            --render-mp4 \
+            --fps 24
+
+      - name: Run Approval-Gated YouTube Upload
+        env:
+          PYTHONPATH: src
+        run: |
+          EP_ID="$(basename "${{ inputs.episode_dir }}")"
+          MP4_PATH="output/${EP_ID}/${EP_ID}.mp4"
+          PRIV_FLAG="--privacy ${{ inputs.privacy }}"
+          if [ "${{ inputs.privacy }}" = "public" ]; then
+            PRIV_FLAG="--public"
+          fi
+          EXEC_FLAG=""
+          if [ "${{ inputs.execute_upload }}" = "true" ]; then
+            EXEC_FLAG="--execute"
+          fi
+          python3 -m deep_explains upload "${{ inputs.episode_dir }}" \
+            --video "${MP4_PATH}" \
+            ${PRIV_FLAG} ${EXEC_FLAG}
+
+      - name: Shred Runtime OAuth Files & Runner Media
+        if: always()
+        run: |
+          rm -f config/credentials.json config/token.json
+          rm -rf output/
+
+      - name: Record Publish Receipt (Triggers 24-Hour GitHub Auto-Cleanup)
+        if: ${{ inputs.execute_upload }}
+        run: |
+          EP_ID="$(basename "${{ inputs.episode_dir }}")"
+          RECEIPT="approvals/${EP_ID}.published.json"
+          if [ -f "${RECEIPT}" ]; then
+            python3 scripts/security_check.py
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add "${RECEIPT}"
+            if ! git diff --cached --quiet; then
+              git commit -m "chore: record YouTube publish receipt for ${EP_ID} (auto-cleanup in 24h) [skip ci]"
+              git push
+            fi
+          fi
