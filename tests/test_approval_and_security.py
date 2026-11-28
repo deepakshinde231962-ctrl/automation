@@ -119,7 +119,21 @@ class TestApprovalAndSecurity(unittest.TestCase):
         self.assertIn("not valid JSON", str(ctx.exception))
         self.assertNotIn("not-a-json-string", str(ctx.exception))
 
-        # 4. Missing both token secrets raises UploadBlockedError
+        # 4. Nested {"youtube": {...}} wrapper (e.g. config/tokens.json) supported in both secrets
+        nested_creds = json.dumps(
+            {
+                "youtube": {
+                    "client_id": "nested-cid",
+                    "client_secret": "nested-csec",
+                    "refresh_token": "1//0nested-rt",
+                }
+            }
+        )
+        cred4, tok4 = build_runtime_token_payload(nested_creds, refresh_token_str=nested_creds)
+        self.assertEqual(cred4["installed"]["client_id"], "nested-cid")
+        self.assertEqual(tok4["refresh_token"], "1//0nested-rt")
+
+        # 5. Missing both token secrets raises UploadBlockedError
         with self.assertRaises(UploadBlockedError):
             build_runtime_token_payload(creds_json)
 
