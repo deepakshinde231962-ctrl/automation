@@ -193,22 +193,32 @@ def upload_video(
             "YouTube API packages not installed. Run: pip install -r requirements.txt"
         ) from exc
 
-    scopes = [
+    default_scopes = [
         "https://www.googleapis.com/auth/youtube.upload",
-        "https://www.googleapis.com/auth/youtube.readonly",
     ]
     cred_path = ROOT_DIR / os.environ.get("YOUTUBE_CLIENT_SECRETS_FILE", "config/credentials.json")
     token_path = ROOT_DIR / os.environ.get("YOUTUBE_TOKEN_FILE", "config/token.json")
 
     creds = None
     if token_path.exists():
-        creds = Credentials.from_authorized_user_file(str(token_path), scopes)
+        # Preserve whichever scopes were authorized in token.json so refresh_token
+        # never fails with invalid_scope when token was minted for youtube.upload only.
+        token_data = json.loads(token_path.read_text(encoding="utf-8"))
+        token_scopes = token_data.get("scopes") or default_scopes
+        creds = Credentials.from_authorized_user_info(token_data, scopes=token_scopes)
     if not creds or not creds.valid:
         if creds and creds.expired and creds.refresh_token:
             creds.refresh(Request())
+        elif os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("CI") == "true":
+            raise UploadBlockedError(
+                "Headless CI cannot open a Google browser login. "
+                "Generate a valid token.json containing a refresh_token once locally "
+                "(python3 scripts/generate_youtube_token.py) and store it in GitHub Actions Secret "
+                "YOUTUBE_TOKEN_JSON."
+            )
         else:
-            flow = InstalledAppFlow.from_client_secrets_file(str(cred_path), scopes)
-            creds = flow.run_local_server(port=0)
+            flow = InstalledAppFlow.from_client_secrets_file(str(cred_path), default_scopes)
+            creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
         token_path.write_text(creds.to_json(), encoding="utf-8")
 
     youtube = build("youtube", "v3", credentials=creds)
