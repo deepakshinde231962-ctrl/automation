@@ -41,17 +41,35 @@ jobs:
       - name: Materialize OAuth Credentials from GitHub Secrets (Runtime Only, Never Committed)
         if: ${{ inputs.execute_upload }}
         env:
+          PYTHONPATH: src
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: |
-          if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || [ -z "$YOUTUBE_TOKEN_JSON" ]; then
-            echo "Missing YOUTUBE_CREDENTIALS_JSON or YOUTUBE_TOKEN_JSON in GitHub Actions Secrets!" >&2
+          if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || { [ -z "$YOUTUBE_TOKEN_JSON" ] && [ -z "$REFRESH_TOKEN" ]; }; then
+            echo "Missing YOUTUBE_CREDENTIALS_JSON and REFRESH_TOKEN/YOUTUBE_TOKEN_JSON in GitHub Actions Secrets!" >&2
             exit 1
           fi
-          mkdir -p config
-          printf '%s' "$YOUTUBE_CREDENTIALS_JSON" > config/credentials.json
-          printf '%s' "$YOUTUBE_TOKEN_JSON" > config/token.json
-          chmod 600 config/credentials.json config/token.json
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_raw = os.environ["YOUTUBE_CREDENTIALS_JSON"]
+          tok_payload = build_runtime_token_payload(
+              credentials_json_str=cred_raw,
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          cred_path = cfg / "credentials.json"
+          tok_path = cfg / "token.json"
+          cred_path.write_text(cred_raw, encoding="utf-8")
+          tok_path.write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cred_path, 0o600)
+          os.chmod(tok_path, 0o600)
+          print("Runtime OAuth files materialized securely (values redacted).")
+          PY
 
       - name: Render Broadcast MP4 Before Upload
         env:

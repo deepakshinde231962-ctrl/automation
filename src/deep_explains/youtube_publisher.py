@@ -125,6 +125,66 @@ def verify_approval(
     return manifest
 
 
+def build_runtime_token_payload(
+    credentials_json_str: str,
+    token_json_str: str = "",
+    refresh_token_str: str = "",
+) -> dict[str, Any]:
+    """Build a valid google.oauth2.credentials authorized-user dict from GitHub Secrets.
+
+    Supports BOTH:
+      1. YOUTUBE_CREDENTIALS_JSON + REFRESH_TOKEN (raw `1//...` string OR JSON object)
+      2. YOUTUBE_CREDENTIALS_JSON + YOUTUBE_TOKEN_JSON (full token.json or tokens.json)
+    Never prints or logs any secret values.
+    """
+    cred_data = json.loads(credentials_json_str)
+    client_block = cred_data.get("installed") or cred_data.get("web") or {}
+    client_id = str(client_block.get("client_id", "")).strip()
+    client_secret = str(client_block.get("client_secret", "")).strip()
+    token_uri = str(client_block.get("token_uri") or "https://oauth2.googleapis.com/token").strip()
+    if not client_id or not client_secret:
+        raise UploadBlockedError(
+            "YOUTUBE_CREDENTIALS_JSON is missing client_id or client_secret inside 'installed'/'web'."
+        )
+
+    raw = token_json_str.strip() or refresh_token_str.strip()
+    if not raw:
+        raise UploadBlockedError(
+            "Missing YouTube OAuth token: configure either REFRESH_TOKEN or YOUTUBE_TOKEN_JSON in GitHub Actions Secrets."
+        )
+
+    if raw.startswith("{"):
+        parsed = json.loads(raw)
+        if not isinstance(parsed, dict):
+            raise UploadBlockedError("Token secret JSON must be a JSON object.")
+        rt = str(parsed.get("refresh_token") or "").strip()
+        if not rt and refresh_token_str.strip() and not refresh_token_str.strip().startswith("{"):
+            rt = refresh_token_str.strip()
+        payload: dict[str, Any] = {
+            "token": parsed.get("token") or parsed.get("access_token") or None,
+            "refresh_token": rt,
+            "token_uri": str(parsed.get("token_uri") or token_uri),
+            "client_id": str(parsed.get("client_id") or client_id),
+            "client_secret": str(parsed.get("client_secret") or client_secret),
+        }
+        if parsed.get("scopes"):
+            payload["scopes"] = parsed["scopes"]
+        if not payload["refresh_token"] and not payload["token"]:
+            raise UploadBlockedError(
+                "Token JSON does not contain a 'refresh_token' or 'token' field."
+            )
+        return payload
+
+    # Plain refresh_token string (e.g. from GitHub Secret REFRESH_TOKEN)
+    return {
+        "token": None,
+        "refresh_token": raw,
+        "token_uri": token_uri,
+        "client_id": client_id,
+        "client_secret": client_secret,
+    }
+
+
 def upload_video(
     episode_dir: Path,
     video_file: Path | None = None,
@@ -201,20 +261,19 @@ def upload_video(
 
     creds = None
     if token_path.exists():
-        # Preserve whichever scopes were authorized in token.json so refresh_token
-        # never fails with invalid_scope when token was minted for youtube.upload only.
+        # Preserve whichever scopes were authorized in token.json; when scopes is omitted
+        # (e.g., synthesized from REFRESH_TOKEN), pass scopes=None so Google grants all
+        # scopes originally authorized for the refresh token without invalid_scope errors.
         token_data = json.loads(token_path.read_text(encoding="utf-8"))
-        token_scopes = token_data.get("scopes") or default_scopes
+        token_scopes = token_data.get("scopes") or None
         creds = Credentials.from_authorized_user_info(token_data, scopes=token_scopes)
     if not creds or not creds.valid:
-        if creds and creds.expired and creds.refresh_token:
+        if creds and creds.refresh_token:
             creds.refresh(Request())
         elif os.environ.get("GITHUB_ACTIONS") == "true" or os.environ.get("CI") == "true":
             raise UploadBlockedError(
                 "Headless CI cannot open a Google browser login. "
-                "Generate a valid token.json containing a refresh_token once locally "
-                "(python3 scripts/generate_youtube_token.py) and store it in GitHub Actions Secret "
-                "YOUTUBE_TOKEN_JSON."
+                "Store a valid REFRESH_TOKEN or YOUTUBE_TOKEN_JSON in GitHub Actions Secrets."
             )
         else:
             flow = InstalledAppFlow.from_client_secrets_file(str(cred_path), default_scopes)

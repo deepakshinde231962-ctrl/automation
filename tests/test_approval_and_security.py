@@ -11,7 +11,12 @@ from pathlib import Path
 
 from deep_explains.security import PaidProviderBlockedError
 from deep_explains.tts_provider import synthesize_narration
-from deep_explains.youtube_publisher import UploadBlockedError, create_approval, upload_video
+from deep_explains.youtube_publisher import (
+    UploadBlockedError,
+    build_runtime_token_payload,
+    create_approval,
+    upload_video,
+)
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -77,6 +82,37 @@ class TestApprovalAndSecurity(unittest.TestCase):
             )
             findings = security_check.scan_workspace(tmp_path)
             self.assertTrue(len(findings) >= 1)
+
+    def test_runtime_token_builder_supports_refresh_token_and_token_json(self) -> None:
+        creds_json = json.dumps(
+            {
+                "installed": {
+                    "client_id": "test-client-id.apps.googleusercontent.com",
+                    "client_secret": "test-client-secret-placeholder",
+                    "token_uri": "https://oauth2.googleapis.com/token",
+                }
+            }
+        )
+        # 1. Raw REFRESH_TOKEN secret string
+        tok1 = build_runtime_token_payload(creds_json, refresh_token_str="1//0test-refresh-token-value")
+        self.assertIsNone(tok1["token"])
+        self.assertEqual(tok1["refresh_token"], "1//0test-refresh-token-value")
+        self.assertEqual(tok1["client_id"], "test-client-id.apps.googleusercontent.com")
+        self.assertEqual(tok1["client_secret"], "test-client-secret-placeholder")
+        self.assertEqual(tok1["token_uri"], "https://oauth2.googleapis.com/token")
+
+        # 2. Full tokens.json using access_token + missing client_id/client_secret backfill
+        tok2 = build_runtime_token_payload(
+            creds_json,
+            token_json_str=json.dumps({"access_token": "ya29.test", "refresh_token": "1//0rt-json"}),
+        )
+        self.assertEqual(tok2["token"], "ya29.test")
+        self.assertEqual(tok2["refresh_token"], "1//0rt-json")
+        self.assertEqual(tok2["client_id"], "test-client-id.apps.googleusercontent.com")
+
+        # 3. Missing both token secrets raises UploadBlockedError
+        with self.assertRaises(UploadBlockedError):
+            build_runtime_token_payload(creds_json)
 
 
 if __name__ == "__main__":
