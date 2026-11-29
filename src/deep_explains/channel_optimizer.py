@@ -495,9 +495,10 @@ def optimize_channel_branding(
     country: str = "IN",
     default_language: str = "hi",
     trailer_video_id: str | None = None,
+    banner_image_path: str | Path | None = None,
     execute: bool = False,
 ) -> dict[str, Any]:
-    """Inspect current YouTube channel description/keywords/settings and upgrade them for finance discovery."""
+    """Inspect current YouTube channel description/keywords/avatar/banner and upgrade branding live."""
     ch_resp = youtube.channels().list(part="id,snippet,brandingSettings,statistics", mine=True).execute()
     items = ch_resp.get("items", [])
     if not items:
@@ -509,6 +510,12 @@ def optimize_channel_branding(
     stats = ch.get("statistics", {})
     branding = ch.get("brandingSettings", {})
     ch_brand = dict(branding.get("channel", {}))
+    img_brand = dict(branding.get("image", {}))
+    thumbs = snip.get("thumbnails", {})
+    avatar_url = str(
+        (thumbs.get("high") or thumbs.get("medium") or thumbs.get("default") or {}).get("url", "")
+    )
+    old_banner_url = str(img_brand.get("bannerExternalUrl", ""))
 
     before = {
         "channel_id": ch_id,
@@ -522,6 +529,8 @@ def optimize_channel_branding(
         "country": str(ch_brand.get("country") or snip.get("country") or ""),
         "default_language": str(ch_brand.get("defaultLanguage") or snip.get("defaultLanguage") or ""),
         "unsubscribed_trailer": str(ch_brand.get("unsubscribedTrailer", "")),
+        "profile_picture_url": avatar_url,
+        "banner_external_url": old_banner_url,
     }
 
     diagnosis: list[str] = []
@@ -537,6 +546,8 @@ def optimize_channel_branding(
         diagnosis.append(f"Channel defaultLanguage is '{before['default_language'] or 'unset'}' instead of Hindi (hi)")
     if not before["unsubscribed_trailer"]:
         diagnosis.append("No channel trailer set for new unsubscribed visitors")
+    if not old_banner_url:
+        diagnosis.append("No custom channel banner image set — channel homepage looks unbranded")
 
     updated_channel_brand = {
         "title": before["title"] or "Deep Explains",
@@ -550,41 +561,72 @@ def optimize_channel_branding(
     elif before["unsubscribed_trailer"]:
         updated_channel_brand["unsubscribedTrailer"] = before["unsubscribed_trailer"]
 
+    uploaded_banner_url = ""
+    banner_status = "unchanged"
     status = "dry_run"
     error_msg: str | None = None
+
     if execute:
+        branding_payload: dict[str, Any] = {"channel": updated_channel_brand}
+
+        if banner_image_path:
+            bpath = Path(banner_image_path)
+            if bpath.exists():
+                try:
+                    from googleapiclient.http import MediaFileUpload
+
+                    mime = "image/png" if bpath.suffix.lower() == ".png" else "image/jpeg"
+                    b_resp = youtube.channelBanners().insert(
+                        media_body=MediaFileUpload(str(bpath), mimetype=mime, resumable=False),
+                    ).execute()
+                    uploaded_banner_url = str(b_resp.get("url", ""))
+                    if uploaded_banner_url:
+                        branding_payload["image"] = {"bannerExternalUrl": uploaded_banner_url}
+                        banner_status = "uploaded_and_linked"
+                    else:
+                        banner_status = "insert_returned_empty_url"
+                except Exception as bexc:
+                    banner_status = f"upload_error: {bexc}"
+            else:
+                banner_status = f"file_not_found: {bpath}"
+
         try:
             youtube.channels().update(
                 part="brandingSettings",
                 body={
                     "id": ch_id,
-                    "brandingSettings": {"channel": updated_channel_brand},
+                    "brandingSettings": branding_payload,
                 },
             ).execute()
             status = "updated"
         except Exception as exc:
-            # Retry without defaultLanguage/trailer if YouTube rejects an optional field
-            fallback_brand = {
-                "title": before["title"] or "Deep Explains",
-                "description": description.strip()[:990],
-                "keywords": keywords.strip()[:480],
-                "country": country,
+            fallback_payload: dict[str, Any] = {
+                "channel": {
+                    "title": before["title"] or "Deep Explains",
+                    "description": description.strip()[:990],
+                    "keywords": keywords.strip()[:480],
+                    "country": country,
+                }
             }
+            if uploaded_banner_url:
+                fallback_payload["image"] = {"bannerExternalUrl": uploaded_banner_url}
             try:
                 youtube.channels().update(
                     part="brandingSettings",
-                    body={"id": ch_id, "brandingSettings": {"channel": fallback_brand}},
+                    body={"id": ch_id, "brandingSettings": fallback_payload},
                 ).execute()
                 status = "updated_core_branding"
-                error_msg = f"Note: primary update returned ({exc}); core description+keywords+country updated cleanly."
+                error_msg = f"Note: primary update returned ({exc}); core branding+banner updated cleanly."
             except Exception as exc2:
                 status = "error"
                 error_msg = f"{exc} | {exc2}"
 
     return {
         "status": status,
+        "banner_status": banner_status,
+        "uploaded_banner_url": uploaded_banner_url,
         "before": before,
         "diagnosis": diagnosis,
-        "after": updated_channel_brand,
+        "after": {**updated_channel_brand, "bannerExternalUrl": uploaded_banner_url or old_banner_url},
         "error": error_msg,
     }

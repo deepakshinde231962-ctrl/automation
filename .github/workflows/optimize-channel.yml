@@ -7,8 +7,12 @@ on:
         description: "YouTube video ID to set as channel trailer for new visitors"
         required: false
         default: "HFl7PByQCUA"
+      banner_path:
+        description: "Repo path to 2560x1440 channel banner image (JPG/PNG)"
+        required: false
+        default: "assets/branding/deep_explains_banner.jpg"
       execute:
-        description: "Actually update channel description, keywords, country & trailer on YouTube?"
+        description: "Actually update channel description, keywords, country, banner & trailer on YouTube?"
         required: false
         default: true
         type: boolean
@@ -60,10 +64,11 @@ jobs:
           os.chmod(cfg / "token.json", 0o600)
           PY
 
-      - name: Inspect & Upgrade Channel Description, Keywords, Country, Language & Trailer
+      - name: Inspect & Upgrade Channel Description, Keywords, Country, Language, Banner & Trailer
         env:
           PYTHONPATH: src
           TRAILER_ID: ${{ inputs.trailer_id }}
+          BANNER_PATH: ${{ inputs.banner_path }}
           DO_EXEC: ${{ inputs.execute }}
         run: |
           EXEC_FLAG=""
@@ -72,6 +77,7 @@ jobs:
           fi
           python3 -m deep_explains optimize-channel \
             --trailer-id "${TRAILER_ID}" \
+            --banner "${BANNER_PATH}" \
             ${EXEC_FLAG} > /tmp/channel_branding_report.json
           cat /tmp/channel_branding_report.json
 
@@ -95,11 +101,13 @@ jobs:
           lines = [
               "## Channel Description & Branding Audit + Live Upgrade Report",
               "",
-              f"- **Status:** `{rep.get('status')}`",
+              f"- **Status:** `{rep.get('status')}` | **Banner Upload:** `{rep.get('banner_status')}`",
               f"- **Channel:** {b.get('title')} ({b.get('handle')}, ID `{b.get('channel_id')}`)",
               f"- **Stats:** {b.get('subscribers')} subscribers | {b.get('total_views')} total views | {b.get('video_count')} videos",
               "",
               "### Before (What Was Missing / Weak)",
+              f"- **Current Profile Pic URL:** {b.get('profile_picture_url') or '(none)'}",
+              f"- **Old Banner URL:** {b.get('banner_external_url') or '(none — unbranded!)'}",
               f"- **Country:** `{b.get('country') or '(empty)'}` | **Language:** `{b.get('default_language') or '(empty)'}` | **Trailer:** `{b.get('unsubscribed_trailer') or '(none)'}`",
               f"- **Old Keywords:** `{b.get('keywords') or '(empty)'}`",
               "- **Old Description:**",
@@ -114,6 +122,7 @@ jobs:
           lines += [
               "",
               "### After (LIVE on YouTube Now)",
+              f"- **New Banner URL:** {rep.get('uploaded_banner_url') or a.get('bannerExternalUrl') or '(unchanged)'}",
               f"- **Country:** `{a.get('country')}` | **Language:** `{a.get('defaultLanguage')}` | **Trailer:** `{a.get('unsubscribedTrailer') or 'unchanged'}`",
               f"- **New Keywords:** `{a.get('keywords')}`",
               "- **New Description:**",
