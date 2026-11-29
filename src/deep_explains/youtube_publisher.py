@@ -353,10 +353,46 @@ def upload_video(
 
     oauth = inspect_oauth_credentials()
     target_playlist = classify_episode_playlist(episode)
+
+    # Enrich description with validated chapters (strictly inside real MP4 duration)
+    # and clickable binge-chain Watch Next links so every daily upload fuels session watch time!
+    raw_desc = str(episode.get("description", "")).strip()
+    is_short_ep = str(episode.get("format", "")).lower() == "short"
+    if video_file and video_file.exists():
+        try:
+            import subprocess
+            from deep_explains.channel_optimizer import rescale_chapters_to_duration
+            from deep_explains.svg_video_renderer import _resolve_ffmpeg_bin
+
+            ffbin = _resolve_ffmpeg_bin()
+            ffprobe_bin = ffbin.replace("ffmpeg", "ffprobe") if "ffmpeg" in ffbin else "ffprobe"
+            probe = subprocess.run(
+                [ffprobe_bin, "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(video_file)],
+                capture_output=True,
+                text=True,
+                timeout=10,
+            )
+            dur_s = int(float((probe.stdout or "0").strip() or 0))
+            if dur_s >= 60:
+                raw_desc = rescale_chapters_to_duration(raw_desc, dur_s)
+        except Exception:
+            pass
+
+    if "🔗 जुड़े हुए वीडियो ज़रूर देखें" not in raw_desc:
+        watch_next_lines = [
+            "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):",
+            "• 🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps): https://www.youtube.com/watch?v=HFl7PByQCUA",
+            "• 📚 The Richest Man in Babylon पूरी सीरीज़ (Ep 1→9): https://www.youtube.com/playlist?list=PLCV2yzyCc26g",
+            "• 📚 Joseph Murphy: How to Attract Money सीरीज़ (Part 1→3): https://www.youtube.com/playlist?list=PLNDpTjuFsdHI",
+        ]
+        if is_short_ep and "#shorts" not in raw_desc.lower():
+            watch_next_lines.append("#Shorts #PersonalFinanceHindi #DeepExplains")
+        raw_desc = f"{raw_desc}\n\n" + "\n".join(watch_next_lines)
+
     payload = {
         "snippet": {
             "title": episode["title"],
-            "description": episode.get("description", ""),
+            "description": raw_desc[:4900],
             "tags": episode.get("tags", []),
             "categoryId": "27",
             "defaultLanguage": "hi",
@@ -420,6 +456,33 @@ def upload_video(
         privacy_status="public",
     )
 
+    # Best-effort engaging First Creator Comment to spark instant replies on every daily upload
+    first_comment_status = "skipped"
+    pinned_q = str(episode.get("pinned_comment", "")).strip()
+    if video_id and privacy_status == "public":
+        comment_body = (
+            f"💬 {pinned_q}\n\n"
+            if pinned_q
+            else "💬 इस टॉपिक पर आपकी क्या राय है? नीचे कमेंट में बताएं 👇\n\n"
+        ) + (
+            f"▶️ इस टॉपिक की पूरी Playlist देखें: {playlist_res['playlist_url']}"
+            if playlist_res.get("playlist_url")
+            else "🏆 हमारा Flagship वीडियो देखें: https://www.youtube.com/watch?v=HFl7PByQCUA"
+        )
+        try:
+            youtube.commentThreads().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "topLevelComment": {"snippet": {"textOriginal": comment_body}},
+                    }
+                },
+            ).execute()
+            first_comment_status = "posted"
+        except Exception as cexc:
+            first_comment_status = f"skipped ({cexc})"
+
     receipt_path = record_published_episode(
         episode_id=str(episode["episode_id"]),
         video_id=video_id,
@@ -434,6 +497,7 @@ def upload_video(
         "url": f"https://www.youtube.com/watch?v={video_id}",
         "privacy_status": privacy_status,
         "thumbnail_status": thumbnail_status,
+        "first_comment_status": first_comment_status,
         "playlist_key": playlist_res["playlist_key"],
         "playlist_title": playlist_res["playlist_title"],
         "playlist_id": playlist_res["playlist_id"],

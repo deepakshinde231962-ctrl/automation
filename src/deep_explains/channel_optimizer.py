@@ -983,3 +983,322 @@ def link_connected_series_videos(
         "errors": errors,
         "videos": audit_rows,
     }
+
+
+# ---------------------------------------------------------------------------
+# Full Channel Growth Boost: Subscribe Watermark, Homepage Shelves,
+# Validated Chapters & Engaging First Creator Comments on All 15 Public Videos
+# ---------------------------------------------------------------------------
+
+CREATOR_FIRST_COMMENTS: dict[str, str] = {
+    "e2WVjDukvAo": (
+        "💬 क्या आपने कभी सिर्फ़ सोचने (Law of Attraction) और असली Action के बीच का फ़र्क़ महसूस किया है? कमेंट में अपना अनुभव लिखें!\n\n"
+        "➡️ इस सीरीज़ का Part 2 यहाँ देखें: https://www.youtube.com/watch?v=Ax4DU_AzVxY"
+    ),
+    "Ax4DU_AzVxY": (
+        "💬 जब कोई दोस्त या रिश्तेदार आगे बढ़ता है, तो मन में जलन को मोटिवेशन में बदलना आसान होता है या मुश्किल? सच बताना कमेंट में 👇\n\n"
+        "➡️ Part 3 (30-Day Money Reset Plan) यहाँ देखें: https://www.youtube.com/watch?v=I97vx1A6qME"
+    ),
+    "I97vx1A6qME": (
+        "💬 क्या आप आज से अपना 30-Day Money Reset Plan शुरू करने के लिए तैयार हैं? कमेंट में 'YES 30 DAYS' लिखें! 💪\n\n"
+        "➡️ अगली Popular सीरीज़ (Richest Man in Babylon Ep 1) यहाँ देखें: https://www.youtube.com/watch?v=iGAzbhCIqGo"
+    ),
+    "iGAzbhCIqGo": (
+        "💬 ईमानदारी से बताइए — आपकी सैलरी महीने की किस तारीख़ तक ख़त्म हो जाती है? (10, 15, 20 या बच जाती है?) 👇\n\n"
+        "➡️ Episode 2 (हर खर्च ज़रूरी क्यों लगता है?) यहाँ देखें: https://www.youtube.com/watch?v=pGXTZVqCPEk"
+    ),
+    "pGXTZVqCPEk": (
+        "💬 आपके महीने का कौन सा 'छोटा खर्च' सबसे ज़्यादा पैसा चुपचाप ले जाता है — फ़ूड डिलीवरी, शॉपिंग या सब्सक्रिप्शन? कमेंट में बताएं 👇\n\n"
+        "➡️ Episode 3 (10 साल देर = लाखों का नुक़सान) यहाँ देखें: https://www.youtube.com/watch?v=cBvQT5-Mk0I"
+    ),
+    "cBvQT5-Mk0I": (
+        "💬 आपने अपनी पहली SIP या बचत किस उम्र में शुरू की थी (या कब शुरू करने वाले हैं)? कमेंट में उम्र लिखें 👇\n\n"
+        "➡️ Episode 4 ('गारंटीड 4% महीना' सच या धोखा?) यहाँ देखें: https://www.youtube.com/watch?v=SI_rIVo8zV4"
+    ),
+    "SI_rIVo8zV4": (
+        "💬 क्या आपको भी कभी किसी ने 'गारंटीड डबल पैसा' या '4% महीना' वाली स्कीम ऑफ़र की है? अपना अनुभव नीचे शेयर करें ताकि बाकी लोग बच सकें! 👇\n\n"
+        "➡️ Episode 5 (Credit Card ₹3,000 Minimum Due का सच) यहाँ देखें: https://www.youtube.com/watch?v=jE6cXyqGaqE"
+    ),
+    "jE6cXyqGaqE": (
+        "💬 क्या आप Credit Card का हमेशा Total Due भरते हैं, या कभी Minimum Due के जाल में फँसे हैं? कमेंट में बताएं 👇\n\n"
+        "➡️ Episode 6 (₹18,000 किराया या ₹34,713 EMI?) यहाँ देखें: https://www.youtube.com/watch?v=l2HSYtVA020"
+    ),
+    "l2HSYtVA020": (
+        "💬 भारत में आज के समय में आपको क्या ज़्यादा समझदारी लगता है — किराए पर रहकर SIP करना या अपना घर EMI पर लेना? वोट करें कमेंट में! 👇\n\n"
+        "➡️ Episode 7 (आज के ₹30,000, 25 साल बाद कितने?) यहाँ देखें: https://www.youtube.com/watch?v=FknzK-kAo4A"
+    ),
+    "FknzK-kAo4A": (
+        "💬 आपके हिसाब से 25 साल बाद भारत में एक मिडिल-क्लास परिवार को महीने का कितना पैसा चाहिए होगा? अपना अंदाज़ा कमेंट में लिखें 👇\n\n"
+        "➡️ Episode 8 (₹2,000 का कोर्स कमाई बढ़ाएगा?) यहाँ देखें: https://www.youtube.com/watch?v=V12cFB1vAGs"
+    ),
+    "V12cFB1vAGs": (
+        "💬 ऐसी कौन सी 1 स्किल है जिसे सीखकर आपकी कमाई सबसे ज़्यादा बढ़ सकती है? कमेंट में लिखें 👇\n\n"
+        "➡️ Episode 9 Finale (पाँच सुनहरे नियम) यहाँ देखें: https://www.youtube.com/watch?v=Fo_pBFxDmsE"
+    ),
+    "Fo_pBFxDmsE": (
+        "💬 The Richest Man in Babylon के इन 5 सुनहरे नियमों में से आपका सबसे पसंदीदा नियम कौन सा है? (1 से 5 नंबर लिखें!) 👇\n\n"
+        "🏆 अब हमारा Flagship वीडियो देखें (Middle-Class के 5 Money Traps): https://www.youtube.com/watch?v=HFl7PByQCUA"
+    ),
+    "93RB8wrXTWk": (
+        "💬 क्या आपने कभी Credit Card का 'Minimum Due' भरा है, या हमेशा 100% Total Due भरते हैं? नीचे बताएं 👇\n\n"
+        "🎬 इस टॉपिक पर पूरा Deep-Dive वीडियो देखें: https://www.youtube.com/watch?v=jE6cXyqGaqE"
+    ),
+    "64hIaMjDk4w": (
+        "💬 Rent vs Home Loan EMI — आपके शहर में क्या ज़्यादा समझदारी है? अपने शहर का नाम और राय कमेंट में लिखें! 👇\n\n"
+        "🎬 पूरा ₹18K किराया vs ₹34,713 EMI गणित देखें: https://www.youtube.com/watch?v=l2HSYtVA020"
+    ),
+    "HFl7PByQCUA": (
+        "💬 इन 5 Money Traps में से आप किस Trap में सबसे ज़्यादा फँस चुके हैं? (1, 2, 3, 4 या 5) — कमेंट में नंबर लिखें! 👇\n\n"
+        "📚 पूरी Richest Man in Babylon हिंदी सीरीज़ (Ep 1→9) यहाँ देखें: https://www.youtube.com/playlist?list=PLCV2yzyCc26g"
+    ),
+}
+
+FLAGSHIP_HFL_CHAPTERS = """⏱ Chapters (सीधे अपने टॉपिक पर जाएं):
+00:00 ₹40,000 सैलरी का असली सच
+00:46 Trap #1: 'Minimum Due' और No-Cost EMI का जाल
+01:34 Trap #2: UPI के छोटे रोज़ाना खर्च (₹150/day = ₹54,750/yr)
+02:22 Trap #3: गलत समय पर बड़ा Home / Car Loan
+03:10 Trap #4 & #5: Emergency Fund और 10 साल की देरी
+04:02 3-Account Salary System (15-Minute Fix)"""
+
+
+def rescale_chapters_to_duration(description: str, actual_duration_sec: int) -> str:
+    """Ensure every MM:SS chapter timestamp stays strictly inside actual_duration_sec so YouTube enables Chapters."""
+    if actual_duration_sec < 60:
+        return description
+    ts_matches = list(re.finditer(r"(?m)^(\d{1,2}):(\d{2})(\s+.+)$", description))
+    if len(ts_matches) < 3:
+        return description
+    parsed_secs = [int(m.group(1)) * 60 + int(m.group(2)) for m in ts_matches]
+    max_ts = max(parsed_secs)
+    if max_ts < actual_duration_sec - 10:
+        return description  # Already valid inside video duration!
+
+    # Proportionally rescale all timestamps into [0, actual_duration_sec - 25]
+    scale = (actual_duration_sec - 25) / float(max(max_ts, 1))
+    out = description
+    replacements: list[tuple[int, int, str]] = []
+    last_s = -1
+    for idx, m in enumerate(ts_matches):
+        orig_s = parsed_secs[idx]
+        new_s = 0 if idx == 0 else max(last_s + 12, int(round(orig_s * scale)))
+        new_s = min(new_s, actual_duration_sec - 10)
+        last_s = new_s
+        mm, ss = divmod(new_s, 60)
+        replacements.append((m.start(), m.end(), f"{mm:02d}:{ss:02d}{m.group(3)}"))
+    for start, end, rep in reversed(replacements):
+        out = out[:start] + rep + out[end:]
+    return out
+
+
+def apply_channel_growth_boost(
+    youtube: Any,
+    watermark_path: str | Path | None = None,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """Execute 4 high-impact YouTube growth upgrades live:
+    1. Set clickable in-video Subscribe Branding Watermark (150x150 circular DE logo)
+    2. Organize Netflix-style Channel Homepage Shelves (Popular, Babylon 1->9, Joseph Murphy 1->3, Topic Guides)
+    3. Fix interactive YouTube Chapters on Flagship HFl7PByQCUA (<290s) & verify #Shorts discovery tags
+    4. Post tailored engaging First Creator Comments (idempotent) on all 15 public videos
+    """
+    ch_resp = youtube.channels().list(part="id,snippet", mine=True).execute()
+    ch_items = ch_resp.get("items", [])
+    if not ch_items:
+        raise RuntimeError("No authenticated YouTube channel found.")
+    ch_id = str(ch_items[0]["id"])
+
+    report: dict[str, Any] = {
+        "status": "executed" if execute else "dry_run",
+        "channel_id": ch_id,
+        "watermark_status": "skipped",
+        "homepage_shelves": [],
+        "chapters_and_shorts_fixes": [],
+        "comments_posted": 0,
+        "comments_skipped_existing": 0,
+        "comment_results": [],
+        "errors": [],
+    }
+
+    # 1. In-Video Subscribe Branding Watermark
+    if watermark_path and Path(watermark_path).exists():
+        if execute:
+            try:
+                from googleapiclient.http import MediaFileUpload
+
+                youtube.watermarks().set(
+                    channelId=ch_id,
+                    body={"timing": {"type": "offsetFromStart", "offsetMs": 5000}},
+                    media_body=MediaFileUpload(str(watermark_path), mimetype="image/png", resumable=False),
+                ).execute()
+                report["watermark_status"] = "uploaded_active_all_videos"
+            except Exception as exc:
+                report["watermark_status"] = f"error: {exc}"
+                report["errors"].append(f"watermark: {exc}")
+        else:
+            report["watermark_status"] = "dry_run_ready"
+
+    # 2. Curated Channel Homepage Shelves (channelSections)
+    try:
+        existing_secs_resp = youtube.channelSections().list(part="id,snippet,contentDetails", mine=True).execute()
+        existing_secs = existing_secs_resp.get("items", [])
+        existing_types = {str(s.get("snippet", {}).get("type", "")).lower() for s in existing_secs}
+        existing_pl_sets: set[tuple[str, ...]] = set()
+        for s in existing_secs:
+            pls = tuple(s.get("contentDetails", {}).get("playlists", []) or [])
+            if pls:
+                existing_pl_sets.add(pls)
+
+        # Fetch live playlists to discover exact IDs
+        live_pls: dict[str, str] = {}
+        pt = None
+        while True:
+            pr = youtube.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=pt).execute()
+            for item in pr.get("items", []):
+                live_pls[str(item.get("snippet", {}).get("title", "")).strip().lower()] = str(item["id"])
+            pt = pr.get("nextPageToken")
+            if not pt:
+                break
+
+        babylon_pl = live_pls.get("the richest man in babylon hindi — complete series (ep 1 to 9)", "")
+        murphy_pl = live_pls.get("joseph murphy: how to attract money hindi — complete series (part 1 to 3)", "")
+        topic_pls = [
+            pid for title_k, pid in live_pls.items()
+            if pid not in {babylon_pl, murphy_pl}
+        ][:6]
+
+        desired_shelves: list[tuple[str, dict[str, Any]]] = []
+        if "popularuploads" not in existing_types:
+            desired_shelves.append(("popularUploads", {"snippet": {"type": "popularuploads"}}))
+        if babylon_pl and (babylon_pl,) not in existing_pl_sets:
+            desired_shelves.append(
+                ("babylonSeriesShelf", {"snippet": {"type": "singleplaylist"}, "contentDetails": {"playlists": [babylon_pl]}})
+            )
+        if murphy_pl and (murphy_pl,) not in existing_pl_sets:
+            desired_shelves.append(
+                ("josephMurphySeriesShelf", {"snippet": {"type": "singleplaylist"}, "contentDetails": {"playlists": [murphy_pl]}})
+            )
+        if topic_pls and tuple(topic_pls) not in existing_pl_sets and "multipleplaylists" not in existing_types:
+            desired_shelves.append(
+                (
+                    "financeTopicPlaylistsShelf",
+                    {
+                        "snippet": {"type": "multipleplaylists", "title": "Indian Personal Finance Topic Guides (Hindi)"},
+                        "contentDetails": {"playlists": topic_pls},
+                    },
+                )
+            )
+
+        report["existing_shelves_count"] = len(existing_secs)
+        for shelf_name, body in desired_shelves:
+            if execute:
+                try:
+                    part = "snippet,contentDetails" if "contentDetails" in body else "snippet"
+                    youtube.channelSections().insert(part=part, body=body).execute()
+                    report["homepage_shelves"].append({"shelf": shelf_name, "status": "added_live"})
+                except Exception as sexc:
+                    report["homepage_shelves"].append({"shelf": shelf_name, "status": f"skipped ({sexc})"})
+            else:
+                report["homepage_shelves"].append({"shelf": shelf_name, "status": "dry_run_would_add"})
+    except Exception as exc:
+        report["errors"].append(f"channelSections: {exc}")
+
+    # 3. Fix Flagship HFl7PByQCUA Chapters (<290s) & Ensure #Shorts Tag on 93RB8wrXTWk / 64hIaMjDk4w
+    videos = fetch_full_channel_videos(youtube)
+    by_id = {v["video_id"]: v for v in videos}
+
+    for target_vid in ("HFl7PByQCUA", "93RB8wrXTWk", "64hIaMjDk4w"):
+        v = by_id.get(target_vid)
+        if not v:
+            continue
+        desc = v["description"]
+        updated_desc = desc
+        change_note = ""
+
+        if target_vid == "HFl7PByQCUA":
+            # Replace broken 00:00..10:30 chapter block with exact <4:50 chapter block
+            if "⏱ Chapters" in updated_desc:
+                updated_desc = re.sub(
+                    r"⏱ Chapters.*?(?=\n\n⚠️|\n\n🔗|\Z)",
+                    FLAGSHIP_HFL_CHAPTERS,
+                    updated_desc,
+                    flags=re.DOTALL,
+                )
+            else:
+                updated_desc = f"{FLAGSHIP_HFL_CHAPTERS}\n\n{updated_desc}"
+            change_note = "fixed_interactive_chapters_under_290s"
+        else:
+            if "#shorts" not in updated_desc.lower():
+                updated_desc = f"{updated_desc.strip()}\n\n#Shorts #PersonalFinanceHindi #DeepExplains"
+                change_note = "added_shorts_discovery_tag"
+
+        if change_note and updated_desc != desc:
+            if execute:
+                try:
+                    youtube.videos().update(
+                        part="snippet",
+                        body={
+                            "id": target_vid,
+                            "snippet": {
+                                "title": v["title"],
+                                "description": updated_desc[:4900],
+                                "tags": v["tags"] or _build_optimized_tags(v["title"], [], "finance", True),
+                                "categoryId": v["category_id"] or "27",
+                                "defaultLanguage": v["default_language"] or "hi",
+                                "defaultAudioLanguage": v["default_audio_language"] or "hi",
+                            },
+                        },
+                    ).execute()
+                    report["chapters_and_shorts_fixes"].append({"video_id": target_vid, "change": change_note, "status": "updated_live"})
+                except Exception as vexc:
+                    report["chapters_and_shorts_fixes"].append({"video_id": target_vid, "change": change_note, "status": f"error: {vexc}"})
+                    report["errors"].append(f"video_fix {target_vid}: {vexc}")
+            else:
+                report["chapters_and_shorts_fixes"].append({"video_id": target_vid, "change": change_note, "status": "dry_run"})
+
+    # 4. Engaging First Creator Comments on All 15 Public Videos (Idempotent!)
+    for vid, comment_text in CREATOR_FIRST_COMMENTS.items():
+        if vid not in by_id:
+            continue
+        already_commented = False
+        try:
+            ct_resp = youtube.commentThreads().list(part="snippet", videoId=vid, maxResults=10).execute()
+            for item in ct_resp.get("items", []):
+                author_ch = (
+                    item.get("snippet", {})
+                    .get("topLevelComment", {})
+                    .get("snippet", {})
+                    .get("authorChannelId", {})
+                    .get("value", "")
+                )
+                if author_ch == ch_id:
+                    already_commented = True
+                    break
+        except Exception:
+            already_commented = False
+
+        if already_commented:
+            report["comments_skipped_existing"] += 1
+            report["comment_results"].append({"video_id": vid, "status": "already_has_creator_comment"})
+            continue
+
+        if execute:
+            try:
+                youtube.commentThreads().insert(
+                    part="snippet",
+                    body={
+                        "snippet": {
+                            "videoId": vid,
+                            "topLevelComment": {"snippet": {"textOriginal": comment_text}},
+                        }
+                    },
+                ).execute()
+                report["comments_posted"] += 1
+                report["comment_results"].append({"video_id": vid, "status": "posted_live"})
+            except Exception as cexc:
+                report["comment_results"].append({"video_id": vid, "status": f"error: {cexc}"})
+                report["errors"].append(f"comment {vid}: {cexc}")
+        else:
+            report["comment_results"].append({"video_id": vid, "status": "dry_run_would_post"})
+
+    return report

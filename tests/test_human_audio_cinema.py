@@ -21,6 +21,7 @@ from deep_explains.channel_optimizer import (
     detect_video_niche,
     diagnose_video_low_views,
     parse_iso8601_duration_seconds,
+    rescale_chapters_to_duration,
 )
 from deep_explains.daily_factory import build_episode_from_topic_spec
 from deep_explains.scene_visuals import (
@@ -295,6 +296,9 @@ class TestHumanAudioAndCinema(unittest.TestCase):
         self.assertIn("https://www.youtube.com/watch?v=iGAzbhCIqGo", desc_ep2)  # Prev Ep 1
         self.assertGreaterEqual(len(_extract_youtube_links(desc_ep2)), 10)
         self.assertGreaterEqual(len(targets), 8)
+        rescaled = rescale_chapters_to_duration("00:00 Intro\n05:00 Trap 1\n10:30 End", 290)
+        self.assertIn("00:00 Intro", rescaled)
+        self.assertNotIn("10:30", rescaled)
 
     def test_human_vocal_master_and_sidechain_ducking_ffmpeg_live(self) -> None:
         ffmpeg_bin = find_ffmpeg_binary()

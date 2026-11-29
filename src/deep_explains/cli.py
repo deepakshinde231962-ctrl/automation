@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 from deep_explains.channel_optimizer import (
+    apply_channel_growth_boost,
     link_connected_series_videos,
     optimize_channel_branding,
     optimize_old_channel_videos,
@@ -407,6 +408,17 @@ def _cmd_link_series(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_growth_boost(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = apply_channel_growth_boost(
+        youtube=youtube,
+        watermark_path=(args.watermark or None),
+        execute=args.execute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -588,6 +600,14 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_ls.add_argument("--execute", action="store_true", help="Apply ordered playlists & cross-linked descriptions live")
     sp_ls.set_defaults(func=_cmd_link_series)
+
+    sp_gb = sub.add_parser(
+        "growth-boost",
+        help="Upload Subscribe Watermark, organize Homepage Shelves, fix Chapters & post engaging First Comments on all 15 videos",
+    )
+    sp_gb.add_argument("--watermark", default="assets/branding/deep_explains_watermark_150.png", help="150x150 circular watermark PNG")
+    sp_gb.add_argument("--execute", action="store_true", help="Apply all growth upgrades live on YouTube")
+    sp_gb.set_defaults(func=_cmd_growth_boost)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")
