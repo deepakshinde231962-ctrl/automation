@@ -1129,7 +1129,12 @@ def apply_channel_growth_boost(
                 youtube.watermarks().set(
                     channelId=ch_id,
                     body={"timing": {"type": "offsetFromStart", "offsetMs": 5000}},
-                    media_body=MediaFileUpload(str(watermark_path), mimetype="image/png", resumable=False),
+                    media_body=MediaFileUpload(
+                        str(watermark_path),
+                        mimetype="application/octet-stream",
+                        chunksize=-1,
+                        resumable=True,
+                    ),
                 ).execute()
                 report["watermark_status"] = "uploaded_active_all_videos"
             except Exception as exc:
