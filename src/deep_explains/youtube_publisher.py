@@ -448,6 +448,28 @@ def upload_video(
         except Exception as exc:
             thumbnail_status = f"skipped ({exc})"
 
+    # Best-effort Hindi Closed Captions (.srt) upload for YouTube Search indexing & mute-play retention
+    captions_status = "not_found"
+    srt_candidate = video_file.parent / "captions.srt"
+    if video_id and srt_candidate.exists():
+        try:
+            srt_media = MediaFileUpload(str(srt_candidate), mimetype="application/octet-stream", resumable=False)
+            youtube.captions().insert(
+                part="snippet",
+                body={
+                    "snippet": {
+                        "videoId": video_id,
+                        "language": "hi",
+                        "name": "Hindi (Deep Explains)",
+                        "isDraft": False,
+                    }
+                },
+                media_body=srt_media,
+            ).execute()
+            captions_status = "uploaded_hi_srt"
+        except Exception as cap_exc:
+            captions_status = f"skipped ({cap_exc})"
+
     # Best-effort auto-add to topic-wise YouTube playlist (never fails upload if scope lacks playlists)
     playlist_res = add_video_to_topic_playlist(
         youtube=youtube,
@@ -497,6 +519,7 @@ def upload_video(
         "url": f"https://www.youtube.com/watch?v={video_id}",
         "privacy_status": privacy_status,
         "thumbnail_status": thumbnail_status,
+        "captions_status": captions_status,
         "first_comment_status": first_comment_status,
         "playlist_key": playlist_res["playlist_key"],
         "playlist_title": playlist_res["playlist_title"],

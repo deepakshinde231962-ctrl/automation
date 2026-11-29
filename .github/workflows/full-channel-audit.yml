@@ -1,0 +1,119 @@
+name: Full Channel Niche, DP, Metadata & Hindi Captions Audit
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Auto-fix any niche/category/language/madeForKids drift & upload Hindi SRT captions?"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  full_audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          PY
+
+      - name: Run Full Channel Niche, DP, Metadata & Hindi Captions Audit/Sync
+        env:
+          PYTHONPATH: src
+          DO_EXEC: ${{ inputs.execute }}
+        run: |
+          EXEC_FLAG=""
+          if [ "${DO_EXEC}" = "true" ]; then
+            EXEC_FLAG="--execute"
+          fi
+          python3 -m deep_explains full-audit ${EXEC_FLAG} > /tmp/full_audit_report.json
+          cat /tmp/full_audit_report.json
+
+      - name: Shred Runtime OAuth Secrets
+        if: always()
+        run: rm -f config/credentials.json config/token.json
+
+      - name: Post Full Channel Audit Report Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          rep = json.loads(pathlib.Path("/tmp/full_audit_report.json").read_text(encoding="utf-8"))
+          ch = rep.get("channel", {})
+          lines = [
+              "## Full Channel Niche, DP, Metadata & Hindi Captions Audit Report",
+              "",
+              f"- **Channel:** {ch.get('title')} ({ch.get('handle')}) — {ch.get('subscribers')} subs | {ch.get('total_views')} views | {ch.get('video_count')} public videos",
+              f"- **New DP Live Check:** `dp_changed_from_old={ch.get('dp_changed_from_old')}` ({ch.get('profile_picture_url')})",
+              f"- **Banner URL:** {ch.get('banner_url')}",
+              f"- **Total Videos Scanned:** {rep.get('total_videos_scanned')} | **Public Finance Videos:** {rep.get('public_finance_videos')}",
+              f"- **Niche Breakdown:** `{json.dumps(rep.get('niche_counts', {}))}`",
+              f"- **Metadata/Category/MadeForKids Fixes Applied:** {len(rep.get('metadata_fixed', []))} (`{rep.get('metadata_fixed', [])}`)",
+              "",
+              "### Non-Finance / Unlisted Debris Check",
+          ]
+          if rep.get("non_finance_videos"):
+              for nf in rep["non_finance_videos"]:
+                  lines.append(f"- `{nf['video_id']}` ({nf['privacy']}, `{nf['niche']}`, {nf['duration_s']}s, {nf['views']}v) — {nf['title']}")
+          else:
+              lines.append("- ZERO non-finance videos on channel!")
+
+          lines += ["", "### Hindi Closed Captions (SRT) Status"]
+          for c in rep.get("captions_results", []):
+              lines.append(f"- `{c['video_id']}` -> `{c['status']}`")
+
+          lines += ["", "### All Videos Live Health Matrix"]
+          for v in rep.get("videos", []):
+              lines.append(
+                  f"- `{v['video_id']}` [{v['privacy']} · `{v['niche']}` · cat={v['category_id']} · lang={v['lang']} · kids={v['made_for_kids']}] "
+                  f"({v['duration_s']}s, {v['views']}v/{v['likes']}L/{v['comments']}c, tags={v['tags_count']}, links={v['links_count']}) — {v['title']}"
+              )
+          if rep.get("errors"):
+              lines += ["", "### Notes/Errors"] + [f"- {e}" for e in rep["errors"]]
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/fa_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[FULL AUDIT] Niche Purity, New DP, Metadata & Hindi Captions Verified" --body-file /tmp/fa_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "Full channel niche, DP, metadata & Hindi captions audit complete."
