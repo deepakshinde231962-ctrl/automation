@@ -11,8 +11,8 @@ permissions:
 
 jobs:
   handle_post_kro:
-    # HARD SECURITY GATE: ONLY the repository OWNER can trigger publishing via comment!
-    if: ${{ github.event.issue.pull_request == null && github.event.comment.author_association == 'OWNER' }}
+    # HARD SECURITY & ANTI-DUPLICATE GATE: ONLY the repository OWNER on an OPEN Issue!
+    if: ${{ github.event.issue.pull_request == null && github.event.issue.state == 'open' && github.event.comment.author_association == 'OWNER' }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -71,12 +71,17 @@ jobs:
         if: ${{ steps.cmd.outputs.action == 'publish' && steps.cmd.outputs.episode_id != '' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EP_ID: ${{ steps.cmd.outputs.episode_id }}
           ISSUE_NUM: ${{ github.event.issue.number }}
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: |
-          if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || { [ -z "$YOUTUBE_TOKEN_JSON" ] && [ -z "$REFRESH_TOKEN" ]; }; then
+          if [ -f "approvals/${EP_ID}.published.json" ]; then
+            EXISTING_URL="$(python3 -c "import json; d=json.load(open('approvals/${EP_ID}.published.json')); print(d.get('youtube_url') or '')")"
+            gh issue comment "${ISSUE_NUM}" --body "Duplicate upload blocked: \`${EP_ID}\` pehle se YouTube par uploaded hai (${EXISTING_URL}). Naya video post karne ke liye open \`[READY]\` Issue kholein!"
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          elif [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || { [ -z "$YOUTUBE_TOKEN_JSON" ] && [ -z "$REFRESH_TOKEN" ]; }; then
             gh issue comment "${ISSUE_NUM}" --body "YouTube upload start karne ke liye GitHub Repo **Settings → Secrets and variables → Actions** mein \`YOUTUBE_CREDENTIALS_JSON\` aur \`REFRESH_TOKEN\` (ya \`YOUTUBE_TOKEN_JSON\`) add karne honge. Secrets add karne ke baad dobara \`post kro\` comment karein!"
             echo "ready=false" >> "$GITHUB_OUTPUT"
           else
