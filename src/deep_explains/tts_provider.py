@@ -27,19 +27,25 @@ from typing import Any
 from deep_explains.qc_script import normalize_text_for_tts
 from deep_explains.security import require_paid_approval
 
-# Warm deep male Hindi narrator (never flat robotic female voice!)
-DEFAULT_MALE_EDGE_VOICE = "hi-IN-MadhurNeural"
-DEFAULT_GOOGLE_CHIRP3_VOICE = "hi-IN-Chirp3-HD-Orus"
-DEFAULT_OMNIVOICE_INSTRUCT = "male, adult, low pitch"
+# Warm natural human female Hindi narrator defaults (per user preference!)
+DEFAULT_FEMALE_EDGE_VOICE = "hi-IN-SwaraNeural"
+DEFAULT_EDGE_VOICE = DEFAULT_FEMALE_EDGE_VOICE
+DEFAULT_GOOGLE_CHIRP3_VOICE = "hi-IN-Chirp3-HD-Aoede"
+DEFAULT_OMNIVOICE_INSTRUCT = "female, adult, warm, natural"
+DEFAULT_VOICE_REF_AUDIO = Path(__file__).resolve().parents[2] / "assets" / "voices" / "deep_explains_female_ref.mp3"
+DEFAULT_VOICE_REF_TEXT = (
+    "साठ हज़ार रुपये का क्रेडिट कार्ड बिल आया, आपने तीन हज़ार रुपये भर दिए, "
+    "लेकिन आपका कर्ज़ सिर्फ नौ सौ रुपये कम हुआ! आइए समझते हैं बैंक का ये छुपा हुआ गणित।"
+)
 
-# Per-scene expressive prosody profiles (rate & pitch modulation eliminate monotone TTS!)
+# Per-scene expressive female conversational prosody (gentle rate + grounded pitch = natural human RJ!)
 SCENE_PROSODY: dict[str, tuple[str, str, float]] = {
     # layout -> (edge_rate, edge_pitch, pause_after_seconds)
-    "shock_hero": ("+6%", "-2Hz", 0.30),
-    "split_bars": ("+3%", "-2Hz", 0.28),
-    "stamp_alert": ("+0%", "-4Hz", 0.36),
-    "comparison_cards": ("+3%", "-2Hz", 0.28),
-    "checklist_cta": ("+4%", "-1Hz", 0.35),
+    "shock_hero": ("+3%", "-1Hz", 0.30),
+    "split_bars": ("+1%", "-2Hz", 0.28),
+    "stamp_alert": ("-1%", "-3Hz", 0.36),
+    "comparison_cards": ("+1%", "-1Hz", 0.28),
+    "checklist_cta": ("+2%", "-1Hz", 0.36),
 }
 
 
@@ -271,6 +277,9 @@ def _try_omnivoice_python(
     prompt_pt = os.environ.get("OMNIVOICE_PROMPT_PT", "").strip()
     ref_audio = os.environ.get("OMNIVOICE_REF_AUDIO", "").strip()
     ref_text = os.environ.get("OMNIVOICE_REF_TEXT", "").strip()
+    if not ref_audio and DEFAULT_VOICE_REF_AUDIO.exists():
+        ref_audio = str(DEFAULT_VOICE_REF_AUDIO)
+        ref_text = ref_text or DEFAULT_VOICE_REF_TEXT
     instruct = os.environ.get("OMNIVOICE_INSTRUCT", DEFAULT_OMNIVOICE_INSTRUCT).strip()
     num_step = int(os.environ.get("OMNIVOICE_STEPS", "24"))
 
@@ -327,7 +336,7 @@ def synthesize_narration(
     """Normalize Hindi narration and synthesize via natural human-first free/OSS TTS."""
     output_dir.mkdir(parents=True, exist_ok=True)
     chosen_provider = (provider or os.environ.get("TTS_PROVIDER", "dry-run")).strip().lower()
-    chosen_voice = voice or os.environ.get("EDGE_TTS_VOICE", DEFAULT_MALE_EDGE_VOICE)
+    chosen_voice = voice or os.environ.get("EDGE_TTS_VOICE", DEFAULT_FEMALE_EDGE_VOICE)
 
     scenes = [s for s in episode.get("scenes", []) if str(s.get("narration", "")).strip()]
     raw_lines = [str(s.get("narration", "")).strip() for s in scenes]

@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any
 
 from deep_explains.qc_script import evaluate_episode, normalize_text_for_tts
+from deep_explains.scene_visuals import image_file_to_data_uri, select_thumbnail_image_path
 
 
 def _fmt_srt_time(seconds: float) -> str:
@@ -78,64 +79,69 @@ def generate_thumbnail_svg(episode: dict[str, Any]) -> str:
     l_fg, l_bg = tone_colors.get(str(left.get("tone", "danger")), tone_colors["danger"])
     r_fg, r_bg = tone_colors.get(str(right.get("tone", "safe")), tone_colors["safe"])
 
+    hero_img = select_thumbnail_image_path(episode)
+    hero_uri = image_file_to_data_uri(str(hero_img)) if hero_img else ""
+    photo_layer = (
+        f'<image href="{hero_uri}" x="0" y="0" width="1280" height="720" '
+        'preserveAspectRatio="xMidYMid slice" opacity="0.80"/>'
+        if hero_uri
+        else ""
+    )
+
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
   <defs>
     <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#070B18"/>
-      <stop offset="60%" stop-color="#111A36"/>
-      <stop offset="100%" stop-color="#1E1028"/>
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="60%" stop-color="#0E1733"/>
+      <stop offset="100%" stop-color="#1A0E26"/>
+    </linearGradient>
+    <linearGradient id="photoScrim" x1="0" y1="0" x2="1" y2="0.65">
+      <stop offset="0%" stop-color="#050814" stop-opacity="0.86"/>
+      <stop offset="52%" stop-color="#070B18" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#070B18" stop-opacity="0.38"/>
     </linearGradient>
     <radialGradient id="glowDanger" cx="25%" cy="35%" r="50%">
-      <stop offset="0%" stop-color="#FF4D5A" stop-opacity="0.28"/>
+      <stop offset="0%" stop-color="#FF4D5A" stop-opacity="0.24"/>
       <stop offset="100%" stop-color="#FF4D5A" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="glowGold" cx="80%" cy="75%" r="55%">
-      <stop offset="0%" stop-color="#F5B700" stop-opacity="0.22"/>
+      <stop offset="0%" stop-color="#F5B700" stop-opacity="0.18"/>
       <stop offset="100%" stop-color="#F5B700" stop-opacity="0"/>
     </radialGradient>
   </defs>
 
   <rect width="1280" height="720" fill="url(#bg)"/>
+  {photo_layer}
+  <rect width="1280" height="720" fill="url(#photoScrim)"/>
   <rect width="1280" height="720" fill="url(#glowDanger)"/>
   <rect width="1280" height="720" fill="url(#glowGold)"/>
 
-  <!-- Subtle financial grid -->
-  <g stroke="#FFFFFF" stroke-opacity="0.04" stroke-width="1">
-    <line x1="0" y1="120" x2="1280" y2="120"/>
-    <line x1="0" y1="240" x2="1280" y2="240"/>
-    <line x1="0" y1="360" x2="1280" y2="360"/>
-    <line x1="0" y1="480" x2="1280" y2="480"/>
-    <line x1="0" y1="600" x2="1280" y2="600"/>
-    <line x1="256" y1="0" x2="256" y2="720"/>
-    <line x1="512" y1="0" x2="512" y2="720"/>
-    <line x1="768" y1="0" x2="768" y2="720"/>
-    <line x1="1024" y1="0" x2="1024" y2="720"/>
-  </g>
-
   <!-- Top badge -->
-  <rect x="72" y="58" width="{badge_w}" height="58" rx="14" fill="#FF4D5A"/>
-  <text x="{badge_cx}" y="96" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="2">{badge}</text>
+  <rect x="72" y="54" width="{badge_w}" height="58" rx="14" fill="#FF4D5A"/>
+  <text x="{badge_cx}" y="92" text-anchor="middle" fill="#FFFFFF" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="27" font-weight="900" letter-spacing="2">{badge}</text>
 
   <!-- Brand watermark top right -->
-  <rect x="965" y="58" width="245" height="54" rx="27" fill="#141D38" stroke="#F5B700" stroke-width="2"/>
-  <text x="1087" y="94" text-anchor="middle" fill="#F5B700" font-family="Inter, sans-serif" font-size="23" font-weight="800">DEEP EXPLAINS</text>
+  <rect x="965" y="54" width="245" height="54" rx="27" fill="rgba(10,16,34,0.88)" stroke="#F5B700" stroke-width="2.5"/>
+  <text x="1087" y="90" text-anchor="middle" fill="#F5B700" font-family="Inter, sans-serif" font-size="23" font-weight="800">DEEP EXPLAINS</text>
 
-  <!-- Main bold Hindi headline -->
+  <!-- Main bold Hindi headline with depth shadow -->
+  <text x="76" y="246" fill="#000000" fill-opacity="0.65" font-family="Noto Sans Devanagari, Hind, Inter, sans-serif" font-size="96" font-weight="900">{headline}</text>
   <text x="72" y="242" fill="#FFFFFF" font-family="Noto Sans Devanagari, Hind, Inter, sans-serif" font-size="96" font-weight="900">{headline}</text>
+  <text x="76" y="356" fill="#000000" fill-opacity="0.65" font-family="Noto Sans Devanagari, Hind, Inter, sans-serif" font-size="82" font-weight="900">{subheadline}</text>
   <text x="72" y="352" fill="#F5B700" font-family="Noto Sans Devanagari, Hind, Inter, sans-serif" font-size="82" font-weight="900">{subheadline}</text>
 
   <!-- Metric cards -->
-  <rect x="72" y="425" width="540" height="220" rx="24" fill="{l_bg}" stroke="{l_fg}" stroke-width="4"/>
-  <text x="112" y="485" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="28" font-weight="800" letter-spacing="2">{html.escape(str(left.get('label', '')))}</text>
-  <text x="112" y="595" fill="{l_fg}" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="92" font-weight="900">{html.escape(str(left.get('value', '')))}</text>
+  <rect x="72" y="428" width="540" height="218" rx="24" fill="{l_bg}" fill-opacity="0.88" stroke="{l_fg}" stroke-width="4.5"/>
+  <text x="112" y="488" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="28" font-weight="800" letter-spacing="2">{html.escape(str(left.get('label', '')))}</text>
+  <text x="112" y="596" fill="{l_fg}" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="92" font-weight="900">{html.escape(str(left.get('value', '')))}</text>
 
-  <rect x="668" y="425" width="540" height="220" rx="24" fill="{r_bg}" stroke="{r_fg}" stroke-width="4"/>
-  <text x="708" y="485" fill="#CBD5E1" font-family="Inter, sans-serif" font-size="28" font-weight="800" letter-spacing="2">{html.escape(str(right.get('label', '')))}</text>
-  <text x="708" y="595" fill="{r_fg}" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="92" font-weight="900">{html.escape(str(right.get('value', '')))}</text>
+  <rect x="668" y="428" width="540" height="218" rx="24" fill="{r_bg}" fill-opacity="0.88" stroke="{r_fg}" stroke-width="4.5"/>
+  <text x="708" y="488" fill="#E2E8F0" font-family="Inter, sans-serif" font-size="28" font-weight="800" letter-spacing="2">{html.escape(str(right.get('label', '')))}</text>
+  <text x="708" y="596" fill="{r_fg}" font-family="Noto Sans Devanagari, Inter, sans-serif" font-size="92" font-weight="900">{html.escape(str(right.get('value', '')))}</text>
 
   <!-- Center VS pill -->
-  <circle cx="640" cy="535" r="44" fill="#F5B700" stroke="#070B18" stroke-width="8"/>
-  <text x="640" y="547" text-anchor="middle" fill="#070B18" font-family="Inter, sans-serif" font-size="32" font-weight="900">VS</text>
+  <circle cx="640" cy="537" r="44" fill="#F5B700" stroke="#070B18" stroke-width="8"/>
+  <text x="640" y="549" text-anchor="middle" fill="#070B18" font-family="Inter, sans-serif" font-size="32" font-weight="900">VS</text>
 </svg>
 """
 
