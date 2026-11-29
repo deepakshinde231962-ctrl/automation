@@ -16,12 +16,18 @@ from deep_explains.daily_factory import (
     prepare_daily_episode,
 )
 from deep_explains.dashboard import serve_dashboard
+from deep_explains.playlist_manager import sync_all_topic_playlists
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.render_video import detect_render_capabilities, render_episode_mp4
 from deep_explains.security import ROOT_DIR, PaidProviderBlockedError, inspect_oauth_credentials
 from deep_explains.storyboard_engine import build_episode_package
 from deep_explains.tts_provider import synthesize_narration
-from deep_explains.youtube_publisher import UploadBlockedError, create_approval, upload_video
+from deep_explains.youtube_publisher import (
+    UploadBlockedError,
+    build_youtube_client,
+    create_approval,
+    upload_video,
+)
 
 
 def _cmd_doctor(_args: argparse.Namespace) -> int:
@@ -319,6 +325,21 @@ def _cmd_parse_comment(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_sync_playlists(args: argparse.Namespace) -> int:
+    try:
+        youtube = build_youtube_client() if args.execute else None
+        res = sync_all_topic_playlists(
+            youtube=youtube,
+            privacy_status=args.privacy,
+            execute=args.execute,
+        )
+    except (UploadBlockedError, RuntimeError, Exception) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -428,6 +449,18 @@ def build_parser() -> argparse.ArgumentParser:
     sp_parse.add_argument("--comment", required=True)
     sp_parse.add_argument("--issue-body", default="")
     sp_parse.set_defaults(func=_cmd_parse_comment)
+
+    sp_pl = sub.add_parser(
+        "sync-playlists",
+        help="Create/sync all 6 topic-wise YouTube playlists and backfill already-published videos",
+    )
+    sp_pl.add_argument("--privacy", choices=["public", "unlisted", "private"], default="public")
+    sp_pl.add_argument(
+        "--execute",
+        action="store_true",
+        help="Actually create/sync playlists on YouTube (default: safe dry-run preview)",
+    )
+    sp_pl.set_defaults(func=_cmd_sync_playlists)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")

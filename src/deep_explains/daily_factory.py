@@ -24,6 +24,7 @@ from typing import Any
 
 from deep_explains.cleanup_posted import published_manifest_path
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
+from deep_explains.playlist_manager import classify_episode_playlist
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.render_video import render_episode_mp4
 from deep_explains.security import ROOT_DIR
@@ -287,6 +288,7 @@ def generate_review_issue_markdown(
     """Create a mobile-friendly Hinglish GitHub Issue review card with 'post kro' trigger."""
     ep_id = str(episode["episode_id"])
     fmt_label = "YouTube Short (9:16)" if episode.get("format") == "short" else "Long-Form Flagship (16:9)"
+    target_pl = classify_episode_playlist(episode)
     ab_list = "\n".join(f"- `{t}`" for t in episode.get("ab_title_variants", []))
     tags_str = ", ".join(episode.get("tags", []))
     script_lines = []
@@ -307,6 +309,7 @@ def generate_review_issue_markdown(
 |---|---|
 | **Episode ID** | `{ep_id}` |
 | **Format** | {fmt_label} |
+| **Auto Topic Playlist** | **{target_pl['title']}** |
 | **Hindi Script & Hook QC** | **{qc_report['score']}/100** (`{'PASS' if qc_report['passed'] else 'FAIL'}`) |
 | **Copyright & YPP Shield** | **{copyright_report['score']}/100** (`{'100% COPYRIGHT SAFE' if copyright_report['copyright_safe'] else 'BLOCKED'}` • Max overlap: `{round(copyright_report['max_similarity_ratio'] * 100, 1)}%`) |
 | **Audio / Visual Rights** | 100% Original Procedural Soundtrack + OFL Hind Fonts + Original Motion Graphics (Zero Content ID Risk) |
