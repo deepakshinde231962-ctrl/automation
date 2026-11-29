@@ -90,9 +90,10 @@ jobs:
               "### Dedicated Ordered Series Playlists (Exact Sequence 1 -> N)",
           ]
           for skey, pinfo in rep.get("series_playlists", {}).items():
+              err_note = f", error={pinfo.get('error')}" if pinfo.get("error") else ""
               lines.append(
-                  f"- `{skey}`: {pinfo.get('url') or '(dry-run)'} "
-                  f"(created={pinfo.get('created')}, ordered_videos={pinfo.get('items_ordered')})"
+                  f"- `{skey}`: {pinfo.get('url') or '(none)'} "
+                  f"(created={pinfo.get('created')}, ordered_videos={pinfo.get('items_ordered')}{err_note})"
               )
           lines += ["", "### Exact Sequence & Before-vs-After Description Links (All 15 Public Videos)"]
           for v in rep.get("videos", []):
