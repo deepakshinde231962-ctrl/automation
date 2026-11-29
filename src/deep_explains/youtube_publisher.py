@@ -442,3 +442,123 @@ def upload_video(
         "published_receipt": str(receipt_path),
         "auto_cleanup_note": "Scheduled for automatic GitHub artifact/media cleanup 24 hours after upload.",
     }
+
+
+def list_channel_videos(youtube: Any, max_results: int = 100) -> list[dict[str, str]]:
+    """List videos from the authenticated YouTube channel's uploads playlist."""
+    ch_resp = youtube.channels().list(part="contentDetails", mine=True).execute()
+    items = ch_resp.get("items", [])
+    if not items:
+        return []
+    uploads_pl = items[0].get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads")
+    if not uploads_pl:
+        return []
+
+    videos: list[dict[str, str]] = []
+    page_token: str | None = None
+    while len(videos) < max_results:
+        pl_resp = (
+            youtube.playlistItems()
+            .list(
+                part="snippet,contentDetails,status",
+                playlistId=uploads_pl,
+                maxResults=min(50, max_results - len(videos)),
+                pageToken=page_token,
+            )
+            .execute()
+        )
+        for it in pl_resp.get("items", []):
+            snip = it.get("snippet", {})
+            vid = str(it.get("contentDetails", {}).get("videoId") or snip.get("resourceId", {}).get("videoId") or "")
+            if not vid:
+                continue
+            videos.append(
+                {
+                    "video_id": vid,
+                    "title": str(snip.get("title", "")),
+                    "description": str(snip.get("description", ""))[:200],
+                    "privacy_status": str(it.get("status", {}).get("privacyStatus", "")),
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                }
+            )
+        page_token = pl_resp.get("nextPageToken")
+        if not page_token:
+            break
+    return videos
+
+
+def cleanup_channel_videos(
+    youtube: Any,
+    delete_ids: list[str] | None = None,
+    remove_keywords: list[str] | None = None,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """Identify & delete explicit old video IDs and off-niche keyword videos (e.g., Hanuman Chalisa)."""
+    all_videos = list_channel_videos(youtube, max_results=100)
+    explicit_set = {v.strip() for v in (delete_ids or []) if v.strip()}
+    kw_list = [k.strip().lower() for k in (remove_keywords or []) if k.strip()]
+
+    targets: list[dict[str, str]] = []
+    seen_ids: set[str] = set()
+
+    for v in all_videos:
+        vid = v["video_id"]
+        blob = f"{v.get('title', '')} {v.get('description', '')}".lower()
+        reason = ""
+        if vid in explicit_set:
+            reason = "explicit_old_video_repost"
+        else:
+            for kw in kw_list:
+                if kw in blob:
+                    reason = f"off_niche_keyword:{kw}"
+                    break
+        if reason and vid not in seen_ids:
+            seen_ids.add(vid)
+            targets.append({**v, "reason": reason})
+
+    # Include explicit IDs even if unlisted/not returned by uploads playlist pagination
+    for vid in sorted(explicit_set):
+        if vid not in seen_ids:
+            seen_ids.add(vid)
+            targets.append(
+                {
+                    "video_id": vid,
+                    "title": "(explicit target ID)",
+                    "privacy_status": "unknown",
+                    "url": f"https://www.youtube.com/watch?v={vid}",
+                    "reason": "explicit_old_video_repost",
+                }
+            )
+
+    deleted: list[dict[str, str]] = []
+    errors: list[dict[str, str]] = []
+    if execute:
+        for t in targets:
+            vid = t["video_id"]
+            try:
+                youtube.videos().delete(id=vid).execute()
+                deleted.append({**t, "action": "deleted"})
+            except Exception as exc:
+                err_txt = str(exc)
+                # If already deleted (404), record cleanly
+                if "videoNotFound" in err_txt or "404" in err_txt:
+                    deleted.append({**t, "action": "already_deleted"})
+                else:
+                    # Fallback: set private so it stops hurting public algorithm
+                    try:
+                        youtube.videos().update(
+                            part="status",
+                            body={"id": vid, "status": {"privacyStatus": "private"}},
+                        ).execute()
+                        deleted.append({**t, "action": "set_private_fallback"})
+                    except Exception as exc2:
+                        errors.append({"video_id": vid, "title": t["title"], "error": f"{exc} | {exc2}"})
+
+    return {
+        "status": "executed" if execute else "dry_run",
+        "total_channel_videos_scanned": len(all_videos),
+        "all_channel_videos": [{"video_id": v["video_id"], "title": v["title"], "privacy": v["privacy_status"]} for v in all_videos],
+        "matched_for_removal": targets,
+        "deleted": deleted,
+        "errors": errors,
+    }

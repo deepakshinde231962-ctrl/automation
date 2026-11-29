@@ -53,8 +53,8 @@ jobs:
         env:
           PYTHONPATH: src
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
-          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-MadhurNeural' }}
-          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Orus' }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-SwaraNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Aoede' }}
         run: |
           python3 -m deep_explains build "${{ inputs.episode_dir }}" \
             --tts-provider "${{ inputs.tts_provider }}" \

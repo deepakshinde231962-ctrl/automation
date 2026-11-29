@@ -20,20 +20,21 @@ from pathlib import Path
 from typing import Any
 
 from deep_explains.audio_design import generate_music_and_sfx_stems, generate_soundtrack_wav
+from deep_explains.scene_visuals import image_file_to_data_uri, select_scene_image_paths
 from deep_explains.security import ROOT_DIR
 
-# Broadcast male podcast vocal mastering filter (inspired by OpenMontage + cinematic-skill):
-# Adds warm male chest presence (155Hz), trims nasal/boxy AI resonance (420Hz),
-# boosts condenser clarity (2.8kHz), de-esses harsh metallic TTS sibilance (6.8kHz & 11.5kHz),
-# applies smooth radio compression, and adds tiny studio booth room air so it sounds human!
+# Broadcast natural female Hindi podcast vocal mastering filter (OpenMontage + cinematic-skill):
+# Adds warm natural female body (220Hz), trims boxy nasal AI resonance (520Hz),
+# lifts studio condenser clarity (3.2kHz), de-esses harsh metallic AI sibilance (6.6kHz & 11kHz),
+# applies warm RJ compression, and adds subtle studio booth air so it sounds truly human!
 HUMAN_VOCAL_MASTER_FILTER = (
-    "highpass=f=78,"
-    "equalizer=f=155:t=q:w=1.2:g=3.2,"
-    "equalizer=f=420:t=q:w=1.4:g=-1.8,"
-    "equalizer=f=2800:t=q:w=1.6:g=1.8,"
-    "equalizer=f=6800:t=q:w=2.0:g=-4.5,"
-    "equalizer=f=11500:t=q:w=1.5:g=-3.0,"
-    "acompressor=threshold=-19dB:ratio=2.8:attack=10:release=140:makeup=2.5,"
+    "highpass=f=95,"
+    "equalizer=f=220:t=q:w=1.2:g=3.0,"
+    "equalizer=f=520:t=q:w=1.4:g=-1.6,"
+    "equalizer=f=3200:t=q:w=1.5:g=1.6,"
+    "equalizer=f=6600:t=q:w=1.8:g=-5.0,"
+    "equalizer=f=11000:t=q:w=1.4:g=-3.5,"
+    "acompressor=threshold=-19dB:ratio=2.6:attack=10:release=140:makeup=2.4,"
     "aecho=0.88:0.90:12:0.045"
 )
 
@@ -57,6 +58,102 @@ def _hind_font_files() -> list[str]:
         if p.exists()
     ]
     return files
+
+
+def _hex_to_rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
+    h = hex_color.lstrip("#")
+    if len(h) != 6:
+        return (245, 183, 0, alpha)
+    return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
+
+
+def _bake_scene_photo_canvas(
+    photo_path: Path,
+    width: int,
+    height: int,
+    layout: str,
+    acc_hex: str,
+    is_short: bool,
+    n_bars: int,
+    out_png: Path,
+) -> Path:
+    """Pre-render a scene's photo backdrop + framed editorial card ONCE per scene via Pillow (25x faster)."""
+    from PIL import Image, ImageDraw, ImageOps  # type: ignore
+
+    photo = Image.open(photo_path).convert("RGB")
+    bg_fit = ImageOps.fit(photo, (width, height), method=Image.Resampling.LANCZOS).convert("RGBA")
+
+    # Deep midnight-navy gradient base + editorial photo blend
+    base = Image.new("RGBA", (width, height), (5, 8, 20, 255))
+    photo_alpha = int(255 * (0.46 if is_short else 0.56))
+    bg_fit.putalpha(photo_alpha)
+    canvas = Image.alpha_composite(base, bg_fit)
+
+    # Top/bottom editorial gradient scrim so headlines & captions always pop crisply
+    scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+    draw_s = ImageDraw.Draw(scrim)
+    for y in range(0, height, 4):
+        frac = y / max(1, height - 1)
+        # Darker at top & bottom, clearer in middle
+        a_f = 0.72 * ((2.0 * frac - 1.0) ** 2) + 0.30
+        a_i = max(0, min(230, int(a_f * 255)))
+        draw_s.rectangle([(0, y), (width, min(height, y + 4))], fill=(5, 8, 20, a_i))
+    canvas = Image.alpha_composite(canvas, scrim)
+
+    # On 9:16 Shorts, also place a crisp, full-clarity rounded cinema photo card cleanly below hero box
+    if is_short:
+        if layout == "shock_hero":
+            fy, fh = 1045, 390
+        elif layout in {"stamp_alert", "comparison_cards"}:
+            fy, fh = 1125, 325
+        elif layout == "split_bars":
+            fy, fh = (1115, 335) if n_bars <= 2 else (1315, 150)
+        else:
+            fy, fh = 0, 0
+
+        if fh >= 150:
+            fw = 900
+            fx = (width - fw) // 2
+            # Glowing accent frame border behind photo card
+            border_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+            bdraw = ImageDraw.Draw(border_layer)
+            bdraw.rounded_rectangle(
+                [(fx - 4, fy - 4), (fx + fw + 4, fy + fh + 4)],
+                radius=32,
+                fill=(5, 8, 20, 190),
+                outline=_hex_to_rgba(acc_hex, 225),
+                width=4,
+            )
+            canvas = Image.alpha_composite(canvas, border_layer)
+
+            # Rounded clipped full-clarity editorial photo card
+            card_img = ImageOps.fit(photo, (fw, fh), method=Image.Resampling.LANCZOS).convert("RGBA")
+            mask = Image.new("L", (fw, fh), 0)
+            ImageDraw.Draw(mask).rounded_rectangle([(0, 0), (fw, fh)], radius=28, fill=255)
+            card_layer = Image.new("RGBA", (width, height), (0, 0, 0, 0))
+            card_layer.paste(card_img, (fx, fy), mask)
+            canvas = Image.alpha_composite(canvas, card_layer)
+
+    canvas.convert("RGB").save(out_png, format="JPEG", quality=92)
+    return out_png
+
+
+def _render_composite_worker(task: tuple[str, str | None]) -> bytes:
+    """Render transparent HarfBuzz vector overlay and composite onto pre-baked scene photo canvas."""
+    import io
+    from PIL import Image  # type: ignore
+
+    svg_string, bg_path_str = task
+    overlay_png = _render_svg_worker(svg_string)
+    if not bg_path_str:
+        return overlay_png
+
+    bg = Image.open(bg_path_str).convert("RGBA")
+    ov = Image.open(io.BytesIO(overlay_png)).convert("RGBA")
+    comp = Image.alpha_composite(bg, ov).convert("RGB")
+    buf = io.BytesIO()
+    comp.save(buf, format="JPEG", quality=91)
+    return buf.getvalue()
 
 
 def _render_svg_worker(svg_string: str) -> bytes:
@@ -289,6 +386,7 @@ def render_frame_svg(
     total_duration: float,
     width: int,
     height: int,
+    include_photos: bool = True,
 ) -> str:
     """Generate a single deterministic SVG frame at timestamp `t`."""
     is_short = height > width
@@ -547,6 +645,61 @@ def render_frame_svg(
     eff_prog = max(0.0, min(1.0, (eff_local_t / scene_dur) if in_anim else (round(progress * 3.0) / 3.0)))
     cam_scale = 1.0 + 0.022 * eff_prog
 
+    # Audio-matched photorealistic editorial scene visual (EVERY scene gets a crisp matched image!)
+    bg_photo_svg = ""
+    featured_photo_svg = ""
+    clip_defs_svg = ""
+    if include_photos:
+        scene_imgs = select_scene_image_paths(episode, scenes)
+        scene_img_path = scene_imgs[scene_idx] if scene_idx < len(scene_imgs) else None
+        scene_img_uri = image_file_to_data_uri(str(scene_img_path)) if scene_img_path else ""
+        if scene_img_uri:
+            # 1. Full-bleed atmospheric photo canvas with Ken Burns zoom
+            bg_photo_svg = (
+                f'<g transform="translate({cx},{height // 2}) scale({cam_scale + 0.03:.4f}) '
+                f'translate({-cx},{-(height // 2)})">'
+                f'<image href="{scene_img_uri}" x="0" y="0" width="{width}" height="{height}" '
+                f'preserveAspectRatio="xMidYMid slice" opacity="{0.44 if is_short else 0.56}"/>'
+                "</g>"
+            )
+            # 2. On 9:16 Shorts, ALSO show a crisp full-clarity framed editorial visual card cleanly
+            # in the lower-mid composition (below hero content, above subtitles — zero overlap!)
+            if is_short:
+                if layout == "shock_hero":
+                    fy, fh = 1045, 390
+                elif layout == "stamp_alert":
+                    fy, fh = 1125, 325
+                elif layout == "comparison_cards":
+                    fy, fh = 1125, 325
+                elif layout == "split_bars":
+                    n_bars = min(3, len(scene.get("bars", [])))
+                    fy, fh = (1115, 335) if n_bars <= 2 else (1315, 150)
+                else:
+                    fy, fh = 0, 0
+                if fh >= 150:
+                    fw = 900
+                    fx = cx - fw // 2
+                    clip_defs_svg = (
+                        f'<clipPath id="scenePhotoClip">'
+                        f'<rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="28"/>'
+                        "</clipPath>"
+                    )
+                    featured_photo_svg = f"""
+                      <g opacity="{min(1.0, enter + 0.15):.2f}">
+                        <rect x="{fx - 3}" y="{fy - 3}" width="{fw + 6}" height="{fh + 6}" rx="31" fill="rgba(5,8,20,0.65)" stroke="{acc_fg}" stroke-width="3.5" stroke-opacity="0.85"/>
+                        <image href="{scene_img_uri}" x="{fx}" y="{fy}" width="{fw}" height="{fh}" preserveAspectRatio="xMidYMid slice" clip-path="url(#scenePhotoClip)" opacity="0.96"/>
+                        <rect x="{fx}" y="{fy}" width="{fw}" height="{fh}" rx="28" fill="url(#cardShade)" pointer-events="none"/>
+                      </g>
+                    """
+
+    base_bg_rect = (
+        f'<rect width="{width}" height="{height}" fill="url(#bgGrad)"/>'
+        f"{bg_photo_svg}"
+        f'<rect width="{width}" height="{height}" fill="url(#photoScrim)"/>'
+        if include_photos
+        else ""
+    )
+
     # Scene beat dots
     dots_svg = ""
     dot_gap = 28
@@ -563,20 +716,30 @@ def render_frame_svg(
       <stop offset="55%" stop-color="#0D1631"/>
       <stop offset="100%" stop-color="#1A0F2C"/>
     </linearGradient>
+    <linearGradient id="photoScrim" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#050814" stop-opacity="0.82"/>
+      <stop offset="45%" stop-color="#070C1B" stop-opacity="0.58"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="cardShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#000000" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#050814" stop-opacity="0.34"/>
+    </linearGradient>
     <radialGradient id="spot" cx="50%" cy="38%" r="55%">
-      <stop offset="0%" stop-color="{acc_fg}" stop-opacity="0.26"/>
+      <stop offset="0%" stop-color="{acc_fg}" stop-opacity="0.22"/>
       <stop offset="100%" stop-color="{acc_fg}" stop-opacity="0"/>
     </radialGradient>
     <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
-      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
-      <stop offset="100%" stop-color="#02040A" stop-opacity="0.62"/>
+      <stop offset="58%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02040A" stop-opacity="0.68"/>
     </radialGradient>
+    {clip_defs_svg}
   </defs>
 
-  <rect width="{width}" height="{height}" fill="url(#bgGrad)"/>
+  {base_bg_rect}
   <rect width="{width}" height="{height}" fill="url(#spot)"/>
 
-  <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1.5">
+  <g stroke="#FFFFFF" stroke-opacity="0.035" stroke-width="1.5">
     {''.join(grid_lines)}
   </g>
 
@@ -606,6 +769,9 @@ def render_frame_svg(
 
     <!-- Hero visual -->
     {hero_svg}
+
+    <!-- Audio-matched editorial visual frame -->
+    {featured_photo_svg}
   </g>
 
   <!-- Kinetic Hindi karaoke subtitle bar -->
@@ -681,41 +847,83 @@ def render_broadcast_mp4(
     video_only = output_mp4.parent / f"_{output_mp4.stem}_video.mp4"
     music_wav = output_mp4.parent / f"_{output_mp4.stem}_music.wav"
     sfx_wav = output_mp4.parent / f"_{output_mp4.stem}_sfx.wav"
+    bg_cache_dir = output_mp4.parent / f"_{output_mp4.stem}_bgs"
+    bg_cache_dir.mkdir(parents=True, exist_ok=True)
+
+    # Pre-bake ONE Pillow photo canvas per scene (25x faster than decoding base64 JPEGs inside SVG!)
+    is_short = height > width
+    accent_hex_map = {"danger": "#FF4D5A", "safe": "#22D3A6", "gold": "#F5B700"}
+    scene_imgs = select_scene_image_paths(episode, scenes)
+    scene_bg_paths: list[str | None] = []
+    use_pillow_composite = False
+    try:
+        __import__("PIL")
+        for si, (sc, img_p) in enumerate(zip(scenes, scene_imgs)):
+            if img_p and img_p.exists():
+                acc_hex = accent_hex_map.get(str(sc.get("accent", "danger")), "#FF4D5A")
+                bg_out = bg_cache_dir / f"scene_{si:02d}.jpg"
+                _bake_scene_photo_canvas(
+                    photo_path=img_p,
+                    width=width,
+                    height=height,
+                    layout=str(sc.get("layout", "shock_hero")),
+                    acc_hex=acc_hex,
+                    is_short=is_short,
+                    n_bars=min(3, len(sc.get("bars", []))),
+                    out_png=bg_out,
+                )
+                scene_bg_paths.append(str(bg_out))
+            else:
+                scene_bg_paths.append(None)
+        use_pillow_composite = any(scene_bg_paths)
+    except Exception:
+        use_pillow_composite = False
+        scene_bg_paths = [None] * len(scenes)
 
     total_frames = max(1, int(round(target_dur * fps)))
 
     # Step 1: Collect unique SVGs across the timeline (huge speedup on static reading holds!)
     frame_keys: list[str] = []
-    unique_svgs: dict[str, str] = {}
+    unique_tasks: dict[str, tuple[str, str | None]] = {}
     for fi in range(total_frames):
         t = fi / fps
-        svg = render_frame_svg(episode, scenes, t, target_dur, width, height)
-        key = hashlib.sha1(svg.encode("utf-8")).hexdigest()
+        # Determine active scene index for pre-baked photo backdrop
+        s_idx = len(scenes) - 1
+        for i, s in enumerate(scenes):
+            if float(s["start"]) <= t < float(s["end"]):
+                s_idx = i
+                break
+        bg_str = scene_bg_paths[s_idx] if use_pillow_composite else None
+        svg = render_frame_svg(
+            episode, scenes, t, target_dur, width, height, include_photos=not use_pillow_composite
+        )
+        key = hashlib.sha1(f"{bg_str or ''}|{svg}".encode("utf-8")).hexdigest()
         frame_keys.append(key)
-        if key not in unique_svgs:
-            unique_svgs[key] = svg
+        if key not in unique_tasks:
+            unique_tasks[key] = (svg, bg_str)
 
-    # Step 2: Render all unique SVGs in parallel across CPU cores!
-    keys_list = list(unique_svgs.keys())
-    svgs_list = [unique_svgs[k] for k in keys_list]
+    # Step 2: Render all unique frames in parallel across CPU cores!
+    keys_list = list(unique_tasks.keys())
+    tasks_list = [unique_tasks[k] for k in keys_list]
     workers = max(1, min(os.cpu_count() or 1, 4))
-    png_cache: dict[str, bytes] = {}
-    if workers > 1 and len(svgs_list) > 8:
+    frame_cache: dict[str, bytes] = {}
+    if workers > 1 and len(tasks_list) > 8:
         with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
-            for k, png_bytes in zip(keys_list, ex.map(_render_svg_worker, svgs_list, chunksize=4)):
-                png_cache[k] = png_bytes
+            for k, frame_bytes in zip(keys_list, ex.map(_render_composite_worker, tasks_list, chunksize=4)):
+                frame_cache[k] = frame_bytes
     else:
-        for k, svg in zip(keys_list, svgs_list):
-            png_cache[k] = _render_svg_worker(svg)
+        for k, task in zip(keys_list, tasks_list):
+            frame_cache[k] = _render_composite_worker(task)
 
-    # Step 3: Stream cached full-HD PNG frames straight into FFmpeg stdin
+    # Step 3: Stream cached full-HD frames straight into FFmpeg stdin
+    in_codec = "mjpeg" if use_pillow_composite else "png"
     encode_cmd = [
         ffmpeg_bin,
         "-y",
         "-f",
         "image2pipe",
         "-vcodec",
-        "png",
+        in_codec,
         "-r",
         str(fps),
         "-i",
@@ -739,7 +947,7 @@ def render_broadcast_mp4(
 
     try:
         for key in frame_keys:
-            proc.stdin.write(png_cache[key])
+            proc.stdin.write(frame_cache[key])
     except BrokenPipeError:
         pass
     finally:
@@ -749,6 +957,7 @@ def render_broadcast_mp4(
             pass
     err = proc.stderr.read() if proc.stderr else b""
     proc.wait()
+    shutil.rmtree(bg_cache_dir, ignore_errors=True)
     if proc.returncode != 0:
         raise RuntimeError(f"FFmpeg video encoding failed:\n{err.decode('utf-8', errors='replace')[-1500:]}")
 
@@ -873,7 +1082,7 @@ def render_broadcast_mp4(
         "fps": fps,
         "duration_seconds": target_dur,
         "frames_rendered": total_frames,
-        "unique_frames_rasterized": len(unique_svgs),
+        "unique_frames_rasterized": len(unique_tasks),
         "has_voiceover": bool(voiceover_audio and voiceover_audio.exists()),
         "exact_scene_timing": used_exact_scene_timing,
         "size_bytes": output_mp4.stat().st_size if output_mp4.exists() else 0,

@@ -1,0 +1,224 @@
+name: Channel Refresh (Remove Off-Niche/Old Videos & Re-Post Upgraded Photo+Female-Voice Videos)
+
+on:
+  workflow_dispatch:
+    inputs:
+      delete_ids:
+        description: "Comma-separated old YouTube video IDs to delete before re-posting"
+        required: false
+        default: "0FcskBCT1Oc,2a1Wky2TSrw,RUQkRd7uDn8,4zhH5dah0SU"
+      remove_keywords:
+        description: "Comma-separated off-niche title keywords to remove (algorithm hygiene)"
+        required: false
+        default: "hanuman,chalisa,हनुमान,चालीसा,bhajan,aarti,आरती,भजन,mantra,stotra"
+      repost_episodes:
+        description: "Comma-separated episode folders to re-render with scene images + female voice & re-post PUBLIC"
+        required: false
+        default: "episodes/2026-11-short-01-credit-card-trap,episodes/2026-12-short-02-emi-vs-rent-shock,episodes/2026-12-long-01-indian-middle-class-trap"
+      execute:
+        description: "Actually delete & re-upload on YouTube? (true = live execution)"
+        required: false
+        default: true
+        type: boolean
+      fps:
+        description: "Video FPS (24 recommended)"
+        required: false
+        default: "24"
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  refresh_channel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          print("Runtime OAuth files materialized securely.")
+          PY
+
+      - name: Step 1 — Remove Off-Niche (Hanuman Chalisa) & Old Image-Less Videos From YouTube
+        env:
+          PYTHONPATH: src
+          DELETE_IDS: ${{ inputs.delete_ids }}
+          REMOVE_KWS: ${{ inputs.remove_keywords }}
+          DO_EXEC: ${{ inputs.execute }}
+        run: |
+          EXEC_FLAG=""
+          if [ "${DO_EXEC}" = "true" ]; then
+            EXEC_FLAG="--execute"
+          fi
+          python3 -m deep_explains channel-cleanup \
+            --delete-ids "${DELETE_IDS}" \
+            --remove-keywords "${REMOVE_KWS}" \
+            ${EXEC_FLAG} > /tmp/cleanup_report.json
+          cat /tmp/cleanup_report.json
+
+      - name: Step 2 — Re-Render (Scene Images + Natural Female Hindi Voice + Sidechain Mix) & Re-Post PUBLIC
+        env:
+          PYTHONPATH: src
+          REPOST_LIST: ${{ inputs.repost_episodes }}
+          TARGET_FPS: ${{ inputs.fps || '24' }}
+          DO_EXEC: ${{ inputs.execute }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-SwaraNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Aoede' }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, subprocess, sys
+
+          ep_dirs = [x.strip() for x in os.environ.get("REPOST_LIST", "").split(",") if x.strip()]
+          fps = os.environ.get("TARGET_FPS", "24")
+          do_exec = os.environ.get("DO_EXEC", "true").lower() == "true"
+          results = []
+
+          for ep_dir in ep_dirs:
+              ep_path = pathlib.Path(ep_dir)
+              ep_id = ep_path.name
+              print(f"\n=== Processing upgraded re-post: {ep_id} ===", flush=True)
+
+              # Clear stale receipt so fresh publish receipt gets written cleanly
+              stale_rec = pathlib.Path("approvals") / f"{ep_id}.published.json"
+              if stale_rec.exists() and do_exec:
+                  stale_rec.unlink()
+
+              # Record fresh owner public approval
+              subprocess.run(
+                  [
+                      sys.executable, "-m", "deep_explains", "approve", ep_dir,
+                      "--by", "Deepak-ChannelRefresh",
+                      "--allow-public",
+                      "--notes", "Upgraded re-post with audio-matched scene images & natural female Hindi voice",
+                  ],
+                  check=True,
+              )
+
+              # Render upgraded MP4 + photo-backed thumbnail PNG
+              build_out = subprocess.check_output(
+                  [
+                      sys.executable, "-m", "deep_explains", "build", ep_dir,
+                      "--tts-provider", "auto",
+                      "--render-mp4",
+                      "--fps", str(fps),
+                  ],
+                  text=True,
+              )
+              build_data = json.loads(build_out)
+              mp4_path = build_data["render"]["output_mp4"]
+              print(f"Rendered {ep_id}: {mp4_path} ({build_data['render'].get('duration_seconds')}s)", flush=True)
+
+              up_cmd = [
+                  sys.executable, "-m", "deep_explains", "upload", ep_dir,
+                  "--video", mp4_path,
+                  "--public",
+              ]
+              if do_exec:
+                  up_cmd.append("--execute")
+              up_out = subprocess.check_output(up_cmd, text=True)
+              up_data = json.loads(up_out)
+              print(json.dumps(up_data, indent=2, ensure_ascii=False), flush=True)
+              results.append({"episode_id": ep_id, "tts": build_data["tts"], "upload": up_data})
+
+              # Free runner disk immediately after each upload
+              out_dir = pathlib.Path("output") / ep_id
+              if out_dir.exists():
+                  import shutil
+                  shutil.rmtree(out_dir, ignore_errors=True)
+
+          pathlib.Path("/tmp/repost_results.json").write_text(
+              json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8"
+          )
+          PY
+
+      - name: Shred Runtime OAuth Secrets & Temp Media
+        if: always()
+        run: |
+          rm -f config/credentials.json config/token.json
+          rm -rf output/
+
+      - name: Commit Fresh Publish Receipts & Log Channel Refresh Summary Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 scripts/security_check.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add approvals/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update publish receipts after channel refresh (photo visuals + natural female voice) [skip ci]"
+            git pull --rebase origin main || true
+            git push
+          fi
+
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          cleanup = json.loads(pathlib.Path("/tmp/cleanup_report.json").read_text(encoding="utf-8"))
+          reposts = json.loads(pathlib.Path("/tmp/repost_results.json").read_text(encoding="utf-8"))
+
+          lines = [
+              "## Channel Refresh Complete — Pure Finance Niche + Scene Images + Natural Female Hindi Voice",
+              "",
+              f"- **Total Channel Videos Scanned:** {cleanup.get('total_channel_videos_scanned', 0)}",
+              f"- **Videos Removed / Cleaned:** {len(cleanup.get('deleted', []))}",
+              "",
+              "### Removed Videos (Hanuman Chalisa / Off-Niche + Old Image-Less Uploads)",
+          ]
+          for d in cleanup.get("deleted", []):
+              lines.append(f"- `{d.get('video_id')}` — **{d.get('title')}** (`{d.get('reason')}` -> `{d.get('action')}`)")
+          if cleanup.get("errors"):
+              lines.append("\n### Cleanup Warnings")
+              for e in cleanup["errors"]:
+                  lines.append(f"- `{e.get('video_id')}`: {e.get('error')}")
+
+          lines += ["", "### Freshly Re-Posted PUBLIC Videos (With Audio-Matched Scene Images & Natural Female Hindi Voice)"]
+          for r in reposts:
+              u = r["upload"]
+              t = r["tts"]
+              lines.append(
+                  f"- **`{r['episode_id']}`** -> {u.get('url')} (`{u.get('privacy_status')}`, "
+                  f"Thumbnail: `{u.get('thumbnail_status')}`, Playlist: `{u.get('playlist_id')}`, "
+                  f"Voice: `{t.get('voice')}` via `{t.get('provider')}`)"
+              )
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/refresh_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[CHANNEL REFRESH] Removed Off-Niche & Re-Posted Upgraded Videos" --body-file /tmp/refresh_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "Channel refresh completed and logged automatically."

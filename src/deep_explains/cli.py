@@ -25,6 +25,7 @@ from deep_explains.tts_provider import synthesize_narration
 from deep_explains.youtube_publisher import (
     UploadBlockedError,
     build_youtube_client,
+    cleanup_channel_videos,
     create_approval,
     set_video_privacy,
     upload_video,
@@ -354,6 +355,20 @@ def _cmd_set_privacy(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_channel_cleanup(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    delete_ids = [x.strip() for x in (args.delete_ids or "").split(",") if x.strip()]
+    keywords = [x.strip() for x in (args.remove_keywords or "").split(",") if x.strip()]
+    res = cleanup_channel_videos(
+        youtube=youtube,
+        delete_ids=delete_ids,
+        remove_keywords=keywords,
+        execute=args.execute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -492,6 +507,19 @@ def build_parser() -> argparse.ArgumentParser:
     sp_priv.add_argument("--video-id", required=True)
     sp_priv.add_argument("--privacy", choices=["public", "unlisted", "private"], required=True)
     sp_priv.set_defaults(func=_cmd_set_privacy)
+
+    sp_ch = sub.add_parser(
+        "channel-cleanup",
+        help="Scan authenticated YouTube channel and delete explicit old video IDs & off-niche keyword videos",
+    )
+    sp_ch.add_argument("--delete-ids", default="", help="Comma-separated YouTube video IDs to remove")
+    sp_ch.add_argument(
+        "--remove-keywords",
+        default="",
+        help="Comma-separated off-niche title keywords to remove (e.g., hanuman,chalisa,bhajan,aarti)",
+    )
+    sp_ch.add_argument("--execute", action="store_true", help="Actually delete matched videos (default: dry-run)")
+    sp_ch.set_defaults(func=_cmd_channel_cleanup)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")

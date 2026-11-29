@@ -1,4 +1,4 @@
-"""Unit & FFmpeg integration tests for Human Natural Male Voice + Cinematic Audio/Visual Engine."""
+"""Unit & FFmpeg integration tests for Natural Female Hindi Voice, Audio-Matched Scene Images & Channel Cleanup."""
 
 from __future__ import annotations
 
@@ -12,19 +12,27 @@ import wave
 from pathlib import Path
 
 from deep_explains.audio_design import SAMPLE_RATE, generate_music_and_sfx_stems
+from deep_explains.daily_factory import build_episode_from_topic_spec
+from deep_explains.scene_visuals import (
+    SCENE_IMAGES_DIR,
+    VISUAL_CATALOG,
+    select_scene_image_paths,
+    select_thumbnail_image_path,
+)
+from deep_explains.storyboard_engine import generate_thumbnail_svg
 from deep_explains.svg_video_renderer import (
     HUMAN_VOCAL_MASTER_FILTER,
     apply_scene_timing_json,
     find_ffmpeg_binary,
-    render_broadcast_mp4,
     render_frame_svg,
 )
 from deep_explains.tts_provider import (
+    DEFAULT_FEMALE_EDGE_VOICE,
     DEFAULT_GOOGLE_CHIRP3_VOICE,
-    DEFAULT_MALE_EDGE_VOICE,
     SCENE_PROSODY,
     synthesize_narration,
 )
+from deep_explains.youtube_publisher import cleanup_channel_videos
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -34,6 +42,13 @@ def _make_sample_episode() -> dict:
         "episode_id": "test-human-cinema",
         "format": "short",
         "title": "क्रेडिट कार्ड Trap टेस्ट",
+        "thumbnail": {
+            "badge": "CREDIT CARD TRAP",
+            "headline": "₹3,000 भरे",
+            "subheadline": "कर्ज़ सिर्फ़ ₹900 घटा?!",
+            "metric_left": {"label": "INTEREST", "value": "₹2,100", "tone": "danger"},
+            "metric_right": {"label": "PRINCIPAL", "value": "₹900", "tone": "safe"},
+        },
         "scenes": [
             {
                 "id": "hook",
@@ -54,11 +69,11 @@ def _make_sample_episode() -> dict:
                 "end": 3.2,
                 "layout": "stamp_alert",
                 "accent": "danger",
-                "badge": "TRAP ALERT",
+                "badge": "RBI RULE ALERT",
                 "headline": "42% सालाना ब्याज",
                 "stamp": "DEBT TRAP",
-                "subtext": "ब्याज पहले दिन से जुड़ता है।",
-                "narration": "42 प्रतिशत ब्याज आपके पूरे बिल पर पहले दिन से जुड़ता है।",
+                "subtext": "RBI नियम के अनुसार ब्याज पहले दिन से जुड़ता है।",
+                "narration": "आरबीआई नियम के अनुसार ब्याज पहले दिन से जुड़ता है।",
             },
         ],
     }
@@ -70,12 +85,11 @@ def _write_test_voice_wav(path: Path, duration_sec: float = 3.2) -> Path:
     buf = bytearray(n * 2)
     for i in range(n):
         t = i / SAMPLE_RATE
-        # Simulate speech bursts with breath pauses so sidechaincompress actively triggers
         speaking = 1.0 if (0.15 < t < 1.35 or 1.75 < t < 2.95) else 0.0
         sig = (
-            0.30 * math.sin(2 * math.pi * 145.0 * t)
-            + 0.18 * math.sin(2 * math.pi * 430.0 * t)
-            + 0.10 * math.sin(2 * math.pi * 2400.0 * t)
+            0.28 * math.sin(2 * math.pi * 220.0 * t)
+            + 0.16 * math.sin(2 * math.pi * 560.0 * t)
+            + 0.10 * math.sin(2 * math.pi * 2800.0 * t)
         ) * speaking
         struct.pack_into("<h", buf, i * 2, max(-32767, min(32767, int(sig * 32767))))
     with wave.open(str(path), "wb") as wf:
@@ -86,21 +100,80 @@ def _write_test_voice_wav(path: Path, duration_sec: float = 3.2) -> Path:
     return path
 
 
+class _FakeYouTubeCleanupClient:
+    def __init__(self, items: list[dict]) -> None:
+        self._items = items
+        self.deleted_ids: list[str] = []
+
+    def channels(self):
+        return self
+
+    def playlistItems(self):
+        return self
+
+    def videos(self):
+        return self
+
+    def list(self, **kwargs):
+        self._last_list = kwargs
+        return self
+
+    def delete(self, id: str):
+        self._del_id = id
+        return self
+
+    def execute(self):
+        if hasattr(self, "_del_id"):
+            vid = self._del_id
+            delattr(self, "_del_id")
+            self.deleted_ids.append(vid)
+            return {}
+        if self._last_list.get("mine"):
+            return {"items": [{"contentDetails": {"relatedPlaylists": {"uploads": "UU_FAKE"}}}]}
+        return {"items": self._items}
+
+
 class TestHumanAudioAndCinema(unittest.TestCase):
-    def test_default_voices_are_natural_male_not_female(self) -> None:
-        self.assertEqual(DEFAULT_MALE_EDGE_VOICE, "hi-IN-MadhurNeural")
-        self.assertNotIn("Swara", DEFAULT_MALE_EDGE_VOICE)
-        self.assertEqual(DEFAULT_GOOGLE_CHIRP3_VOICE, "hi-IN-Chirp3-HD-Orus")
+    def test_default_voices_are_natural_female_hindi(self) -> None:
+        self.assertEqual(DEFAULT_FEMALE_EDGE_VOICE, "hi-IN-SwaraNeural")
+        self.assertEqual(DEFAULT_GOOGLE_CHIRP3_VOICE, "hi-IN-Chirp3-HD-Aoede")
         for layout in ("shock_hero", "split_bars", "stamp_alert", "comparison_cards", "checklist_cta"):
             self.assertIn(layout, SCENE_PROSODY)
 
-    def test_dry_run_tts_uses_male_default_voice(self) -> None:
+    def test_dry_run_tts_uses_female_default_voice(self) -> None:
         ep = _make_sample_episode()
         with tempfile.TemporaryDirectory() as tmp:
             res = synthesize_narration(ep, Path(tmp), provider="dry-run")
             self.assertEqual(res.status, "dry_run")
-            self.assertEqual(res.voice, "hi-IN-MadhurNeural")
+            self.assertEqual(res.voice, "hi-IN-SwaraNeural")
             self.assertTrue(Path(res.normalized_text_path).exists())
+
+    def test_all_10_scene_images_exist_and_cover_all_73_episodes(self) -> None:
+        self.assertEqual(len(VISUAL_CATALOG), 10)
+        for fname, _ in VISUAL_CATALOG:
+            p = SCENE_IMAGES_DIR / fname
+            self.assertTrue(p.exists() and p.stat().st_size > 20_000, msg=f"Missing visual: {p}")
+
+        # Verify all 5 Week-1 episodes
+        for ep_json in sorted((ROOT / "episodes").glob("*/episode.json")):
+            ep = json.loads(ep_json.read_text(encoding="utf-8"))
+            imgs = select_scene_image_paths(ep, ep["scenes"])
+            self.assertEqual(len(imgs), len(ep["scenes"]))
+            self.assertTrue(all(p.exists() for p in imgs))
+            # Zero repeating images across any Short/Long episode with <= 10 scenes
+            if len(ep["scenes"]) <= len(VISUAL_CATALOG):
+                self.assertEqual(len({p.name for p in imgs}), len(imgs))
+            th = select_thumbnail_image_path(ep)
+            self.assertIsNotNone(th)
+            self.assertTrue(th.exists())  # type: ignore[union-attr]
+
+        # Verify all 68 daily topic bank episodes
+        bank = json.loads((ROOT / "episodes" / "daily-topic-bank.json").read_text(encoding="utf-8"))
+        for spec in bank["topics"]:
+            ep = build_episode_from_topic_spec(spec)
+            imgs = select_scene_image_paths(ep, ep["scenes"])
+            self.assertEqual(len(imgs), len(ep["scenes"]))
+            self.assertTrue(all(p.exists() for p in imgs))
 
     def test_exact_scene_timing_json_sync(self) -> None:
         ep = _make_sample_episode()
@@ -137,12 +210,46 @@ class TestHumanAudioAndCinema(unittest.TestCase):
             with wave.open(str(m_wav), "rb") as wf:
                 self.assertEqual(wf.getframerate(), 48000)
 
-    def test_cinematic_svg_features_vignette_karaoke_highlighter(self) -> None:
+    def test_cinematic_svg_and_thumbnail_embed_real_editorial_photos(self) -> None:
         ep = _make_sample_episode()
         svg = render_frame_svg(ep, ep["scenes"], t=0.85, total_duration=3.2, width=1080, height=1920)
         self.assertIn('id="vignette"', svg)
         self.assertIn('<tspan fill="#F5B700">', svg)
-        self.assertIn('fill-opacity="0.16"', svg)  # highlighter marker swipe
+        self.assertIn('fill-opacity="0.16"', svg)
+        self.assertIn('href="data:image/jpeg;base64,', svg)
+
+        thumb_svg = generate_thumbnail_svg(ep)
+        self.assertIn('href="data:image/jpeg;base64,', thumb_svg)
+
+    def test_channel_cleanup_removes_hanuman_chalisa_and_old_ids_only(self) -> None:
+        fake_yt = _FakeYouTubeCleanupClient(
+            items=[
+                {
+                    "contentDetails": {"videoId": "HANUMAN123"},
+                    "snippet": {"title": "Shri Hanuman Chalisa Full Lyrics | श्री हनुमान चालीसा", "description": ""},
+                    "status": {"privacyStatus": "public"},
+                },
+                {
+                    "contentDetails": {"videoId": "0FcskBCT1Oc"},
+                    "snippet": {"title": "Credit Card Trap Old", "description": ""},
+                    "status": {"privacyStatus": "public"},
+                },
+                {
+                    "contentDetails": {"videoId": "KEEP_FIN99"},
+                    "snippet": {"title": "SIP vs FD Wealth Math Hindi", "description": "finance"},
+                    "status": {"privacyStatus": "public"},
+                },
+            ]
+        )
+        res = cleanup_channel_videos(
+            youtube=fake_yt,
+            delete_ids=["0FcskBCT1Oc"],
+            remove_keywords=["hanuman", "chalisa", "हनुमान"],
+            execute=True,
+        )
+        self.assertEqual(set(fake_yt.deleted_ids), {"HANUMAN123", "0FcskBCT1Oc"})
+        self.assertNotIn("KEEP_FIN99", fake_yt.deleted_ids)
+        self.assertEqual(len(res["deleted"]), 2)
 
     def test_human_vocal_master_and_sidechain_ducking_ffmpeg_live(self) -> None:
         ffmpeg_bin = find_ffmpeg_binary()
