@@ -1120,23 +1120,37 @@ def apply_channel_growth_boost(
         "errors": [],
     }
 
-    # 1. In-Video Subscribe Branding Watermark
+    # 1. In-Video Subscribe Branding Watermark (direct AuthorizedSession multipart/related to bypass httplib2 0.32 bug)
     if watermark_path and Path(watermark_path).exists():
         if execute:
             try:
-                from googleapiclient.http import MediaFileUpload
+                from google.auth.transport.requests import AuthorizedSession
 
-                youtube.watermarks().set(
-                    channelId=ch_id,
-                    body={"timing": {"type": "offsetFromStart", "offsetMs": 5000}},
-                    media_body=MediaFileUpload(
-                        str(watermark_path),
-                        mimetype="image/png",
-                        chunksize=262144,
-                        resumable=True,
-                    ),
-                ).execute()
-                report["watermark_status"] = "uploaded_active_all_videos"
+                creds = getattr(getattr(youtube, "_http", None), "credentials", None)
+                if creds is None:
+                    raise RuntimeError("Could not extract OAuth credentials from YouTube client.")
+                session = AuthorizedSession(creds)
+                boundary = "deepexplainswatermarkboundary"
+                meta_json = json.dumps({"timing": {"type": "offsetFromStart", "offsetMs": 5000}}).encode("utf-8")
+                img_bytes = Path(watermark_path).read_bytes()
+                multipart_body = (
+                    f"--{boundary}\r\n"
+                    "Content-Type: application/json; charset=UTF-8\r\n\r\n"
+                ).encode("utf-8") + meta_json + (
+                    f"\r\n--{boundary}\r\n"
+                    "Content-Type: image/png\r\n\r\n"
+                ).encode("utf-8") + img_bytes + f"\r\n--{boundary}--\r\n".encode("utf-8")
+                url = f"https://www.googleapis.com/upload/youtube/v3/watermarks/set?uploadType=multipart&channelId={ch_id}"
+                resp = session.post(
+                    url,
+                    data=multipart_body,
+                    headers={"Content-Type": f"multipart/related; boundary={boundary}"},
+                    timeout=30,
+                )
+                if resp.status_code in (200, 204):
+                    report["watermark_status"] = "uploaded_active_all_videos"
+                else:
+                    raise RuntimeError(f"HTTP {resp.status_code}: {resp.text[:200]}")
             except Exception as exc:
                 report["watermark_status"] = f"error: {exc}"
                 report["errors"].append(f"watermark: {exc}")
