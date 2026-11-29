@@ -8,6 +8,7 @@ import re
 import sys
 from pathlib import Path
 
+from deep_explains.channel_optimizer import optimize_old_channel_videos
 from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
 from deep_explains.daily_factory import (
@@ -369,6 +370,20 @@ def _cmd_channel_cleanup(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_optimize_old_videos(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    skip_ids = {x.strip() for x in (args.skip_ids or "").split(",") if x.strip()}
+    res = optimize_old_channel_videos(
+        youtube=youtube,
+        skip_video_ids=skip_ids,
+        execute=args.execute,
+        update_thumbnails=not args.no_thumbnails,
+        assign_playlists=not args.no_playlists,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -520,6 +535,20 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_ch.add_argument("--execute", action="store_true", help="Actually delete matched videos (default: dry-run)")
     sp_ch.set_defaults(func=_cmd_channel_cleanup)
+
+    sp_opt = sub.add_parser(
+        "optimize-old-videos",
+        help="Audit why old channel videos have low views and upgrade titles, descriptions, tags, thumbnails & playlists",
+    )
+    sp_opt.add_argument(
+        "--skip-ids",
+        default="",
+        help="Comma-separated YouTube video IDs to skip (already freshly upgraded)",
+    )
+    sp_opt.add_argument("--no-thumbnails", action="store_true", help="Skip uploading photo thumbnails")
+    sp_opt.add_argument("--no-playlists", action="store_true", help="Skip topic playlist assignment")
+    sp_opt.add_argument("--execute", action="store_true", help="Actually apply edits on YouTube (default: dry-run)")
+    sp_opt.set_defaults(func=_cmd_optimize_old_videos)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")
