@@ -1321,3 +1321,197 @@ def apply_channel_growth_boost(
             report["comment_results"].append({"video_id": vid, "status": "dry_run_would_post"})
 
     return report
+
+
+# ---------------------------------------------------------------------------
+# Full Channel Niche, DP, Metadata, Made-For-Kids & Hindi Captions Audit/Sync
+# ---------------------------------------------------------------------------
+
+RECENT_EPISODE_SRT_MAP: dict[str, str] = {
+    "93RB8wrXTWk": "episodes/2026-11-short-01-credit-card-trap",
+    "64hIaMjDk4w": "episodes/2026-12-short-02-emi-vs-rent-shock",
+    "HFl7PByQCUA": "episodes/2026-12-long-01-indian-middle-class-trap",
+}
+
+
+def audit_full_channel_niches_and_sync(
+    youtube: Any,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """Audit all videos' niche alignment, category, language, madeForKids, links, comments, DP & Hindi SRT captions."""
+    from deep_explains.storyboard_engine import build_episode_package
+
+    ch_resp = youtube.channels().list(part="id,snippet,brandingSettings,statistics", mine=True).execute()
+    ch = (ch_resp.get("items") or [{}])[0]
+    snip = ch.get("snippet", {})
+    thumbs = snip.get("thumbnails", {})
+    dp_url = str((thumbs.get("high") or thumbs.get("medium") or thumbs.get("default") or {}).get("url", ""))
+    banner_url = str(ch.get("brandingSettings", {}).get("image", {}).get("bannerExternalUrl", ""))
+    stats = ch.get("statistics", {})
+
+    videos = fetch_full_channel_videos(youtube, max_results=100)
+
+    # Also fetch status.selfDeclaredMadeForKids & embeddable in batch
+    extra_status: dict[str, dict[str, Any]] = {}
+    for i in range(0, len(videos), 50):
+        ids = ",".join(v["video_id"] for v in videos[i : i + 50])
+        if not ids:
+            continue
+        vr = youtube.videos().list(part="status", id=ids).execute()
+        for item in vr.get("items", []):
+            extra_status[str(item["id"])] = dict(item.get("status", {}))
+
+    niche_counts: dict[str, int] = {}
+    public_finance_count = 0
+    non_finance_videos: list[dict[str, Any]] = []
+    metadata_fixed: list[str] = []
+    captions_results: list[dict[str, str]] = []
+    video_audit: list[dict[str, Any]] = []
+    errors: list[str] = []
+
+    for v in videos:
+        vid = v["video_id"]
+        niche = v["niche"]
+        niche_counts[niche] = niche_counts.get(niche, 0) + 1
+        st = extra_status.get(vid, {})
+        made_for_kids = bool(st.get("selfDeclaredMadeForKids", False))
+        embeddable = bool(st.get("embeddable", True))
+        links_count = len(_extract_youtube_links(v["description"]))
+
+        if v["privacy_status"] == "public" and niche == "finance":
+            public_finance_count += 1
+        elif niche != "finance":
+            non_finance_videos.append(
+                {
+                    "video_id": vid,
+                    "title": v["title"],
+                    "niche": niche,
+                    "privacy": v["privacy_status"],
+                    "duration_s": v["duration_seconds"],
+                    "views": v["views"],
+                }
+            )
+
+        # Check if any public finance video drifted on category/language/madeForKids/embeddable
+        needs_meta_fix = (
+            v["privacy_status"] == "public"
+            and (
+                v["category_id"] != "27"
+                or not (v["default_language"] or "").lower().startswith("hi")
+                or not (v["default_audio_language"] or "").lower().startswith("hi")
+                or made_for_kids
+                or not embeddable
+            )
+        )
+        if needs_meta_fix and execute:
+            try:
+                youtube.videos().update(
+                    part="snippet,status",
+                    body={
+                        "id": vid,
+                        "snippet": {
+                            "title": v["title"],
+                            "description": v["description"],
+                            "tags": v["tags"] or _build_optimized_tags(v["title"], [], "finance", v["is_short"]),
+                            "categoryId": "27",
+                            "defaultLanguage": "hi",
+                            "defaultAudioLanguage": "hi",
+                        },
+                        "status": {
+                            "privacyStatus": v["privacy_status"],
+                            "selfDeclaredMadeForKids": False,
+                            "embeddable": True,
+                            "publicStatsViewable": True,
+                        },
+                    },
+                ).execute()
+                metadata_fixed.append(vid)
+            except Exception as exc:
+                errors.append(f"meta_fix {vid}: {exc}")
+
+        video_audit.append(
+            {
+                "video_id": vid,
+                "title": v["title"],
+                "privacy": v["privacy_status"],
+                "niche": niche,
+                "category_id": v["category_id"],
+                "lang": f"{v['default_language']}/{v['default_audio_language']}",
+                "made_for_kids": made_for_kids,
+                "duration_s": v["duration_seconds"],
+                "views": v["views"],
+                "likes": v["likes"],
+                "comments": v["comments"],
+                "tags_count": len(v["tags"]),
+                "links_count": links_count,
+                "studio_edit_url": f"https://studio.youtube.com/video/{vid}/edit",
+            }
+        )
+
+    # Upload Hindi SRT closed captions for our 3 newly upgraded studio videos (idempotent!)
+    for vid, ep_rel in RECENT_EPISODE_SRT_MAP.items():
+        if not any(v["video_id"] == vid for v in videos):
+            continue
+        ep_dir = Path(ep_rel)
+        if not (ep_dir / "episode.json").exists():
+            continue
+        has_hi_caption = False
+        try:
+            cap_list = youtube.captions().list(part="snippet", videoId=vid).execute()
+            for c in cap_list.get("items", []):
+                if str(c.get("snippet", {}).get("language", "")).lower().startswith("hi"):
+                    has_hi_caption = True
+                    break
+        except Exception as clexc:
+            captions_results.append({"video_id": vid, "status": f"list_skipped ({clexc})"})
+            continue
+
+        if has_hi_caption:
+            captions_results.append({"video_id": vid, "status": "already_has_hi_captions"})
+            continue
+
+        if execute:
+            try:
+                from googleapiclient.http import MediaFileUpload
+
+                pkg = build_episode_package(ep_dir)
+                srt_path = Path(pkg["captions_srt"])
+                youtube.captions().insert(
+                    part="snippet",
+                    body={
+                        "snippet": {
+                            "videoId": vid,
+                            "language": "hi",
+                            "name": "Hindi (Deep Explains)",
+                            "isDraft": False,
+                        }
+                    },
+                    media_body=MediaFileUpload(str(srt_path), mimetype="application/octet-stream", resumable=False),
+                ).execute()
+                captions_results.append({"video_id": vid, "status": "uploaded_hi_srt"})
+            except Exception as cap_exc:
+                captions_results.append({"video_id": vid, "status": f"skipped ({cap_exc})"})
+        else:
+            captions_results.append({"video_id": vid, "status": "dry_run_would_upload_hi_srt"})
+
+    return {
+        "status": "executed" if execute else "dry_run",
+        "channel": {
+            "title": str(snip.get("title", "")),
+            "handle": str(snip.get("customUrl", "")),
+            "subscribers": int(stats.get("subscriberCount", 0) or 0),
+            "total_views": int(stats.get("viewCount", 0) or 0),
+            "video_count": int(stats.get("videoCount", 0) or 0),
+            "profile_picture_url": dp_url,
+            "banner_url": banner_url,
+            "dp_changed_from_old": ("tEwUwTf01Tcz10B8" not in dp_url) and bool(dp_url),
+        },
+        "total_videos_scanned": len(videos),
+        "public_finance_videos": public_finance_count,
+        "niche_counts": niche_counts,
+        "non_finance_videos": non_finance_videos,
+        "metadata_fixed": metadata_fixed,
+        "captions_results": captions_results,
+        "errors": errors,
+        "videos": video_audit,
+    }

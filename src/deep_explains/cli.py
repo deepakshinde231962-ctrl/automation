@@ -10,6 +10,7 @@ from pathlib import Path
 
 from deep_explains.channel_optimizer import (
     apply_channel_growth_boost,
+    audit_full_channel_niches_and_sync,
     link_connected_series_videos,
     optimize_channel_branding,
     optimize_old_channel_videos,
@@ -419,6 +420,13 @@ def _cmd_growth_boost(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_full_audit(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = audit_full_channel_niches_and_sync(youtube=youtube, execute=args.execute)
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -608,6 +616,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp_gb.add_argument("--watermark", default="assets/branding/deep_explains_watermark_150.png", help="150x150 circular watermark PNG")
     sp_gb.add_argument("--execute", action="store_true", help="Apply all growth upgrades live on YouTube")
     sp_gb.set_defaults(func=_cmd_growth_boost)
+
+    sp_fa = sub.add_parser(
+        "full-audit",
+        help="Verify new DP, audit all videos' niche/category/language/madeForKids & upload Hindi SRT captions",
+    )
+    sp_fa.add_argument("--execute", action="store_true", help="Apply any metadata/language fixes & upload Hindi SRT captions")
+    sp_fa.set_defaults(func=_cmd_full_audit)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")
