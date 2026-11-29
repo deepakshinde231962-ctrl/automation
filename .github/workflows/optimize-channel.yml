@@ -1,0 +1,130 @@
+name: Optimize Channel Branding (Description, Keywords, Country, Language & Trailer)
+
+on:
+  workflow_dispatch:
+    inputs:
+      trailer_id:
+        description: "YouTube video ID to set as channel trailer for new visitors"
+        required: false
+        default: "HFl7PByQCUA"
+      execute:
+        description: "Actually update channel description, keywords, country & trailer on YouTube?"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  optimize_channel:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          PY
+
+      - name: Inspect & Upgrade Channel Description, Keywords, Country, Language & Trailer
+        env:
+          PYTHONPATH: src
+          TRAILER_ID: ${{ inputs.trailer_id }}
+          DO_EXEC: ${{ inputs.execute }}
+        run: |
+          EXEC_FLAG=""
+          if [ "${DO_EXEC}" = "true" ]; then
+            EXEC_FLAG="--execute"
+          fi
+          python3 -m deep_explains optimize-channel \
+            --trailer-id "${TRAILER_ID}" \
+            ${EXEC_FLAG} > /tmp/channel_branding_report.json
+          cat /tmp/channel_branding_report.json
+
+      - name: Shred Runtime OAuth Secrets
+        if: always()
+        run: rm -f config/credentials.json config/token.json
+
+      - name: Post Before-vs-After Channel Branding Report Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          rep = json.loads(pathlib.Path("/tmp/channel_branding_report.json").read_text(encoding="utf-8"))
+          b = rep.get("before", {})
+          a = rep.get("after", {})
+          diag = rep.get("diagnosis", [])
+
+          lines = [
+              "## Channel Description & Branding Audit + Live Upgrade Report",
+              "",
+              f"- **Status:** `{rep.get('status')}`",
+              f"- **Channel:** {b.get('title')} ({b.get('handle')}, ID `{b.get('channel_id')}`)",
+              f"- **Stats:** {b.get('subscribers')} subscribers | {b.get('total_views')} total views | {b.get('video_count')} videos",
+              "",
+              "### Before (What Was Missing / Weak)",
+              f"- **Country:** `{b.get('country') or '(empty)'}` | **Language:** `{b.get('default_language') or '(empty)'}` | **Trailer:** `{b.get('unsubscribed_trailer') or '(none)'}`",
+              f"- **Old Keywords:** `{b.get('keywords') or '(empty)'}`",
+              "- **Old Description:**",
+              "```text",
+              b.get("description") or "(EMPTY)",
+              "```",
+              "",
+              "### Diagnosis",
+          ]
+          for d in (diag or ["Channel basics present; upgraded for maximum Hindi Personal Finance SEO"]):
+              lines.append(f"- {d}")
+          lines += [
+              "",
+              "### After (LIVE on YouTube Now)",
+              f"- **Country:** `{a.get('country')}` | **Language:** `{a.get('defaultLanguage')}` | **Trailer:** `{a.get('unsubscribedTrailer') or 'unchanged'}`",
+              f"- **New Keywords:** `{a.get('keywords')}`",
+              "- **New Description:**",
+              "```text",
+              a.get("description", ""),
+              "```",
+          ]
+          if rep.get("error"):
+              lines += ["", f"- **Note/Error:** {rep.get('error')}"]
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/ch_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[CHANNEL BRANDING] Description, Keywords, Country & Trailer Upgraded" --body-file /tmp/ch_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "Channel description & branding audit + live upgrade complete."

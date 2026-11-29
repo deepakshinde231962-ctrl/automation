@@ -13,6 +13,8 @@ from pathlib import Path
 
 from deep_explains.audio_design import SAMPLE_RATE, generate_music_and_sfx_stems
 from deep_explains.channel_optimizer import (
+    DEFAULT_CHANNEL_DESCRIPTION,
+    DEFAULT_CHANNEL_KEYWORDS,
     _clean_and_sharpen_title,
     detect_video_niche,
     diagnose_video_low_views,
@@ -279,6 +281,8 @@ class TestHumanAudioAndCinema(unittest.TestCase):
             }
         )
         self.assertGreaterEqual(len(diag), 5)
+        self.assertLessEqual(len(DEFAULT_CHANNEL_DESCRIPTION), 990)
+        self.assertLessEqual(len(DEFAULT_CHANNEL_KEYWORDS), 480)
 
     def test_human_vocal_master_and_sidechain_ducking_ffmpeg_live(self) -> None:
         ffmpeg_bin = find_ffmpeg_binary()

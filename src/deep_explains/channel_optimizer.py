@@ -462,3 +462,129 @@ def optimize_old_channel_videos(
         "errors": errors,
         "videos": report_items,
     }
+
+
+DEFAULT_CHANNEL_DESCRIPTION = """Deep Explains — भारत का आसान हिंदी Personal Finance & Money Math चैनल!
+
+क्या आपकी सैलरी महीने की 20 तारीख़ तक ख़त्म हो जाती है? क्या Credit Card Minimum Due, Home Loan EMI, गलत Insurance या 'Guaranteed Return' स्कीम आपका पैसा चुपचाप खा रही हैं?
+
+यहाँ हम बैंकिंग, टैक्स, निवेश और Money Psychology को असली गणित और आसान हिंदी में समझाते हैं:
+• Credit Card, EMI, BNPL और Loan Traps का असली सच
+• SIP, Mutual Funds, Index Funds और ₹1 Crore Compounding Blueprint
+• Salary Budgeting, Emergency Fund और Middle-Class Money Habits
+• Income Tax, RBI, EPF, PPF, NPS और Scam Alerts (SEBI Data)
+• Richest Man in Babylon व Psychology of Money का हिंदी निचोड़
+
+रोज़ सुबह 09:00 AM IST: Mon-Tue-Thu-Fri-Sat तेज़ Shorts | Wed & Sun Deep-Dive Videos।
+सही Financial Decisions के लिए अभी Subscribe करें — Deep Explains!
+
+Disclaimer: यह चैनल केवल शिक्षा और वित्तीय जागरूकता के लिए है, SEBI-registered निवेश सलाह नहीं।"""
+
+DEFAULT_CHANNEL_KEYWORDS = (
+    '"Deep Explains" "Personal Finance Hindi" "Money Tips India" "Financial Literacy Hindi" '
+    '"Credit Card Trap" "Home Loan EMI Hindi" "SIP Mutual Funds Hindi" "Middle Class Finance India" '
+    '"Tax Saving India" "Scam Alert India" "SEBI RBI Rules Hindi" "Wealth Building Hindi" '
+    '"Richest Man in Babylon Hindi" "Psychology of Money Hindi" "Finance Shorts India"'
+)
+
+
+def optimize_channel_branding(
+    youtube: Any,
+    description: str = DEFAULT_CHANNEL_DESCRIPTION,
+    keywords: str = DEFAULT_CHANNEL_KEYWORDS,
+    country: str = "IN",
+    default_language: str = "hi",
+    trailer_video_id: str | None = None,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """Inspect current YouTube channel description/keywords/settings and upgrade them for finance discovery."""
+    ch_resp = youtube.channels().list(part="id,snippet,brandingSettings,statistics", mine=True).execute()
+    items = ch_resp.get("items", [])
+    if not items:
+        raise RuntimeError("No authenticated YouTube channel found for current OAuth token.")
+
+    ch = items[0]
+    ch_id = str(ch["id"])
+    snip = ch.get("snippet", {})
+    stats = ch.get("statistics", {})
+    branding = ch.get("brandingSettings", {})
+    ch_brand = dict(branding.get("channel", {}))
+
+    before = {
+        "channel_id": ch_id,
+        "title": str(snip.get("title", "")),
+        "handle": str(snip.get("customUrl", "")),
+        "subscribers": int(stats.get("subscriberCount", 0) or 0),
+        "total_views": int(stats.get("viewCount", 0) or 0),
+        "video_count": int(stats.get("videoCount", 0) or 0),
+        "description": str(ch_brand.get("description") or snip.get("description") or ""),
+        "keywords": str(ch_brand.get("keywords", "")),
+        "country": str(ch_brand.get("country") or snip.get("country") or ""),
+        "default_language": str(ch_brand.get("defaultLanguage") or snip.get("defaultLanguage") or ""),
+        "unsubscribed_trailer": str(ch_brand.get("unsubscribedTrailer", "")),
+    }
+
+    diagnosis: list[str] = []
+    if len(before["description"].strip()) < 200:
+        diagnosis.append("Channel description is empty or too short (<200 chars) — hurts YouTube niche indexing")
+    if "finance" not in before["description"].lower() and "पैसा" not in before["description"]:
+        diagnosis.append("Channel description missing core Personal Finance / Hindi money keywords")
+    if len(before["keywords"].strip()) < 40:
+        diagnosis.append("Channel keywords are empty/weak — YouTube cannot strongly classify channel niche")
+    if before["country"].upper() != "IN":
+        diagnosis.append(f"Channel country is '{before['country'] or 'unset'}' instead of India (IN)")
+    if not before["default_language"].lower().startswith("hi"):
+        diagnosis.append(f"Channel defaultLanguage is '{before['default_language'] or 'unset'}' instead of Hindi (hi)")
+    if not before["unsubscribed_trailer"]:
+        diagnosis.append("No channel trailer set for new unsubscribed visitors")
+
+    updated_channel_brand = {
+        "title": before["title"] or "Deep Explains",
+        "description": description.strip()[:990],
+        "keywords": keywords.strip()[:480],
+        "country": country,
+        "defaultLanguage": default_language,
+    }
+    if trailer_video_id:
+        updated_channel_brand["unsubscribedTrailer"] = trailer_video_id
+    elif before["unsubscribed_trailer"]:
+        updated_channel_brand["unsubscribedTrailer"] = before["unsubscribed_trailer"]
+
+    status = "dry_run"
+    error_msg: str | None = None
+    if execute:
+        try:
+            youtube.channels().update(
+                part="brandingSettings",
+                body={
+                    "id": ch_id,
+                    "brandingSettings": {"channel": updated_channel_brand},
+                },
+            ).execute()
+            status = "updated"
+        except Exception as exc:
+            # Retry without defaultLanguage/trailer if YouTube rejects an optional field
+            fallback_brand = {
+                "title": before["title"] or "Deep Explains",
+                "description": description.strip()[:990],
+                "keywords": keywords.strip()[:480],
+                "country": country,
+            }
+            try:
+                youtube.channels().update(
+                    part="brandingSettings",
+                    body={"id": ch_id, "brandingSettings": {"channel": fallback_brand}},
+                ).execute()
+                status = "updated_core_branding"
+                error_msg = f"Note: primary update returned ({exc}); core description+keywords+country updated cleanly."
+            except Exception as exc2:
+                status = "error"
+                error_msg = f"{exc} | {exc2}"
+
+    return {
+        "status": status,
+        "before": before,
+        "diagnosis": diagnosis,
+        "after": updated_channel_brand,
+        "error": error_msg,
+    }
