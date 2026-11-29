@@ -8,7 +8,7 @@ import re
 import sys
 from pathlib import Path
 
-from deep_explains.channel_optimizer import optimize_old_channel_videos
+from deep_explains.channel_optimizer import optimize_channel_branding, optimize_old_channel_videos
 from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
 from deep_explains.daily_factory import (
@@ -384,6 +384,17 @@ def _cmd_optimize_old_videos(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_optimize_channel(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = optimize_channel_branding(
+        youtube=youtube,
+        trailer_video_id=(args.trailer_id or None),
+        execute=args.execute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -410,7 +421,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="dry-run",
         help="auto | omnivoice | voicestudio | google-chirp3 | edge-tts | dry-run",
     )
-    sp_build.add_argument("--voice", default=None, help="Optional voice override (default: hi-IN-MadhurNeural male)")
+    sp_build.add_argument("--voice", default=None, help="Optional voice override (default: hi-IN-SwaraNeural female)")
     sp_build.add_argument("--voiceover", default=None, help="Path to existing Hindi voiceover MP3/WAV file")
     sp_build.add_argument("--render-mp4", action="store_true", help="Encode real broadcast H.264/AAC MP4")
     sp_build.add_argument("--fps", type=int, default=24, help="MP4 framerate (default: 24)")
@@ -549,6 +560,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp_opt.add_argument("--no-playlists", action="store_true", help="Skip topic playlist assignment")
     sp_opt.add_argument("--execute", action="store_true", help="Actually apply edits on YouTube (default: dry-run)")
     sp_opt.set_defaults(func=_cmd_optimize_old_videos)
+
+    sp_chb = sub.add_parser(
+        "optimize-channel",
+        help="Inspect & upgrade YouTube channel description, keywords, country (IN), language (hi) & trailer",
+    )
+    sp_chb.add_argument("--trailer-id", default="", help="Optional YouTube video ID to set as channel trailer")
+    sp_chb.add_argument("--execute", action="store_true", help="Actually update channel branding on YouTube")
+    sp_chb.set_defaults(func=_cmd_optimize_channel)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")
