@@ -38,14 +38,15 @@ DEFAULT_VOICE_REF_TEXT = (
     "लेकिन आपका कर्ज़ सिर्फ नौ सौ रुपये कम हुआ! आइए समझते हैं बैंक का ये छुपा हुआ गणित।"
 )
 
-# Per-scene expressive female conversational prosody (gentle rate + grounded pitch = natural human RJ!)
+# Per-scene expressive female conversational prosody (native neural speed — ZERO atempo artifacts!
+# Keeps Shorts crisp & engaging ~55-62s for higher Shorts Shelf retention while staying natural & warm.)
 SCENE_PROSODY: dict[str, tuple[str, str, float]] = {
     # layout -> (edge_rate, edge_pitch, pause_after_seconds)
-    "shock_hero": ("+3%", "-1Hz", 0.30),
-    "split_bars": ("+1%", "-2Hz", 0.28),
-    "stamp_alert": ("-1%", "-3Hz", 0.36),
-    "comparison_cards": ("+1%", "-1Hz", 0.28),
-    "checklist_cta": ("+2%", "-1Hz", 0.36),
+    "shock_hero": ("+9%", "-1Hz", 0.24),
+    "split_bars": ("+7%", "-2Hz", 0.22),
+    "stamp_alert": ("+4%", "-3Hz", 0.30),
+    "comparison_cards": ("+7%", "-1Hz", 0.22),
+    "checklist_cta": ("+7%", "-1Hz", 0.28),
 }
 
 
