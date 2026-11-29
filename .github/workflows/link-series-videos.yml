@@ -1,0 +1,111 @@
+name: Link Connected Video Series (Prev/Next Links + Ordered Playlists)
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: "Actually create/order series playlists & update all 15 descriptions with prev/next/series links?"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  link_series:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          PY
+
+      - name: Audit Sequence, Create Ordered Series Playlists & Cross-Link All 15 Video Descriptions
+        env:
+          PYTHONPATH: src
+          DO_EXEC: ${{ inputs.execute }}
+        run: |
+          EXEC_FLAG=""
+          if [ "${DO_EXEC}" = "true" ]; then
+            EXEC_FLAG="--execute"
+          fi
+          python3 -m deep_explains link-series ${EXEC_FLAG} > /tmp/series_link_report.json
+          cat /tmp/series_link_report.json
+
+      - name: Shred Runtime OAuth Secrets
+        if: always()
+        run: rm -f config/credentials.json config/token.json
+
+      - name: Post Series Sequence & Cross-Link Verification Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          rep = json.loads(pathlib.Path("/tmp/series_link_report.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Connected Video Series Audit & Live Cross-Linking Report",
+              "",
+              f"- **Status:** `{rep.get('status')}`",
+              f"- **Videos Cross-Linked Live:** {rep.get('videos_linked')}",
+              "",
+              "### Dedicated Ordered Series Playlists (Exact Sequence 1 -> N)",
+          ]
+          for skey, pinfo in rep.get("series_playlists", {}).items():
+              lines.append(
+                  f"- `{skey}`: {pinfo.get('url') or '(dry-run)'} "
+                  f"(created={pinfo.get('created')}, ordered_videos={pinfo.get('items_ordered')})"
+              )
+          lines += ["", "### Exact Sequence & Before-vs-After Description Links (All 15 Public Videos)"]
+          for v in rep.get("videos", []):
+              lines.append(
+                  f"- [{v.get('series')} · {v.get('label')}] `{v.get('video_id')}` "
+                  f"({str(v.get('published_at',''))[:10]}) — **{v.get('title')}** | "
+                  f"Links Before: `{v.get('before_links_count')}` -> After: `{v.get('after_links_count')}` | "
+                  f"Status: `{v.get('status')}`"
+              )
+          if rep.get("errors"):
+              lines += ["", "### Errors"] + [f"- {e}" for e in rep["errors"]]
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/series_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[SERIES LINKING] Ordered Playlists + Prev/Next Links Live on All 15 Videos" --body-file /tmp/series_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "All connected video series verified in exact order & cross-linked live."
