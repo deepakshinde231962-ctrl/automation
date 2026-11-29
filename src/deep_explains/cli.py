@@ -384,6 +384,17 @@ def _cmd_optimize_old_videos(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_optimize_channel(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = optimize_channel_branding(
+        youtube=youtube,
+        trailer_video_id=(args.trailer_id or None),
+        execute=args.execute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -410,7 +421,7 @@ def build_parser() -> argparse.ArgumentParser:
         default="dry-run",
         help="auto | omnivoice | voicestudio | google-chirp3 | edge-tts | dry-run",
     )
-    sp_build.add_argument("--voice", default=None, help="Optional voice override (default: hi-IN-MadhurNeural male)")
+    sp_build.add_argument("--voice", default=None, help="Optional voice override (default: hi-IN-SwaraNeural female)")
     sp_build.add_argument("--voiceover", default=None, help="Path to existing Hindi voiceover MP3/WAV file")
     sp_build.add_argument("--render-mp4", action="store_true", help="Encode real broadcast H.264/AAC MP4")
     sp_build.add_argument("--fps", type=int, default=24, help="MP4 framerate (default: 24)")
