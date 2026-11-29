@@ -249,11 +249,15 @@ def _render_karaoke_caption_lines(
     caption_y: int,
     is_short: bool,
 ) -> str:
-    """Render Hindi caption lines with bright gold word-by-word active emphasis."""
+    """Render Hindi caption lines with bright gold active-phrase karaoke emphasis (2-word stride)."""
     all_words = [w for line in cap_lines for w in line.split()]
     if not all_words:
         return ""
-    active_word_idx = min(len(all_words) - 1, max(0, int(chunk_progress * len(all_words))))
+    # Highlight 2-word active groups (smooth natural reading rhythm + 2x faster PNG frame reuse!)
+    n_groups = max(1, (len(all_words) + 1) // 2)
+    active_group = min(n_groups - 1, max(0, int(chunk_progress * n_groups)))
+    active_lo = active_group * 2
+    active_hi = active_lo + 1
     font_size = 44 if is_short else 42
     base_y = caption_y + (72 if len(cap_lines) == 1 else 64)
 
@@ -264,9 +268,9 @@ def _render_karaoke_caption_lines(
         spans: list[str] = []
         for wi, w in enumerate(words):
             sep = " " if wi > 0 else ""
-            if word_cursor == active_word_idx:
+            if active_lo <= word_cursor <= active_hi:
                 spans.append(f'{sep}<tspan fill="#F5B700">{html.escape(w)}</tspan>')
-            elif word_cursor < active_word_idx:
+            elif word_cursor < active_lo:
                 spans.append(f'{sep}<tspan fill="#FFFFFF">{html.escape(w)}</tspan>')
             else:
                 spans.append(f'{sep}<tspan fill="#CBD5E1">{html.escape(w)}</tspan>')
@@ -539,9 +543,9 @@ def render_frame_svg(
     cap_x = cx - cap_box_w // 2
     cap_text_svg = _render_karaoke_caption_lines(cap_lines, chunk_prog, cx, caption_y, is_short)
 
-    # Subtle cinematic editorial camera push-in (stepped subtly to keep PNG cache fast)
-    cam_step = round(progress * 6.0) / 6.0 if not in_anim else progress
-    cam_scale = 1.0 + 0.022 * cam_step
+    # Subtle cinematic editorial camera push-in (locked to shared animation/reading clock so PNG cache stays tiny!)
+    eff_prog = max(0.0, min(1.0, (eff_local_t / scene_dur) if in_anim else (round(progress * 3.0) / 3.0)))
+    cam_scale = 1.0 + 0.022 * eff_prog
 
     # Scene beat dots
     dots_svg = ""
