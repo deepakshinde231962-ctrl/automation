@@ -1,0 +1,130 @@
+name: Optimize Old Videos (Views Audit + SEO Rewrite + Photo Thumbnails + Playlists)
+
+on:
+  workflow_dispatch:
+    inputs:
+      skip_ids:
+        description: "Comma-separated newly upgraded video IDs to leave untouched"
+        required: false
+        default: "93RB8wrXTWk,64hIaMjDk4w,HFl7PByQCUA"
+      execute:
+        description: "Actually apply SEO, thumbnail & playlist upgrades on YouTube? (true = live edit)"
+        required: false
+        default: true
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  optimize_old_posts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          print("Runtime OAuth files materialized securely.")
+          PY
+
+      - name: Audit Old Videos & Apply High-CTR SEO + Photo Thumbnail + Playlist Upgrades
+        env:
+          PYTHONPATH: src
+          SKIP_IDS: ${{ inputs.skip_ids }}
+          DO_EXEC: ${{ inputs.execute }}
+        run: |
+          EXEC_FLAG=""
+          if [ "${DO_EXEC}" = "true" ]; then
+            EXEC_FLAG="--execute"
+          fi
+          python3 -m deep_explains optimize-old-videos \
+            --skip-ids "${SKIP_IDS}" \
+            ${EXEC_FLAG} > /tmp/old_videos_report.json
+          cat /tmp/old_videos_report.json
+
+      - name: Shred Runtime OAuth Secrets
+        if: always()
+        run: rm -f config/credentials.json config/token.json
+
+      - name: Post Complete Views Diagnosis & Before-vs-After Edit Report Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          rep = json.loads(pathlib.Path("/tmp/old_videos_report.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Old Videos Views Diagnosis & Live SEO / Thumbnail Optimization Report",
+              "",
+              f"- **Total Videos on Channel:** {rep.get('total_videos_on_channel', 0)}",
+              f"- **Old Videos Edited Live (Title + SEO Description + Tags + Hindi Language + Education Category):** {rep.get('old_videos_metadata_updated', 0)}",
+              f"- **Custom Photo-Backed 1280x720 Thumbnails Uploaded:** {rep.get('thumbnails_upgraded', 0)}",
+              f"- **Videos Linked to Live Topic Playlists:** {rep.get('playlists_linked', 0)}",
+              "",
+              "### Video-by-Video Audit & Edits",
+          ]
+          for v in rep.get("videos", []):
+              vid = v.get("video_id")
+              views = v.get("views", 0)
+              likes = v.get("likes", 0)
+              dur = v.get("duration_seconds", 0)
+              niche = v.get("niche", "")
+              act = v.get("action", "")
+              diag = "; ".join(v.get("diagnosis", [])) or "Looks healthy"
+              if act == "skipped_recently_upgraded":
+                  lines.append(f"- `{vid}` ({views} views, {dur}s, `{niche}`) — **Skipped (already freshly upgraded)**: {v.get('title')}")
+              elif act == "flagged_off_niche_review":
+                  lines.append(f"- `{vid}` ({views} views, {dur}s, **OFF-NICHE**) — **{v.get('title')}** | Issues: {diag}")
+              else:
+                  lines.append(
+                      f"- `{vid}` ({views} views, {likes} likes, {dur}s, `{niche}`, `{v.get('privacy_status')}`) -> **`{act}`**\n"
+                      f"  - **Why views were stuck:** {diag}\n"
+                      f"  - **Old Title:** {v.get('old_title')}\n"
+                      f"  - **New Title:** {v.get('new_title')}\n"
+                      f"  - **Thumbnail:** `{v.get('thumbnail_status')}` | **Playlist:** `{v.get('playlist_status')}` ({v.get('playlist_title') or 'n/a'}) | **Tags:** {v.get('new_tags_count')}"
+                  )
+          if rep.get("errors"):
+              lines += ["", "### Warnings / Errors"]
+              for e in rep["errors"]:
+                  lines.append(f"- `{e.get('video_id')}` ({e.get('step')}): {e.get('error')}")
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/opt_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[OLD VIDEOS BOOST] Views Audit + SEO & Thumbnail Upgrades" --body-file /tmp/opt_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "Old videos views audit & live YouTube metadata/thumbnail edits completed."

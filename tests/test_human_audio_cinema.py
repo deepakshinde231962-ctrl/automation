@@ -12,6 +12,12 @@ import wave
 from pathlib import Path
 
 from deep_explains.audio_design import SAMPLE_RATE, generate_music_and_sfx_stems
+from deep_explains.channel_optimizer import (
+    _clean_and_sharpen_title,
+    detect_video_niche,
+    diagnose_video_low_views,
+    parse_iso8601_duration_seconds,
+)
 from deep_explains.daily_factory import build_episode_from_topic_spec
 from deep_explains.scene_visuals import (
     SCENE_IMAGES_DIR,
@@ -250,6 +256,29 @@ class TestHumanAudioAndCinema(unittest.TestCase):
         self.assertEqual(set(fake_yt.deleted_ids), {"HANUMAN123", "0FcskBCT1Oc"})
         self.assertNotIn("KEEP_FIN99", fake_yt.deleted_ids)
         self.assertEqual(len(res["deleted"]), 2)
+
+    def test_old_video_views_diagnosis_and_title_sharpening(self) -> None:
+        self.assertEqual(parse_iso8601_duration_seconds("PT48S"), 48)
+        self.assertEqual(parse_iso8601_duration_seconds("PT2M15S"), 135)
+        self.assertEqual(detect_video_niche("Ep 4: Credit Card Loan Trap", "", []), "finance")
+        self.assertEqual(detect_video_niche("Bermuda Triangle Mystery Hindi", "", []), "explainer")
+        new_t = _clean_and_sharpen_title("Ep 4: Credit Card Trap", "finance", is_short=True)
+        self.assertFalse(new_t.lower().startswith("ep 4"))
+        self.assertIn("#Shorts", new_t)
+        diag = diagnose_video_low_views(
+            {
+                "title": "Ep 4: Short",
+                "description": "watch",
+                "tags": [],
+                "duration_seconds": 45,
+                "category_id": "22",
+                "default_language": "",
+                "default_audio_language": "",
+                "views": 12,
+                "niche": "finance",
+            }
+        )
+        self.assertGreaterEqual(len(diag), 5)
 
     def test_human_vocal_master_and_sidechain_ducking_ffmpeg_live(self) -> None:
         ffmpeg_bin = find_ffmpeg_binary()
