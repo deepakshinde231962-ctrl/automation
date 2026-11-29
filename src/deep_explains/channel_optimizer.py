@@ -654,8 +654,8 @@ CONNECTED_SERIES: dict[str, dict[str, Any]] = {
     "babylon": {
         "playlist_title": "The Richest Man in Babylon Hindi — Complete Series (Ep 1 to 9)",
         "playlist_description": (
-            "दुनिया की सबसे मशहूर पैसे की किताब 'The Richest Man in Babylon' की पूरी 9-Episode हिंदी सीरीज़ सही क्रम में "
-            "(Episode 1 से Episode 9) — भारतीय रुपये (₹), सैलरी, EMI, Credit Card और निवेश के असली गणित के साथ! #DeepExplains"
+            "The Richest Man in Babylon ki poori 9-Episode Hindi series sahi kram mein "
+            "(Episode 1 se Episode 9) — Salary, EMI, Credit Card aur Investing ka asli ganit. #DeepExplains"
         ),
         "series_heading": "📚 The Richest Man in Babylon Hindi (पूरी 9-Episode सीरीज़ सही क्रम में देखें)",
         "episodes": [
