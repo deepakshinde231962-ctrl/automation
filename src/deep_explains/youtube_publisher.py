@@ -321,7 +321,7 @@ def set_video_privacy(
         for rec_file in app_dir.glob("*.published.json"):
             try:
                 rec = json.loads(rec_file.read_text(encoding="utf-8"))
-                if rec.get("video_id") == video_id:
+                if (rec.get("youtube_video_id") or rec.get("video_id")) == video_id:
                     rec["privacy_status"] = privacy_status
                     rec_file.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
             except Exception:

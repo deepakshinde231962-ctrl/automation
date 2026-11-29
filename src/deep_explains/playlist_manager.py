@@ -336,7 +336,9 @@ def sync_all_topic_playlists(
         for rec_file in sorted(app_dir.glob("*.published.json")):
             try:
                 rec = json.loads(rec_file.read_text(encoding="utf-8"))
-                if rec.get("video_id"):
+                vid = rec.get("youtube_video_id") or rec.get("video_id")
+                if vid:
+                    rec["video_id"] = vid
                     published_receipts.append(rec)
             except Exception:
                 continue
