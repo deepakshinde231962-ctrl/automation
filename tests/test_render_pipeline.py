@@ -70,7 +70,7 @@ class TestRenderPipeline(unittest.TestCase):
             self.assertTrue(wav_path.exists())
             with wave.open(str(wav_path), "rb") as wf:
                 self.assertEqual(wf.getnchannels(), 1)
-                self.assertEqual(wf.getframerate(), 44100)
+                self.assertEqual(wf.getframerate(), 48000)
                 self.assertGreater(wf.getnframes(), 100000)
 
 

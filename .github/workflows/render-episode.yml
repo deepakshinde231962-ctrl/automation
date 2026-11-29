@@ -8,9 +8,9 @@ on:
         required: true
         default: "episodes/2026-11-short-01-credit-card-trap"
       tts_provider:
-        description: "Free Hindi TTS provider (edge-tts | dry-run)"
+        description: "Natural Hindi TTS provider (auto | google-chirp3 | edge-tts | dry-run)"
         required: true
-        default: "edge-tts"
+        default: "auto"
       fps:
         description: "Video FPS (24 recommended for fast crisp render)"
         required: true
@@ -52,6 +52,9 @@ jobs:
       - name: Render Broadcast MP4, PNG Thumbnail, SRT Captions & SEO Bundle
         env:
           PYTHONPATH: src
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-MadhurNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Orus' }}
         run: |
           python3 -m deep_explains build "${{ inputs.episode_dir }}" \
             --tts-provider "${{ inputs.tts_provider }}" \

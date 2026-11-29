@@ -97,13 +97,16 @@ def _cmd_build(args: argparse.Namespace) -> int:
                 episode=episode,
                 output_dir=build_dir,
                 provider=args.tts_provider,
+                voice=getattr(args, "voice", None),
                 allow_paid=args.allow_paid,
             )
             audio_path = Path(tts_res.audio_path) if tts_res.audio_path else None
             tts_info = {
                 "provider": tts_res.provider,
+                "voice": tts_res.voice,
                 "status": tts_res.status,
                 "audio_path": tts_res.audio_path,
+                "scene_timing_path": tts_res.scene_timing_path,
                 "pronunciation_fixes": tts_res.pronunciation_fixes,
                 "note": tts_res.note,
             }
@@ -372,7 +375,12 @@ def build_parser() -> argparse.ArgumentParser:
 
     sp_build = sub.add_parser("build", help="Build HyperFrames HTML storyboard, PNG/SVG thumbnail, SRT captions & MP4")
     sp_build.add_argument("episode_dir", help="Path to episode folder")
-    sp_build.add_argument("--tts-provider", default="dry-run", help="dry-run | edge-tts | omnivoice | voicestudio")
+    sp_build.add_argument(
+        "--tts-provider",
+        default="dry-run",
+        help="auto | omnivoice | voicestudio | google-chirp3 | edge-tts | dry-run",
+    )
+    sp_build.add_argument("--voice", default=None, help="Optional voice override (default: hi-IN-MadhurNeural male)")
     sp_build.add_argument("--voiceover", default=None, help="Path to existing Hindi voiceover MP3/WAV file")
     sp_build.add_argument("--render-mp4", action="store_true", help="Encode real broadcast H.264/AAC MP4")
     sp_build.add_argument("--fps", type=int, default=24, help="MP4 framerate (default: 24)")
@@ -445,7 +453,11 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_daily.add_argument("--episode-dir", default=None, help="Optional explicit episode folder")
     sp_daily.add_argument("--format", choices=["auto", "short", "long"], default="auto")
-    sp_daily.add_argument("--tts-provider", default="dry-run", help="dry-run | edge-tts")
+    sp_daily.add_argument(
+        "--tts-provider",
+        default="dry-run",
+        help="auto | omnivoice | voicestudio | google-chirp3 | edge-tts | dry-run",
+    )
     sp_daily.add_argument("--render-mp4", action="store_true", help="Render broadcast H.264/AAC MP4")
     sp_daily.add_argument("--fps", type=int, default=24)
     sp_daily.add_argument("--artifact-name", default=None)

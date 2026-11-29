@@ -97,10 +97,13 @@ jobs:
           TARGET_FMT: ${{ steps.plan.outputs.format }}
           EXPLICIT_DIR: ${{ inputs.episode_dir }}
           TARGET_FPS: ${{ inputs.fps || '24' }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-MadhurNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Orus' }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           RUN_ID: ${{ github.run_id }}
         run: |
-          CMD=(python3 -m deep_explains daily-prepare --format "${TARGET_FMT}" --tts-provider edge-tts --render-mp4 --fps "${TARGET_FPS}" --run-url "${RUN_URL}")
+          CMD=(python3 -m deep_explains daily-prepare --format "${TARGET_FMT}" --tts-provider auto --render-mp4 --fps "${TARGET_FPS}" --run-url "${RUN_URL}")
           if [ -n "${EXPLICIT_DIR}" ]; then
             CMD+=(--episode-dir "${EXPLICIT_DIR}")
           fi

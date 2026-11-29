@@ -10,6 +10,7 @@ from __future__ import annotations
 import concurrent.futures
 import hashlib
 import html
+import json
 import math
 import os
 import re
@@ -18,8 +19,23 @@ import subprocess
 from pathlib import Path
 from typing import Any
 
-from deep_explains.audio_design import generate_soundtrack_wav
+from deep_explains.audio_design import generate_music_and_sfx_stems, generate_soundtrack_wav
 from deep_explains.security import ROOT_DIR
+
+# Broadcast male podcast vocal mastering filter (inspired by OpenMontage + cinematic-skill):
+# Adds warm male chest presence (155Hz), trims nasal/boxy AI resonance (420Hz),
+# boosts condenser clarity (2.8kHz), de-esses harsh metallic TTS sibilance (6.8kHz & 11.5kHz),
+# applies smooth radio compression, and adds tiny studio booth room air so it sounds human!
+HUMAN_VOCAL_MASTER_FILTER = (
+    "highpass=f=78,"
+    "equalizer=f=155:t=q:w=1.2:g=3.2,"
+    "equalizer=f=420:t=q:w=1.4:g=-1.8,"
+    "equalizer=f=2800:t=q:w=1.6:g=1.8,"
+    "equalizer=f=6800:t=q:w=2.0:g=-4.5,"
+    "equalizer=f=11500:t=q:w=1.5:g=-3.0,"
+    "acompressor=threshold=-19dB:ratio=2.8:attack=10:release=140:makeup=2.5,"
+    "aecho=0.88:0.90:12:0.045"
+)
 
 FONTS_DIR = ROOT_DIR / "assets" / "fonts"
 EMOJI_STRIP_RE = re.compile(r"[\U00010000-\U0010FFFF\u2600-\u27BF]+")
@@ -153,18 +169,25 @@ def _format_inr(num: int) -> str:
     return f"{sign}₹{','.join(groups)},{last3}"
 
 
-def _active_caption_chunk(scene: dict[str, Any], progress: float) -> str:
-    """Split scene narration into kinetic 6-word subtitle chunks synced across the scene."""
+def _active_caption_chunk_with_progress(scene: dict[str, Any], progress: float) -> tuple[str, float]:
+    """Return active 7-word caption chunk and within-chunk progress [0.0..1.0]."""
     narration = str(scene.get("narration", "") or scene.get("caption", "")).strip()
     if not narration:
-        return ""
+        return "", 0.0
     words = narration.split()
     if len(words) <= 8:
-        return narration
+        return narration, max(0.0, min(1.0, progress))
     chunk_size = 7
     chunks = [" ".join(words[i : i + chunk_size]) for i in range(0, len(words), chunk_size)]
-    idx = min(len(chunks) - 1, int(progress * len(chunks)))
-    return chunks[idx]
+    pos = max(0.0, min(0.9999, progress)) * len(chunks)
+    idx = min(len(chunks) - 1, int(pos))
+    chunk_prog = pos - idx
+    return chunks[idx], chunk_prog
+
+
+def _active_caption_chunk(scene: dict[str, Any], progress: float) -> str:
+    """Split scene narration into kinetic 7-word subtitle chunks synced across the scene."""
+    return _active_caption_chunk_with_progress(scene, progress)[0]
 
 
 def retime_scenes_to_duration(scenes: list[dict[str, Any]], target_duration: float) -> list[dict[str, Any]]:
@@ -183,6 +206,76 @@ def retime_scenes_to_duration(scenes: list[dict[str, Any]], target_duration: flo
         retimed.append(ns)
     retimed[-1]["end"] = round(target_duration, 3)
     return retimed
+
+
+def apply_scene_timing_json(
+    scenes: list[dict[str, Any]],
+    timing_json_path: Path,
+) -> tuple[list[dict[str, Any]], float] | None:
+    """Lock every scene's start/end directly to exact millisecond per-scene TTS timings."""
+    if not timing_json_path.exists():
+        return None
+    try:
+        payload = json.loads(timing_json_path.read_text(encoding="utf-8"))
+        entries = payload.get("scenes", [])
+        if len(entries) != len(scenes) or not entries:
+            return None
+        timed: list[dict[str, Any]] = []
+        for s, entry in zip(scenes, entries):
+            ns = dict(s)
+            ns["start"] = round(float(entry["start"]), 3)
+            ns["end"] = round(float(entry["end"]), 3)
+            timed.append(ns)
+        total = round(float(payload.get("total_duration", timed[-1]["end"])), 3)
+        if total <= 0.5:
+            return None
+        return timed, total
+    except Exception:
+        return None
+
+
+def _ease_out_back(x: float) -> float:
+    """Tactile spring-overshoot easing (inspired by brag + cinematic-skill rubber stamp slam)."""
+    x = max(0.0, min(1.0, x))
+    c1 = 1.70158
+    c3 = c1 + 1.0
+    return 1.0 + c3 * ((x - 1.0) ** 3) + c1 * ((x - 1.0) ** 2)
+
+
+def _render_karaoke_caption_lines(
+    cap_lines: list[str],
+    chunk_progress: float,
+    cx: int,
+    caption_y: int,
+    is_short: bool,
+) -> str:
+    """Render Hindi caption lines with bright gold word-by-word active emphasis."""
+    all_words = [w for line in cap_lines for w in line.split()]
+    if not all_words:
+        return ""
+    active_word_idx = min(len(all_words) - 1, max(0, int(chunk_progress * len(all_words))))
+    font_size = 44 if is_short else 42
+    base_y = caption_y + (72 if len(cap_lines) == 1 else 64)
+
+    svg_out: list[str] = []
+    word_cursor = 0
+    for ci, line in enumerate(cap_lines):
+        words = line.split()
+        spans: list[str] = []
+        for wi, w in enumerate(words):
+            sep = " " if wi > 0 else ""
+            if word_cursor == active_word_idx:
+                spans.append(f'{sep}<tspan fill="#F5B700">{html.escape(w)}</tspan>')
+            elif word_cursor < active_word_idx:
+                spans.append(f'{sep}<tspan fill="#FFFFFF">{html.escape(w)}</tspan>')
+            else:
+                spans.append(f'{sep}<tspan fill="#CBD5E1">{html.escape(w)}</tspan>')
+            word_cursor += 1
+        svg_out.append(
+            f'<text x="{cx}" y="{base_y + ci * 54}" text-anchor="middle" fill="#FFFFFF" '
+            f'font-family="Hind" font-size="{font_size}" font-weight="700">{"".join(spans)}</text>'
+        )
+    return "".join(svg_out)
 
 
 def render_frame_svg(
@@ -305,10 +398,14 @@ def render_frame_svg(
         box_x = cx - box_w // 2
         box_y = hero_top + 145
         pulse = 1.0 + (0.025 * math.sin(eff_local_t * 6.0) if in_anim else 0.0)
+        # Animated felt-tip highlighter marker swipe behind ₹ figure (cinematic-skill)
+        hl_p = _ease_out_cubic(min(1.0, max(0.0, (eff_local_t - 0.55) / 0.55)))
+        hl_w = (box_w - 140) * hl_p
         hero_svg = f"""
           {sub_svg}
           <g transform="translate({cx},{box_y + box_h/2}) scale({pulse:.3f}) translate({-cx},{-(box_y + box_h/2)})">
             <rect x="{box_x}" y="{box_y}" width="{box_w}" height="{box_h}" rx="34" fill="{acc_bg}" stroke="{acc_fg}" stroke-width="6"/>
+            <rect x="{box_x + 70}" y="{box_y + 110}" width="{hl_w:.1f}" height="102" rx="18" fill="#F5B700" fill-opacity="0.16"/>
             <text x="{cx}" y="{box_y + 72}" text-anchor="middle" fill="#CBD5E1" font-family="Hind" font-size="30" font-weight="700" letter-spacing="3">LIVE AMOUNT</text>
             <text x="{cx}" y="{box_y + 196}" text-anchor="middle" fill="#F5B700" font-family="Hind" font-size="{114 if is_short else 108}" font-weight="700">{html.escape(_format_inr(cur_val))}</text>
           </g>
@@ -339,8 +436,9 @@ def render_frame_svg(
 
     elif layout == "stamp_alert":
         stamp_txt = html.escape(str(scene.get("stamp", "TRAP ALERT")))
-        stamp_p = _ease_out_cubic(min(1.0, eff_local_t / 0.28))
-        scale = 1.75 - 0.75 * stamp_p
+        # Spring-overshoot rubber stamp slam (brag + cinematic-skill tactile impact)
+        stamp_p = _ease_out_back(min(1.0, eff_local_t / 0.30))
+        scale = max(0.92, 1.85 - 0.85 * stamp_p)
         stamp_w = 780 if is_short else 840
         stamp_h = 170 if is_short else 160
         sy = hero_top + 40
@@ -432,16 +530,18 @@ def render_frame_svg(
         """)
         hero_svg = "\n".join(item_parts)
 
-    # Kinetic Hindi subtitle box
-    cap_text = _clean_svg_text(_active_caption_chunk(scene, progress))
+    # Kinetic Hindi karaoke subtitle box (gold word-by-word highlight!)
+    raw_cap, chunk_prog = _active_caption_chunk_with_progress(scene, progress)
+    cap_text = _clean_svg_text(raw_cap)
     cap_lines = _wrap_hindi(cap_text, 28 if is_short else 52)[:2]
     cap_box_w = width - (120 if is_short else 260)
     cap_box_h = 165 if len(cap_lines) > 1 else 118
     cap_x = cx - cap_box_w // 2
-    cap_text_svg = "".join(
-        f'<text x="{cx}" y="{caption_y + (72 if len(cap_lines)==1 else 64) + ci*54}" text-anchor="middle" fill="#FFFFFF" font-family="Hind" font-size="{44 if is_short else 42}" font-weight="700">{html.escape(cl)}</text>'
-        for ci, cl in enumerate(cap_lines)
-    )
+    cap_text_svg = _render_karaoke_caption_lines(cap_lines, chunk_prog, cx, caption_y, is_short)
+
+    # Subtle cinematic editorial camera push-in (stepped subtly to keep PNG cache fast)
+    cam_step = round(progress * 6.0) / 6.0 if not in_anim else progress
+    cam_scale = 1.0 + 0.022 * cam_step
 
     # Scene beat dots
     dots_svg = ""
@@ -455,13 +555,17 @@ def render_frame_svg(
     return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {width} {height}" width="{width}" height="{height}">
   <defs>
     <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#060A17"/>
-      <stop offset="55%" stop-color="#0E1733"/>
-      <stop offset="100%" stop-color="#19102A"/>
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#0D1631"/>
+      <stop offset="100%" stop-color="#1A0F2C"/>
     </linearGradient>
     <radialGradient id="spot" cx="50%" cy="38%" r="55%">
-      <stop offset="0%" stop-color="{acc_fg}" stop-opacity="0.24"/>
+      <stop offset="0%" stop-color="{acc_fg}" stop-opacity="0.26"/>
       <stop offset="100%" stop-color="{acc_fg}" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="vignette" cx="50%" cy="48%" r="72%">
+      <stop offset="60%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#02040A" stop-opacity="0.62"/>
     </radialGradient>
   </defs>
 
@@ -471,6 +575,9 @@ def render_frame_svg(
   <g stroke="#FFFFFF" stroke-opacity="0.045" stroke-width="1.5">
     {''.join(grid_lines)}
   </g>
+
+  <!-- Editorial documentary depth vignette -->
+  <rect width="{width}" height="{height}" fill="url(#vignette)"/>
 
   <!-- Top progress bar -->
   <rect x="0" y="0" width="{width}" height="12" fill="rgba(255,255,255,0.12)"/>
@@ -483,7 +590,7 @@ def render_frame_svg(
   <rect x="{width - 230}" y="64" width="172" height="62" rx="31" fill="rgba(15,23,42,0.75)"/>
   <text x="{width - 144}" y="105" text-anchor="middle" fill="#CBD5E1" font-family="Hind" font-size="26" font-weight="600">{eff_t_display:04.1f}s</text>
 
-  <g transform="translate({shake_x:.1f},{shake_y:.1f})">
+  <g transform="translate({cx},{height // 2}) scale({cam_scale:.4f}) translate({-cx},{-(height // 2)}) translate({shake_x:.1f},{shake_y:.1f})">
     {dots_svg}
 
     <!-- Scene badge -->
@@ -497,8 +604,8 @@ def render_frame_svg(
     {hero_svg}
   </g>
 
-  <!-- Kinetic Hindi subtitle bar -->
-  <rect x="{cap_x}" y="{caption_y}" width="{cap_box_w}" height="{cap_box_h}" rx="26" fill="rgba(6,10,23,0.92)" stroke="#F5B700" stroke-width="3"/>
+  <!-- Kinetic Hindi karaoke subtitle bar -->
+  <rect x="{cap_x}" y="{caption_y}" width="{cap_box_w}" height="{cap_box_h}" rx="26" fill="rgba(6,10,23,0.94)" stroke="#F5B700" stroke-width="3"/>
   {cap_text_svg}
 
   <!-- Subtle educational footer -->
@@ -545,21 +652,31 @@ def render_broadcast_mp4(
     if not scenes:
         raise ValueError("Episode has no scenes to render.")
 
-    # Shorts feel punchier and retain higher watch% at 1.22x Hindi pace (keeps Shorts ~55-65s!)
-    effective_voice_speed = voice_speed if voice_speed is not None else (1.22 if fmt == "short" else 1.0)
+    # Keep natural neural TTS speed (1.0x) by default — avoids FFmpeg atempo WSOLA metallic artifacts!
+    # Per-scene expressive pace is controlled natively inside the neural TTS model itself.
+    effective_voice_speed = voice_speed if voice_speed is not None else 1.0
     effective_voice_speed = max(0.85, min(1.5, float(effective_voice_speed)))
 
     target_dur = max(float(s.get("end", 0.0)) for s in scenes)
+    used_exact_scene_timing = False
     if voiceover_audio and voiceover_audio.exists():
-        probed = probe_media_duration(voiceover_audio, ffmpeg_bin=ffmpeg_bin)
-        if probed and probed > 1.0:
-            paced_dur = probed / effective_voice_speed
-            target_dur = round(paced_dur + 0.7, 2)
-            scenes = retime_scenes_to_duration(scenes, target_dur)
+        timing_candidate = voiceover_audio.parent / "scene_timing.json"
+        if abs(effective_voice_speed - 1.0) <= 0.01:
+            exact = apply_scene_timing_json(scenes, timing_candidate)
+            if exact is not None:
+                scenes, target_dur = exact
+                used_exact_scene_timing = True
+        if not used_exact_scene_timing:
+            probed = probe_media_duration(voiceover_audio, ffmpeg_bin=ffmpeg_bin)
+            if probed and probed > 1.0:
+                paced_dur = probed / effective_voice_speed
+                target_dur = round(paced_dur + 0.6, 2)
+                scenes = retime_scenes_to_duration(scenes, target_dur)
 
     output_mp4.parent.mkdir(parents=True, exist_ok=True)
     video_only = output_mp4.parent / f"_{output_mp4.stem}_video.mp4"
-    bed_wav = output_mp4.parent / f"_{output_mp4.stem}_bed.wav"
+    music_wav = output_mp4.parent / f"_{output_mp4.stem}_music.wav"
+    sfx_wav = output_mp4.parent / f"_{output_mp4.stem}_sfx.wav"
 
     total_frames = max(1, int(round(target_dur * fps)))
 
@@ -631,14 +748,29 @@ def render_broadcast_mp4(
     if proc.returncode != 0:
         raise RuntimeError(f"FFmpeg video encoding failed:\n{err.decode('utf-8', errors='replace')[-1500:]}")
 
-    # Generate subtle YPP-safe background bed + transition SFX
+    # Step 4: Generate separate 48kHz royalty-free music bed & foley SFX stems (cinematic-skill)
     if include_music_bed:
-        generate_soundtrack_wav(episode={"scenes": scenes}, output_wav=bed_wav, total_duration=target_dur)
+        generate_music_and_sfx_stems(
+            episode={"scenes": scenes},
+            music_wav=music_wav,
+            sfx_wav=sfx_wav,
+            total_duration=target_dur,
+        )
 
     tempo_filter = f"atempo={effective_voice_speed:.3f}," if abs(effective_voice_speed - 1.0) > 0.01 else ""
 
-    # Mux audio + loudness normalize to YouTube -14 LUFS standard
-    if voiceover_audio and voiceover_audio.exists() and include_music_bed and bed_wav.exists():
+    # Step 5: Broadcast 3-stem audio mix (Human Podcast Vocal Mastering + Sidechain Ducking + -14 LUFS)
+    if voiceover_audio and voiceover_audio.exists() and include_music_bed and music_wav.exists() and sfx_wav.exists():
+        filter_complex = (
+            f"[1:a]{tempo_filter}{HUMAN_VOCAL_MASTER_FILTER},"
+            "aformat=sample_rates=48000:channel_layouts=stereo,asplit=2[vox_mix][vox_sc];"
+            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,"
+            "equalizer=f=2400:t=q:w=1.4:g=-4.5,volume=0.82[mus_eq];"
+            "[mus_eq][vox_sc]sidechaincompress=threshold=0.025:ratio=4.0:attack=25:release=320:makeup=1[mus_duck];"
+            "[3:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.72[sfx];"
+            "[vox_mix][mus_duck][sfx]amix=inputs=3:duration=longest:dropout_transition=2:normalize=0,"
+            "alimiter=limit=0.95,loudnorm=I=-14:TP=-1.5:LRA=7[aout]"
+        )
         mux_cmd = [
             ffmpeg_bin,
             "-y",
@@ -647,11 +779,11 @@ def render_broadcast_mp4(
             "-i",
             str(voiceover_audio),
             "-i",
-            str(bed_wav),
+            str(music_wav),
+            "-i",
+            str(sfx_wav),
             "-filter_complex",
-            f"[1:a]{tempo_filter}aformat=sample_rates=44100:channel_layouts=stereo,volume=1.18[v];"
-            "[2:a]aformat=sample_rates=44100:channel_layouts=stereo,volume=0.82[b];"
-            "[v][b]amix=inputs=2:duration=longest:dropout_transition=2,loudnorm=I=-14:TP=-1.5:LRA=11[aout]",
+            filter_complex,
             "-map",
             "0:v:0",
             "-map",
@@ -678,7 +810,7 @@ def render_broadcast_mp4(
             "-c:v",
             "copy",
             "-af",
-            f"{tempo_filter}loudnorm=I=-14:TP=-1.5:LRA=11",
+            f"{tempo_filter}{HUMAN_VOCAL_MASTER_FILTER},loudnorm=I=-14:TP=-1.5:LRA=7",
             "-c:a",
             "aac",
             "-b:a",
@@ -688,18 +820,26 @@ def render_broadcast_mp4(
             "-shortest",
             str(output_mp4),
         ]
-    elif include_music_bed and bed_wav.exists():
+    elif include_music_bed and music_wav.exists() and sfx_wav.exists():
         mux_cmd = [
             ffmpeg_bin,
             "-y",
             "-i",
             str(video_only),
             "-i",
-            str(bed_wav),
+            str(music_wav),
+            "-i",
+            str(sfx_wav),
+            "-filter_complex",
+            "[1:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[m];"
+            "[2:a]aformat=sample_rates=48000:channel_layouts=stereo,volume=0.85[s];"
+            "[m][s]amix=inputs=2:duration=longest:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=9[aout]",
+            "-map",
+            "0:v:0",
+            "-map",
+            "[aout]",
             "-c:v",
             "copy",
-            "-af",
-            "loudnorm=I=-16:TP=-1.5:LRA=11",
             "-c:a",
             "aac",
             "-b:a",
@@ -719,7 +859,8 @@ def render_broadcast_mp4(
             raise RuntimeError(f"FFmpeg audio mux failed:\n{mux_proc.stderr[-1500:]}")
         video_only.unlink(missing_ok=True)
 
-    bed_wav.unlink(missing_ok=True)
+    music_wav.unlink(missing_ok=True)
+    sfx_wav.unlink(missing_ok=True)
 
     return {
         "output_mp4": str(output_mp4),
@@ -730,5 +871,6 @@ def render_broadcast_mp4(
         "frames_rendered": total_frames,
         "unique_frames_rasterized": len(unique_svgs),
         "has_voiceover": bool(voiceover_audio and voiceover_audio.exists()),
+        "exact_scene_timing": used_exact_scene_timing,
         "size_bytes": output_mp4.stat().st_size if output_mp4.exists() else 0,
     }
