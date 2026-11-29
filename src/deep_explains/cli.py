@@ -389,6 +389,7 @@ def _cmd_optimize_channel(args: argparse.Namespace) -> int:
     res = optimize_channel_branding(
         youtube=youtube,
         trailer_video_id=(args.trailer_id or None),
+        banner_image_path=(args.banner or None),
         execute=args.execute,
     )
     print(json.dumps(res, indent=2, ensure_ascii=False))
@@ -566,6 +567,7 @@ def build_parser() -> argparse.ArgumentParser:
         help="Inspect & upgrade YouTube channel description, keywords, country (IN), language (hi) & trailer",
     )
     sp_chb.add_argument("--trailer-id", default="", help="Optional YouTube video ID to set as channel trailer")
+    sp_chb.add_argument("--banner", default="", help="Path to 2560x1440 channel banner JPG/PNG to upload live")
     sp_chb.add_argument("--execute", action="store_true", help="Actually update channel branding on YouTube")
     sp_chb.set_defaults(func=_cmd_optimize_channel)
 
