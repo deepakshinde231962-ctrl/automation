@@ -1392,7 +1392,7 @@ def audit_full_channel_niches_and_sync(
                 }
             )
 
-        # Check if any public finance video drifted on category/language/madeForKids/embeddable
+        # Check if any public finance video drifted on category/language/madeForKids/embeddable/tags
         needs_meta_fix = (
             v["privacy_status"] == "public"
             and (
@@ -1401,10 +1401,12 @@ def audit_full_channel_niches_and_sync(
                 or not (v["default_audio_language"] or "").lower().startswith("hi")
                 or made_for_kids
                 or not embeddable
+                or len(v["tags"]) < 12
             )
         )
         if needs_meta_fix and execute:
             try:
+                boosted_tags = _build_optimized_tags(v["title"], v["tags"], "finance", v["is_short"])
                 youtube.videos().update(
                     part="snippet,status",
                     body={
@@ -1412,7 +1414,7 @@ def audit_full_channel_niches_and_sync(
                         "snippet": {
                             "title": v["title"],
                             "description": v["description"],
-                            "tags": v["tags"] or _build_optimized_tags(v["title"], [], "finance", v["is_short"]),
+                            "tags": boosted_tags,
                             "categoryId": "27",
                             "defaultLanguage": "hi",
                             "defaultAudioLanguage": "hi",
@@ -1425,7 +1427,7 @@ def audit_full_channel_niches_and_sync(
                         },
                     },
                 ).execute()
-                metadata_fixed.append(vid)
+                metadata_fixed.append(f"{vid} (tags {len(v['tags'])}->{len(boosted_tags)})")
             except Exception as exc:
                 errors.append(f"meta_fix {vid}: {exc}")
 
