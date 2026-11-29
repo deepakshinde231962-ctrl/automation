@@ -16,6 +16,10 @@ on:
         type: boolean
         required: true
         default: false
+      make_video_public_id:
+        description: "Optional existing YouTube video ID to switch from unlisted/private to public"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -95,7 +99,16 @@ jobs:
           fi
           python3 -m deep_explains upload "${{ inputs.episode_dir }}" \
             --video "${MP4_PATH}" \
-            ${PRIV_FLAG} ${EXEC_FLAG}
+            ${PRIV_FLAG} ${EXEC_FLAG} > /tmp/publish_upload.json
+          cat /tmp/publish_upload.json
+
+      - name: Switch Existing Video to Public (If Requested)
+        if: ${{ inputs.execute_upload && inputs.make_video_public_id != '' }}
+        env:
+          PYTHONPATH: src
+          TARGET_VID: ${{ inputs.make_video_public_id }}
+        run: |
+          python3 -m deep_explains set-privacy --video-id "${TARGET_VID}" --privacy public
 
       - name: Shred Runtime OAuth Files & Runner Media
         if: always()
@@ -107,15 +120,12 @@ jobs:
         if: ${{ inputs.execute_upload }}
         run: |
           EP_ID="$(basename "${{ inputs.episode_dir }}")"
-          RECEIPT="approvals/${EP_ID}.published.json"
-          if [ -f "${RECEIPT}" ]; then
-            python3 scripts/security_check.py
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add "${RECEIPT}"
-            if ! git diff --cached --quiet; then
-              git commit -m "chore: record YouTube publish receipt for ${EP_ID} (auto-cleanup in 24h) [skip ci]"
-              git pull --rebase origin main || true
-              git push
-            fi
+          python3 scripts/security_check.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add approvals/
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: record YouTube publish receipt for ${EP_ID} (auto-cleanup in 24h) [skip ci]"
+            git pull --rebase origin main || true
+            git push
           fi
