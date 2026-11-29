@@ -16,6 +16,8 @@ from deep_explains.channel_optimizer import (
     DEFAULT_CHANNEL_DESCRIPTION,
     DEFAULT_CHANNEL_KEYWORDS,
     _clean_and_sharpen_title,
+    _extract_youtube_links,
+    build_connected_series_description,
     detect_video_niche,
     diagnose_video_low_views,
     parse_iso8601_duration_seconds,
@@ -283,6 +285,16 @@ class TestHumanAudioAndCinema(unittest.TestCase):
         self.assertGreaterEqual(len(diag), 5)
         self.assertLessEqual(len(DEFAULT_CHANNEL_DESCRIPTION), 990)
         self.assertLessEqual(len(DEFAULT_CHANNEL_KEYWORDS), 480)
+        desc_ep2, targets = build_connected_series_description(
+            video_id="pGXTZVqCPEk",
+            title='हर खर्च "ज़रूरी" क्यों लगता है? | Richest Man in Babylon Hindi',
+            existing_description="",
+            series_playlists={"babylon": "https://www.youtube.com/playlist?list=PLTESTBABYLON"},
+        )
+        self.assertIn("https://www.youtube.com/watch?v=cBvQT5-Mk0I", desc_ep2)  # Next Ep 3
+        self.assertIn("https://www.youtube.com/watch?v=iGAzbhCIqGo", desc_ep2)  # Prev Ep 1
+        self.assertGreaterEqual(len(_extract_youtube_links(desc_ep2)), 10)
+        self.assertGreaterEqual(len(targets), 8)
 
     def test_human_vocal_master_and_sidechain_ducking_ffmpeg_live(self) -> None:
         ffmpeg_bin = find_ffmpeg_binary()

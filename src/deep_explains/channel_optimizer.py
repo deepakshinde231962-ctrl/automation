@@ -630,3 +630,354 @@ def optimize_channel_branding(
         "after": {**updated_channel_brand, "bannerExternalUrl": uploaded_banner_url or old_banner_url},
         "error": error_msg,
     }
+
+
+# ---------------------------------------------------------------------------
+# Connected Series Binge-Chain Cross-Linking & Ordered Series Playlists
+# ---------------------------------------------------------------------------
+
+CONNECTED_SERIES: dict[str, dict[str, Any]] = {
+    "joseph-murphy": {
+        "playlist_title": "Joseph Murphy: How to Attract Money Hindi — Complete Series (Part 1 to 3)",
+        "playlist_description": (
+            "Joseph Murphy की मशहूर किताब 'How to Attract Money' के सभी 3 पार्ट सही क्रम में (Part 1 से Part 3) — "
+            "आसान हिंदी में! Law of Attraction का असली सच, जलन से बाहर निकलना और 30-Day Money Reset Plan। #DeepExplains"
+        ),
+        "series_heading": "📚 Joseph Murphy — How to Attract Money (पूरी सीरीज़ सही क्रम में देखें)",
+        "episodes": [
+            ("e2WVjDukvAo", "Part 1", "सिर्फ सोचने से पैसा आता है? Law of Attraction का सच"),
+            ("Ax4DU_AzVxY", "Part 2", "दूसरों की Success से जलन होती है? Joseph Murphy का जवाब"),
+            ("I97vx1A6qME", "Part 3", "कर्ज़ और खर्चों से परेशान? 30-Day Money Reset Plan"),
+        ],
+        "bridge_next": ("iGAzbhCIqGo", "अगली सीरीज़ शुरू करें: सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है? (Babylon Ep 1)"),
+    },
+    "babylon": {
+        "playlist_title": "The Richest Man in Babylon Hindi — Complete Series (Ep 1 to 9)",
+        "playlist_description": (
+            "दुनिया की सबसे मशहूर पैसे की किताब 'The Richest Man in Babylon' की पूरी 9-Episode हिंदी सीरीज़ सही क्रम में "
+            "(Episode 1 से Episode 9) — भारतीय रुपये (₹), सैलरी, EMI, Credit Card और निवेश के असली गणित के साथ! #DeepExplains"
+        ),
+        "series_heading": "📚 The Richest Man in Babylon Hindi (पूरी 9-Episode सीरीज़ सही क्रम में देखें)",
+        "episodes": [
+            ("iGAzbhCIqGo", "Ep 1", "सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है?"),
+            ("pGXTZVqCPEk", "Ep 2", "हर खर्च \"ज़रूरी\" क्यों लगता है? (Niyam 2)"),
+            ("cBvQT5-Mk0I", "Ep 3", "10 साल देर = लाखों का नुक़सान? (Niyam 3)"),
+            ("SI_rIVo8zV4", "Ep 4", "'गारंटीड 4% महीना' सच या धोखा? (Niyam 4)"),
+            ("jE6cXyqGaqE", "Ep 5", "₹3,000 भरे, कर्ज़ ₹900 ही घटा? (Credit Card Trap)"),
+            ("l2HSYtVA020", "Ep 6", "₹18,000 किराया या ₹34,713 EMI? (Rent vs Buy Math)"),
+            ("FknzK-kAo4A", "Ep 7", "आज के ₹30,000, 25 साल बाद कितने? (Inflation Truth)"),
+            ("V12cFB1vAGs", "Ep 8", "₹2,000 का कोर्स कमाई बढ़ाएगा? (Skill ROI Math)"),
+            ("Fo_pBFxDmsE", "Ep 9", "पाँच सुनहरे नियम आज भी काम करते हैं? (Finale)"),
+        ],
+        "bridge_next": ("HFl7PByQCUA", "अगला Flagship वीडियो देखें: ₹40,000 Salary में बचत ₹0? Indian Middle-Class के 5 छिपे Money Traps"),
+    },
+}
+
+STANDALONE_CROSS_LINKS: dict[str, list[tuple[str, str]]] = {
+    "93RB8wrXTWk": [
+        ("🎬 पूरा Deep-Dive वीडियो देखें (Credit Card Debt Math)", "jE6cXyqGaqE"),
+        ("🔥 अगला Short देखें (₹50L घर = ₹93L EMI Shock)", "64hIaMjDk4w"),
+        ("🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps)", "HFl7PByQCUA"),
+    ],
+    "64hIaMjDk4w": [
+        ("🎬 पूरा Deep-Dive वीडियो देखें (₹18,000 किराया या ₹34,713 EMI?)", "l2HSYtVA020"),
+        ("🔥 पिछला Short देखें (₹60,000 Credit Card Minimum Due Trap)", "93RB8wrXTWk"),
+        ("🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps)", "HFl7PByQCUA"),
+    ],
+    "HFl7PByQCUA": [
+        ("1️⃣ Trap #1 Deep-Dive — सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है?", "iGAzbhCIqGo"),
+        ("2️⃣ Trap #2 Deep-Dive — Credit Card ₹3,000 भरे, कर्ज़ ₹900 ही घटा?", "jE6cXyqGaqE"),
+        ("3️⃣ Trap #3 Deep-Dive — ₹18,000 किराया या ₹34,713 EMI?", "l2HSYtVA020"),
+        ("4️⃣ Trap #4 Deep-Dive — 'गारंटीड 4% महीना' सच या धोखा?", "SI_rIVo8zV4"),
+        ("5️⃣ Trap #5 Deep-Dive — पाँच सुनहरे नियम आज भी काम करते हैं?", "Fo_pBFxDmsE"),
+    ],
+}
+
+
+def _extract_youtube_links(text: str) -> list[str]:
+    return re.findall(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=[A-Za-z0-9_-]+|youtu\.be/[A-Za-z0-9_-]+|youtube\.com/playlist\?list=[A-Za-z0-9_-]+)", text or "")
+
+
+def _ensure_ordered_series_playlist(
+    youtube: Any,
+    playlist_title: str,
+    playlist_description: str,
+    ordered_video_ids: list[str],
+    existing_playlists: dict[str, str],
+    execute: bool,
+) -> dict[str, Any]:
+    """Create (or reuse) a dedicated ordered series playlist and enforce exact 1..N video sequence."""
+    pl_id = existing_playlists.get(playlist_title.strip().lower(), "")
+    created = False
+
+    if not pl_id and execute:
+        resp = youtube.playlists().insert(
+            part="snippet,status",
+            body={
+                "snippet": {
+                    "title": playlist_title,
+                    "description": playlist_description,
+                    "defaultLanguage": "hi",
+                },
+                "status": {"privacyStatus": "public"},
+            },
+        ).execute()
+        pl_id = str(resp.get("id", ""))
+        created = True
+        if pl_id:
+            existing_playlists[playlist_title.strip().lower()] = pl_id
+
+    if not pl_id:
+        return {"playlist_id": "", "url": "", "created": False, "items_ordered": 0}
+
+    # Fetch existing playlistItems in order
+    current_items: list[dict[str, Any]] = []
+    page_token: str | None = None
+    while True:
+        p_resp = youtube.playlistItems().list(
+            part="id,snippet",
+            playlistId=pl_id,
+            maxResults=50,
+            pageToken=page_token,
+        ).execute()
+        current_items.extend(p_resp.get("items", []))
+        page_token = p_resp.get("nextPageToken")
+        if not page_token:
+            break
+
+    by_vid: dict[str, dict[str, Any]] = {}
+    for item in current_items:
+        vid = item.get("snippet", {}).get("resourceId", {}).get("videoId", "")
+        if vid and vid not in by_vid:
+            by_vid[vid] = item
+
+    ordered_count = 0
+    if execute:
+        for pos, vid in enumerate(ordered_video_ids):
+            if vid in by_vid:
+                item_id = by_vid[vid]["id"]
+                cur_pos = int(by_vid[vid].get("snippet", {}).get("position", -1))
+                if cur_pos != pos:
+                    youtube.playlistItems().update(
+                        part="snippet",
+                        body={
+                            "id": item_id,
+                            "snippet": {
+                                "playlistId": pl_id,
+                                "position": pos,
+                                "resourceId": {"kind": "youtube#video", "videoId": vid},
+                            },
+                        },
+                    ).execute()
+                ordered_count += 1
+            else:
+                youtube.playlistItems().insert(
+                    part="snippet",
+                    body={
+                        "snippet": {
+                            "playlistId": pl_id,
+                            "position": pos,
+                            "resourceId": {"kind": "youtube#video", "videoId": vid},
+                        }
+                    },
+                ).execute()
+                ordered_count += 1
+
+    return {
+        "playlist_id": pl_id,
+        "url": f"https://www.youtube.com/playlist?list={pl_id}",
+        "created": created,
+        "items_ordered": ordered_count,
+    }
+
+
+def build_connected_series_description(
+    video_id: str,
+    title: str,
+    existing_description: str,
+    series_playlists: dict[str, str],
+) -> tuple[str, list[str]]:
+    """Build a crisp description with Previous/Next + Complete Ordered Series links right at the top."""
+    # Check if video belongs to a numbered series
+    for series_key, sdata in CONNECTED_SERIES.items():
+        eps: list[tuple[str, str, str]] = sdata["episodes"]
+        idx = next((i for i, ep in enumerate(eps) if ep[0] == video_id), None)
+        if idx is not None:
+            prev_ep = eps[idx - 1] if idx > 0 else None
+            next_ep = eps[idx + 1] if idx + 1 < len(eps) else None
+            pl_url = series_playlists.get(series_key, "")
+            bridge_id, bridge_label = sdata["bridge_next"]
+
+            lines: list[str] = [
+                f"{title}",
+                "",
+            ]
+            linked_ids: list[str] = []
+
+            if next_ep:
+                lines.append(f"➡️ अगला वीडियो ज़रूर देखें ({next_ep[1]}): https://www.youtube.com/watch?v={next_ep[0]}")
+                lines.append(f"   ({next_ep[2]})")
+                linked_ids.append(next_ep[0])
+            else:
+                lines.append(f"➡️ {bridge_label}: https://www.youtube.com/watch?v={bridge_id}")
+                linked_ids.append(bridge_id)
+
+            if prev_ep:
+                lines.append(f"⬅️ पिछला वीडियो ({prev_ep[1]}): https://www.youtube.com/watch?v={prev_ep[0]}")
+                linked_ids.append(prev_ep[0])
+
+            if pl_url:
+                lines.append(f"▶️ पूरी सीरीज़ एक साथ देखें (Playlist): {pl_url}")
+
+            lines += ["", sdata["series_heading"] + ":"]
+            for ep_id, ep_label, ep_short_title in eps:
+                marker = "  👈 (आप अभी यह देख रहे हैं)" if ep_id == video_id else ""
+                lines.append(f"• {ep_label}: {ep_short_title} — https://www.youtube.com/watch?v={ep_id}{marker}")
+                if ep_id != video_id and ep_id not in linked_ids:
+                    linked_ids.append(ep_id)
+
+            # Cross-link the other series too!
+            other_key = "babylon" if series_key == "joseph-murphy" else "joseph-murphy"
+            other_pl = series_playlists.get(other_key, "")
+            if other_pl:
+                other_name = "The Richest Man in Babylon (9-Ep Hindi Series)" if other_key == "babylon" else "Joseph Murphy: How to Attract Money (3-Part Hindi Series)"
+                lines += ["", f"🔥 दूसरी Popular सीरीज़ — {other_name}: {other_pl}"]
+
+            lines += [
+                "",
+                "इस वीडियो में हमने भारतीय रुपये (₹), सैलरी, EMI, SIP और Personal Finance के असली गणित को आसान हिंदी में समझाया है।",
+                "रोज़ सुबह 09:00 AM IST नए Money Math Shorts और Deep-Dive Videos के लिए Subscribe करें — @DeepExplainsOfficial!",
+                "",
+                "Disclaimer: यह वीडियो केवल शिक्षा और वित्तीय जागरूकता के लिए है, SEBI-registered निवेश सलाह नहीं।",
+                "",
+                "#DeepExplains #PersonalFinanceIndia #HindiFinance #MoneyTipsHindi #FinancialLiteracyIndia",
+            ]
+            return "\n".join(lines)[:4900], linked_ids
+
+    # Check standalone upgraded Shorts / Flagship videos
+    if video_id in STANDALONE_CROSS_LINKS:
+        cross_list = STANDALONE_CROSS_LINKS[video_id]
+        # Strip any prior cross-link section if re-run idempotently
+        marker_hdr = "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):"
+        base = existing_description.split(marker_hdr)[0].strip()
+        block: list[str] = [marker_hdr]
+        linked_ids = []
+        for label, target_id in cross_list:
+            block.append(f"• {label}: https://www.youtube.com/watch?v={target_id}")
+            linked_ids.append(target_id)
+        if series_playlists.get("babylon"):
+            block.append(f"📚 Richest Man in Babylon पूरी सीरीज़ (Ep 1→9): {series_playlists['babylon']}")
+        if series_playlists.get("joseph-murphy"):
+            block.append(f"📚 Joseph Murphy पूरी सीरीज़ (Part 1→3): {series_playlists['joseph-murphy']}")
+
+        combined = f"{base}\n\n" + "\n".join(block)
+        return combined[:4900], linked_ids
+
+    return existing_description, []
+
+
+def link_connected_series_videos(
+    youtube: Any,
+    execute: bool = False,
+) -> dict[str, Any]:
+    """Audit sequence & cross-links of all connected channel videos, enforce ordered series playlists & update descriptions live."""
+    videos = fetch_full_channel_videos(youtube)
+    by_id = {v["video_id"]: v for v in videos}
+
+    # Fetch live existing playlists
+    existing_playlists: dict[str, str] = {}
+    page_token: str | None = None
+    while True:
+        resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=page_token).execute()
+        for item in resp.get("items", []):
+            title_key = str(item.get("snippet", {}).get("title", "")).strip().lower()
+            if title_key:
+                existing_playlists[title_key] = str(item["id"])
+        page_token = resp.get("nextPageToken")
+        if not page_token:
+            break
+
+    # 1. Ensure 2 dedicated ordered series playlists (exact sequence 1..3 and 1..9)
+    series_playlist_results: dict[str, Any] = {}
+    series_playlist_urls: dict[str, str] = {}
+    for skey, sdata in CONNECTED_SERIES.items():
+        ordered_ids = [ep[0] for ep in sdata["episodes"] if ep[0] in by_id]
+        pl_res = _ensure_ordered_series_playlist(
+            youtube=youtube,
+            playlist_title=sdata["playlist_title"],
+            playlist_description=sdata["playlist_description"],
+            ordered_video_ids=ordered_ids,
+            existing_playlists=existing_playlists,
+            execute=execute,
+        )
+        series_playlist_results[skey] = pl_res
+        if pl_res.get("url"):
+            series_playlist_urls[skey] = pl_res["url"]
+
+    # 2. Audit BEFORE cross-links & update ALL 15 connected videos' descriptions live
+    target_order: list[tuple[str, str, str]] = []
+    for skey, sdata in CONNECTED_SERIES.items():
+        for ep_id, ep_label, _ in sdata["episodes"]:
+            target_order.append((ep_id, skey, ep_label))
+    for vid in ("93RB8wrXTWk", "64hIaMjDk4w", "HFl7PByQCUA"):
+        target_order.append((vid, "money-math-flagship", "Short/Flagship"))
+
+    updated_count = 0
+    errors: list[str] = []
+    audit_rows: list[dict[str, Any]] = []
+
+    for vid, series_name, label in target_order:
+        v = by_id.get(vid)
+        if not v:
+            audit_rows.append({"video_id": vid, "series": series_name, "label": label, "status": "not_found_on_channel"})
+            continue
+
+        old_desc = v["description"]
+        before_links = _extract_youtube_links(old_desc)
+        new_desc, added_targets = build_connected_series_description(
+            video_id=vid,
+            title=v["title"],
+            existing_description=old_desc,
+            series_playlists=series_playlist_urls,
+        )
+        after_links = _extract_youtube_links(new_desc)
+
+        status = "dry_run"
+        if execute:
+            snippet_body: dict[str, Any] = {
+                "title": v["title"],
+                "description": new_desc,
+                "tags": v["tags"] or DEFAULT_FINANCE_TAGS[:15],
+                "categoryId": v["category_id"] or "27",
+                "defaultLanguage": v["default_language"] or "hi",
+                "defaultAudioLanguage": v["default_audio_language"] or "hi",
+            }
+            try:
+                youtube.videos().update(part="snippet", body={"id": vid, "snippet": snippet_body}).execute()
+                updated_count += 1
+                status = "linked_live"
+            except Exception as exc:
+                status = f"error: {exc}"
+                errors.append(f"{vid}: {exc}")
+
+        audit_rows.append(
+            {
+                "video_id": vid,
+                "series": series_name,
+                "label": label,
+                "title": v["title"],
+                "published_at": v["published_at"],
+                "before_links_count": len(before_links),
+                "after_links_count": len(after_links),
+                "linked_targets": added_targets,
+                "status": status,
+            }
+        )
+
+    return {
+        "status": "executed" if execute else "dry_run",
+        "series_playlists": series_playlist_results,
+        "videos_linked": updated_count,
+        "errors": errors,
+        "videos": audit_rows,
+    }

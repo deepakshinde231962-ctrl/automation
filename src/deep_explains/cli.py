@@ -8,7 +8,11 @@ import re
 import sys
 from pathlib import Path
 
-from deep_explains.channel_optimizer import optimize_channel_branding, optimize_old_channel_videos
+from deep_explains.channel_optimizer import (
+    link_connected_series_videos,
+    optimize_channel_branding,
+    optimize_old_channel_videos,
+)
 from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
 from deep_explains.daily_factory import (
@@ -396,6 +400,13 @@ def _cmd_optimize_channel(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_link_series(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = link_connected_series_videos(youtube=youtube, execute=args.execute)
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -570,6 +581,13 @@ def build_parser() -> argparse.ArgumentParser:
     sp_chb.add_argument("--banner", default="", help="Path to 2560x1440 channel banner JPG/PNG to upload live")
     sp_chb.add_argument("--execute", action="store_true", help="Actually update channel branding on YouTube")
     sp_chb.set_defaults(func=_cmd_optimize_channel)
+
+    sp_ls = sub.add_parser(
+        "link-series",
+        help="Audit connected video order, create ordered series playlists (Ep 1..9 & Part 1..3), and cross-link all descriptions",
+    )
+    sp_ls.add_argument("--execute", action="store_true", help="Apply ordered playlists & cross-linked descriptions live")
+    sp_ls.set_defaults(func=_cmd_link_series)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")
