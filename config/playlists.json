@@ -1,0 +1,61 @@
+{
+  "channel": "@DeepExplainsOfficial",
+  "default_privacy": "public",
+  "playlists": [
+    {
+      "key": "credit-card-loan-traps",
+      "title": "Credit Card, EMI & Loan Traps Exposed (Hindi)",
+      "description": "Credit Card Minimum Due, No-Cost EMI, Personal Loan Flat vs Reducing Rate, Home Loan Prepayment, CIBIL Score, BNPL, Car Loan और Hidden Bank Charges का असली गणित हिंदी में। #DeepExplains #PersonalFinanceIndia",
+      "keywords": [
+        "credit card", "credit-card", "minimum due", "emi", "loan", "cibil",
+        "bnpl", "pay later", "bank", "car", "wedding", "debt", "lounge", "rent"
+      ]
+    },
+    {
+      "key": "sip-mutual-funds-wealth",
+      "title": "SIP, Mutual Funds & ₹1 Crore Wealth Blueprint (Hindi)",
+      "description": "Mutual Fund SIP, Step-Up SIP, Direct vs Regular, Nifty 50 Index vs Active Funds, Portfolio Overlap, Small-Cap Risk, SWP Monthly Income, Gold ETF, Market Crashes और ₹0 से ₹1 Crore बनने का असली डेटा-आधारित प्लान।",
+      "keywords": [
+        "sip", "mutual fund", "mutual-fund", "nifty", "index", "small-cap",
+        "small cap", "swp", "lumpsum", "stp", "gold", "crore", "rule-of-72",
+        "rule of 72", "dividend", "idcw", "rebalancing", "stock-market", "market crash"
+      ]
+    },
+    {
+      "key": "salary-saving-budget-rules",
+      "title": "Middle-Class Salary, Budgeting & Money Habits (Hindi)",
+      "description": "₹35K–₹1L Salary से ज़्यादा बचत कैसे करें? UPI Micro-Spending, Lifestyle Inflation, 2-Account Auto Budget, Salary Negotiation, Couples Money Rule और Subscription Audit — प्रैक्टिकल हिंदी गाइड।",
+      "keywords": [
+        "salary", "budget", "upi", "lifestyle", "middle-class", "middle class",
+        "couple", "joint", "subscription", "side-income", "negotiation", "appraisal",
+        "wealth-reset", "challenge-recap", "investor-masterclass", "doing-better", "inflation-shock"
+      ]
+    },
+    {
+      "key": "tax-retirement-govt-schemes",
+      "title": "Income Tax, FD, PPF, EPF & Retirement Planning (India)",
+      "description": "New vs Old Tax Regime, March Tax-Saving Mistakes, FD Inflation Truth, PPF 5th-Date Rule, EPF+VPF Crorepati Math, NPS Pension, Senior Citizen SCSS, Child Education और Indian FIRE Retirement Blueprint।",
+      "keywords": [
+        "tax", "ppf", "epf", "vpf", "nps", "scss", "senior-citizen", "retirement",
+        "fire", "fd-inflation", "education-inflation", "pension", "budget-2027"
+      ]
+    },
+    {
+      "key": "insurance-scams-safety",
+      "title": "Insurance Mistakes, Emergency Fund & Scam Shield (Hindi)",
+      "description": "Health Insurance Co-Pay/Sub-Limit Traps, Super Top-Up Hack, Term Insurance Claim Rejections, ULIP vs Term+SIP, Nominee vs Legal Heir Law, Emergency Fund और Digital Arrest / Telegram Stock Scams से बचाव।",
+      "keywords": [
+        "insurance", "ulip", "term", "health", "super-topup", "emergency",
+        "scam", "digital-arrest", "telegram", "nominee", "legal-heir", "liquid-fund"
+      ]
+    },
+    {
+      "key": "money-books-psychology",
+      "title": "Rich Mindset & Classic Finance Books in Hindi (Full Blueprints)",
+      "description": "The Psychology of Money, Rich Dad Poor Dad, Atomic Habits Money Edition और The Richest Man in Babylon — दुनिया की सबसे बेहतरीन फाइनेंस किताबों के असली भारतीय नियम हिंदी में।",
+      "keywords": [
+        "psychology-of-money", "rich-dad", "atomic-habits", "babylon", "book"
+      ]
+    }
+  ]
+}

@@ -175,8 +175,14 @@ jobs:
           cat /tmp/upload_result.json
           YT_URL="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("url", ""))')"
           THUMB_ST="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("thumbnail_status", ""))')"
+          PL_TITLE="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("playlist_title", ""))')"
+          PL_URL="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("playlist_url") or "")')"
+          PL_ST="$(python3 -c 'import json; print(json.load(open("/tmp/upload_result.json")).get("playlist_status", ""))')"
           echo "youtube_url=${YT_URL}" >> "$GITHUB_OUTPUT"
           echo "thumbnail_status=${THUMB_ST}" >> "$GITHUB_OUTPUT"
+          echo "playlist_title=${PL_TITLE}" >> "$GITHUB_OUTPUT"
+          echo "playlist_url=${PL_URL}" >> "$GITHUB_OUTPUT"
+          echo "playlist_status=${PL_ST}" >> "$GITHUB_OUTPUT"
 
       - name: Shred Runtime OAuth Files & Runner Media Immediately
         if: always()
@@ -208,18 +214,26 @@ jobs:
           YT_URL: ${{ steps.upload.outputs.youtube_url }}
           PRIVACY: ${{ steps.cmd.outputs.privacy }}
           THUMB_ST: ${{ steps.upload.outputs.thumbnail_status }}
+          PL_TITLE: ${{ steps.upload.outputs.playlist_title }}
+          PL_URL: ${{ steps.upload.outputs.playlist_url }}
+          PL_ST: ${{ steps.upload.outputs.playlist_status }}
         run: |
           python3 - <<'PY'
           import json, os, pathlib
           ep_id = os.environ["EP_ID"]
           ep = json.loads(pathlib.Path(f"episodes/{ep_id}/episode.json").read_text(encoding="utf-8"))
           pinned = ep.get("pinned_comment", "")
+          pl_title = os.environ.get("PL_TITLE", "")
+          pl_url = os.environ.get("PL_URL", "")
+          pl_st = os.environ.get("PL_ST", "")
+          pl_line = f"[{pl_title}]({pl_url}) (`{pl_st}`)" if pl_url else f"{pl_title} (`{pl_st}`)"
           body = (
               "### Video Successfully Uploaded to YouTube!\n"
               f"- **Episode:** `{ep_id}`\n"
               f"- **YouTube URL:** {os.environ.get('YT_URL', '')}\n"
               f"- **Visibility:** `{os.environ.get('PRIVACY', '')}`\n"
               f"- **Custom Thumbnail:** `{os.environ.get('THUMB_ST', '')}`\n"
+              f"- **Topic Playlist:** {pl_line}\n"
               "- **GitHub Space Auto-Cleanup:** Scheduled automatically **24 hours (1 day)** after upload!\n\n"
               "**Pinned Comment (Paste & Pin on YouTube):**\n"
               f"> {pinned}\n"

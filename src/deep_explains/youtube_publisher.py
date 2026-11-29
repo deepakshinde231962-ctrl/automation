@@ -20,6 +20,7 @@ from typing import Any
 
 from deep_explains.cleanup_posted import record_published_episode
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
+from deep_explains.playlist_manager import add_video_to_topic_playlist, classify_episode_playlist
 from deep_explains.qc_script import evaluate_episode
 from deep_explains.security import ROOT_DIR, inspect_oauth_credentials
 
@@ -241,69 +242,20 @@ def build_runtime_token_payload(
     }
 
 
-def upload_video(
-    episode_dir: Path,
-    video_file: Path | None = None,
-    privacy_status: str = "private",
-    dry_run: bool = True,
-    approvals_dir: Path | None = None,
-) -> dict[str, Any]:
-    """Upload an approved episode to YouTube via Data API v3 (defaults to dry-run + private)."""
-    episode_json = episode_dir / "episode.json"
-    if not episode_json.exists():
-        raise FileNotFoundError(f"Missing {episode_json}")
-
-    episode = json.loads(episode_json.read_text(encoding="utf-8"))
-    manifest = verify_approval(
-        episode_json, requested_privacy=privacy_status, approvals_dir=approvals_dir
-    )
-
+def build_youtube_client() -> Any:
+    """Authenticate and return a live YouTube Data API v3 client using local runtime OAuth files."""
     oauth = inspect_oauth_credentials()
-    payload = {
-        "snippet": {
-            "title": episode["title"],
-            "description": episode.get("description", ""),
-            "tags": episode.get("tags", []),
-            "categoryId": "27",
-            "defaultLanguage": "hi",
-            "defaultAudioLanguage": "hi",
-        },
-        "status": {
-            "privacyStatus": privacy_status,
-            "selfDeclaredMadeForKids": False,
-        },
-    }
-
-    if dry_run:
-        return {
-            "status": "dry_run_ready",
-            "episode_id": episode["episode_id"],
-            "privacy_status": privacy_status,
-            "approved_by": manifest["approved_by"],
-            "oauth_ready_locally": oauth.valid_desktop_format,
-            "oauth_message": oauth.message,
-            "payload_preview": payload,
-            "note": "Dry-run succeeded. No video was uploaded to YouTube. Pass --execute on your local machine to upload.",
-        }
-
     if not oauth.valid_desktop_format:
         raise UploadBlockedError(
-            f"Cannot execute live upload: {oauth.message} "
+            f"Cannot authenticate YouTube API: {oauth.message} "
             "See config/README.md to place your local Desktop OAuth JSON safely."
         )
 
-    if not video_file or not video_file.exists():
-        raise FileNotFoundError(
-            f"Rendered MP4 not found ({video_file}). Render the MP4 first before executing live upload."
-        )
-
-    # Lazy import Google API libs only during live local execution
     try:
         from google.auth.transport.requests import Request
         from google.oauth2.credentials import Credentials
         from google_auth_oauthlib.flow import InstalledAppFlow
         from googleapiclient.discovery import build
-        from googleapiclient.http import MediaFileUpload
     except ImportError as exc:
         raise RuntimeError(
             "YouTube API packages not installed. Run: pip install -r requirements.txt"
@@ -311,6 +263,7 @@ def upload_video(
 
     default_scopes = [
         "https://www.googleapis.com/auth/youtube.upload",
+        "https://www.googleapis.com/auth/youtube",
     ]
     cred_path = ROOT_DIR / os.environ.get("YOUTUBE_CLIENT_SECRETS_FILE", "config/credentials.json")
     token_path = ROOT_DIR / os.environ.get("YOUTUBE_TOKEN_FILE", "config/token.json")
@@ -336,7 +289,72 @@ def upload_video(
             creds = flow.run_local_server(port=0, access_type="offline", prompt="consent")
         token_path.write_text(creds.to_json(), encoding="utf-8")
 
-    youtube = build("youtube", "v3", credentials=creds)
+    return build("youtube", "v3", credentials=creds)
+
+
+def upload_video(
+    episode_dir: Path,
+    video_file: Path | None = None,
+    privacy_status: str = "private",
+    dry_run: bool = True,
+    approvals_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Upload an approved episode to YouTube via Data API v3 (defaults to dry-run + private)."""
+    episode_json = episode_dir / "episode.json"
+    if not episode_json.exists():
+        raise FileNotFoundError(f"Missing {episode_json}")
+
+    episode = json.loads(episode_json.read_text(encoding="utf-8"))
+    manifest = verify_approval(
+        episode_json, requested_privacy=privacy_status, approvals_dir=approvals_dir
+    )
+
+    oauth = inspect_oauth_credentials()
+    target_playlist = classify_episode_playlist(episode)
+    payload = {
+        "snippet": {
+            "title": episode["title"],
+            "description": episode.get("description", ""),
+            "tags": episode.get("tags", []),
+            "categoryId": "27",
+            "defaultLanguage": "hi",
+            "defaultAudioLanguage": "hi",
+        },
+        "status": {
+            "privacyStatus": privacy_status,
+            "selfDeclaredMadeForKids": False,
+        },
+    }
+
+    if dry_run:
+        return {
+            "status": "dry_run_ready",
+            "episode_id": episode["episode_id"],
+            "privacy_status": privacy_status,
+            "approved_by": manifest["approved_by"],
+            "target_playlist": {
+                "key": target_playlist["key"],
+                "title": target_playlist["title"],
+            },
+            "oauth_ready_locally": oauth.valid_desktop_format,
+            "oauth_message": oauth.message,
+            "payload_preview": payload,
+            "note": "Dry-run succeeded. No video was uploaded to YouTube. Pass --execute on your local machine to upload.",
+        }
+
+    if not video_file or not video_file.exists():
+        raise FileNotFoundError(
+            f"Rendered MP4 not found ({video_file}). Render the MP4 first before executing live upload."
+        )
+
+    try:
+        from googleapiclient.http import MediaFileUpload
+    except ImportError as exc:
+        raise RuntimeError(
+            "YouTube API packages not installed. Run: pip install -r requirements.txt"
+        ) from exc
+
+    youtube = build_youtube_client()
     media = MediaFileUpload(str(video_file), mimetype="video/mp4", resumable=True)
     response = youtube.videos().insert(part="snippet,status", body=payload, media_body=media).execute()
     video_id = str(response.get("id", ""))
@@ -352,6 +370,14 @@ def upload_video(
         except Exception as exc:
             thumbnail_status = f"skipped ({exc})"
 
+    # Best-effort auto-add to topic-wise YouTube playlist (never fails upload if scope lacks playlists)
+    playlist_res = add_video_to_topic_playlist(
+        youtube=youtube,
+        video_id=video_id,
+        episode=episode,
+        privacy_status="public",
+    )
+
     receipt_path = record_published_episode(
         episode_id=str(episode["episode_id"]),
         video_id=video_id,
@@ -366,6 +392,11 @@ def upload_video(
         "url": f"https://www.youtube.com/watch?v={video_id}",
         "privacy_status": privacy_status,
         "thumbnail_status": thumbnail_status,
+        "playlist_key": playlist_res["playlist_key"],
+        "playlist_title": playlist_res["playlist_title"],
+        "playlist_id": playlist_res["playlist_id"],
+        "playlist_url": playlist_res["playlist_url"],
+        "playlist_status": playlist_res["playlist_status"],
         "published_receipt": str(receipt_path),
         "auto_cleanup_note": "Scheduled for automatic GitHub artifact/media cleanup 24 hours after upload.",
     }
