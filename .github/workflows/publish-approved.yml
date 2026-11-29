@@ -77,9 +77,12 @@ jobs:
       - name: Render Broadcast MP4 Before Upload
         env:
           PYTHONPATH: src
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-MadhurNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Orus' }}
         run: |
           python3 -m deep_explains build "${{ inputs.episode_dir }}" \
-            --tts-provider edge-tts \
+            --tts-provider auto \
             --render-mp4 \
             --fps 24
 

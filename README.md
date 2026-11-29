@@ -106,6 +106,19 @@ Everything runs 24×7 automatically on **GitHub Actions (Free Tier)** — **no d
 3. **Manual Override (`post-kro-trigger.yml`) Still Supported:**
    - On any open `[READY]` Issue, owner comments (`post kro`, `post unlisted`, `post private`, `skip`) continue to work anytime.
 
+### 6. Natural Human Male Voice & Cinematic Studio Engine (5-Repo Integration)
+Powered by patterns & adapters from [`OpenMontage`](https://github.com/OpenMontageInc/OpenMontage), [`OmniVoice`](https://github.com/k2-fsa/OmniVoice), [`VoiceStudio`](https://github.com/debpalash/voicestudio), [`cinematic-skill`](https://github.com/Moh4696/cinematic-skill), and [`brag`](https://github.com/latent-spaces/brag):
+- **Free-First Natural Male Voice Chain (`--tts-provider auto`):**
+  1. **`k2-fsa/OmniVoice`** (Local Zero-Shot Voice Cloning — clone your own 5-second Hindi voice via `OMNIVOICE_REF_AUDIO`!)
+  2. **`debpalash/voicestudio`** (Local VoiceStudio REST server via `VOICESTUDIO_URL`)
+  3. **Google Cloud `Chirp3-HD` (`hi-IN-Chirp3-HD-Orus`, 1M chars/month FREE tier)** — activates automatically if optional `GOOGLE_API_KEY` secret is added!
+  4. **Per-Scene Expressive Male `edge-tts` (`hi-IN-MadhurNeural`)** — zero-key GitHub Actions default with per-scene rate/pitch prosody, natural breath pauses (`0.28s`–`0.36s`), exact millisecond `scene_timing.json` sync, and zero `atempo` robotic time-stretching!
+- **Broadcast 3-Stem Sound Design & Sidechain Ducking (48 kHz, 100% Copyright-Free):**
+  - Warm male podcast vocal mastering chain (155 Hz chest warmth, 420 Hz nasal-box cut, 6.8 kHz / 11.5 kHz AI-sibilance de-ess, smooth radio compression, subtle studio booth air).
+  - Separate 4-chord cinematic documentary score (`music_bed.wav`) + scene-synced procedural foley SFX (`sfx.wav`: sub-boom, rubber stamp slam, paper slide, highlighter swipe, counter ticks, tension riser) mixed with **FFmpeg `sidechaincompress` ducking + `-4.5 dB` vocal pocket EQ at 2.4 kHz + `-14 LUFS` YouTube loudness normalization**.
+- **Cinematic Visual Upgrades:** Editorial radial vignette, subtle camera push-in drift, gold word-highlighted karaoke Hindi captions, animated highlighter swipe behind ₹ figures, and spring-overshoot rubber stamp slams.
+- **One-Command Local Ecosystem Installer:** `bash scripts/bootstrap_ecosystem.sh human-studio`
+
 ---
 
 ## Run Automated Tests
