@@ -1131,8 +1131,8 @@ def apply_channel_growth_boost(
                     body={"timing": {"type": "offsetFromStart", "offsetMs": 5000}},
                     media_body=MediaFileUpload(
                         str(watermark_path),
-                        mimetype="application/octet-stream",
-                        chunksize=-1,
+                        mimetype="image/png",
+                        chunksize=262144,
                         resumable=True,
                     ),
                 ).execute()
