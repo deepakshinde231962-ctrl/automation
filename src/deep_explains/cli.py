@@ -26,6 +26,7 @@ from deep_explains.youtube_publisher import (
     UploadBlockedError,
     build_youtube_client,
     create_approval,
+    set_video_privacy,
     upload_video,
 )
 
@@ -340,6 +341,16 @@ def _cmd_sync_playlists(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_set_privacy(args: argparse.Namespace) -> int:
+    try:
+        res = set_video_privacy(video_id=args.video_id, privacy_status=args.privacy)
+    except (UploadBlockedError, ValueError, RuntimeError, Exception) as exc:
+        print(str(exc), file=sys.stderr)
+        return 2
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -461,6 +472,14 @@ def build_parser() -> argparse.ArgumentParser:
         help="Actually create/sync playlists on YouTube (default: safe dry-run preview)",
     )
     sp_pl.set_defaults(func=_cmd_sync_playlists)
+
+    sp_priv = sub.add_parser(
+        "set-privacy",
+        help="Update visibility (public | unlisted | private) of an already-uploaded YouTube video",
+    )
+    sp_priv.add_argument("--video-id", required=True)
+    sp_priv.add_argument("--privacy", choices=["public", "unlisted", "private"], required=True)
+    sp_priv.set_defaults(func=_cmd_set_privacy)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")

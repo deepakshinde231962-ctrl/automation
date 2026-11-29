@@ -292,6 +292,48 @@ def build_youtube_client() -> Any:
     return build("youtube", "v3", credentials=creds)
 
 
+def set_video_privacy(
+    video_id: str,
+    privacy_status: str = "public",
+    approvals_dir: Path | None = None,
+) -> dict[str, Any]:
+    """Update visibility (public/unlisted/private) of an already-uploaded YouTube video."""
+    if privacy_status not in {"public", "unlisted", "private"}:
+        raise ValueError(f"Invalid privacy_status: {privacy_status}")
+    youtube = build_youtube_client()
+    resp = (
+        youtube.videos()
+        .update(
+            part="status",
+            body={
+                "id": video_id,
+                "status": {
+                    "privacyStatus": privacy_status,
+                    "selfDeclaredMadeForKids": False,
+                },
+            },
+        )
+        .execute()
+    )
+    # Update matching local publish receipt if present
+    app_dir = approvals_dir or APPROVALS_DIR
+    if app_dir.exists():
+        for rec_file in app_dir.glob("*.published.json"):
+            try:
+                rec = json.loads(rec_file.read_text(encoding="utf-8"))
+                if rec.get("video_id") == video_id:
+                    rec["privacy_status"] = privacy_status
+                    rec_file.write_text(json.dumps(rec, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            except Exception:
+                continue
+    return {
+        "status": "privacy_updated",
+        "video_id": video_id,
+        "url": f"https://www.youtube.com/watch?v={video_id}",
+        "privacy_status": str(resp.get("status", {}).get("privacyStatus", privacy_status)),
+    }
+
+
 def upload_video(
     episode_dir: Path,
     video_file: Path | None = None,
