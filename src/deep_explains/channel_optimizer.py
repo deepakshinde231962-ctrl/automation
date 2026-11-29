@@ -717,7 +717,6 @@ def _ensure_ordered_series_playlist(
                 "snippet": {
                     "title": playlist_title,
                     "description": playlist_description,
-                    "defaultLanguage": "hi",
                 },
                 "status": {"privacyStatus": "public"},
             },
@@ -902,14 +901,17 @@ def link_connected_series_videos(
     series_playlist_urls: dict[str, str] = {}
     for skey, sdata in CONNECTED_SERIES.items():
         ordered_ids = [ep[0] for ep in sdata["episodes"] if ep[0] in by_id]
-        pl_res = _ensure_ordered_series_playlist(
-            youtube=youtube,
-            playlist_title=sdata["playlist_title"],
-            playlist_description=sdata["playlist_description"],
-            ordered_video_ids=ordered_ids,
-            existing_playlists=existing_playlists,
-            execute=execute,
-        )
+        try:
+            pl_res = _ensure_ordered_series_playlist(
+                youtube=youtube,
+                playlist_title=sdata["playlist_title"],
+                playlist_description=sdata["playlist_description"],
+                ordered_video_ids=ordered_ids,
+                existing_playlists=existing_playlists,
+                execute=execute,
+            )
+        except Exception as plexc:
+            pl_res = {"playlist_id": "", "url": "", "created": False, "items_ordered": 0, "error": str(plexc)}
         series_playlist_results[skey] = pl_res
         if pl_res.get("url"):
             series_playlist_urls[skey] = pl_res["url"]
@@ -947,7 +949,7 @@ def link_connected_series_videos(
             snippet_body: dict[str, Any] = {
                 "title": v["title"],
                 "description": new_desc,
-                "tags": v["tags"] or DEFAULT_FINANCE_TAGS[:15],
+                "tags": v["tags"] or _build_optimized_tags(v["title"], [], "finance", bool(v.get("is_short"))),
                 "categoryId": v["category_id"] or "27",
                 "defaultLanguage": v["default_language"] or "hi",
                 "defaultAudioLanguage": v["default_audio_language"] or "hi",
