@@ -96,14 +96,34 @@ def diagnose_video_low_views(video: dict[str, Any]) -> list[str]:
 
 
 def _clean_and_sharpen_title(raw_title: str, niche: str, is_short: bool) -> str:
-    """Remove CTR-killing episode prefixes and sharpen curiosity/search clarity without clickbait."""
+    """Remove CTR-killing episode/part/niyam numbers and keep crisp mobile-friendly (<78 char) titles."""
     cleaned = EPISODE_PREFIX_RE.sub("", (raw_title or "").strip())
-    # Remove trailing "| Ep 4" or "(Part 2)" or "| Deep Explains" duplicates
-    cleaned = re.sub(r"\s*[\|\-–—]\s*(?:ep(?:isode)?\.?\s*\d+|part\s*\d+|deep\s*explains)\s*$", "", cleaned, flags=re.IGNORECASE).strip()
-    cleaned = re.sub(r"\s*\((?:ep(?:isode)?\.?\s*\d+|part\s*\d+)\)\s*$", "", cleaned, flags=re.IGNORECASE).strip()
+    # Remove inline or trailing '(Ep 9)', '(Part 2)', '(Niyam 4)', '– Ep 1', '| Part 3'
+    cleaned = re.sub(
+        r"\s*\(\s*(?:ep(?:isode)?\.?|part|niyam|नियम|भाग)\s*#?\d+\s*\)",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(
+        r"\s*[\|\-–—]\s*(?:ep(?:isode)?\.?\s*\d+|part\s*\d+|niyam\s*\d+|deep\s*explains)\s*$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
     cleaned = re.sub(r"\s+", " ", cleaned).strip(" -|:—–")
     if not cleaned:
         cleaned = raw_title.strip() or "असली सच समझिए — Deep Explains"
+
+    # Tighten overly long titles (>76 chars) so mobile viewers see the full curiosity hook
+    if len(cleaned) > 76 and "|" in cleaned:
+        left_part, right_part = [p.strip() for p in cleaned.split("|", 1)]
+        if len(left_part) >= 24:
+            # Keep short brand/book tag if it fits under 76 chars
+            short_right = right_part.replace("How to Attract Money Hindi", "Joseph Murphy Hindi").replace(
+                "Richest Man in Babylon Hindi", "Babylon Rule Hindi"
+            )
+            cleaned = f"{left_part} | {short_right}" if len(f"{left_part} | {short_right}") <= 76 else left_part
 
     # If title lacks punctuation punch & is short, add clear honest Hindi explainer hook
     has_hook = any(ch in cleaned for ch in ("?", "!", "₹", "%", "|", "—", ":"))
@@ -116,7 +136,7 @@ def _clean_and_sharpen_title(raw_title: str, niche: str, is_short: bool) -> str:
         if len(cleaned) + 8 <= 95:
             cleaned = f"{cleaned} #Shorts"
 
-    return cleaned[:98].strip()
+    return cleaned[:95].strip()
 
 
 def _build_optimized_description(
