@@ -1,0 +1,120 @@
+{
+  "episode_id": "2026-12-short-04-fd-inflation-truth",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹10 Lakh की FD पर 7% ब्याज? Inflation और Tax के बाद असल कमाई ₹0!",
+  "ab_title_variants": [
+    "Bank FD से अमीर क्यों नहीं बनते? ₹10 Lakh का Shocking Tax + Inflation Math!",
+    "₹10 Lakh Bank FD में रखा है? 5 साल बाद असली Value सुनकर चौंक जाओगे!"
+  ],
+  "thumbnail": {
+    "badge": "BANK FD REALITY",
+    "headline": "FD = ₹0 कमाई?!",
+    "subheadline": "7% ब्याज − Tax − 6% Inflation",
+    "metric_left": {
+      "label": "BANK PROMISE",
+      "value": "7.0%",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "REAL RETURN",
+      "value": "-1.1%",
+      "tone": "danger"
+    }
+  },
+  "description": "₹10 Lakh की FD पर 7% ब्याज? Inflation और Tax के बाद असल कमाई ₹0!\n\nइस वीडियो में हमने आसान हिंदी और असली भारतीय आँकड़ों (₹) के साथ पूरा गणित समझाया है — बिना किसी फालतू हाइप के।\n\nकमेंट में बताएं: आप अपनी कुल बचत का कितना % FD में रखते हैं? कमेंट में बताएं!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "bank fd reality hindi",
+    "inflation vs fd india",
+    "personal finance hindi",
+    "fd tax calculation",
+    "deep explains"
+  ],
+  "pinned_comment": "आप अपनी कुल बचत का कितना % FD में रखते हैं? कमेंट में बताएं!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "BANK FD REALITY",
+      "headline": "₹10 Lakh की FD से सच में कितना बचता है?",
+      "subtext": "30% Tax Slab + 6% महंगाई का छुपा गणित",
+      "counter_from": 70000,
+      "counter_to": 49000,
+      "accent": "danger",
+      "narration": "क्या आपको लगता है दस लाख की बैंक एफडी पर सात परसेंट ब्याज से आप सुरक्षित हैं? रुकिए, टैक्स और महंगाई घटाने के बाद आपकी असली कमाई शून्य से भी नीचे है।",
+      "caption": "₹10L FD पर 7% ब्याज — असली कमाई शून्य से नीचे?!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹10 Lakh पर 1 साल का असली हिसाब",
+      "left_label": "FD से मिला ब्याज",
+      "left_value": "₹49,000 (Tax बाद)",
+      "left_pct": 49,
+      "right_label": "6% महंगाई का नुकसान",
+      "right_value": "₹60,000 हर साल",
+      "right_pct": 88,
+      "accent": "gold",
+      "narration": "दस लाख पर सात परसेंट यानी सत्तर हज़ार ब्याज बनता है। तीस परसेंट टैक्स स्लैब में इक्कीस हज़ार सीधे टैक्स में कटते हैं, हाथ में आते हैं सिर्फ़ उनचास हज़ार। लेकिन छह परसेंट महंगाई उसी दस लाख की ख़रीद ताक़त साठ हज़ार कम कर देती है।",
+      "caption": "हाथ आए ₹49,000 — महंगाई खा गई ₹60,000!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "HIDDEN LOSS",
+      "headline": "हर साल ₹11,000 की Purchasing Power गायब!",
+      "stamp": "SILENT WEALTH EROSION",
+      "subtext": "FD Emergency Fund के लिए है — Long-Term Wealth के लिए नहीं",
+      "accent": "danger",
+      "narration": "मतलब बैंक में पैसा सुरक्षित दिखता रहा, पर हर साल ग्यारह हज़ार रुपये की असली क़ीमत चुपचाप गायब हो गई। यही कारण है कि सिर्फ़ एफडी पर टिके लोग दस साल बाद भी पीछे रह जाते हैं।",
+      "caption": "हर साल ₹11,000 की असली वैल्यू गायब!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "पैसा कहाँ रखें — 3 स्मार्ट नियम",
+      "items": [
+        "1. सिर्फ़ 6 महीने का Emergency Fund FD में रखें",
+        "2. 5+ साल के लक्ष्य के लिए Index Fund SIP चुनें",
+        "3. Tax-free PPF या Arbitrage Fund का सही इस्तेमाल करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "तो क्या एफडी बंद कर दें? बिल्कुल नहीं। सिर्फ़ छह महीने का इमरजेंसी फंड एफडी में रखें। पाँच साल से ज़्यादा के लक्ष्य के लिए कम ख़र्च वाला इंडेक्स फंड एसआईपी और टैक्स बचाने के लिए आर्बिट्रेज या पीपीएफ का सही बैलेंस बनाएं।",
+      "caption": "Emergency = FD | 5+ साल = Index SIP!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 52.0,
+      "layout": "checklist_cta",
+      "badge": "DEEP EXPLAINS",
+      "headline": "हर रोज़ असली Money Math सीखो",
+      "items": [
+        "100% असली भारतीय डेटा और कैलकुलेशन",
+        "बिना हाइप — सिर्फ़ साफ़ गणित"
+      ],
+      "cta": "Deep Explains Subscribe करो",
+      "accent": "gold",
+      "narration": "अपने परिवार के साथ यह गणित शेयर करें और रोज़ ऐसे असली फाइनेंस फैक्ट्स के लिए Deep Explains को सब्सक्राइब करें!",
+      "caption": "Deep Explains Subscribe करो!"
+    }
+  ]
+}
