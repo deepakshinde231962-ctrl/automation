@@ -2,8 +2,14 @@ name: Daily Content Factory (Full Autopilot — Auto-Generate + Copyright Shield
 
 on:
   schedule:
-    # Runs automatically every day at 09:00 AM IST (03:30 UTC) — 100% hands-free!
-    - cron: "30 3 * * *"
+    # Off-peak prime minutes avoid GitHub Actions :00/:30 global cron congestion!
+    # Triple-redundant IST slots with automatic duplicate guard (publishes strictly ONCE per IST day):
+    #   1) 08:47 AM IST (03:17 UTC) — Primary slot (renders ~4m -> live ~08:51–09:00 AM IST)
+    #   2) 10:47 AM IST (05:17 UTC) — Self-healing retry #1 if GitHub delays/drops slot 1
+    #   3) 01:17 PM IST (07:47 UTC) — Self-healing retry #2 if morning cron had an outage
+    - cron: "17 3 * * *"
+    - cron: "17 5 * * *"
+    - cron: "47 7 * * *"
   workflow_dispatch:
     inputs:
       format:
@@ -42,8 +48,63 @@ permissions:
   contents: write
   issues: write
 
+concurrency:
+  group: daily-content-factory-autopilot
+  cancel-in-progress: false
+
 jobs:
+  gate:
+    runs-on: ubuntu-latest
+    outputs:
+      should_run: ${{ steps.check.outputs.should_run }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check If Today's IST Video Is Already Published (Prevents Double-Post)
+        id: check
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib
+
+          if os.environ.get("EVENT_NAME") != "schedule":
+              print("Manual workflow_dispatch -> always run!")
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                  fh.write("should_run=true\n")
+              raise SystemExit(0)
+
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          today_ist = dt.datetime.now(ist).date().isoformat()
+          already_today = []
+
+          for p in sorted(pathlib.Path("approvals").glob("*.published.json")):
+              try:
+                  rec = json.loads(p.read_text(encoding="utf-8"))
+                  ts = str(rec.get("published_at_utc") or "").strip()
+                  if not ts:
+                      continue
+                  parsed = dt.datetime.fromisoformat(ts.replace("Z", "+00:00"))
+                  if parsed.astimezone(ist).date().isoformat() == today_ist:
+                      already_today.append(f"{rec.get('episode_id')} ({rec.get('youtube_video_id')})")
+              except Exception:
+                  continue
+
+          if already_today:
+              print(f"Already published today ({today_ist} IST): {already_today}. Skipping backup cron cleanly.")
+              should = "false"
+          else:
+              print(f"No video published yet on {today_ist} IST -> proceeding with daily autopilot!")
+              should = "true"
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"should_run={should}\n")
+          PY
+
   daily_autopilot:
+    needs: gate
+    if: needs.gate.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -70,7 +131,7 @@ jobs:
           PAUSE_FLAG: ${{ vars.AUTOPILOT_PAUSE || 'false' }}
         run: |
           if [ "${INPUT_FMT}" = "auto" ]; then
-            DOW="$(date -u +%u)" # 3=Wed, 7=Sun
+            DOW="$(TZ=Asia/Kolkata date +%u)" # 3=Wed, 7=Sun (Indian Standard Time!)
             if [ "${DOW}" = "3" ] || [ "${DOW}" = "7" ]; then
               echo "format=long" >> "$GITHUB_OUTPUT"
             else
