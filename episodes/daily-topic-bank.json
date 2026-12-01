@@ -702,7 +702,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • THE ₹54 LAKH SHOCK",
           "headline": "₹50 Lakh का Home Loan = ₹1.04 Crore Bank को वापस!",
@@ -715,7 +715,7 @@
         },
         {
           "id": "ch2_amortization",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • HOW BANKS FRONT-LOAD INTEREST",
           "headline": "Year 1 में आपकी ₹43,390 EMI कहाँ जाती है?",
@@ -731,7 +731,7 @@
         },
         {
           "id": "ch3_hack1_one_emi",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • HACK #1: 1 EXTRA EMI EVERY YEAR",
           "headline": "साल में सिर्फ़ 13वीं EMI = 3.5 साल पहले Loan ख़त्म!",
@@ -747,7 +747,7 @@
         },
         {
           "id": "ch4_hack2_stepup_emi",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 4 • HACK #2: 5% ANNUAL EMI STEP-UP",
           "headline": "सैलरी बढ़े तो हर साल EMI सिर्फ़ 5% बढ़ाएं",
@@ -763,7 +763,7 @@
         },
         {
           "id": "ch5_hack3_sip_offset",
-          "duration": 95,
+          "duration": 109,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 5 • HACK #3: PREPAY VS SIP MATH",
           "headline": "Prepay करें या उसी पैसे की Index SIP चलाएं?",
@@ -775,7 +775,7 @@
         },
         {
           "id": "ch6_checklist",
-          "duration": 85,
+          "duration": 99,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • BANK VISIT CHECKLIST",
           "headline": "Prepayment करते वक़्त यह 1 गलती कभी मत करना!",
@@ -1124,7 +1124,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 79,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • WHY SMART PEOPLE STAY BROKE",
           "headline": "अच्छी डिग्री + अच्छी नौकरी — फिर भी पूरी ज़िंदगी EMI क्यों?",
@@ -1137,7 +1137,7 @@
         },
         {
           "id": "ch2_asset_liability",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • RULE 1: ASSETS VS LIABILITIES",
           "headline": "असली परिभाषा: जो जेब में पैसा डाले = Asset, जो निकाले = Liability",
@@ -1153,7 +1153,7 @@
         },
         {
           "id": "ch3_pay_yourself",
-          "duration": 95,
+          "duration": 108,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • RULE 2: DON'T WORK FOR MONEY",
           "headline": "पैसे के लिए नहीं — पैसे को अपने लिए काम पर लगाओ",
@@ -1169,7 +1169,7 @@
         },
         {
           "id": "ch4_mind_your_business",
-          "duration": 95,
+          "duration": 108,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 4 • RULE 3 & 4: JOB VS OWN ASSET COLUMN",
           "headline": "नौकरी मत छोड़ो — लेकिन नौकरी के साथ अपना Asset Column बनाओ!",
@@ -1181,7 +1181,7 @@
         },
         {
           "id": "ch5_india_reality_check",
-          "duration": 95,
+          "duration": 108,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 5 • HONEST INDIA REALITY CHECK",
           "headline": "सावधान! किताब की 2 बातें भारत में आंख बंद करके मत अपनाना!",
@@ -1193,7 +1193,7 @@
         },
         {
           "id": "ch6_action_plan",
-          "duration": 90,
+          "duration": 103,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • YOUR 5-STEP INDIAN EXECUTION",
           "headline": "आज से Rich Dad Mindset लागू करने के 5 ठोस कदम",
@@ -1543,7 +1543,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • THE 3% VS 14% SPREAD",
           "headline": "बैंक आपको 3% ब्याज देता है — और आपका ही पैसा 14% पर बेचता है!",
@@ -1556,7 +1556,7 @@
         },
         {
           "id": "ch2_savings_idle",
-          "duration": 90,
+          "duration": 105,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • TRAP 1 & 2: IDLE SAVINGS & MAB FINES",
           "headline": "₹3 Lakh Savings Account में पड़ा है = हर साल ₹12,000 सीधा Loss!",
@@ -1572,7 +1572,7 @@
         },
         {
           "id": "ch3_cross_selling",
-          "duration": 95,
+          "duration": 110,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 3 • TRAP 3: RELATIONSHIP MANAGER MISS-SELLING",
           "headline": "बैंक में FD कराने गए — हाथ में ULIP या Endowment थमा दिया!",
@@ -1584,7 +1584,7 @@
         },
         {
           "id": "ch4_loan_reset",
-          "duration": 95,
+          "duration": 110,
           "layout": "split_compare",
           "badge": "CHAPTER 4 • TRAP 4 & 5: LOAN RATE STICKINESS & PRE-APPROVED LOANS",
           "headline": "RBI Rate बढ़ाए तो EMI तुरंत बढ़ती है — घटाए तो देरी क्यों?",
@@ -1600,7 +1600,7 @@
         },
         {
           "id": "ch5_forex_card_fees",
-          "duration": 90,
+          "duration": 105,
           "layout": "split_compare",
           "badge": "CHAPTER 5 • TRAP 6 & 7: CREDIT CARD FEES & FOREX MARKUP",
           "headline": "Late Fee + 42% Interest + 3.5% Forex Markup — छोटे नाम, बड़े बिल!",
@@ -1616,7 +1616,7 @@
         },
         {
           "id": "ch6_checklist",
-          "duration": 90,
+          "duration": 105,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • SMART CUSTOMER 5-POINT AUDIT",
           "headline": "इस रविवार 15 मिनट में अपना Bank Audit पूरा करें",
@@ -1967,7 +1967,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 79,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • WHY THE FIRST ₹10 LAKH TAKES LONGEST",
           "headline": "पहला ₹1 Crore बनाने में आधी मेहनत सिर्फ़ पहले ₹10 Lakh में लगती है!",
@@ -1980,7 +1980,7 @@
         },
         {
           "id": "ch2_phase1_foundation",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • PHASE 1: STOP THE LEAKS (MONTH 1–6)",
           "headline": "Phase 1: पहले छेद बंद करो — फिर बाल्टी भरो!",
@@ -1996,7 +1996,7 @@
         },
         {
           "id": "ch3_phase2_first_10l",
-          "duration": 95,
+          "duration": 108,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • PHASE 2: THE FIRST ₹10 LAKH SPRINT",
           "headline": "Phase 2: पहले ₹10 Lakh में Return नहीं — आपकी Savings Rate राजा है!",
@@ -2012,7 +2012,7 @@
         },
         {
           "id": "ch4_phase3_snowball",
-          "duration": 95,
+          "duration": 108,
           "layout": "shock_hero",
           "badge": "CHAPTER 4 • PHASE 3: ₹10 LAKH TO ₹50 LAKH",
           "headline": "जब ₹25 Lakh पर 12% = ₹3 Lakh/साल बिना मेहनत के!",
@@ -2025,7 +2025,7 @@
         },
         {
           "id": "ch5_phase4_crossover",
-          "duration": 95,
+          "duration": 108,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 5 • PHASE 4: ₹50 LAKH TO ₹1 CRORE",
           "headline": "₹50 Lakh से ₹1 Crore सिर्फ़ ~4 साल में पूरा होता है!",
@@ -2037,7 +2037,7 @@
         },
         {
           "id": "ch6_rules",
-          "duration": 90,
+          "duration": 103,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • 4 UNBREAKABLE RULES TO STAY ON TRACK",
           "headline": "₹1 Crore सफ़र को फेल होने से बचाने के 4 नियम",
@@ -2506,7 +2506,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • THE GREATEST WEALTH TRANSFER",
           "headline": "क्या हर बड़े Market Crash के बाद सबसे ज़्यादा करोड़पति बने हैं?",
@@ -2519,7 +2519,7 @@
         },
         {
           "id": "ch2_2008_vs_2020",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • 2008 & 2020 INDIAN CRASH DATA",
           "headline": "इतिहास गवाह है: हर Crash अस्थायी था, हर Recovery स्थायी!",
@@ -2535,7 +2535,7 @@
         },
         {
           "id": "ch3_sip_crash_magic",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • WHY CRASHES ARE A GIFT FOR SIP INVESTORS",
           "headline": "Crash में SIP बंद करना = सबसे सस्ते Units छोड़ देना!",
@@ -2551,7 +2551,7 @@
         },
         {
           "id": "ch4_asset_allocation",
-          "duration": 95,
+          "duration": 109,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 4 • HOW NOT TO PANIC: REBALANCING",
           "headline": "अगर 100% पैसा Equity में है, तो Crash में नींद उड़ना तय है!",
@@ -2563,7 +2563,7 @@
         },
         {
           "id": "ch5_mistakes_to_avoid",
-          "duration": 90,
+          "duration": 104,
           "layout": "split_compare",
           "badge": "CHAPTER 5 • 3 DEADLY CRASH MISTAKES",
           "headline": "Crash के दौरान ये 3 काम कभी मत करना!",
@@ -2579,7 +2579,7 @@
         },
         {
           "id": "ch6_playbook",
-          "duration": 90,
+          "duration": 104,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • YOUR WRITTEN CRASH PLAYBOOK",
           "headline": "आज शांत दिमाग़ में अपना Crash Rule लिखकर सेव कर लो",
@@ -2868,7 +2868,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • WHY MOTIVATION FAILS WITH MONEY",
           "headline": "क्या हर 1 जनवरी को पैसे बचाने का प्लान 15 जनवरी तक टूट जाता है?",
@@ -2881,7 +2881,7 @@
         },
         {
           "id": "ch2_law1_obvious",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • LAW 1: MAKE IT OBVIOUS (OR INVISIBLE)",
           "headline": "अच्छी Money Habit को आसान बनाओ — बुरी आदत को आँखों से गायब करो!",
@@ -2897,7 +2897,7 @@
         },
         {
           "id": "ch3_law2_attractive",
-          "duration": 95,
+          "duration": 109,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 3 • LAW 2: IDENTITY SHIFT",
           "headline": "'मैं कंजूस हूँ' नहीं — 'मैं एक Investor हूँ' वाली पहचान बनाओ!",
@@ -2909,7 +2909,7 @@
         },
         {
           "id": "ch4_law3_easy",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 4 • LAW 3: MAKE IT EASY (FRICTION DESIGN)",
           "headline": "अच्छी आदत में 0 Friction — बुरी आदत में 20-Second Friction!",
@@ -2925,7 +2925,7 @@
         },
         {
           "id": "ch5_law4_satisfying",
-          "duration": 90,
+          "duration": 104,
           "layout": "split_compare",
           "badge": "CHAPTER 5 • LAW 4: MAKE IT SATISFYING (TRACK PROGRESS)",
           "headline": "जो चीज़ Measure होती है, वही तेज़ी से बढ़ती है!",
@@ -2941,7 +2941,7 @@
         },
         {
           "id": "ch6_2min_rule",
-          "duration": 90,
+          "duration": 104,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • START WITH THE 2-MINUTE RULE TODAY",
           "headline": "आज सिर्फ़ 2 मिनट में 1 Atomic Money Habit शुरू करो!",
@@ -3290,7 +3290,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • THE ₹2.15 LAKH WAKE-UP CALL",
           "headline": "आज ₹50,000 में घर चलता है — पर 25 साल बाद ₹2.15 Lakh/महीना लगेगा!",
@@ -3303,7 +3303,7 @@
         },
         {
           "id": "ch2_corpus_math",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • HOW MUCH RETIREMENT CORPUS DO YOU NEED?",
           "headline": "₹1 Crore अब रिटायरमेंट के लिए काफी नहीं — असली नंबर समझो!",
@@ -3319,7 +3319,7 @@
         },
         {
           "id": "ch3_sip_to_5cr",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • HOW TO REACH ₹5 CRORE WITHOUT STRESS",
           "headline": "₹15,000/महीना + 10% Step-Up + EPF = आसानी से ₹5 Crore+!",
@@ -3335,7 +3335,7 @@
         },
         {
           "id": "ch4_3_pillar_shield",
-          "duration": 95,
+          "duration": 109,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 4 • THE 3-PILLAR INDIAN RETIREMENT ENGINE",
           "headline": "एक स्कीम पर भरोसा मत करो — 3 मजबूत पिलर बनाओ!",
@@ -3347,7 +3347,7 @@
         },
         {
           "id": "ch5_glidepath",
-          "duration": 90,
+          "duration": 104,
           "layout": "split_compare",
           "badge": "CHAPTER 5 • THE AGE 55 GLIDE-PATH RULE",
           "headline": "रिटायरमेंट से 5 साल पहले Risk कम करना सबसे ज़रूरी है!",
@@ -3363,7 +3363,7 @@
         },
         {
           "id": "ch6_checklist",
-          "duration": 90,
+          "duration": 104,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • START YOUR RETIREMENT SHIELD TODAY",
           "headline": "रिटायरमेंट के लिए Loan नहीं मिलता — आज ही ये 4 काम करें",
@@ -3712,7 +3712,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • THE 4,000-YEAR-OLD SECRET",
           "headline": "क्या 4,000 साल पुराने 7 नियम आज ₹40,000 Salary वाले को भी अमीर बना सकते हैं?",
@@ -3725,7 +3725,7 @@
         },
         {
           "id": "ch2_rule1_2",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • RULES 1 & 2: START THY PURSE & CONTROL SPENDS",
           "headline": "नियम 1 & 2: अपनी कमाई का कम से कम 10–20% हमेशा अपने लिए रखो!",
@@ -3741,7 +3741,7 @@
         },
         {
           "id": "ch3_rule3_4",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • RULES 3 & 4: MULTIPLY & GUARD FROM LOSS",
           "headline": "नियम 3 & 4: हर सिक्के को काम पर लगाओ — और धोखे से बचाओ!",
@@ -3757,7 +3757,7 @@
         },
         {
           "id": "ch4_rule5_6",
-          "duration": 95,
+          "duration": 109,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 4 • RULES 5 & 6: PROFITABLE HOME & FUTURE SHIELD",
           "headline": "नियम 5 & 6: रहने का स्मार्ट इंतज़ाम + परिवार की भविष्य सुरक्षा!",
@@ -3769,7 +3769,7 @@
         },
         {
           "id": "ch5_rule7_debt",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 5 • RULE 7 & THE 70/20/10 DEBT CURE",
           "headline": "नियम 7: अपनी कमाने की क्षमता लगातार बढ़ाओ — और 70/20/10 से कर्ज़ मिटाओ!",
@@ -3785,7 +3785,7 @@
         },
         {
           "id": "ch6_summary",
-          "duration": 85,
+          "duration": 99,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • THE 7 LAWS ON 1 SCREEN",
           "headline": "आज से इन 7 में से पहले 3 नियम लागू कर लो — ज़िंदगी बदल जाएगी!",
@@ -4134,7 +4134,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 80,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • STOP OVERPAYING TAX LEGALLY",
           "headline": "क्या आप जानते हैं New Tax Regime में भी Employer NPS पर भारी Tax बचत है?",
@@ -4147,7 +4147,7 @@
         },
         {
           "id": "ch2_new_regime_hacks",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • NEW REGIME HIDDEN LEGAL SAVINGS",
           "headline": "New Tax Regime के 3 सबसे बड़े Legal Benefits (Zero Paperwork!)",
@@ -4163,7 +4163,7 @@
         },
         {
           "id": "ch3_old_regime_breakeven",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • WHEN DOES OLD REGIME BEAT NEW?",
           "headline": "Old Tax Regime तभी चुनें जब Total Deductions ₹4.5 Lakh+ हों!",
@@ -4179,7 +4179,7 @@
         },
         {
           "id": "ch4_capital_gains_harvest",
-          "duration": 95,
+          "duration": 109,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 4 • ₹1.25 LAKH TAX-FREE LTCG HARVESTING",
           "headline": "हर साल Mutual Fund/Shares से ₹1.25 Lakh का Long-Term Profit 100% Tax-Free!",
@@ -4191,7 +4191,7 @@
         },
         {
           "id": "ch5_fake_deduction_warning",
-          "duration": 90,
+          "duration": 104,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 5 • WARNING: NEVER FILE FAKE CLAIMS!",
           "headline": "नक़ली Rent Receipt या Fake Political Donation = 200% Penalty + IT Notice!",
@@ -4203,7 +4203,7 @@
         },
         {
           "id": "ch6_april_checklist",
-          "duration": 90,
+          "duration": 104,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • YOUR 4-STEP APRIL TAX ACTION PLAN",
           "headline": "अप्रैल में 20 मिनट दें — पूरे साल Peace of Mind पाएं!",
@@ -4672,7 +4672,7 @@
       "chapters": [
         {
           "id": "ch1_hook",
-          "duration": 65,
+          "duration": 79,
           "layout": "shock_hero",
           "badge": "CHAPTER 1 • ORDER MATTERS MORE THAN AMOUNT",
           "headline": "पहले Loan चुकाएं, Emergency Fund बनाएं, या SIP शुरू करें — सही क्रम क्या है?",
@@ -4685,7 +4685,7 @@
         },
         {
           "id": "ch2_steps_1_2",
-          "duration": 95,
+          "duration": 109,
           "layout": "split_compare",
           "badge": "CHAPTER 2 • STEP 1 & 2: MINI-BUFFER & PROTECTION SHIELD",
           "headline": "Step 1: ₹1 Month Mini-Buffer | Step 2: Health + Pure Term Insurance",
@@ -4701,7 +4701,7 @@
         },
         {
           "id": "ch3_steps_3_4",
-          "duration": 95,
+          "duration": 108,
           "layout": "split_compare",
           "badge": "CHAPTER 3 • STEP 3 & 4: KILL HIGH DEBT & FULL 6-MONTH FUND",
           "headline": "Step 3: 12%+ वाले सारे Bad Debt ख़त्म | Step 4: पूरा 6-Month Fund!",
@@ -4717,7 +4717,7 @@
         },
         {
           "id": "ch4_step5_core_engine",
-          "duration": 95,
+          "duration": 108,
           "layout": "stamp_reveal",
           "badge": "CHAPTER 4 • STEP 5: ACTIVATE THE WEALTH ENGINE",
           "headline": "Step 5: अपनी Take-Home Salary का 20%+ Core Auto-SIP शुरू करो!",
@@ -4729,7 +4729,7 @@
         },
         {
           "id": "ch5_steps_6_7",
-          "duration": 95,
+          "duration": 108,
           "layout": "split_compare",
           "badge": "CHAPTER 5 • STEP 6 & 7: GOALS, TAX OPTIMIZATION & INCOME MULTIPLIER",
           "headline": "Step 6: Goals & Legal Tax Plan | Step 7: Home Prepay & Skill Boost!",
@@ -4745,7 +4745,7 @@
         },
         {
           "id": "ch6_recap",
-          "duration": 90,
+          "duration": 103,
           "layout": "checklist_cta",
           "badge": "CHAPTER 6 • WHICH STEP ARE YOU ON TODAY?",
           "headline": "आज पता करो आप इन 7 में से किस Step पर हैं — और अगला 1 कदम बढ़ाओ!",
