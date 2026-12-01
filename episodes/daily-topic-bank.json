@@ -58,7 +58,8 @@
         "inflation vs fd india",
         "personal finance hindi",
         "fd tax calculation",
-        "deep explains"
+        "deep explains",
+        "money mistakes india"
       ],
       "pinned_comment": "आप अपनी कुल बचत का कितना % FD में रखते हैं? कमेंट में बताएं!"
     },
@@ -118,21 +119,23 @@
         "money saving tips india",
         "sip calculation hindi",
         "middle class finance",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "पिछले महीने आपके सबसे ज़्यादा छोटे UPI खर्च किस चीज़ पर हुए? कमेंट में बताएं!"
     },
     {
       "slug": "2026-12-short-06-no-cost-emi-truth",
       "format": "short",
-      "title": "'Zero Cost EMI' सच में Free नहीं! ₹60,000 Phone पर ₹5,800 Hidden Charge",
+      "title": "'Zero Cost EMI' Free नहीं! ₹60K Phone पर ₹5,800 वसूलते हैं",
       "ab_title_variants": [
         "No-Cost EMI का असली सच — ₹60,000 के फ़ोन पर ₹5,800 Extra कैसे कटता है?",
         "0% EMI बोलकर बैंक कैसे कमाते हैं? 50 सेकंड में GST + Processing Math!"
       ],
       "badge": "NO-COST EMI MYTH",
-      "thumb_headline": "0% EMI = ₹5,800 LOSS!",
-      "thumb_subheadline": "Processing Fee + 18% GST Trap",
+      "thumb_headline": "0% EMI ≠ FREE!",
+      "thumb_subheadline": "₹60K Phone = ₹5,800 Extra!",
       "metric_left": {
         "label": "CLAIMED RATE",
         "value": "0% EMI",
@@ -147,7 +150,7 @@
       "hook_subtext": "RBI खुद कह चुका है — 'Zero Percent' असल में मौजूद नहीं",
       "counter_from": 0,
       "counter_to": 5800,
-      "hook_narration": "क्या नो-कॉस्ट ईएमआई सच में फ़्री होती है? साठ हज़ार के फ़ोन पर आप चुपचाप पाँच हज़ार आठ सौ रुपये एक्स्ट्रा चुका देते हैं!",
+      "hook_narration": "क्या नो-कॉस्ट ईएमआई सच में फ़्री होती है? साठ हज़ार के फ़ोन पर आप चुपचाप पाँच हज़ार आठ सौ रुपये एक्स्ट्रा चुका देते हैं — आरबीआई खुद कह चुका है ज़ीरो परसेंट जैसा कुछ नहीं होता!",
       "hook_caption": "'No-Cost EMI' में भी ₹5,800 Extra चार्ज?!",
       "compare_headline": "₹60,000 फ़ोन: Cash vs 'No-Cost' EMI",
       "left_label": "सीधा Bank Discount",
@@ -178,7 +181,10 @@
         "zero cost emi gst",
         "credit card emi hindi",
         "smart shopping india",
-        "deep explains"
+        "deep explains",
+        "no cost emi hidden charges india",
+        "credit card gst 18 percent",
+        "rbi zero cost emi rules"
       ],
       "pinned_comment": "क्या आपने कभी No-Cost EMI के बिल में 'IGST on Interest' नोटिस किया है?"
     },
@@ -238,7 +244,10 @@
         "20 4 10 rule hindi",
         "car loan emi trap",
         "personal finance india",
-        "deep explains"
+        "deep explains",
+        "car emi affordability india",
+        "how much car can i afford salary",
+        "20 4 10 rule explained hindi"
       ],
       "pinned_comment": "₹50K-₹80K salary पर नई कार लें या 2-3 साल पुरानी used car? आपकी राय क्या है?"
     },
@@ -374,7 +383,11 @@
         "nifty 50 index fund hindi",
         "step up sip calculation",
         "personal finance hindi",
-        "deep explains"
+        "deep explains",
+        "20 year sip calculation hindi",
+        "ppf vs mutual fund",
+        "gold etf india",
+        "step up sip magic"
       ],
       "pinned_comment": "आप 20 साल के लिए ₹10,000/महीना किसमें लगाएंगे — FD, PPF, Gold या Nifty 50 SIP? नीचे बताएं!"
     },
@@ -434,21 +447,24 @@
         "endowment policy trap india",
         "term insurance hindi",
         "personal finance india",
-        "deep explains"
+        "deep explains",
+        "ulip vs mutual fund sip",
+        "irda insurance commission",
+        "best term insurance india"
       ],
       "pinned_comment": "क्या बैंक में आपको भी कभी FD के बदले Insurance Investment प्लान पिच किया गया है?"
     },
     {
       "slug": "2026-12-short-09-emergency-fund-30days",
       "format": "short",
-      "title": "एक Medical Bill और ₹0 Savings? 90% Indians Emergency Fund की ये गलती करते हैं!",
+      "title": "Medical Bill = ₹0 Savings? 90% लोग ये Emergency Mistake करते हैं!",
       "ab_title_variants": [
         "Emergency Fund कितना और कहाँ रखें? 3-Bucket Indian Formula!",
         "Job Loss या Hospital Bill आने पर कर्ज़ से कैसे बचें? 60-Second Blueprint!"
       ],
       "badge": "SURVIVAL RULE #1",
-      "thumb_headline": "1 BILL = ₹0 SAVINGS!",
-      "thumb_subheadline": "6-Month Emergency Fund Formula",
+      "thumb_headline": "1 BILL = ₹0 SAVED!",
+      "thumb_subheadline": "90% लोग ये गलती करते हैं",
       "metric_left": {
         "label": "WITHOUT FUND",
         "value": "36% Loan",
@@ -494,21 +510,24 @@
         "how much emergency fund hindi",
         "liquid fund vs fd",
         "financial planning india",
-        "deep explains"
+        "deep explains",
+        "emergency fund kaise banaye",
+        "liquid fund sip",
+        "job loss financial planning"
       ],
       "pinned_comment": "आज की तारीख़ में आपका Emergency Fund कितने महीने के खर्च को कवर कर सकता है?"
     },
     {
       "slug": "2026-12-short-10-health-insurance-copay-trap",
       "format": "short",
-      "title": "₹10 Lakh Health Insurance था — फिर भी ₹3.5 Lakh जेब से! ये 3 Clauses चेक करो",
+      "title": "₹10L Health Cover था, फिर भी ₹3.5L जेब से! 3 Clauses चेक करो",
       "ab_title_variants": [
         "Health Insurance Claim Reject क्यों होता है? 3 छिपे हुए Clauses अभी चेक करो!",
         "सस्ता Health Insurance लेने की सज़ा: Room Rent Cap ने ₹3.5 Lakh डुबो दिए!"
       ],
       "badge": "HEALTH CLAIM TRAP",
-      "thumb_headline": "CLAIM = ₹3.5L CUT!",
-      "thumb_subheadline": "Room Rent Cap का छुपा नियम",
+      "thumb_headline": "₹10L COVER ≠ SAFE!",
+      "thumb_subheadline": "Room Rent Cap = ₹3.5L Cut",
       "metric_left": {
         "label": "HOSPITAL BILL",
         "value": "₹6.0L",
@@ -554,14 +573,17 @@
         "health insurance claim rejection india",
         "proportionate deduction hindi",
         "personal finance india",
-        "deep explains"
+        "deep explains",
+        "health insurance clauses india",
+        "room rent capping health insurance",
+        "irda health insurance rules"
       ],
       "pinned_comment": "क्या आपने कभी अपनी Health Insurance policy में Room Rent Cap चेक किया है?"
     },
     {
       "slug": "2026-12-short-11-cibil-score-750-secret",
       "format": "short",
-      "title": "CIBIL Score 680 vs 780: Home Loan पर सीधे ₹7.2 Lakh का फ़र्क! 30-Day Fix",
+      "title": "CIBIL 680 vs 780 = Home Loan पर ₹7.2L का फ़र्क! 30-Day Fix",
       "ab_title_variants": [
         "CIBIL Score 750+ कैसे रखें? ये 1 गलती आपका Score 60 Points गिरा देती है!",
         "₹40 Lakh Home Loan पर ₹7.2 Lakh बचाता है सिर्फ़ आपका CIBIL Score!"
@@ -614,14 +636,17 @@
         "cibil score 750 tips hindi",
         "home loan interest rate cibil",
         "credit card utilization",
-        "deep explains"
+        "deep explains",
+        "cibil score badhane ke tarike",
+        "credit utilization 30 percent rule",
+        "cibil score home loan"
       ],
       "pinned_comment": "क्या आपका CIBIL Score 750 से ऊपर है? इसे बढ़ाने में सबसे ज़्यादा क्या काम आया?"
     },
     {
       "slug": "2026-12-short-12-delay-sip-5yr-cost",
       "format": "short",
-      "title": "SIP सिर्फ़ 5 साल Late शुरू की? ₹1.49 Crore का नुकसान! Age 25 vs Age 30",
+      "title": "SIP 5 साल Late? ₹1.49 Crore गायब! Age 25 vs 30 का सच",
       "ab_title_variants": [
         "25 की उम्र में SIP vs 30 की उम्र में SIP: सिर्फ़ 5 साल की देरी = ₹1.49 Crore गायब!",
         "'अगले साल से Invest करूँगा' बोलने की क़ीमत = ₹1.49 Crore! Shocking Compounding Math"
@@ -674,7 +699,10 @@
         "compounding power hindi",
         "age 25 vs 30 sip",
         "mutual fund sip india",
-        "deep explains"
+        "deep explains",
+        "sip delay cost hindi",
+        "best age to start sip india",
+        "compounding calculator india"
       ],
       "pinned_comment": "आपने किस उम्र में अपनी पहली SIP या बचत शुरू की थी?"
     },
@@ -796,14 +824,19 @@
         "how to close home loan early hindi",
         "1 extra emi every year math",
         "home loan vs sip india",
-        "deep explains"
+        "deep explains",
+        "home loan emi hack india",
+        "prepayment penalty rbi rules",
+        "emi vs sip",
+        "rbi home loan guidelines",
+        "tenure vs emi reduction"
       ],
       "pinned_comment": "आपका Home Loan कितने साल का है और अभी Interest Rate कितना चल रहा है? कमेंट में बताएं!"
     },
     {
       "slug": "2026-12-short-13-mutual-fund-regular-vs-direct",
       "format": "short",
-      "title": "एक शब्द 'Regular' ने ₹18 Lakh खा लिए! Direct vs Regular Mutual Fund Truth",
+      "title": "'Regular' लिखा तो ₹18L गायब! Direct vs Regular Mutual Fund",
       "ab_title_variants": [
         "अपने Mutual Fund में ये 1 शब्द अभी चेक करो — ₹18 Lakh बच सकते हैं!",
         "Regular vs Direct Mutual Fund: सिर्फ़ 1% Commission 20 साल में कितना खाता है?"
@@ -856,7 +889,10 @@
         "mutual fund expense ratio",
         "sip commission truth",
         "personal finance india",
-        "deep explains"
+        "deep explains",
+        "regular vs direct fund hindi",
+        "mutual fund commission 1 percent",
+        "direct growth vs regular"
       ],
       "pinned_comment": "अभी चेक करके बताएं — आपके Mutual Fund के नाम में Direct लिखा है या Regular?"
     },
@@ -916,14 +952,18 @@
         "35000 salary saving plan",
         "50 30 20 rule hindi",
         "pay yourself first india",
-        "deep explains"
+        "deep explains",
+        "salary saving tricks india",
+        "pay yourself first rule hindi",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आप महीने की शुरुआत में सेव करते हैं या महीने के अंत में?"
     },
     {
       "slug": "2026-12-short-15-lifestyle-inflation-trap",
       "format": "short",
-      "title": "₹50K से ₹1.5 Lakh Salary हुई — फिर भी Bank Balance वही! Lifestyle Creep Trap",
+      "title": "₹50K से ₹1.5L Salary, फिर भी ₹0 Saving? Lifestyle Trap!",
       "ab_title_variants": [
         "Salary 3 गुना बढ़ी फिर भी पैसा क्यों नहीं बचता? Lifestyle Inflation का सच!",
         "₹1.5 Lakh कमाकर भी Broke क्यों रहते हैं लोग? 50 सेकंड में समझो!"
@@ -976,7 +1016,10 @@
         "high salary zero savings",
         "psychology of money india",
         "wealth building habits",
-        "deep explains"
+        "deep explains",
+        "salary hike trap india",
+        "lifestyle creep hindi",
+        "50 percent hike rule"
       ],
       "pinned_comment": "सैलरी बढ़ने पर आप सबसे पहले क्या अपग्रेड करते हैं — लाइफस्टाइल या SIP?"
     },
@@ -1036,7 +1079,11 @@
         "national pension system calculation",
         "private job retirement plan india",
         "nps tax benefit",
-        "deep explains"
+        "deep explains",
+        "tax saving tips india",
+        "80c 80d deduction hindi",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "Retirement के लिए आप किस पर ज़्यादा भरोसा करते हैं — NPS, EPF या Mutual Fund SIP?"
     },
@@ -1096,7 +1143,11 @@
         "5000 sip for 20 years",
         "1 crore from sip india",
         "mutual fund tips hindi",
-        "deep explains"
+        "deep explains",
+        "sip calculator hindi",
+        "best sip for beginners",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आपकी अभी कितनी SIP चल रही है और क्या उसमें Step-Up ऑन है?"
     },
@@ -1215,7 +1266,11 @@
         "assets vs liabilities hindi",
         "robert kiyosaki india",
         "financial education hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "अगली Complete Book Blueprint किस किताब पर बनाएं — Atomic Habits, The Richest Man in Babylon, या Intelligent Investor?"
     },
@@ -1275,7 +1330,10 @@
         "digital gold hidden charges",
         "best way to invest in gold india",
         "personal finance hindi",
-        "deep explains"
+        "deep explains",
+        "gold investment india",
+        "gold vs sip",
+        "money mistakes india"
       ],
       "pinned_comment": "निवेश के लिए आप क्या चुनते हैं — Physical Gold, Digital Gold, या Gold ETF?"
     },
@@ -1335,7 +1393,9 @@
         "ppf calculation hindi",
         "ppf interest rule india",
         "tax free investment india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आप PPF में 5 तारीख़ से पहले पैसा डालते थे या आज पहली बार यह नियम जाना?"
     },
@@ -1395,7 +1455,11 @@
         "mwp act term insurance hindi",
         "term plan claim rejection",
         "personal finance india",
-        "deep explains"
+        "deep explains",
+        "insurance mistakes india",
+        "term vs ulip hindi",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपने MWP Act के बारे में पहले सुना था? कमेंट में Yes या No लिखें!"
     },
@@ -1455,7 +1519,9 @@
         "rule of 70 inflation",
         "finance math tricks india",
         "double money formula",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "Quick Quiz: Rule of 72 के हिसाब से 9% ब्याज पर पैसा कितने साल में Double होगा? कमेंट में बताएं!"
     },
@@ -1515,7 +1581,11 @@
         "income tax saving tips hindi",
         "12 lakh salary tax india",
         "corporate nps new regime",
-        "deep explains"
+        "deep explains",
+        "tax saving tips india",
+        "80c 80d deduction hindi",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "इस फाइनेंशियल ईयर में आपके लिए कौन सा Regime बेहतर निकला — Old या New?"
     },
@@ -1639,7 +1709,10 @@
         "auto sweep fd hindi",
         "home loan rate conversion",
         "personal finance india",
-        "deep explains"
+        "deep explains",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "इन 7 में से किस Bank Charge या RM Pitch का सामना आपने खुद किया है? कमेंट में बताएं!"
     },
@@ -1699,7 +1772,9 @@
         "sebi fo traders loss data",
         "pump and dump scam hindi",
         "share market fraud awareness",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपको भी कभी WhatsApp या Telegram पर '100% Sure Shot Tip' के मैसेज आए हैं?"
     },
@@ -1759,7 +1834,9 @@
         "education inflation india hindi",
         "sukanya samriddhi yojana vs sip",
         "parents financial planning",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "बच्चों के भविष्य के लिए आप कौन सा ऑप्शन चुन रहे हैं — SSY, PPF, या Mutual Fund SIP?"
     },
@@ -1819,7 +1896,9 @@
         "vpf tax limit 2.5 lakh",
         "pf transfer vs withdraw",
         "salaried retirement india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपका पुरानी कंपनी का EPF नई कंपनी में Transfer हो चुका है?"
     },
@@ -1879,7 +1958,9 @@
         "spiva india report hindi",
         "best mutual fund strategy india",
         "expense ratio hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आपके Portfolio में अभी कितने Mutual Funds हैं? (ईमानदारी से नंबर लिखें!)"
     },
@@ -1939,7 +2020,11 @@
         "credit card psychology hindi",
         "credit card rules india",
         "smart money habits",
-        "deep explains"
+        "deep explains",
+        "car loan india",
+        "car buying mistakes",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आप महीने में क्रेडिट कार्ड से सिर्फ़ ज़रूरी खर्च करते हैं या Milestone के चक्कर में एक्स्ट्रा भी हो जाता है?"
     },
@@ -2058,7 +2143,11 @@
         "1 crore roadmap salaried hindi",
         "step up sip 1 crore",
         "middle class wealth plan",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "आज कमेंट में अपनी Commitment लिखें — आप किस साल (Year) तक अपना पहला ₹1 Crore पूरा करेंगे?"
     },
@@ -2118,7 +2207,11 @@
         "mutual fund beginner guide hindi",
         "direct growth vs idcw",
         "nifty 50 index sip",
-        "deep explains"
+        "deep explains",
+        "sip calculator hindi",
+        "best sip for beginners",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "Beginner के तौर पर SIP शुरू करने में आपका सबसे बड़ा डाउट क्या है? कमेंट में पूछें!"
     },
@@ -2178,7 +2271,10 @@
         "metro city rent saving tips",
         "bangalore pune mumbai rent",
         "personal finance hindi",
-        "deep explains"
+        "deep explains",
+        "salary saving tricks india",
+        "pay yourself first rule hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आप किस शहर में रहते हैं और सैलरी का कितना % किराए में जाता है? कमेंट में बताएं!"
     },
@@ -2238,7 +2334,9 @@
         "money reset checklist hindi",
         "automate personal finance",
         "wealth system india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "इन 5 Money Moves में से आपका स्कोर अभी कितना है (0/5 से 5/5)? कमेंट में लिखें!"
     },
@@ -2298,7 +2396,9 @@
         "1 crore swp calculation",
         "monthly income from 1 crore india",
         "retirement planning india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "रिटायरमेंट के बाद हर महीने आराम से जीने के लिए आपको कितनी Monthly Income चाहिए?"
     },
@@ -2358,7 +2458,9 @@
         "personal loan trap india",
         "rbi key fact statement apr",
         "bike loan interest calculation",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या किसी Agent ने आपको कभी सस्ता 'Flat Rate Loan' पिच किया है? कमेंट में बताएं!"
     },
@@ -2418,7 +2520,9 @@
         "wedding loan trap india",
         "middle class wedding cost",
         "debt free marriage india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "अगर आपके पास ₹20 Lakh हों — भव्य शादी करेंगे या ₹8L में शादी कर ₹12L अपने भविष्य में लगाएंगे?"
     },
@@ -2478,7 +2582,11 @@
         "section 80c mistakes hindi",
         "elss vs endowment policy",
         "hr investment proof india",
-        "deep explains"
+        "deep explains",
+        "tax saving tips india",
+        "80c 80d deduction hindi",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपने कभी Tax बचाने की जल्दबाज़ी में कोई Policy खरीदी जिसका बाद में पछतावा हुआ?"
     },
@@ -2600,7 +2708,11 @@
         "nifty 50 crash history 2008 2020",
         "what to do in market fall hindi",
         "sip during market crash",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "जब आपका Portfolio 15% Red दिखता है तो आप क्या करते हैं — Hold, Buy More, या घबरा जाते हैं?"
     },
@@ -2660,7 +2772,9 @@
         "cyber fraud 1930 helpline",
         "fake police video call scam",
         "financial safety india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "यह वीडियो अपने Family WhatsApp Group में ज़रूर शेयर करें! क्या आपको कभी ऐसा Fake Call आया है?"
     },
@@ -2720,7 +2834,9 @@
         "pay later effect on cibil score",
         "unsecured consumer loan cibil",
         "credit score tips hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपने कभी अपनी CIBIL Report खुद चेक की है? उसमें कितने Active Accounts दिखे?"
     },
@@ -2780,7 +2896,11 @@
         "how to get 20 percent hike",
         "appraisal tips hindi",
         "career income growth india",
-        "deep explains"
+        "deep explains",
+        "salary saving tricks india",
+        "pay yourself first rule hindi",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आप अपनी हर महीने की Office Achievements लिखकर (Brag Doc) रखते हैं?"
     },
@@ -2840,7 +2960,9 @@
         "scss 8.2 percent calculation",
         "parents retirement investment india",
         "post office schemes hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपके माता-पिता ने SCSS या Post Office MIS का इस्तेमाल किया है? अनुभव शेयर करें!"
     },
@@ -2962,7 +3084,11 @@
         "money habits india",
         "james clear finance hindi",
         "how to save money psychologically",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "Atomic Habits के इन 4 Money Rules में से आज आप सबसे पहले कौन सा लागू करेंगे?"
     },
@@ -3022,7 +3148,11 @@
         "top up vs super top up hindi",
         "50 lakh health insurance cheap",
         "medical inflation india",
-        "deep explains"
+        "deep explains",
+        "health insurance india",
+        "claim rejection reasons",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आपकी Family का कुल Health Insurance Cover अभी कितना है — ₹5L, ₹10L या ₹25L+?"
     },
@@ -3082,7 +3212,11 @@
         "credit card cash withdrawal charges",
         "cheapest emergency loan india",
         "gold loan vs personal loan",
-        "deep explains"
+        "deep explains",
+        "loan emi calculation hindi",
+        "debt trap india",
+        "car loan india",
+        "car buying mistakes"
       ],
       "pinned_comment": "क्या आपको पता था कि आप बिना FD तोड़े सिर्फ़ 1-2% extra पर Loan Against FD ले सकते हैं?"
     },
@@ -3142,7 +3276,9 @@
         "real wealth vs fake rich hindi",
         "middle class financial progress india",
         "money mindset hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "ईमानदारी से अपना Financial Health Score कमेंट में लिखें — 0/5 से 5/5 के बीच कितना आया?"
     },
@@ -3202,7 +3338,9 @@
         "unclaimed money rbi udgam",
         "family financial checklist india",
         "estate planning hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपने अपने Bank, EPF और Mutual Funds में e-Nomination पूरा कर लिया है?"
     },
@@ -3262,7 +3400,9 @@
         "early retirement calculation india",
         "how much money to retire at 45 india",
         "33x rule india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आप किस उम्र (Age) में Financial Freedom हासिल करना चाहते हैं? कमेंट में लिखें!"
     },
@@ -3384,7 +3524,11 @@
         "inflation retirement calculator india",
         "how much needed to retire in india",
         "epf nps sip retirement",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "क्या आपने Retirement के लिए एक अलग Dedicated SIP शुरू की है? Yes या No कमेंट करें!"
     },
@@ -3444,7 +3588,9 @@
         "how to get out of credit card debt india",
         "loan freedom plan hindi",
         "personal loan payoff tips",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "अगर आपके ऊपर 3 अलग लोन हों, तो आप सबसे ज़्यादा Interest वाला पहले बंद करेंगे या सबसे छोटा वाला?"
     },
@@ -3504,7 +3650,11 @@
         "how many mutual funds should i have",
         "over diversification mutual fund",
         "simple mutual fund portfolio india",
-        "deep explains"
+        "deep explains",
+        "mutual fund mistakes hindi",
+        "expense ratio impact",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आपका Mutual Fund Portfolio कितने Funds का है — 1–3, 4–6, या 7 से ज़्यादा?"
     },
@@ -3564,7 +3714,9 @@
         "mutual fund dividend trap",
         "direct growth mutual fund india",
         "compounding tax tips",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपके Mutual Fund में 'Direct Growth' लिखा है? अभी ऐप में चेक करके बताएं!"
     },
@@ -3624,7 +3776,9 @@
         "purchasing power of rupee hindi",
         "why investing is mandatory india",
         "personal finance awareness",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "पिछले 10 साल में आपके अनुभव में सबसे ज़्यादा महंगाई किस चीज़ पर बढ़ी — किराया, पढ़ाई, या मेडिकल?"
     },
@@ -3684,7 +3838,9 @@
         "how to save money without budgeting",
         "automatic salary saving india",
         "upi budget control",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आप Salary और Daily UPI खर्च के लिए अलग-अलग Bank Account रखते हैं?"
     },
@@ -3806,7 +3962,11 @@
         "7 cures for a lean purse hindi",
         "financial wisdom hindi",
         "book summary personal finance",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "The Richest Man in Babylon के इन 7 नियमों में से आपको सबसे पावरफुल कौन सा लगा?"
     },
@@ -3866,7 +4026,11 @@
         "sip date 20 year nifty data",
         "mutual fund sip tips hindi",
         "sip bounce charges",
-        "deep explains"
+        "deep explains",
+        "sip calculator hindi",
+        "best sip for beginners",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आपकी SIP महीने की किस तारीख़ को Auto-Debit होती है? कमेंट में नंबर लिखें!"
     },
@@ -3926,7 +4090,11 @@
         "car depreciation math hindi",
         "smart car buying india",
         "middle class car advice",
-        "deep explains"
+        "deep explains",
+        "car loan india",
+        "car buying mistakes",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "₹12 Lakh बजट में आप नई Car लेंगे या ₹7L की 2-साल पुरानी Used Car + ₹5L Investment?"
     },
@@ -3986,7 +4154,11 @@
         "credit card annual fee gst india",
         "rbi credit card rules hindi",
         "airport lounge spend criteria",
-        "deep explains"
+        "deep explains",
+        "car loan india",
+        "car buying mistakes",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "क्या आपके साथ कभी 'Lifetime Free' बोलकर बाद में Credit Card Annual Fee काटी गई है?"
     },
@@ -4046,7 +4218,11 @@
         "liquid fund vs sweep fd hindi",
         "instant redemption liquid fund",
         "safe 7 percent return india",
-        "deep explains"
+        "deep explains",
+        "gold investment india",
+        "gold vs sip",
+        "emergency fund india",
+        "liquid fund vs fd"
       ],
       "pinned_comment": "आप अपना Emergency Fund किसमें रखते हैं — Savings Account, Sweep FD, या Liquid Fund?"
     },
@@ -4106,7 +4282,11 @@
         "how to invest bonus money india",
         "systematic transfer plan mutual fund",
         "lumpsum investment tips",
-        "deep explains"
+        "deep explains",
+        "sip calculator hindi",
+        "best sip for beginners",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "अगर आज आपको ₹3 Lakh Bonus मिले — पहले Debt चुकाएंगे, FD करेंगे, या 6-Month STP?"
     },
@@ -4224,7 +4404,11 @@
         "corporate nps new tax regime 80ccd2",
         "tax gain harvesting 1.25 lakh ltcg",
         "old vs new tax regime guide hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "क्या आपकी Company Corporate NPS (80CCD-2) ऑफर करती है? कमेंट में बताएं!"
     },
@@ -4284,7 +4468,9 @@
         "chasing past returns mistake",
         "50 percent drop needs 100 percent gain",
         "asset allocation hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आपके Equity Portfolio में Small-Cap का कितना % हिस्सा है?"
     },
@@ -4344,7 +4530,9 @@
         "husband wife money management hindi",
         "joint account vs separate account",
         "family budget india",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "आप शादीशुदा Couples के लिए क्या बेहतर मानते हैं — 100% Joint, Separate, या 3-Account System?"
     },
@@ -4404,7 +4592,9 @@
         "subscription audit save money",
         "hidden monthly charges india",
         "money saving tips hindi",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "अभी अपना UPI AutoPay सेक्शन चेक करके बताएं — कितने Active Subscriptions दिखे?"
     },
@@ -4464,7 +4654,11 @@
         "psu bank gold loan interest rate",
         "cheapest loan option india",
         "personal loan foreclosure charges",
-        "deep explains"
+        "deep explains",
+        "gold investment india",
+        "gold vs sip",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "असली ज़रूरत के समय आप कौन सा विकल्प चुनेंगे — Loan Against FD, Bank Gold Loan, या Personal Loan?"
     },
@@ -4524,7 +4718,9 @@
         "high income skills india",
         "wealth building formula hindi",
         "career growth finance",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "2027 में अपनी Income बढ़ाने के लिए आप कौन सी 1 नई Skill सीख रहे हैं?"
     },
@@ -4584,7 +4780,9 @@
         "asset allocation rebalancing india",
         "buy low sell high automatically",
         "long term investing habits",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "ईमानदारी से बताएं — आप अपना Portfolio ऐप दिन में 1 बार, हफ्ते में 1 बार, या महीने में 1 बार खोलते हैं?"
     },
@@ -4644,7 +4842,9 @@
         "complete financial checklist hindi",
         "middle class wealth guide india",
         "deep explains shorts",
-        "deep explains"
+        "deep explains",
+        "personal finance hindi",
+        "money mistakes india"
       ],
       "pinned_comment": "इन 10 Golden Money Rules में से आज आपका स्कोर कितना है (out of 10)? कमेंट में लिखें!"
     },
@@ -4766,7 +4966,11 @@
         "financial order of operations india",
         "how to manage salary step by step hindi",
         "complete wealth roadmap india",
-        "deep explains"
+        "deep explains",
+        "personal finance india",
+        "wealth creation india",
+        "financial planning hindi",
+        "deep explains long"
       ],
       "pinned_comment": "इस 7-Step Money Ladder में आज आप किस Step पर हैं (Step 1 से Step 7)? कमेंट में लिखें!"
     }
