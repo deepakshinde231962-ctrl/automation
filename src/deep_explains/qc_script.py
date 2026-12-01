@@ -184,14 +184,14 @@ def evaluate_episode(episode: dict[str, Any], config: dict[str, Any] | None = No
             )
             score -= 8
     else:
-        if 120.0 <= total_duration < 480.0:
+        if 120.0 <= total_duration < 600.0:
             findings.append(
                 QCFinding(
                     "error",
                     "DEAD_ZONE_DURATION",
-                    f"Long-form video is {total_duration/60:.1f} min — right inside YouTube's 2-7 min dead zone (your Babylon Ep 1-9 averaged 3.8 min).",
+                    f"Long-form video is {total_duration/60:.1f} min — right inside YouTube's 2-10 min dead zone (watch-time & mid-roll ads need 10+ min).",
                     "duration",
-                    "Either tighten to a 48s vertical Short OR expand into a complete 9-14 min standalone deep dive.",
+                    "Either tighten to a 48s vertical Short OR expand into a complete 10-14 min standalone deep dive.",
                 )
             )
             score -= 20
