@@ -1,0 +1,120 @@
+{
+  "episode_id": "2026-12-short-05-upi-micro-leak",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹150 रोज़ का UPI Scan = 10 साल में ₹12.8 Lakh गायब! Micro-Spending Trap",
+  "ab_title_variants": [
+    "UPI से ₹150-₹200 खर्च करते हो? 10 साल का यह नंबर नींद उड़ा देगा!",
+    "Salary आते ही कहाँ गायब होती है? UPI का ₹12.8 Lakh वाला Hidden Leak!"
+  ],
+  "thumbnail": {
+    "badge": "UPI SPEND TRAP",
+    "headline": "₹150/दिन = ₹12.8L!",
+    "subheadline": "छोटे UPI Scan का बड़ा नुकसान",
+    "metric_left": {
+      "label": "DAILY SCAN",
+      "value": "₹150",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "10 YR COST",
+      "value": "₹12.8L",
+      "tone": "danger"
+    }
+  },
+  "description": "₹150 रोज़ का UPI Scan = 10 साल में ₹12.8 Lakh गायब! Micro-Spending Trap\n\nइस वीडियो में हमने आसान हिंदी और असली भारतीय आँकड़ों (₹) के साथ पूरा गणित समझाया है — बिना किसी फालतू हाइप के।\n\nकमेंट में बताएं: पिछले महीने आपके सबसे ज़्यादा छोटे UPI खर्च किस चीज़ पर हुए? कमेंट में बताएं!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "upi spending trap",
+    "money saving tips india",
+    "sip calculation hindi",
+    "middle class finance",
+    "deep explains"
+  ],
+  "pinned_comment": "पिछले महीने आपके सबसे ज़्यादा छोटे UPI खर्च किस चीज़ पर हुए? कमेंट में बताएं!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "UPI SPEND TRAP",
+      "headline": "सिर्फ़ ₹150 रोज़ का छोटा UPI खर्च",
+      "subtext": "नक़द देते वक़्त दर्द होता था — QR Scan में नहीं!",
+      "counter_from": 150,
+      "counter_to": 1280000,
+      "accent": "danger",
+      "narration": "दिन में एक सौ पचास रुपये का यूपीआई स्कैन कौन गिनता है? एक कॉफ़ी, एक स्नैक, एक छोटा डिलीवरी चार्ज। लेकिन यही छोटी आदत दस साल में बारह लाख अस्सी हज़ार रुपये की संपत्ति खा जाती है।",
+      "caption": "₹150 रोज़ का UPI = 10 साल में ₹12.8 Lakh!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "10 साल में ₹4,500/महीने का फ़र्क",
+      "left_label": "बिना सोचे UPI खर्च",
+      "left_value": "₹5.4 Lakh ख़त्म",
+      "left_pct": 82,
+      "right_label": "12% SIP में लगाया होता",
+      "right_value": "₹10.4 Lakh+ Value",
+      "right_pct": 95,
+      "accent": "gold",
+      "narration": "रोज़ एक सौ पचास रुपये मतलब महीने के साढ़े चार हज़ार और साल के चौवन हज़ार रुपये। अगर यही रकम बारह परसेंट औसत रिटर्न वाले इंडेक्स एसआईपी में जाती, तो दस साल में दस लाख चालीस हज़ार और बारह साल में बारह लाख अस्सी हज़ार बन जाती।",
+      "caption": "₹4,500/महीना = ₹54,000/साल चुपचाप गायब!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "BEHAVIORAL SCIENCE",
+      "headline": "Cash दर्द देता है — QR Scan दिमाग़ को सुन्न करता है!",
+      "stamp": "PAINLESS PAYMENT EFFECT",
+      "subtext": "MIT स्टडी: डिजिटल पेमेंट से खर्च 18–25% ज़्यादा होता है",
+      "accent": "danger",
+      "narration": "मनोविज्ञान में इसे पेन ऑफ़ पेइंग कहते हैं। जब आप पाँच सौ का नोट देते हैं तो दिमाग़ रुकता है, पर पिन डालते ही पैसा गायब होने का अहसास नहीं होता। इसी से महीने का बजट चुपचाप लीक होता है।",
+      "caption": "डिजिटल पेमेंट पर दिमाग़ का Brake काम नहीं करता!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "UPI Leak रोकने के 3 आसान नियम",
+      "items": [
+        "1. खर्च के लिए अलग UPI Lite या Second Account रखें",
+        "2. महीने की 1 तारीख को Auto-SIP पहले काटें",
+        "3. हर रविवार 2 मिनट UPI History चेक करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "इसे रोकने के तीन आसान तरीके हैं। पहला, रोज़ के छोटे खर्च के लिए अलग यूपीआई अकाउंट में तय बजट रखें। दूसरा, सैलरी आते ही एक तारीख को एसआईपी ऑटो-डेबिट हो। तीसरा, हर रविवार दो मिनट अपनी यूपीआई हिस्ट्री ज़रूर देखें।",
+      "caption": "अलग Spend Account + 1st Date Auto-SIP!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 52.0,
+      "layout": "checklist_cta",
+      "badge": "DEEP EXPLAINS",
+      "headline": "हर रोज़ असली Money Math सीखो",
+      "items": [
+        "100% असली भारतीय डेटा और कैलकुलेशन",
+        "बिना हाइप — सिर्फ़ साफ़ गणित"
+      ],
+      "cta": "Deep Explains Subscribe करो",
+      "accent": "gold",
+      "narration": "आज अपनी पिछले महीने की यूपीआई हिस्ट्री चेक करें और ऐसे स्मार्ट मनी हैक्स के लिए Deep Explains को सब्सक्राइब करें!",
+      "caption": "Deep Explains Subscribe करो!"
+    }
+  ]
+}

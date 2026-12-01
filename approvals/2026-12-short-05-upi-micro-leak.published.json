@@ -1,0 +1,13 @@
+{
+  "episode_id": "2026-12-short-05-upi-micro-leak",
+  "youtube_video_id": "vZEBAAy_hc4",
+  "youtube_url": "https://www.youtube.com/watch?v=vZEBAAy_hc4",
+  "privacy_status": "public",
+  "published_at_utc": "2026-12-01T03:27:11.536935+00:00",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2026-12-02T03:27:11.536935+00:00",
+  "source": "youtube_api",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null
+}
