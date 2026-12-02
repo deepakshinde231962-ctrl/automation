@@ -379,12 +379,33 @@ def upload_video(
             pass
 
     if "🔗 जुड़े हुए वीडियो ज़रूर देखें" not in raw_desc:
-        watch_next_lines = [
-            "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):",
-            "• 🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps): https://www.youtube.com/watch?v=HFl7PByQCUA",
-            "• 📚 The Richest Man in Babylon पूरी सीरीज़ (Ep 1→9): https://www.youtube.com/playlist?list=PLCV2yzyCc26g",
-            "• 📚 Joseph Murphy: How to Attract Money सीरीज़ (Part 1→3): https://www.youtube.com/playlist?list=PLNDpTjuFsdHI",
-        ]
+        # End Screen suggestions are injected by daily_factory into episode.json's end_suggestions
+        # Fallback to flagship + series playlists for older episodes without end_card
+        end_sugs = []
+        for sc in episode.get("scenes", []):
+            if sc.get("layout") == "end_card" and sc.get("end_suggestions"):
+                end_sugs = list(sc.get("end_suggestions", []))[:2]
+                break
+        if end_sugs:
+            watch_next_lines = [
+                "🎬 वीडियो ख़त्म होने के बाद ये 2 Videos ज़रूर देखें (End Screen):",
+            ]
+            for vs in end_sugs:
+                vid = str(vs.get("id", "")).strip()
+                title = str(vs.get("title", "")).strip()
+                if vid and title:
+                    watch_next_lines.append(f"• {title}: https://www.youtube.com/watch?v={vid}")
+            watch_next_lines += [
+                "• 📚 पूरी Babylon सीरीज़ (Ep 1→9): https://www.youtube.com/playlist?list=PLCV2yzyCc26g",
+                "• 📚 Joseph Murphy सीरीज़ (Part 1→3): https://www.youtube.com/playlist?list=PLNDpTjuFsdHI",
+            ]
+        else:
+            watch_next_lines = [
+                "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):",
+                "• 🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps): https://www.youtube.com/watch?v=HFl7PByQCUA",
+                "• 📚 The Richest Man in Babylon पूरी सीरीज़ (Ep 1→9): https://www.youtube.com/playlist?list=PLCV2yzyCc26g",
+                "• 📚 Joseph Murphy: How to Attract Money सीरीज़ (Part 1→3): https://www.youtube.com/playlist?list=PLNDpTjuFsdHI",
+            ]
         if is_short_ep and "#shorts" not in raw_desc.lower():
             watch_next_lines.append("#Shorts #PersonalFinanceHindi #DeepExplains")
         raw_desc = f"{raw_desc}\n\n" + "\n".join(watch_next_lines)

@@ -31,6 +31,21 @@ from deep_explains.security import ROOT_DIR
 from deep_explains.storyboard_engine import build_episode_package
 from deep_explains.tts_provider import synthesize_narration
 
+# Auto End Screen suggestions - rotating based on episode for max session time
+END_SCREEN_POOL = [
+    {"id": "HFl7PByQCUA", "title": "₹40,000 Salary में बचत ₹0? 5 Money Traps", "label": "FLAGSHIP DEEP-DIVE"},
+    {"id": "WS0iYC_L0_M", "title": "₹10K/माह × 20 साल: FD vs SIP असली Data", "label": "LATEST 10-MIN LONG"},
+    {"id": "93RB8wrXTWk", "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा", "label": "MOST VIEWED SHORT"},
+    {"id": "e2WVjDukvAo", "title": "Joseph Murphy: सिर्फ सोचने से पैसा आता है?", "label": "SERIES PART 1"},
+]
+
+def get_end_screen_suggestions(episode_id: str) -> list[dict]:
+    """Pick 2 relevant next videos - deterministic rotation so every video suggests fresh next video"""
+    # Simple hash-based rotation so same episode always suggests same 2, but different episodes suggest different combos
+    h = sum(ord(c) for c in episode_id) % len(END_SCREEN_POOL)
+    return [END_SCREEN_POOL[h % len(END_SCREEN_POOL)], END_SCREEN_POOL[(h+1) % len(END_SCREEN_POOL)]]
+
+
 TOPIC_BANK_PATH = ROOT_DIR / "episodes" / "daily-topic-bank.json"
 EPISODES_DIR = ROOT_DIR / "episodes"
 APPROVALS_DIR = ROOT_DIR / "approvals"
@@ -114,17 +129,13 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
                 "id": "scene5_cta",
                 "start": 43.0,
                 "end": 52.0,
-                "layout": "checklist_cta",
-                "badge": "DEEP EXPLAINS",
-                "headline": "हर रोज़ असली Money Math सीखो",
-                "items": [
-                    "100% असली भारतीय डेटा और कैलकुलेशन",
-                    "बिना हाइप — सिर्फ़ साफ़ गणित",
-                ],
-                "cta": "Deep Explains Subscribe करो",
+                "layout": "end_card",
+                "badge": "आगे देखें 👇",
+                "headline": "अगला Video ज़रूर देखें 👇",
                 "accent": "gold",
                 "narration": str(spec["cta_narration"]),
-                "caption": "Deep Explains Subscribe करो!",
+                "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+                "end_suggestions": get_end_screen_suggestions(slug),
             },
         ]
     else:
@@ -160,6 +171,25 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
                     scene[opt_key] = ch[opt_key]
             scenes.append(scene)
             cursor += dur
+
+    # Auto-append End Screen scene for longs (last 15s shows 2 suggested videos)
+    if not is_short and scenes:
+        # Extend total duration by 15s for end card
+        end_start = cursor
+        end_suggestions = get_end_screen_suggestions(slug)
+        scenes.append({
+            "id": "scene_end_card",
+            "start": round(end_start, 2),
+            "end": round(end_start + 15.0, 2),
+            "layout": "end_card",
+            "badge": "आगे देखें — 1 Click में Play होगा",
+            "headline": "वीडियो पसंद आया? ये 2 ज़रूर देखें 👇",
+            "accent": "gold",
+            "narration": "वीडियो पसंद आया तो आगे ये दो वीडियो आपके लिए सबसे ज़्यादा ज़रूरी हैं — पहला हमारा flagship deep-dive और दूसरा आपकी अगली money mistake रोकने वाला video। Description में दिए link पर click करके अभी देखें और Deep Explains को subscribe करना न भूलें।",
+            "caption": "अगले 2 Videos — Description में Link 👇 • Subscribe 🔔",
+            "end_suggestions": end_suggestions,
+        })
+        cursor += 15.0
 
     # Build rich SEO description (with chapters for long-form + mandatory disclaimer + hashtags)
     desc_lines = [
