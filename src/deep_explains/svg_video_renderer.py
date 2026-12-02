@@ -414,6 +414,7 @@ def render_frame_svg(
         "stamp_alert": 0.65,
         "comparison_cards": 0.75,
         "checklist_cta": 2.2,
+        "end_card": 1.5,
     }
     anim_win = anim_windows.get(layout, 1.0)
     in_anim = local_t <= anim_win
@@ -631,6 +632,61 @@ def render_frame_svg(
           </g>
         """)
         hero_svg = "\n".join(item_parts)
+
+    elif layout == "end_card":
+        suggestions = scene.get("end_suggestions", [])[:2]
+        if len(suggestions) < 2:
+            suggestions = [
+                {"id": "HFl7PByQCUA", "title": "₹40K Salary में बचत ₹0? 5 Money Traps", "label": "FLAGSHIP LONG"},
+                {"id": "WS0iYC_L0_M", "title": "₹10K × 20 साल: FD vs SIP असली Data", "label": "LATEST 10-MIN"},
+            ]
+        # Responsive card sizes: Shorts vertical has less width
+        if is_short:
+            card_w, card_h, gap = 860, 360, 28
+            card_y = hero_top + 18
+        else:
+            card_w, card_h, gap = 680, 300, 36
+            card_y = hero_top + 30
+        left_x = cx - card_w - gap//2
+        right_x = cx + gap//2
+        cards = []
+        for idx, sug in enumerate(suggestions):
+            x = left_x if idx == 0 else right_x
+            label = html.escape(str(sug.get("label", f"VIDEO {idx+1}")))
+            # Keep title to 2 lines max
+            title_raw = str(sug.get("title", ""))[:42]
+            title_lines = _wrap_hindi(title_raw, 20 if is_short else 24)[:2]
+            vid = html.escape(str(sug.get("id", "")))
+            title_svg = "".join(
+                f'<text x="{x + card_w//2}" y="{card_y + 138 + ti*34}" text-anchor="middle" fill="#FFFFFF" font-family="Hind" font-size="{26 if is_short else 24}" font-weight="700">{html.escape(tl)}</text>'
+                for ti, tl in enumerate(title_lines)
+            )
+            cards.append(f"""
+              <g>
+                <rect x="{x}" y="{card_y}" width="{card_w}" height="{card_h}" rx="24" fill="#0D1A33" stroke="#F5B700" stroke-width="4"/>
+                <rect x="{x}" y="{card_y}" width="{card_w}" height="72" rx="24" fill="#F5B700"/>
+                <rect x="{x}" y="{card_y + 50}" width="{card_w}" height="22" fill="#F5B700"/>
+                <text x="{x + card_w//2}" y="{card_y + 48}" text-anchor="middle" fill="#070B18" font-family="Hind" font-size="22" font-weight="800" letter-spacing="1">{label}</text>
+                <g transform="translate({x + card_w//2}, {card_y + 98})">
+                  <circle r="26" fill="#FF4D5A"/>
+                  <polygon points="-9,-11 -9,11 12,0" fill="white"/>
+                </g>
+                {title_svg}
+                <text x="{x + card_w//2}" y="{card_y + 225}" text-anchor="middle" fill="#F5B700" font-family="Hind" font-size="18" font-weight="600">Description में Link देखें 👇</text>
+                <text x="{x + card_w//2}" y="{card_y + 255}" text-anchor="middle" fill="#64748B" font-family="Hind" font-size="13" font-weight="600">youtube.com/watch?v={vid}</text>
+                <!-- Thumbnail hint thumbnail icon -->
+                <rect x="{x + 18}" y="{card_y + 78}" width="56" height="56" rx="12" fill="rgba(245,183,0,0.18)" stroke="#F5B700" stroke-width="1.5"/>
+                <text x="{x + 46}" y="{card_y + 112}" text-anchor="middle" fill="#F5B700" font-family="Hind" font-size="24">▶</text>
+              </g>
+            """)
+        hero_svg = f"""
+          <g opacity="{enter:.2f}">
+            {''.join(cards)}
+            <text x="{cx}" y="{card_y + card_h + 48}" text-anchor="middle" fill="#22D3A6" font-family="Hind" font-size="{22 if is_short else 22}" font-weight="700">👆 Description में Link पर Click करें — अगले Video पर जाएं</text>
+            <rect x="{cx - 340}" y="{card_y + card_h + 78}" width="680" height="52" rx="26" fill="#F5B700"/>
+            <text x="{cx}" y="{card_y + card_h + 110}" text-anchor="middle" fill="#070B18" font-family="Hind" font-size="22" font-weight="800">🔔 Deep Explains Subscribe करें</text>
+          </g>
+        """
 
     # Kinetic Hindi karaoke subtitle box (gold word-by-word highlight!)
     raw_cap, chunk_prog = _active_caption_chunk_with_progress(scene, progress)
