@@ -95,6 +95,13 @@ def diagnose_video_low_views(video: dict[str, Any]) -> list[str]:
     return issues
 
 
+HIGH_CTR_TITLE_OVERRIDES: dict[str, str] = {
+    # Joseph Murphy trilogy — 48h watch=0 diagnosis: titles lacked strong curiosity gap + promise
+    "e2WVjDukvAo": "सिर्फ सोचने से पैसा? Law of Attraction का Scam vs सच | Joseph Murphy Hindi",
+    "Ax4DU_AzVxY": "दूसरों की Success से जलन? Joseph Murphy का अमीर Mindset Trick | Hindi",
+    "I97vx1A6qME": "कर्ज़ से Free in 30 Days? Joseph Murphy Money Reset Plan | Hindi",
+}
+
 def _clean_and_sharpen_title(raw_title: str, niche: str, is_short: bool) -> str:
     """Remove CTR-killing episode/part/niyam numbers and keep crisp mobile-friendly (<78 char) titles."""
     cleaned = EPISODE_PREFIX_RE.sub("", (raw_title or "").strip())
@@ -137,6 +144,18 @@ def _clean_and_sharpen_title(raw_title: str, niche: str, is_short: bool) -> str:
             cleaned = f"{cleaned} #Shorts"
 
     return cleaned[:95].strip()
+
+
+def _resolve_title_for_video(video_id: str, raw_title: str, niche: str, is_short: bool) -> str:
+    """Return high-CTR override if exists, else normal sharpened title."""
+    if video_id in HIGH_CTR_TITLE_OVERRIDES:
+        override = HIGH_CTR_TITLE_OVERRIDES[video_id].strip()
+        if override:
+            # Ensure short videos keep #Shorts discovery tag
+            if is_short and "#shorts" not in override.lower() and len(override) + 8 <= 95:
+                override = f"{override} #Shorts"
+            return override[:95].strip()
+    return _clean_and_sharpen_title(raw_title, niche, is_short)
 
 
 def _build_optimized_description(
@@ -368,7 +387,7 @@ def optimize_old_channel_videos(
                 report_items.append({**v, "action": "flagged_off_niche_review"})
                 continue
 
-            new_title = _clean_and_sharpen_title(v["title"], v["niche"], v["is_short"])
+            new_title = _resolve_title_for_video(v["video_id"], v["title"], v["niche"], v["is_short"])
             new_desc = _build_optimized_description(new_title, v["description"], v["niche"], v["is_short"])
             new_tags = _build_optimized_tags(new_title, v["tags"], v["niche"], v["is_short"])
 
