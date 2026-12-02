@@ -141,7 +141,16 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
     else:
         cursor = 0.0
         for ch in spec.get("chapters", []):
-            dur = float(ch.get("duration", 90.0))
+            # True spoken duration from narration (~2.35 words/sec Hindi) + 1.5s pause, never the fake static duration
+            raw_nar = str(ch.get("narration", ""))
+            words = len(raw_nar.split())
+            est_dur = round(max(55, words / 2.35 + 1.5))
+            # Honor explicit duration only if narration already matches it (±20s), else use spoken estimate for honest 10-14m longs
+            cfg_dur = float(ch.get("duration", 90.0))
+            if abs(cfg_dur - est_dur) <= 22:
+                dur = cfg_dur
+            else:
+                dur = float(est_dur)
             scene = {
                 "id": str(ch["id"]),
                 "start": round(cursor, 2),
