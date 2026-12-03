@@ -545,6 +545,23 @@ def upload_video(
         privacy_status="public",
     )
 
+    # Auto binge-chain: point the newest same-format videos at this fresh upload so a viewer finishing
+    # one video is pushed to the next (the automatable half of YouTube's end screen, which v3 can't write).
+    chain_status: dict[str, Any] = {"status": "skipped"}
+    if video_id and privacy_status == "public":
+        try:
+            from deep_explains.channel_optimizer import chain_new_video_to_previous
+
+            chain_status = chain_new_video_to_previous(
+                youtube=youtube,
+                new_video_id=video_id,
+                new_title=str(episode.get("title", "")),
+                is_short=str(episode.get("format", "")).lower() == "short",
+                execute=True,
+            )
+        except Exception as exc:
+            chain_status = {"status": f"skipped ({exc})"}
+
     # Best-effort engaging First Creator Comment to spark instant replies on every daily upload
     first_comment_status = "skipped"
     pinned_q = str(episode.get("pinned_comment", "")).strip()
@@ -593,6 +610,7 @@ def upload_video(
         "playlist_id": playlist_res["playlist_id"],
         "playlist_url": playlist_res["playlist_url"],
         "playlist_status": playlist_res["playlist_status"],
+        "binge_chain_status": chain_status,
         "published_receipt": str(receipt_path),
         "auto_cleanup_note": "Scheduled for automatic GitHub artifact/media cleanup 24 hours after upload.",
     }
