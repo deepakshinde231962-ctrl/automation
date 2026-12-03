@@ -15,6 +15,7 @@ import datetime as dt
 import hashlib
 import json
 import os
+import re
 from pathlib import Path
 from typing import Any
 
@@ -334,6 +335,31 @@ def set_video_privacy(
     }
 
 
+def _live_channel_video_ids(youtube: Any, max_results: int = 200) -> set[str]:
+    """Return IDs of every video currently on the channel (any privacy) so we never link a deleted video."""
+    ids: set[str] = set()
+    ch_resp = youtube.channels().list(part="contentDetails", mine=True).execute()
+    items = ch_resp.get("items") or []
+    if not items:
+        return ids
+    uploads = str(items[0]["contentDetails"]["relatedPlaylists"]["uploads"])
+    page_token: str | None = None
+    while len(ids) < max_results:
+        pl = (
+            youtube.playlistItems()
+            .list(part="contentDetails", playlistId=uploads, maxResults=50, pageToken=page_token)
+            .execute()
+        )
+        for it in pl.get("items", []):
+            vid = str(it.get("contentDetails", {}).get("videoId", ""))
+            if vid:
+                ids.add(vid)
+        page_token = pl.get("nextPageToken")
+        if not page_token:
+            break
+    return ids
+
+
 def upload_video(
     episode_dir: Path,
     video_file: Path | None = None,
@@ -396,19 +422,39 @@ def upload_video(
                 if vid and title:
                     watch_next_lines.append(f"• {title}: https://www.youtube.com/watch?v={vid}")
             watch_next_lines += [
-                "• 📚 पूरी Babylon सीरीज़ (Ep 1→9): https://www.youtube.com/playlist?list=PLCV2yzyCc26g",
-                "• 📚 Joseph Murphy सीरीज़ (Part 1→3): https://www.youtube.com/playlist?list=PLNDpTjuFsdHI",
+                # 10-14 min masters only (old 3-4 min parts were deleted & merged on 2026-12-02)
+                "• 🕉 Richest Man in Babylon Master (7 नियम, 11 min): https://www.youtube.com/watch?v=vYvmF57Yu9A",
+                "• 🧠 Joseph Murphy Master (30-Day Reset, 12 min): https://www.youtube.com/watch?v=vdBrksBG6Hw",
             ]
         else:
             watch_next_lines = [
                 "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):",
-                "• 🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps): https://www.youtube.com/watch?v=HFl7PByQCUA",
-                "• 📚 The Richest Man in Babylon पूरी सीरीज़ (Ep 1→9): https://www.youtube.com/playlist?list=PLCV2yzyCc26g",
-                "• 📚 Joseph Murphy: How to Attract Money सीरीज़ (Part 1→3): https://www.youtube.com/playlist?list=PLNDpTjuFsdHI",
+                "• 🏆 ₹40,000 Salary के 5 छिपे Money Traps (11 min): https://www.youtube.com/watch?v=maxJ9zL0LP0",
+                "• 🧠 Psychology of Money: 7 नियम (11 min): https://www.youtube.com/watch?v=TJDoMCDD8_I",
+                "• 📈 ₹10K × 20 साल: FD vs SIP असली Data (12 min): https://www.youtube.com/watch?v=lrmiOnvzmq4",
             ]
         if is_short_ep and "#shorts" not in raw_desc.lower():
             watch_next_lines.append("#Shorts #PersonalFinanceHindi #DeepExplains")
         raw_desc = f"{raw_desc}\n\n" + "\n".join(watch_next_lines)
+
+    # SAFETY NET (runs on the final description): never publish a watch link that 404s,
+    # e.g. a 3-4 min part that was deleted and merged into a 10-14 min master.
+    try:
+        live_ids = _live_channel_video_ids(build_youtube_client())
+        if live_ids:
+            dead = {
+                vid
+                for vid in re.findall(r"youtube\.com/watch\?v=([A-Za-z0-9_-]{11})", raw_desc)
+                if vid not in live_ids
+            }
+            for dead_id in dead:
+                raw_desc = re.sub(
+                    r"(?m)^.*youtube\.com/watch\?v=" + re.escape(dead_id) + r".*$\n?", "", raw_desc
+                )
+            if dead:
+                print(f"[publish-guard] stripped {len(dead)} dead watch link(s): {sorted(dead)}")
+    except Exception as exc:  # the guard must never block a publish
+        print(f"[publish-guard] skipped: {exc}")
 
     payload = {
         "snippet": {
@@ -510,7 +556,7 @@ def upload_video(
         ) + (
             f"▶️ इस टॉपिक की पूरी Playlist देखें: {playlist_res['playlist_url']}"
             if playlist_res.get("playlist_url")
-            else "🏆 हमारा Flagship वीडियो देखें: https://www.youtube.com/watch?v=HFl7PByQCUA"
+            else "🏆 हमारा Top Long वीडियो देखें: https://www.youtube.com/watch?v=TJDoMCDD8_I"
         )
         try:
             youtube.commentThreads().insert(

@@ -6,7 +6,7 @@ on:
       skip_ids:
         description: "Comma-separated newly upgraded video IDs to leave untouched"
         required: false
-        default: "93RB8wrXTWk,64hIaMjDk4w,HFl7PByQCUA"
+        default: "93RB8wrXTWk,64hIaMjDk4w,vYvmF57Yu9A"
       execute:
         description: "Actually apply SEO, thumbnail & playlist upgrades on YouTube? (true = live edit)"
         required: false

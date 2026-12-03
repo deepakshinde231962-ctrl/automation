@@ -6,7 +6,7 @@ on:
       trailer_id:
         description: "YouTube video ID to set as channel trailer for new visitors"
         required: false
-        default: "HFl7PByQCUA"
+        default: "maxJ9zL0LP0"
       banner_path:
         description: "Repo path to 2560x1440 channel banner image (JPG/PNG)"
         required: false

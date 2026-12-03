@@ -636,9 +636,10 @@ def render_frame_svg(
     elif layout == "end_card":
         suggestions = scene.get("end_suggestions", [])[:2]
         if len(suggestions) < 2:
+            # Only LIVE long-form videos — never point the end card at a deleted 3-4 min part
             suggestions = [
-                {"id": "HFl7PByQCUA", "title": "₹40K Salary में बचत ₹0? 5 Money Traps", "label": "FLAGSHIP LONG"},
-                {"id": "WS0iYC_L0_M", "title": "₹10K × 20 साल: FD vs SIP असली Data", "label": "LATEST 10-MIN"},
+                {"id": "TJDoMCDD8_I", "title": "Psychology of Money: 7 Niyam (11 min)", "label": "BEST LONG"},
+                {"id": "maxJ9zL0LP0", "title": "₹40K Salary के 5 Money Traps (11 min)", "label": "BEST LONG"},
             ]
         # Responsive card sizes: Shorts vertical has less width
         if is_short:

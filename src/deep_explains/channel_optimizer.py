@@ -96,10 +96,9 @@ def diagnose_video_low_views(video: dict[str, Any]) -> list[str]:
 
 
 HIGH_CTR_TITLE_OVERRIDES: dict[str, str] = {
-    # Joseph Murphy trilogy — 48h watch=0 diagnosis: titles lacked strong curiosity gap + promise
-    "e2WVjDukvAo": "सिर्फ सोचने से पैसा? Law of Attraction का Scam vs सच | Joseph Murphy Hindi",
-    "Ax4DU_AzVxY": "दूसरों की Success से जलन? Joseph Murphy का अमीर Mindset Trick | Hindi",
-    "I97vx1A6qME": "कर्ज़ से Free in 30 Days? Joseph Murphy Money Reset Plan | Hindi",
+    # Live 10-14 min masters only — deleted 3-4 min parts were merged on 2026-12-02.
+    "vdBrksBG6Hw": "Joseph Murphy: Law of Attraction + 30-Day Money Reset (Hindi Master)",
+    "vYvmF57Yu9A": "Richest Man in Babylon Hindi: 4,000 साल पुराने 7 नियम, आज के भारत में!",
 }
 
 def _clean_and_sharpen_title(raw_title: str, niche: str, is_short: bool) -> str:
@@ -494,7 +493,7 @@ DEFAULT_CHANNEL_DESCRIPTION = """Deep Explains — भारत का आसा
 • Income Tax, RBI, EPF, PPF, NPS और Scam Alerts (SEBI Data)
 • Richest Man in Babylon व Psychology of Money का हिंदी निचोड़
 
-रोज़ सुबह 09:00 AM IST: Mon-Tue-Thu-Fri-Sat तेज़ Shorts | Wed & Sun Deep-Dive Videos।
+रोज़ सुबह 08:45 AM IST: Mon-Tue-Thu-Fri-Sat तेज़ Shorts | Wed & Sun 10-14 min Deep-Dive Masters।
 सही Financial Decisions के लिए अभी Subscribe करें — Deep Explains!
 
 Disclaimer: यह चैनल केवल शिक्षा और वित्तीय जागरूकता के लिए है, SEBI-registered निवेश सलाह नहीं।"""
@@ -656,62 +655,80 @@ def optimize_channel_branding(
 # ---------------------------------------------------------------------------
 
 CONNECTED_SERIES: dict[str, dict[str, Any]] = {
-    "joseph-murphy": {
-        "playlist_title": "Joseph Murphy: How to Attract Money Hindi — Complete Series (Part 1 to 3)",
+    # Only LIVE masters. The old Babylon Ep 1-9 and Joseph Murphy Part 1-3 (3-4 min each) were DELETED
+    # on 2026-12-02 and merged into these two 11-12 min masters, so chain to the masters only.
+    "babylon-master": {
+        "playlist_title": "The Richest Man in Babylon Hindi — Complete Masterclass (7 Niyam)",
         "playlist_description": (
-            "Joseph Murphy की मशहूर किताब 'How to Attract Money' के सभी 3 पार्ट सही क्रम में (Part 1 से Part 3) — "
-            "आसान हिंदी में! Law of Attraction का असली सच, जलन से बाहर निकलना और 30-Day Money Reset Plan। #DeepExplains"
+            "The Richest Man in Babylon ke saaton (7) Niyam ek hi 11-minute masterclass mein — "
+            "4,000 saal purane rules ka aaj ke India par asli ganit. #DeepExplains #PersonalFinanceHindi"
         ),
-        "series_heading": "📚 Joseph Murphy — How to Attract Money (पूरी सीरीज़ सही क्रम में देखें)",
+        "series_heading": "📚 The Richest Man in Babylon — पूरा Hindi Masterclass (एक ही वीडियो में)",
         "episodes": [
-            ("e2WVjDukvAo", "Part 1", "सिर्फ सोचने से पैसा आता है? Law of Attraction का सच"),
-            ("Ax4DU_AzVxY", "Part 2", "दूसरों की Success से जलन होती है? Joseph Murphy का जवाब"),
-            ("I97vx1A6qME", "Part 3", "कर्ज़ और खर्चों से परेशान? 30-Day Money Reset Plan"),
+            ("vYvmF57Yu9A", "Master", "Richest Man in Babylon: 4,000 साल पुराने 7 नियम, आज के भारत में"),
         ],
-        "bridge_next": ("iGAzbhCIqGo", "अगली सीरीज़ शुरू करें: सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है? (Babylon Ep 1)"),
+        "bridge_next": ("TJDoMCDD8_I", "अगला Long देखें: Psychology of Money के 7 नियम (11 min)"),
     },
-    "babylon": {
-        "playlist_title": "The Richest Man in Babylon Hindi — Complete Series (Ep 1 to 9)",
+    "murphy-master": {
+        "playlist_title": "Joseph Murphy: How to Attract Money Hindi — Complete Masterclass",
         "playlist_description": (
-            "The Richest Man in Babylon ki poori 9-Episode Hindi series sahi kram mein "
-            "(Episode 1 se Episode 9) — Salary, EMI, Credit Card aur Investing ka asli ganit. #DeepExplains"
+            "Joseph Murphy ki 'How to Attract Money' ka poora nichod ek 12-minute video mein — "
+            "Law of Attraction ka sach, jealousy se mindset shift aur 30-Day Money Reset Plan. #DeepExplains"
         ),
-        "series_heading": "📚 The Richest Man in Babylon Hindi (पूरी 9-Episode सीरीज़ सही क्रम में देखें)",
+        "series_heading": "📚 Joseph Murphy — How to Attract Money (पूरा Masterclass, 12 min)",
         "episodes": [
-            ("iGAzbhCIqGo", "Ep 1", "सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है?"),
-            ("pGXTZVqCPEk", "Ep 2", "हर खर्च \"ज़रूरी\" क्यों लगता है? (Niyam 2)"),
-            ("cBvQT5-Mk0I", "Ep 3", "10 साल देर = लाखों का नुक़सान? (Niyam 3)"),
-            ("SI_rIVo8zV4", "Ep 4", "'गारंटीड 4% महीना' सच या धोखा? (Niyam 4)"),
-            ("jE6cXyqGaqE", "Ep 5", "₹3,000 भरे, कर्ज़ ₹900 ही घटा? (Credit Card Trap)"),
-            ("l2HSYtVA020", "Ep 6", "₹18,000 किराया या ₹34,713 EMI? (Rent vs Buy Math)"),
-            ("FknzK-kAo4A", "Ep 7", "आज के ₹30,000, 25 साल बाद कितने? (Inflation Truth)"),
-            ("V12cFB1vAGs", "Ep 8", "₹2,000 का कोर्स कमाई बढ़ाएगा? (Skill ROI Math)"),
-            ("Fo_pBFxDmsE", "Ep 9", "पाँच सुनहरे नियम आज भी काम करते हैं? (Finale)"),
+            ("vdBrksBG6Hw", "Master", "Joseph Murphy: Law of Attraction + 30-Day Money Reset (Hindi Master)"),
         ],
-        "bridge_next": ("HFl7PByQCUA", "अगला Flagship वीडियो देखें: ₹40,000 Salary में बचत ₹0? Indian Middle-Class के 5 छिपे Money Traps"),
+        "bridge_next": ("maxJ9zL0LP0", "अगला Long देखें: ₹40,000 Salary के 5 छिपे Money Traps (11 min)"),
     },
 }
 
 STANDALONE_CROSS_LINKS: dict[str, list[tuple[str, str]]] = {
     "93RB8wrXTWk": [
-        ("🎬 पूरा Deep-Dive वीडियो देखें (Credit Card Debt Math)", "jE6cXyqGaqE"),
+        ("🎬 पूरा Deep-Dive वीडियो देखें (Credit Card Debt Math, 11 min)", "TJDoMCDD8_I"),
         ("🔥 अगला Short देखें (₹50L घर = ₹93L EMI Shock)", "64hIaMjDk4w"),
-        ("🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps)", "HFl7PByQCUA"),
+        ("🏆 Top Long (₹40,000 Salary के 5 Money Traps)", "maxJ9zL0LP0"),
     ],
     "64hIaMjDk4w": [
-        ("🎬 पूरा Deep-Dive वीडियो देखें (₹18,000 किराया या ₹34,713 EMI?)", "l2HSYtVA020"),
+        ("🎬 पूरा Deep-Dive वीडियो देखें (SIP vs FD vs Gold, 12 min)", "lrmiOnvzmq4"),
         ("🔥 पिछला Short देखें (₹60,000 Credit Card Minimum Due Trap)", "93RB8wrXTWk"),
-        ("🏆 Flagship Deep-Dive (Middle-Class के 5 Money Traps)", "HFl7PByQCUA"),
+        ("🏆 Top Long (₹40,000 Salary के 5 Money Traps)", "maxJ9zL0LP0"),
     ],
-    "HFl7PByQCUA": [
-        ("1️⃣ Trap #1 Deep-Dive — सैलरी महीने के आख़िर तक क्यों खत्म हो जाती है?", "iGAzbhCIqGo"),
-        ("2️⃣ Trap #2 Deep-Dive — Credit Card ₹3,000 भरे, कर्ज़ ₹900 ही घटा?", "jE6cXyqGaqE"),
-        ("3️⃣ Trap #3 Deep-Dive — ₹18,000 किराया या ₹34,713 EMI?", "l2HSYtVA020"),
-        ("4️⃣ Trap #4 Deep-Dive — 'गारंटीड 4% महीना' सच या धोखा?", "SI_rIVo8zV4"),
-        ("5️⃣ Trap #5 Deep-Dive — पाँच सुनहरे नियम आज भी काम करते हैं?", "Fo_pBFxDmsE"),
+    "vZEBAAy_hc4": [
+        ("🏆 Top Long: ₹40,000 Salary के 5 छिपे Money Traps", "maxJ9zL0LP0"),
+        ("📈 ₹10K × 20 साल: FD vs SIP असली Data", "lrmiOnvzmq4"),
+    ],
+    "UrU7SPU0SCc": [
+        ("📈 ₹10K × 20 साल: FD vs SIP असली Data (12 min)", "lrmiOnvzmq4"),
+        ("🧠 Psychology of Money: 7 नियम (11 min)", "TJDoMCDD8_I"),
+    ],
+    "T4jKgHeelWA": [
+        ("🧠 Psychology of Money: 7 नियम (11 min)", "TJDoMCDD8_I"),
+        ("💰 ₹40,000 Salary के 5 छिपे Money Traps", "maxJ9zL0LP0"),
+    ],
+    "maxJ9zL0LP0": [
+        ("🧠 Psychology of Money: 7 नियम (11 min)", "TJDoMCDD8_I"),
+        ("📈 ₹10K × 20 साल: FD vs SIP असली Data", "lrmiOnvzmq4"),
+        ("🕉 Richest Man in Babylon: 7 नियम (11 min)", "vYvmF57Yu9A"),
+    ],
+    "TJDoMCDD8_I": [
+        ("🕉 Richest Man in Babylon: 7 नियम (11 min)", "vYvmF57Yu9A"),
+        ("🧠 Joseph Murphy: 30-Day Money Reset (12 min)", "vdBrksBG6Hw"),
+        ("💰 ₹40,000 Salary के 5 छिपे Money Traps", "maxJ9zL0LP0"),
+    ],
+    "lrmiOnvzmq4": [
+        ("🕉 Richest Man in Babylon: 7 नियम (11 min)", "vYvmF57Yu9A"),
+        ("🧠 Psychology of Money: 7 नियम (11 min)", "TJDoMCDD8_I"),
+    ],
+    "vYvmF57Yu9A": [
+        ("🧠 Joseph Murphy: 30-Day Money Reset (12 min)", "vdBrksBG6Hw"),
+        ("📈 ₹10K × 20 साल: FD vs SIP असली Data", "lrmiOnvzmq4"),
+    ],
+    "vdBrksBG6Hw": [
+        ("🕉 Richest Man in Babylon: 7 नियम (11 min)", "vYvmF57Yu9A"),
+        ("💰 ₹40,000 Salary के 5 छिपे Money Traps", "maxJ9zL0LP0"),
     ],
 }
-
 
 def _extract_youtube_links(text: str) -> list[str]:
     return re.findall(r"https?://(?:www\.)?(?:youtube\.com/watch\?v=[A-Za-z0-9_-]+|youtu\.be/[A-Za-z0-9_-]+|youtube\.com/playlist\?list=[A-Za-z0-9_-]+)", text or "")
@@ -855,16 +872,16 @@ def build_connected_series_description(
                     linked_ids.append(ep_id)
 
             # Cross-link the other series too!
-            other_key = "babylon" if series_key == "joseph-murphy" else "joseph-murphy"
+            other_key = "babylon-master" if series_key == "murphy-master" else "murphy-master"
             other_pl = series_playlists.get(other_key, "")
             if other_pl:
-                other_name = "The Richest Man in Babylon (9-Ep Hindi Series)" if other_key == "babylon" else "Joseph Murphy: How to Attract Money (3-Part Hindi Series)"
+                other_name = "The Richest Man in Babylon Masterclass (11 min)" if other_key == "babylon-master" else "Joseph Murphy Masterclass (12 min)"
                 lines += ["", f"🔥 दूसरी Popular सीरीज़ — {other_name}: {other_pl}"]
 
             lines += [
                 "",
                 "इस वीडियो में हमने भारतीय रुपये (₹), सैलरी, EMI, SIP और Personal Finance के असली गणित को आसान हिंदी में समझाया है।",
-                "रोज़ सुबह 09:00 AM IST नए Money Math Shorts और Deep-Dive Videos के लिए Subscribe करें — @DeepExplainsOfficial!",
+                "रोज़ सुबह 08:45 AM IST नए Money Math Shorts (10-14 min Deep-Dive Masters Wed & Sun) के लिए Subscribe करें — @DeepExplainsOfficial!",
                 "",
                 "Disclaimer: यह वीडियो केवल शिक्षा और वित्तीय जागरूकता के लिए है, SEBI-registered निवेश सलाह नहीं।",
                 "",
@@ -883,10 +900,10 @@ def build_connected_series_description(
         for label, target_id in cross_list:
             block.append(f"• {label}: https://www.youtube.com/watch?v={target_id}")
             linked_ids.append(target_id)
-        if series_playlists.get("babylon"):
-            block.append(f"📚 Richest Man in Babylon पूरी सीरीज़ (Ep 1→9): {series_playlists['babylon']}")
-        if series_playlists.get("joseph-murphy"):
-            block.append(f"📚 Joseph Murphy पूरी सीरीज़ (Part 1→3): {series_playlists['joseph-murphy']}")
+        if series_playlists.get("babylon-master"):
+            block.append(f"📚 Richest Man in Babylon Masterclass (11 min): {series_playlists['babylon-master']}")
+        if series_playlists.get("murphy-master"):
+            block.append(f"📚 Joseph Murphy Masterclass (12 min): {series_playlists['murphy-master']}")
 
         combined = f"{base}\n\n" + "\n".join(block)
         return combined[:4900], linked_ids
@@ -940,8 +957,19 @@ def link_connected_series_videos(
     for skey, sdata in CONNECTED_SERIES.items():
         for ep_id, ep_label, _ in sdata["episodes"]:
             target_order.append((ep_id, skey, ep_label))
-    for vid in ("93RB8wrXTWk", "64hIaMjDk4w", "HFl7PByQCUA"):
-        target_order.append((vid, "money-math-flagship", "Short/Flagship"))
+    for vid in (
+        "maxJ9zL0LP0",
+        "TJDoMCDD8_I",
+        "lrmiOnvzmq4",
+        "vYvmF57Yu9A",
+        "vdBrksBG6Hw",
+        "93RB8wrXTWk",
+        "64hIaMjDk4w",
+        "vZEBAAy_hc4",
+        "UrU7SPU0SCc",
+        "T4jKgHeelWA",
+    ):
+        target_order.append((vid, "money-math-live", "Long/Short"))
 
     updated_count = 0
     errors: list[str] = []
@@ -1010,76 +1038,56 @@ def link_connected_series_videos(
 # ---------------------------------------------------------------------------
 
 CREATOR_FIRST_COMMENTS: dict[str, str] = {
-    "e2WVjDukvAo": (
-        "💬 क्या आपने कभी सिर्फ़ सोचने (Law of Attraction) और असली Action के बीच का फ़र्क़ महसूस किया है? कमेंट में अपना अनुभव लिखें!\n\n"
-        "➡️ इस सीरीज़ का Part 2 यहाँ देखें: https://www.youtube.com/watch?v=Ax4DU_AzVxY"
+    # Only LIVE 10-14 min masters & shorts — deleted parts were merged on 2026-12-02.
+    "maxJ9zL0LP0": (
+        "💬 ₹40,000 salary में इन 5 Traps में से आप किसमें सबसे ज़्यादा फँसे हैं? (1, 2, 3, 4 या 5) — नंबर कमेंट में लिखें 👇\n\n"
+        "➡️ अगला Long देखें (Psychology of Money — 7 नियम, 11 min): https://www.youtube.com/watch?v=TJDoMCDD8_I"
     ),
-    "Ax4DU_AzVxY": (
-        "💬 जब कोई दोस्त या रिश्तेदार आगे बढ़ता है, तो मन में जलन को मोटिवेशन में बदलना आसान होता है या मुश्किल? सच बताना कमेंट में 👇\n\n"
-        "➡️ Part 3 (30-Day Money Reset Plan) यहाँ देखें: https://www.youtube.com/watch?v=I97vx1A6qME"
+    "TJDoMCDD8_I": (
+        "💬 Psychology of Money के 7 नियमों में से कौन सा नियम आपकी ज़िंदगी बदल सकता है? कमेंट में नंबर लिखें 👇\n\n"
+        "➡️ अगला Long देखें (Richest Man in Babylon — 7 नियम, 11 min): https://www.youtube.com/watch?v=vYvmF57Yu9A"
     ),
-    "I97vx1A6qME": (
-        "💬 क्या आप आज से अपना 30-Day Money Reset Plan शुरू करने के लिए तैयार हैं? कमेंट में 'YES 30 DAYS' लिखें! 💪\n\n"
-        "➡️ अगली Popular सीरीज़ (Richest Man in Babylon Ep 1) यहाँ देखें: https://www.youtube.com/watch?v=iGAzbhCIqGo"
+    "lrmiOnvzmq4": (
+        "💬 आपकी SIP किस फंड में चल रही है — Index, Active या FD में ही पैसा रखा है? सच कमेंट में बताएं 👇\n\n"
+        "➡️ अगला Long देखें (₹40,000 Salary के 5 छिपे Money Traps): https://www.youtube.com/watch?v=maxJ9zL0LP0"
     ),
-    "iGAzbhCIqGo": (
-        "💬 ईमानदारी से बताइए — आपकी सैलरी महीने की किस तारीख़ तक ख़त्म हो जाती है? (10, 15, 20 या बच जाती है?) 👇\n\n"
-        "➡️ Episode 2 (हर खर्च ज़रूरी क्यों लगता है?) यहाँ देखें: https://www.youtube.com/watch?v=pGXTZVqCPEk"
+    "vYvmF57Yu9A": (
+        "💬 Babylon के 7 नियमों में से आपका पसंदीदा नियम कौन सा है? (1 से 7 नंबर लिखें!) 👇\n\n"
+        "➡️ अगला Long देखें (Joseph Murphy — 30-Day Money Reset, 12 min): https://www.youtube.com/watch?v=vdBrksBG6Hw"
     ),
-    "pGXTZVqCPEk": (
-        "💬 आपके महीने का कौन सा 'छोटा खर्च' सबसे ज़्यादा पैसा चुपचाप ले जाता है — फ़ूड डिलीवरी, शॉपिंग या सब्सक्रिप्शन? कमेंट में बताएं 👇\n\n"
-        "➡️ Episode 3 (10 साल देर = लाखों का नुक़सान) यहाँ देखें: https://www.youtube.com/watch?v=cBvQT5-Mk0I"
-    ),
-    "cBvQT5-Mk0I": (
-        "💬 आपने अपनी पहली SIP या बचत किस उम्र में शुरू की थी (या कब शुरू करने वाले हैं)? कमेंट में उम्र लिखें 👇\n\n"
-        "➡️ Episode 4 ('गारंटीड 4% महीना' सच या धोखा?) यहाँ देखें: https://www.youtube.com/watch?v=SI_rIVo8zV4"
-    ),
-    "SI_rIVo8zV4": (
-        "💬 क्या आपको भी कभी किसी ने 'गारंटीड डबल पैसा' या '4% महीना' वाली स्कीम ऑफ़र की है? अपना अनुभव नीचे शेयर करें ताकि बाकी लोग बच सकें! 👇\n\n"
-        "➡️ Episode 5 (Credit Card ₹3,000 Minimum Due का सच) यहाँ देखें: https://www.youtube.com/watch?v=jE6cXyqGaqE"
-    ),
-    "jE6cXyqGaqE": (
-        "💬 क्या आप Credit Card का हमेशा Total Due भरते हैं, या कभी Minimum Due के जाल में फँसे हैं? कमेंट में बताएं 👇\n\n"
-        "➡️ Episode 6 (₹18,000 किराया या ₹34,713 EMI?) यहाँ देखें: https://www.youtube.com/watch?v=l2HSYtVA020"
-    ),
-    "l2HSYtVA020": (
-        "💬 भारत में आज के समय में आपको क्या ज़्यादा समझदारी लगता है — किराए पर रहकर SIP करना या अपना घर EMI पर लेना? वोट करें कमेंट में! 👇\n\n"
-        "➡️ Episode 7 (आज के ₹30,000, 25 साल बाद कितने?) यहाँ देखें: https://www.youtube.com/watch?v=FknzK-kAo4A"
-    ),
-    "FknzK-kAo4A": (
-        "💬 आपके हिसाब से 25 साल बाद भारत में एक मिडिल-क्लास परिवार को महीने का कितना पैसा चाहिए होगा? अपना अंदाज़ा कमेंट में लिखें 👇\n\n"
-        "➡️ Episode 8 (₹2,000 का कोर्स कमाई बढ़ाएगा?) यहाँ देखें: https://www.youtube.com/watch?v=V12cFB1vAGs"
-    ),
-    "V12cFB1vAGs": (
-        "💬 ऐसी कौन सी 1 स्किल है जिसे सीखकर आपकी कमाई सबसे ज़्यादा बढ़ सकती है? कमेंट में लिखें 👇\n\n"
-        "➡️ Episode 9 Finale (पाँच सुनहरे नियम) यहाँ देखें: https://www.youtube.com/watch?v=Fo_pBFxDmsE"
-    ),
-    "Fo_pBFxDmsE": (
-        "💬 The Richest Man in Babylon के इन 5 सुनहरे नियमों में से आपका सबसे पसंदीदा नियम कौन सा है? (1 से 5 नंबर लिखें!) 👇\n\n"
-        "🏆 अब हमारा Flagship वीडियो देखें (Middle-Class के 5 Money Traps): https://www.youtube.com/watch?v=HFl7PByQCUA"
+    "vdBrksBG6Hw": (
+        "💬 क्या आपने कभी सिर्फ़ सोचने और असली Action के बीच का फ़र्क़ महसूस किया है? अपना अनुभव लिखें 👇\n\n"
+        "➡️ अगला Long देखें (Richest Man in Babylon — 7 नियम, 11 min): https://www.youtube.com/watch?v=vYvmF57Yu9A"
     ),
     "93RB8wrXTWk": (
         "💬 क्या आपने कभी Credit Card का 'Minimum Due' भरा है, या हमेशा 100% Total Due भरते हैं? नीचे बताएं 👇\n\n"
-        "🎬 इस टॉपिक पर पूरा Deep-Dive वीडियो देखें: https://www.youtube.com/watch?v=jE6cXyqGaqE"
+        "🎬 इस टॉपिक का पूरा 11-min Deep-Dive देखें: https://www.youtube.com/watch?v=TJDoMCDD8_I"
     ),
     "64hIaMjDk4w": (
         "💬 Rent vs Home Loan EMI — आपके शहर में क्या ज़्यादा समझदारी है? अपने शहर का नाम और राय कमेंट में लिखें! 👇\n\n"
-        "🎬 पूरा ₹18K किराया vs ₹34,713 EMI गणित देखें: https://www.youtube.com/watch?v=l2HSYtVA020"
+        "🎬 पूरा 12-min गणित देखें (FD vs Gold vs SIP): https://www.youtube.com/watch?v=lrmiOnvzmq4"
     ),
-    "HFl7PByQCUA": (
-        "💬 इन 5 Money Traps में से आप किस Trap में सबसे ज़्यादा फँस चुके हैं? (1, 2, 3, 4 या 5) — कमेंट में नंबर लिखें! 👇\n\n"
-        "📚 पूरी Richest Man in Babylon हिंदी सीरीज़ (Ep 1→9) यहाँ देखें: https://www.youtube.com/playlist?list=PLCV2yzyCc26g"
+    "vZEBAAy_hc4": (
+        "💬 आपका सबसे बड़ा 'छोटा' UPI खर्च कौन सा है — चाय, ऑटो, या फ़ूड डिलीवरी? कमेंट में लिखें 👇\n\n"
+        "🏆 Top Long: ₹40,000 Salary के 5 छिपे Money Traps — https://www.youtube.com/watch?v=maxJ9zL0LP0"
+    ),
+    "UrU7SPU0SCc": (
+        "💬 आपका पैसा FD में है या SIP में — और क्यों? अपनी सोच कमेंट में बताएं 👇\n\n"
+        "📈 पूरा 20-साल का असली Data (FD vs Gold vs SIP, 12 min): https://www.youtube.com/watch?v=lrmiOnvzmq4"
+    ),
+    "T4jKgHeelWA": (
+        "💬 क्या आपको भी कभी किसी ने 'गारंटीड 4% महीना' या 'डबल पैसा' स्कीम ऑफ़र की है? अनुभव शेयर करें 👇\n\n"
+        "🧠 Psychology of Money: 7 नियम — https://www.youtube.com/watch?v=TJDoMCDD8_I"
+    ),
+    "Pg77mB-lu3k": (
+        "💬 Babylon के 7 नियमों में से आपने कौन सा नियम पहले अपनाया था? कमेंट में बताएं 👇\n\n"
+        "🧠 अगला Long: Joseph Murphy — 30-Day Money Reset (12 min) — https://www.youtube.com/watch?v=vdBrksBG6Hw"
+    ),
+    "G-LBal5HgQc": (
+        "💬 4,000 साल पुराने Babylon नियम आज भी काम करते हैं? आपकी राय कमेंट में 👇\n\n"
+        "💰 Top Long: ₹40,000 Salary के 5 छिपे Money Traps — https://www.youtube.com/watch?v=maxJ9zL0LP0"
     ),
 }
-
-FLAGSHIP_HFL_CHAPTERS = """⏱ Chapters (सीधे अपने टॉपिक पर जाएं):
-00:00 ₹40,000 सैलरी का असली सच
-00:46 Trap #1: 'Minimum Due' और No-Cost EMI का जाल
-01:34 Trap #2: UPI के छोटे रोज़ाना खर्च (₹150/day = ₹54,750/yr)
-02:22 Trap #3: गलत समय पर बड़ा Home / Car Loan
-03:10 Trap #4 & #5: Emergency Fund और 10 साल की देरी
-04:02 3-Account Salary System (15-Minute Fix)"""
-
 
 def rescale_chapters_to_duration(description: str, actual_duration_sec: int) -> str:
     """Ensure every MM:SS chapter timestamp stays strictly inside actual_duration_sec so YouTube enables Chapters."""
@@ -1118,7 +1126,7 @@ def apply_channel_growth_boost(
     """Execute 4 high-impact YouTube growth upgrades live:
     1. Set clickable in-video Subscribe Branding Watermark (150x150 circular DE logo)
     2. Organize Netflix-style Channel Homepage Shelves (Popular, Babylon 1->9, Joseph Murphy 1->3, Topic Guides)
-    3. Fix interactive YouTube Chapters on Flagship HFl7PByQCUA (<290s) & verify #Shorts discovery tags
+    3. Ensure #Shorts discovery tags on all live Shorts & verify chapter integrity
     4. Post tailored engaging First Creator Comments (idempotent) on all 15 public videos
     """
     ch_resp = youtube.channels().list(part="id,snippet", mine=True).execute()
@@ -1241,11 +1249,11 @@ def apply_channel_growth_boost(
     except Exception as exc:
         report["errors"].append(f"channelSections: {exc}")
 
-    # 3. Fix Flagship HFl7PByQCUA Chapters (<290s) & Ensure #Shorts Tag on 93RB8wrXTWk / 64hIaMjDk4w
+    # 3. Ensure #Shorts discovery tag on every live Short (deleted flagship HFl7PByQCUA chapters fix retired 2026-12-02)
     videos = fetch_full_channel_videos(youtube)
     by_id = {v["video_id"]: v for v in videos}
 
-    for target_vid in ("HFl7PByQCUA", "93RB8wrXTWk", "64hIaMjDk4w"):
+    for target_vid in ("93RB8wrXTWk", "64hIaMjDk4w", "vZEBAAy_hc4", "UrU7SPU0SCc", "T4jKgHeelWA"):
         v = by_id.get(target_vid)
         if not v:
             continue
@@ -1253,19 +1261,7 @@ def apply_channel_growth_boost(
         updated_desc = desc
         change_note = ""
 
-        if target_vid == "HFl7PByQCUA":
-            # Replace broken 00:00..10:30 chapter block with exact <4:50 chapter block
-            if "⏱ Chapters" in updated_desc:
-                updated_desc = re.sub(
-                    r"⏱ Chapters.*?(?=\n\n⚠️|\n\n🔗|\Z)",
-                    FLAGSHIP_HFL_CHAPTERS,
-                    updated_desc,
-                    flags=re.DOTALL,
-                )
-            else:
-                updated_desc = f"{FLAGSHIP_HFL_CHAPTERS}\n\n{updated_desc}"
-            change_note = "fixed_interactive_chapters_under_290s"
-        else:
+        if True:
             if "#shorts" not in updated_desc.lower():
                 updated_desc = f"{updated_desc.strip()}\n\n#Shorts #PersonalFinanceHindi #DeepExplains"
                 change_note = "added_shorts_discovery_tag"
@@ -1349,7 +1345,11 @@ def apply_channel_growth_boost(
 RECENT_EPISODE_SRT_MAP: dict[str, str] = {
     "93RB8wrXTWk": "episodes/2026-11-short-01-credit-card-trap",
     "64hIaMjDk4w": "episodes/2026-12-short-02-emi-vs-rent-shock",
-    "HFl7PByQCUA": "episodes/2026-12-long-01-indian-middle-class-trap",
+    "maxJ9zL0LP0": "episodes/2026-12-long-01-indian-middle-class-trap",
+    "TJDoMCDD8_I": "episodes/2026-12-long-02-psychology-of-money-complete",
+    "lrmiOnvzmq4": "episodes/2026-12-long-03-sip-vs-fd-vs-gold-20yr",
+    "vYvmF57Yu9A": "episodes/2027-01-long-11-richest-man-in-babylon-india",
+    "vdBrksBG6Hw": "episodes/2027-01-long-14-joseph-murphy-complete-master",
 }
 
 

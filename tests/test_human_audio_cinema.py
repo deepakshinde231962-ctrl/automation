@@ -286,16 +286,17 @@ class TestHumanAudioAndCinema(unittest.TestCase):
         self.assertGreaterEqual(len(diag), 5)
         self.assertLessEqual(len(DEFAULT_CHANNEL_DESCRIPTION), 990)
         self.assertLessEqual(len(DEFAULT_CHANNEL_KEYWORDS), 480)
-        desc_ep2, targets = build_connected_series_description(
-            video_id="pGXTZVqCPEk",
-            title='हर खर्च "ज़रूरी" क्यों लगता है? | Richest Man in Babylon Hindi',
+        # Live master chain (old 3-4 min parts were deleted & merged on 2026-12-02)
+        desc_babylon, targets = build_connected_series_description(
+            video_id="vYvmF57Yu9A",
+            title="Richest Man in Babylon Hindi: 4,000 साल पुराने 7 नियम, आज के भारत में!",
             existing_description="",
-            series_playlists={"babylon": "https://www.youtube.com/playlist?list=PLTESTBABYLON"},
+            series_playlists={"babylon-master": "https://www.youtube.com/playlist?list=PLTESTBABYLON"},
         )
-        self.assertIn("https://www.youtube.com/watch?v=cBvQT5-Mk0I", desc_ep2)  # Next Ep 3
-        self.assertIn("https://www.youtube.com/watch?v=iGAzbhCIqGo", desc_ep2)  # Prev Ep 1
-        self.assertGreaterEqual(len(_extract_youtube_links(desc_ep2)), 10)
-        self.assertGreaterEqual(len(targets), 8)
+        self.assertNotIn("e2WVjDukvAo", desc_babylon)  # deleted part must never be linked
+        self.assertIn("https://www.youtube.com/watch?v=vYvmF57Yu9A", desc_babylon)
+        self.assertGreaterEqual(len(_extract_youtube_links(desc_babylon)), 3)
+        self.assertGreaterEqual(len(targets), 1)
         rescaled = rescale_chapters_to_duration("00:00 Intro\n05:00 Trap 1\n10:30 End", 290)
         self.assertIn("00:00 Intro", rescaled)
         self.assertNotIn("10:30", rescaled)
