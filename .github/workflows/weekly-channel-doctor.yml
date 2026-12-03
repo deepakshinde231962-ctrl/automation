@@ -3,7 +3,7 @@ name: Weekly Self-Healing Channel Doctor & Growth Analytics (Hands-Free Autopilo
 on:
   schedule:
     # Runs automatically every Sunday at 10:00 AM IST (04:30 UTC) — zero manual work needed!
-    - cron: "30 4 * * 0"
+    - cron: "40 8 * * 0"   # 14:10 IST Sunday — after Data API quota reset (13:30 IST)
   workflow_dispatch:
     inputs:
       delete_ids:
