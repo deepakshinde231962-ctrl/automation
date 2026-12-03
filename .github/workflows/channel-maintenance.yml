@@ -14,8 +14,12 @@ on:
         default: true
         type: boolean
   schedule:
-    # Every Thursday 04:10 UTC (09:40 IST) — a light weekly hygiene pass; quota-optimal by design.
-    - cron: "10 4 * * 4"
+    # Runs AFTER the YouTube Data API daily quota resets (midnight PT = 08:00 UTC = 13:30 IST),
+    # so a heavy publish/audit day can never make this pass fail.
+    #   Thu 13:50 IST — weekly hygiene
+    #   Sun 13:50 IST — before the big long-form publish day
+    - cron: "20 8 * * 4"
+    - cron: "20 8 * * 0"
 
 permissions:
   contents: read
