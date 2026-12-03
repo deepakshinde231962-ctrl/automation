@@ -272,8 +272,14 @@ def _build_optimized_tags(new_title: str, existing_tags: list[str], niche: str, 
     seen: set[str] = set()
     for t in [*existing_tags, *base_tags, *title_phrases]:
         clean = str(t).strip()
+        # YouTube REJECTS the whole tag list when a tag contains , " < > or a bare # — that is exactly
+        # why maxJ9zL0LP0 / 93RB8wrXTWk kept going live with tags=1 after every "fix".
+        clean = re.sub(r'[,"<>#\|]', " ", clean)
+        clean = re.sub(r"\s+", " ", clean).strip(" -–—:;।")
         if not clean or len(clean) > 40 or len(clean) < 3:
             continue
+        if not re.search(r"[A-Za-z\u0900-\u097F]", clean):
+            continue  # pure numbers/symbols add no search value
         k = clean.lower()
         if k not in seen:
             seen.add(k)
