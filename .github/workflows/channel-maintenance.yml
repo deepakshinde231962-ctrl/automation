@@ -1,0 +1,117 @@
+name: Channel Maintenance - Quota-Optimal SEO Links Tags Thumbnails Comments
+
+on:
+  workflow_dispatch:
+    inputs:
+      execute:
+        description: Apply live fixes (uncheck for a dry run)
+        required: false
+        default: true
+        type: boolean
+      thumbnails:
+        description: Re-upload custom thumbnails for every video
+        required: false
+        default: true
+        type: boolean
+  schedule:
+    # Every Thursday 04:10 UTC (09:40 IST) — a light weekly hygiene pass; quota-optimal by design.
+    - cron: "10 4 * * 4"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  maintain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          PY
+
+      - name: Single-Pass Channel Maintenance (1 update per video)
+        env:
+          PYTHONPATH: src
+          DO_EXEC: ${{ inputs.execute }}
+          DO_THUMBS: ${{ inputs.thumbnails }}
+        run: |
+          EXEC_FLAG=""; THUMB_FLAG=""
+          if [ "${DO_EXEC}" != "false" ]; then EXEC_FLAG="--execute"; fi
+          if [ "${DO_THUMBS}" = "false" ]; then THUMB_FLAG="--no-thumbnails"; fi
+          python3 -m deep_explains maintain ${EXEC_FLAG} ${THUMB_FLAG} > /tmp/maintain_report.json
+          cat /tmp/maintain_report.json
+
+      - name: Shred Runtime OAuth Secrets
+        if: always()
+        run: rm -f config/credentials.json config/token.json
+
+      - name: Post Channel Maintenance Report Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          rep = json.loads(pathlib.Path("/tmp/maintain_report.json").read_text(encoding="utf-8"))
+          lines = [
+              "## Channel Maintenance — Quota-Optimal Single Pass",
+              "",
+              f"- **Status:** `{rep.get('status')}`",
+              f"- **Videos scanned:** {rep.get('videos_scanned')} | **Updated:** {rep.get('videos_updated')} | **Thumbnails:** {rep.get('thumbnails_uploaded')}",
+              f"- **First comments posted:** {rep.get('comments_posted')} (already present: {rep.get('comments_skipped')})",
+          ]
+          if rep.get("quota_exhausted_at"):
+              lines.append(f"- ⚠️ **Quota exhausted at** `{rep['quota_exhausted_at']}` — remaining videos resume next run (quota resets midnight PT).")
+          lines += ["", "### Series Playlists"]
+          for skey, pinfo in (rep.get("series_playlists") or {}).items():
+              err = f" — error: {pinfo.get('error')}" if pinfo.get("error") else ""
+              lines.append(f"- `{skey}`: {pinfo.get('url') or '(none)'} (created={pinfo.get('created')}, ordered={pinfo.get('items_ordered')}){err}")
+          lines += ["", "### Per-Video Result"]
+          for v in rep.get("videos", []):
+              lines.append(
+                  f"- `{v.get('video_id')}` ({v.get('duration_seconds')}s, {v.get('views')}v) — {v.get('action')} | "
+                  f"links={v.get('links_in_description')} tags={v.get('tags')} thumb={v.get('thumbnail','-')}"
+              )
+          if rep.get("errors"):
+              lines += ["", "### Errors"] + [f"- {e}" for e in rep["errors"][:15]]
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/maintain_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[MAINTENANCE] Channel SEO + Links + Tags + Thumbnails (single-pass)" --body-file /tmp/maintain_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "Channel maintenance pass complete."
