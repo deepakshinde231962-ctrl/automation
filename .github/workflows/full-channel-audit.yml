@@ -8,6 +8,10 @@ on:
         required: false
         default: true
         type: boolean
+  schedule:
+    # Sat 14:40 IST — after the Data API quota reset (13:30 IST) and after the daily publish,
+    # so the audit never competes with a publish for the same 10k unit budget.
+    - cron: "10 9 * * 6"
 
 permissions:
   contents: read
