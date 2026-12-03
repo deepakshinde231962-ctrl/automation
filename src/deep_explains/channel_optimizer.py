@@ -1630,7 +1630,14 @@ def run_channel_maintenance(
         "errors": [],
     }
 
-    videos = fetch_full_channel_videos(youtube, max_results=100)
+    try:
+        videos = fetch_full_channel_videos(youtube, max_results=100)
+    except Exception as exc:
+        if _is_quota_error(exc):
+            report["status"] = "quota_exceeded"
+            report["errors"].append({"step": "fetch_full_channel_videos", "error": "quota exhausted"})
+            return report
+        raise
     by_id = {v["video_id"]: v for v in videos}
     report["videos_scanned"] = len(videos)
 
@@ -1640,7 +1647,14 @@ def run_channel_maintenance(
         existing_playlists: dict[str, str] = {}
         page_token: str | None = None
         while True:
-            resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=page_token).execute()
+            try:
+                resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=page_token).execute()
+            except Exception as exc:
+                if _is_quota_error(exc):
+                    report["status"] = "quota_exceeded"
+                    report["errors"].append({"step": "playlists.list", "error": "quota exhausted"})
+                    return report
+                raise
             for item in resp.get("items", []):
                 key = str(item.get("snippet", {}).get("title", "")).strip().lower()
                 if key:
