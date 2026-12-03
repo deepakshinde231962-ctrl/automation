@@ -9,6 +9,7 @@ explicit keep-list.
 from __future__ import annotations
 
 import json
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -18,7 +19,21 @@ DEFAULT_KEEP_TITLES = ("kaal chakra",)
 
 
 def _norm(text: str) -> str:
-    return " ".join(str(text or "").lower().split())
+    """Normalize a title for matching.
+
+    Many Hindi channels style their names with Unicode "fancy" letters, e.g. `𝐊𝐚𝐚𝐥 𝐂𝐡𝐚𝐤𝐫𝐚☸️`.
+    Those mathematical bold characters are NOT the ASCII letters, so `"kaal chakra" in title`
+    quietly fails and a keep-list entry would be unsubscribed by mistake. NFKC folds them back to
+    plain letters; combining marks and emoji are dropped too.
+    """
+    folded = unicodedata.normalize("NFKC", str(text or "")).casefold()
+    # strip emoji / pictographs / symbols (☸️  🔥  😂) and separators
+    cleaned = "".join(
+        ch if (ch.isalnum() or ch.isspace()) else " "
+        for ch in folded
+        if not unicodedata.category(ch).startswith(("So", "Sk", "Mn", "Cf"))
+    )
+    return " ".join(cleaned.split())
 
 
 def is_protected(title: str, keep_titles: list[str] | tuple[str, ...] = DEFAULT_KEEP_TITLES) -> bool:
