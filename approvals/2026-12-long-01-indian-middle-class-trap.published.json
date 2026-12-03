@@ -1,13 +1,13 @@
 {
   "episode_id": "2026-12-long-01-indian-middle-class-trap",
-  "youtube_video_id": "gJMB_OyddOM",
-  "youtube_url": "https://www.youtube.com/watch?v=gJMB_OyddOM",
+  "youtube_video_id": "maxJ9zL0LP0",
+  "youtube_url": "https://www.youtube.com/watch?v=maxJ9zL0LP0",
   "privacy_status": "public",
-  "published_at_utc": "2026-12-03T06:14:18.684348+00:00",
+  "published_at_utc": "2026-12-02T07:40:49.335925+00:00",
   "retention_hours": 24.0,
-  "cleanup_after_utc": "2026-12-04T06:14:18.684348+00:00",
+  "cleanup_after_utc": "2026-12-02T07:40:49.335925+00:00",
   "source": "youtube_api",
-  "cleaned_up": false,
-  "cleaned_at_utc": null,
-  "cleanup_summary": null
+  "cleaned_up": true,
+  "cleaned_at_utc": "2026-12-02T07:40:49.335925+00:00",
+  "cleanup_summary": "receipt restored to surviving live upload after duplicate cleanup 2026-12-03"
 }

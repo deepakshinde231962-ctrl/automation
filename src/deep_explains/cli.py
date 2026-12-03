@@ -14,6 +14,7 @@ from deep_explains.channel_optimizer import (
     link_connected_series_videos,
     optimize_channel_branding,
     optimize_old_channel_videos,
+    run_channel_maintenance,
 )
 from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
@@ -427,6 +428,19 @@ def _cmd_full_audit(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_maintain(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = run_channel_maintenance(
+        youtube=youtube,
+        execute=args.execute,
+        refresh_thumbnails=not args.no_thumbnails,
+        post_comments=not args.no_comments,
+        ensure_series_playlists=not args.no_series,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -623,6 +637,16 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sp_fa.add_argument("--execute", action="store_true", help="Apply any metadata/language fixes & upload Hindi SRT captions")
     sp_fa.set_defaults(func=_cmd_full_audit)
+
+    sp_mn = sub.add_parser(
+        "maintain",
+        help="QUOTA-OPTIMAL single-pass channel maintenance: SEO + cross-links + tags + thumbnails + comments + series playlists in ONE update per video",
+    )
+    sp_mn.add_argument("--execute", action="store_true", help="Apply the fixes live on YouTube")
+    sp_mn.add_argument("--no-thumbnails", action="store_true", help="Skip thumbnail re-upload")
+    sp_mn.add_argument("--no-comments", action="store_true", help="Skip first creator comments")
+    sp_mn.add_argument("--no-series", action="store_true", help="Skip ordered series playlist sync")
+    sp_mn.set_defaults(func=_cmd_maintain)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")

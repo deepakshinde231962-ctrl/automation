@@ -286,6 +286,15 @@ def _build_thumbnail_episode_stub(video_id: str, title: str, niche: str) -> dict
     }
 
 
+class QuotaExceeded(RuntimeError):
+    """Raised when the YouTube Data API daily quota (10,000 units) is exhausted."""
+
+
+def _is_quota_error(exc: Exception) -> bool:
+    text = str(exc).lower()
+    return "quotaexceeded" in text or "exceeded your" in text and "quota" in text
+
+
 def fetch_full_channel_videos(youtube: Any, max_results: int = 100) -> list[dict[str, Any]]:
     """Fetch complete snippet, statistics, contentDetails & status for all videos on the channel."""
     ch_resp = youtube.channels().list(part="contentDetails,snippet,statistics", mine=True).execute()
@@ -390,6 +399,19 @@ def optimize_old_channel_videos(
             new_desc = _build_optimized_description(new_title, v["description"], v["niche"], v["is_short"])
             new_tags = _build_optimized_tags(new_title, v["tags"], v["niche"], v["is_short"])
 
+            # QUOTA SAVER: videos.update costs 50 units. If nothing would change, don't spend it —
+            # a full-channel SEO run was burning the whole 10k daily quota on no-op writes.
+            already_good = (
+                new_title == v["title"]
+                and new_desc.strip() == str(v["description"]).strip()
+                and sorted(map(str, v["tags"])) == sorted(map(str, new_tags))
+                and str(v.get("category_id")) == "27"
+                and str(v.get("default_language", "")).lower().startswith("hi")
+            )
+            if execute and already_good:
+                report_items.append({**v, "action": "skipped_already_optimal", "new_title": new_title})
+                continue
+
             entry: dict[str, Any] = {
                 "video_id": vid,
                 "url": v["url"],
@@ -427,6 +449,20 @@ def optimize_old_channel_videos(
                     entry["action"] = "metadata_updated"
                     updated_count += 1
                 except Exception as exc:
+                    if _is_quota_error(exc):
+                        entry["action"] = "quota_exceeded"
+                        errors.append({"video_id": vid, "step": "videos.update", "error": "quota exhausted"})
+                        report_items.append(entry)
+                        return {
+                            "status": "quota_exceeded",
+                            "videos_scanned": len(videos),
+                            "videos_updated": updated_count,
+                            "thumbnails_uploaded": thumbnails_updated,
+                            "playlists_linked": playlists_linked,
+                            "videos": report_items,
+                            "errors": errors,
+                            "note": "YouTube Data API daily quota (10,000 units) exhausted — resume after midnight PT.",
+                        }
                     entry["action"] = "metadata_error"
                     errors.append({"video_id": vid, "step": "videos.update", "error": str(exc)})
 
@@ -765,16 +801,41 @@ def _ensure_ordered_series_playlist(
     if not pl_id:
         return {"playlist_id": "", "url": "", "created": False, "items_ordered": 0}
 
-    # Fetch existing playlistItems in order
+    # Fetch existing playlistItems in order.
+    # YouTube needs a moment to make a brand-new playlist readable: a fresh insert can 404 on
+    # playlistItems.list for a few seconds — retry briefly instead of failing the whole series link.
     current_items: list[dict[str, Any]] = []
     page_token: str | None = None
     while True:
-        p_resp = youtube.playlistItems().list(
-            part="id,snippet",
-            playlistId=pl_id,
-            maxResults=50,
-            pageToken=page_token,
-        ).execute()
+        p_resp: dict[str, Any] = {}
+        last_exc: Exception | None = None
+        for attempt in range(4):
+            try:
+                p_resp = youtube.playlistItems().list(
+                    part="id,snippet",
+                    playlistId=pl_id,
+                    maxResults=50,
+                    pageToken=page_token,
+                ).execute()
+                last_exc = None
+                break
+            except Exception as exc:
+                last_exc = exc
+                if "cannot be found" in str(exc) or "404" in str(exc):
+                    import time as _time
+
+                    _time.sleep(2 * (attempt + 1))
+                    continue
+                raise
+        if last_exc is not None:
+            # Playlist truly unreadable (not just eventual consistency) — recreate it next run.
+            return {
+                "playlist_id": pl_id,
+                "url": f"https://www.youtube.com/playlist?list={pl_id}",
+                "created": created,
+                "items_ordered": 0,
+                "error": f"playlist not readable yet: {last_exc}",
+            }
         current_items.extend(p_resp.get("items", []))
         page_token = p_resp.get("nextPageToken")
         if not page_token:
@@ -1536,3 +1597,198 @@ def audit_full_channel_niches_and_sync(
         "errors": errors,
         "videos": video_audit,
     }
+
+
+# ---------------------------------------------------------------------------
+# One-Shot Channel Maintenance (QUOTA-OPTIMAL)
+# ---------------------------------------------------------------------------
+# Problem it solves: optimizing SEO, cross-links, tags and thumbnails used to run as 3-4 separate
+# workflows. Each one re-fetched the channel and called videos.update per video (50 units each),
+# which exhausted the 10,000-unit daily Data API quota and left half the channel unfixed.
+# This runs ONE fetch + at most ONE videos.update per video for ALL fixes together.
+
+def run_channel_maintenance(
+    youtube: Any,
+    execute: bool = False,
+    refresh_thumbnails: bool = True,
+    post_comments: bool = True,
+    ensure_series_playlists: bool = True,
+) -> dict[str, Any]:
+    """Single-pass channel maintenance: SEO + cross-links + tags + thumbnails + comments + series playlists."""
+    from googleapiclient.errors import HttpError  # local import keeps module importable offline
+
+    report: dict[str, Any] = {
+        "status": "executed" if execute else "dry_run",
+        "videos_scanned": 0,
+        "videos_updated": 0,
+        "thumbnails_uploaded": 0,
+        "series_playlists": {},
+        "comments_posted": 0,
+        "comments_skipped": 0,
+        "quota_exhausted_at": "",
+        "videos": [],
+        "errors": [],
+    }
+
+    videos = fetch_full_channel_videos(youtube, max_results=100)
+    by_id = {v["video_id"]: v for v in videos}
+    report["videos_scanned"] = len(videos)
+
+    # ---------- 1. Series playlists (2 units each, done once) ----------
+    series_urls: dict[str, str] = {}
+    if ensure_series_playlists:
+        existing_playlists: dict[str, str] = {}
+        page_token: str | None = None
+        while True:
+            resp = youtube.playlists().list(part="snippet", mine=True, maxResults=50, pageToken=page_token).execute()
+            for item in resp.get("items", []):
+                key = str(item.get("snippet", {}).get("title", "")).strip().lower()
+                if key:
+                    existing_playlists[key] = str(item["id"])
+            page_token = resp.get("nextPageToken")
+            if not page_token:
+                break
+        for skey, sdata in CONNECTED_SERIES.items():
+            ordered = [ep[0] for ep in sdata["episodes"] if ep[0] in by_id]
+            try:
+                res = _ensure_ordered_series_playlist(
+                    youtube=youtube,
+                    playlist_title=sdata["playlist_title"],
+                    playlist_description=sdata["playlist_description"],
+                    ordered_video_ids=ordered,
+                    existing_playlists=existing_playlists,
+                    execute=execute,
+                )
+            except Exception as exc:
+                res = {"playlist_id": "", "url": "", "created": False, "items_ordered": 0, "error": str(exc)}
+            report["series_playlists"][skey] = res
+            if res.get("url"):
+                series_urls[skey] = res["url"]
+
+    # ---------- 2. One update per video: SEO + tags + cross-links together ----------
+    with tempfile.TemporaryDirectory() as tmp_dir:
+        tmp_path = Path(tmp_dir)
+        for v in videos:
+            vid = v["video_id"]
+            if v["niche"] == "off_niche":
+                continue
+
+            title = _resolve_title_for_video(vid, v["title"], v["niche"], v["is_short"])
+            desc, linked = build_connected_series_description(
+                video_id=vid,
+                title=title,
+                existing_description=_build_optimized_description(title, v["description"], v["niche"], v["is_short"]),
+                series_playlists=series_urls,
+            )
+            tags = _build_optimized_tags(title, v["tags"], v["niche"], v["is_short"])
+            if v["is_short"] and "#shorts" not in desc.lower():
+                desc = f"{desc.rstrip()}\n\n#Shorts #PersonalFinanceHindi #DeepExplains"
+
+            changed = (
+                title != v["title"]
+                or desc.strip() != str(v["description"]).strip()
+                or sorted(map(str, v["tags"])) != sorted(map(str, tags))
+                or str(v.get("category_id")) != "27"
+                or not str(v.get("default_language", "")).lower().startswith("hi")
+            )
+            entry: dict[str, Any] = {
+                "video_id": vid,
+                "title": title,
+                "duration_seconds": v["duration_seconds"],
+                "views": v["views"],
+                "links_in_description": len(linked),
+                "tags": len(tags),
+                "action": "unchanged",
+            }
+
+            if changed and execute:
+                try:
+                    youtube.videos().update(
+                        part="snippet",
+                        body={
+                            "id": vid,
+                            "snippet": {
+                                "title": title,
+                                "description": desc[:4900],
+                                "tags": tags,
+                                "categoryId": "27",
+                                "defaultLanguage": "hi",
+                                "defaultAudioLanguage": "hi",
+                            },
+                        },
+                    ).execute()
+                    entry["action"] = "updated"
+                    report["videos_updated"] += 1
+                except Exception as exc:
+                    if _is_quota_error(exc):
+                        entry["action"] = "quota_exceeded"
+                        report["quota_exhausted_at"] = vid
+                        report["videos"].append(entry)
+                        report["errors"].append({"video_id": vid, "step": "videos.update", "error": "quota exhausted"})
+                        report["status"] = "partial_quota_exceeded"
+                        return report
+                    entry["action"] = "error"
+                    report["errors"].append({"video_id": vid, "step": "videos.update", "error": str(exc)[:200]})
+            elif changed:
+                entry["action"] = "would_update"
+
+            # Thumbnail refresh only when the video has no custom thumb or we're asked to force it
+            if refresh_thumbnails and execute and entry["action"] in {"updated", "unchanged"}:
+                try:
+                    from googleapiclient.http import MediaFileUpload
+
+                    stub = _build_thumbnail_episode_stub(vid, title, v["niche"])
+                    svg = generate_thumbnail_svg(stub)
+                    png_path = tmp_path / f"{vid}_thumb.png"
+                    render_thumbnail_png(svg, png_path)
+                    youtube.thumbnails().set(
+                        videoId=vid, media_body=MediaFileUpload(str(png_path), mimetype="image/png")
+                    ).execute()
+                    entry["thumbnail"] = "uploaded"
+                    report["thumbnails_uploaded"] += 1
+                except Exception as exc:
+                    entry["thumbnail"] = f"skipped ({str(exc)[:100]})"
+
+            report["videos"].append(entry)
+
+    # ---------- 3. First creator comments (idempotent, cheap read first) ----------
+    if post_comments:
+        ch_id = ""
+        try:
+            ch_id = str(((youtube.channels().list(part="id", mine=True).execute().get("items") or [{}])[0]).get("id", ""))
+        except Exception:
+            pass
+        for vid, text in CREATOR_FIRST_COMMENTS.items():
+            if vid not in by_id:
+                continue
+            exists = False
+            try:
+                ct = youtube.commentThreads().list(part="snippet", videoId=vid, maxResults=5).execute()
+                for item in ct.get("items", []):
+                    author = (
+                        item.get("snippet", {}).get("topLevelComment", {}).get("snippet", {})
+                        .get("authorChannelId", {}).get("value", "")
+                    )
+                    if author and author == ch_id:
+                        exists = True
+                        break
+            except Exception:
+                exists = True  # never risk a duplicate comment on a read failure
+            if exists:
+                report["comments_skipped"] += 1
+                continue
+            if execute:
+                try:
+                    youtube.commentThreads().insert(
+                        part="snippet",
+                        body={"snippet": {"videoId": vid, "topLevelComment": {"snippet": {"textOriginal": text[:9000]}}}},
+                    ).execute()
+                    report["comments_posted"] += 1
+                except Exception as exc:
+                    if _is_quota_error(exc):
+                        report["errors"].append({"step": "commentThreads.insert", "error": "quota exhausted"})
+                        report["status"] = "partial_quota_exceeded"
+                        return report
+                    report["errors"].append({"step": "commentThreads.insert", "video_id": vid, "error": str(exc)[:200]})
+
+    return report

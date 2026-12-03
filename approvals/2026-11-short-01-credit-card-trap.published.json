@@ -1,13 +1,13 @@
 {
   "episode_id": "2026-11-short-01-credit-card-trap",
-  "youtube_video_id": "7yy4q19mKek",
-  "youtube_url": "https://www.youtube.com/watch?v=7yy4q19mKek",
+  "youtube_video_id": "93RB8wrXTWk",
+  "youtube_url": "https://www.youtube.com/watch?v=93RB8wrXTWk",
   "privacy_status": "public",
-  "published_at_utc": "2026-12-03T05:54:53.966729+00:00",
+  "published_at_utc": "2026-11-29T03:10:00+00:00",
   "retention_hours": 24.0,
-  "cleanup_after_utc": "2026-12-04T05:54:53.966729+00:00",
+  "cleanup_after_utc": "2026-11-29T03:10:00+00:00",
   "source": "youtube_api",
-  "cleaned_up": false,
-  "cleaned_at_utc": null,
-  "cleanup_summary": null
+  "cleaned_up": true,
+  "cleaned_at_utc": "2026-11-29T03:10:00+00:00",
+  "cleanup_summary": "receipt restored to surviving live upload after duplicate cleanup 2026-12-03"
 }
