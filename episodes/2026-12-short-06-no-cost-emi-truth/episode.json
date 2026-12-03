@@ -1,0 +1,130 @@
+{
+  "episode_id": "2026-12-short-06-no-cost-emi-truth",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "'Zero Cost EMI' Free नहीं! ₹60K Phone पर ₹5,800 वसूलते हैं",
+  "ab_title_variants": [
+    "No-Cost EMI का असली सच — ₹60,000 के फ़ोन पर ₹5,800 Extra कैसे कटता है?",
+    "0% EMI बोलकर बैंक कैसे कमाते हैं? 50 सेकंड में GST + Processing Math!"
+  ],
+  "thumbnail": {
+    "badge": "NO-COST EMI MYTH",
+    "headline": "0% EMI ≠ FREE!",
+    "subheadline": "₹60K Phone = ₹5,800 Extra!",
+    "metric_left": {
+      "label": "CLAIMED RATE",
+      "value": "0% EMI",
+      "tone": "safe"
+    },
+    "metric_right": {
+      "label": "HIDDEN COST",
+      "value": "₹5,800",
+      "tone": "danger"
+    }
+  },
+  "description": "'Zero Cost EMI' Free नहीं! ₹60K Phone पर ₹5,800 वसूलते हैं\n\nइस वीडियो में हमने आसान हिंदी और असली भारतीय आँकड़ों (₹) के साथ पूरा गणित समझाया है — बिना किसी फालतू हाइप के।\n\nकमेंट में बताएं: क्या आपने कभी No-Cost EMI के बिल में 'IGST on Interest' नोटिस किया है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "no cost emi trap india",
+    "zero cost emi gst",
+    "credit card emi hindi",
+    "smart shopping india",
+    "deep explains",
+    "no cost emi hidden charges india",
+    "credit card gst 18 percent",
+    "rbi zero cost emi rules"
+  ],
+  "pinned_comment": "क्या आपने कभी No-Cost EMI के बिल में 'IGST on Interest' नोटिस किया है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "NO-COST EMI MYTH",
+      "headline": "Zero Cost EMI में भी ₹5,800 Extra कैसे जाता है?",
+      "subtext": "RBI खुद कह चुका है — 'Zero Percent' असल में मौजूद नहीं",
+      "counter_from": 0,
+      "counter_to": 5800,
+      "accent": "danger",
+      "narration": "क्या नो-कॉस्ट ईएमआई सच में फ़्री होती है? साठ हज़ार के फ़ोन पर आप चुपचाप पाँच हज़ार आठ सौ रुपये एक्स्ट्रा चुका देते हैं — आरबीआई खुद कह चुका है ज़ीरो परसेंट जैसा कुछ नहीं होता!",
+      "caption": "'No-Cost EMI' में भी ₹5,800 Extra चार्ज?!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹60,000 फ़ोन: Cash vs 'No-Cost' EMI",
+      "left_label": "सीधा Bank Discount",
+      "left_value": "₹56,000 Net Price",
+      "left_pct": 56,
+      "right_label": "No-Cost EMI Total",
+      "right_value": "₹61,800 (GST+Fee)",
+      "right_pct": 92,
+      "accent": "gold",
+      "narration": "कैसे? पहला, बैंक सोलह परसेंट ब्याज लगाता है और कंपनी उतना अपफ़्रंट डिस्काउंट देती है, पर ब्याज वाले हिस्से पर अठारह परसेंट जीएसटी आपकी जेब से कटता है। दूसरा, प्रोसेसिंग फ़ीस और उस पर जीएसटी। तीसरा, कैश लेने पर मिलने वाला चार हज़ार का इंस्टेंट डिस्काउंट हाथ से छूट जाता है।",
+      "caption": "ब्याज पर 18% GST + Processing Fee + Lost Discount!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "BANK FINE PRINT",
+      "headline": "ब्याज माफ़ हुआ — लेकिन ब्याज पर 18% GST आप देते हैं!",
+      "stamp": "NOT REALLY ZERO COST",
+      "subtext": "Credit Limit भी पूरे ₹60,000 के लिए Block हो जाती है",
+      "accent": "danger",
+      "narration": "इतना ही नहीं, पूरे बारह महीने तक आपके क्रेडिट कार्ड की साठ हज़ार की लिमिट ब्लॉक रहती है, जिससे क्रेडिट यूटिलाइज़ेशन बढ़ता है और सिबिल स्कोर पर असर पड़ सकता है।",
+      "caption": "Credit Limit Block + CIBIL Score पर असर!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "EMI लेने से पहले 3 स्मार्ट चेक",
+      "items": [
+        "1. Cash/Instant Discount से Total EMI Cost compare करें",
+        "2. GST + Processing Fee को हमेशा final price में जोड़ें",
+        "3. शौक की चीज़ 2 महीने save करके Cash खरीदें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अगली बार कोई भी चीज़ नो-कॉस्ट ईएमआई पर लेने से पहले जीएसटी, प्रोसेसिंग फ़ीस और छूटने वाला कैश डिस्काउंट जोड़ें। अगर शौक का सामान है, तो दो महीने बचाकर कैश ख़रीदना हमेशा ज़्यादा सस्ता पड़ता है।",
+      "caption": "हमेशा GST + Fee + Cash Discount जोड़कर compare करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 52.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने कभी नो-कॉस्ट ईएमआई पर फ़ोन ख़रीदा है? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        },
+        {
+          "id": "e2WVjDukvAo",
+          "title": "Joseph Murphy: सिर्फ सोचने से पैसा आता है?",
+          "label": "SERIES PART 1"
+        }
+      ]
+    }
+  ]
+}
