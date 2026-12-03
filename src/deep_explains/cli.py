@@ -17,6 +17,7 @@ from deep_explains.channel_optimizer import (
     run_channel_maintenance,
 )
 from deep_explains.cleanup_posted import cleanup_posted_episodes, record_published_episode
+from deep_explains.subscriptions import unsubscribe_all_except
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
 from deep_explains.daily_factory import (
     extract_episode_id_from_issue_body,
@@ -441,6 +442,17 @@ def _cmd_maintain(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_unsubscribe(args: argparse.Namespace) -> int:
+    youtube = build_youtube_client()
+    res = unsubscribe_all_except(
+        youtube=youtube,
+        keep_titles=[k.strip() for k in (args.keep or "").split(",") if k.strip()],
+        execute=args.execute,
+    )
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _cmd_dashboard(args: argparse.Namespace) -> int:
     serve_dashboard(host=args.host, port=args.port)
     return 0
@@ -647,6 +659,14 @@ def build_parser() -> argparse.ArgumentParser:
     sp_mn.add_argument("--no-comments", action="store_true", help="Skip first creator comments")
     sp_mn.add_argument("--no-series", action="store_true", help="Skip ordered series playlist sync")
     sp_mn.set_defaults(func=_cmd_maintain)
+
+    sp_un = sub.add_parser(
+        "unsubscribe",
+        help="Unsubscribe from every channel except the keep-list (dry-run unless --execute)",
+    )
+    sp_un.add_argument("--keep", default="Kaal Chakra", help="Comma-separated channel titles to keep")
+    sp_un.add_argument("--execute", action="store_true", help="Actually unsubscribe live (irreversible)")
+    sp_un.set_defaults(func=_cmd_unsubscribe)
 
     sp_dash = sub.add_parser("dashboard", help="Launch Deep Explains Studio live web console")
     sp_dash.add_argument("--host", default="0.0.0.0")
