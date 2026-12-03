@@ -235,15 +235,44 @@ def _build_optimized_tags(new_title: str, existing_tags: list[str], niche: str, 
     if is_short:
         base_tags += ["youtube shorts hindi", "shorts india", "finance shorts" if niche == "finance" else "hindi shorts"]
 
-    # Extract meaningful keywords from the title
-    words = [w.strip(".,?!'\"()[]₹:-—|") for w in new_title.replace("#Shorts", "").split()]
-    title_phrases = [w for w in words if len(w) >= 3][:4]
+    # Extract meaningful SEO phrases from the title.
+    # NEVER emit bare Hindi function words ("में", "के", "बचत") or short tokens: YouTube drops the whole
+    # tag field when it considers tags spammy, which is how videos ended up live with tags=1.
+    _STOP = {
+        "में", "के", "का", "की", "को", "से", "और", "पर", "है", "हैं", "था", "थे", "यह", "वो", "जो", "नहीं",
+        "क्या", "कैसे", "क्यों", "कब", "कहाँ", "अब", "आज", "सिर्फ", "सिर्फ़", "बहुत", "एक", "दो", "तीन",
+        "the", "and", "for", "with", "your", "you", "this", "that", "from", "are", "was", "how", "why",
+    }
+    words = [
+        w.strip(".,?!'\"()[]{}₹:-—|।")
+        for w in new_title.replace("#Shorts", "").replace("#", " ").split()
+    ]
+    title_phrases: list[str] = []
+    for w in words:
+        if len(w) < 4 or w.lower() in _STOP or w.isdigit():
+            continue
+        if any(ch.isdigit() for ch in w) and len(w) < 5:
+            continue  # "40,000" style fragments are noise, not search phrases
+        if w not in title_phrases:
+            title_phrases.append(w)
+        if len(title_phrases) >= 6:
+            break
+
+    # Pair adjacent keywords into 2-word phrases — far stronger search signals than lone words
+    phrase_tags: list[str] = []
+    for i in range(len(title_phrases) - 1):
+        phrase = f"{title_phrases[i]} {title_phrases[i+1]}".strip()
+        if 8 <= len(phrase) <= 38 and phrase not in phrase_tags:
+            phrase_tags.append(phrase)
+        if len(phrase_tags) >= 3:
+            break
+    title_phrases = phrase_tags or title_phrases[:3]
 
     merged: list[str] = []
     seen: set[str] = set()
     for t in [*existing_tags, *base_tags, *title_phrases]:
         clean = str(t).strip()
-        if not clean or len(clean) > 40:
+        if not clean or len(clean) > 40 or len(clean) < 3:
             continue
         k = clean.lower()
         if k not in seen:
@@ -611,21 +640,27 @@ def optimize_channel_branding(
             "murphy": "Joseph Murphy — 30-Day Money Reset",
         }
         found: list[str] = []
+        seen_keys: set[str] = set()
         for item in series_pls:
             t = str(item.get("snippet", {}).get("title", "")).lower()
-            if "babylon" in t and "babylon" not in "".join(found).lower():
-                found.append(f"• {wanted['babylon']}: https://www.youtube.com/playlist?list={item['id']}")
-            elif "murphy" in t and "murphy" not in "".join(found).lower():
-                found.append(f"• {wanted['murphy']}: https://www.youtube.com/playlist?list={item['id']}")
+            key = "babylon" if "babylon" in t else ("murphy" if "murphy" in t else "")
+            if not key or key in seen_keys:
+                continue
+            seen_keys.add(key)
+            url = f"https://www.youtube.com/playlist?list={item['id']}"
+            found.append(f"• {wanted[key]}: {url}")
         if found:
             block = "📚 पूरी PLAYLISTS (सीरीज़ सही क्रम में देखें):\n" + "\n".join(found)
-            if "📚 पूरी PLAYLISTS" not in description:
-                marker = "\n\nDisclaimer:"
-                description = (
-                    description.replace(marker, f"\n\n{block}\n{marker}", 1)
-                    if marker in description
-                    else f"{description}\n\n{block}"
-                )
+            marker = "\n\nDisclaimer:"
+            if "📚 पूरी PLAYLISTS" in description:
+                # replace the previous block so stale/broken lines never survive a re-run
+                head, _, tail = description.partition("📚 पूरी PLAYLISTS")
+                tail_after = tail.partition("\n\n")[2] if "\n\n" in tail else ""
+                description = f"{head.rstrip()}\n\n{block}\n\n{tail_after.lstrip()}".strip()
+            elif marker in description:
+                description = description.replace(marker, f"\n\n{block}\n{marker}", 1)
+            else:
+                description = f"{description}\n\n{block}"
     except Exception:
         pass
 
@@ -918,6 +953,7 @@ def build_connected_series_description(
     title: str,
     existing_description: str,
     series_playlists: dict[str, str],
+    is_short: bool | None = None,
 ) -> tuple[str, list[str]]:
     """Build a crisp description with Previous/Next + Complete Ordered Series links right at the top."""
     # Check if video belongs to a numbered series
@@ -976,9 +1012,23 @@ def build_connected_series_description(
             ]
             return "\n".join(lines)[:4900], linked_ids
 
-    # Check standalone upgraded Shorts / Flagship videos
+    # Check standalone upgraded Shorts / Flagship videos, and give every unmapped upload a default
+    # 2-video chain (a brand-new video with links=0 is a dead end that kills session watch time).
     if video_id in STANDALONE_CROSS_LINKS:
         cross_list = STANDALONE_CROSS_LINKS[video_id]
+    else:
+        short_like = is_short if is_short is not None else ("#shorts" in (existing_description or "").lower())
+        from deep_explains.daily_factory import LONG_END_IDS, SHORT_END_IDS
+
+        pool = [i for i in (SHORT_END_IDS if short_like else LONG_END_IDS) if i != video_id]
+        if len(pool) < 2:
+            pool = [i for i in LONG_END_IDS if i != video_id]
+        cross_list = [
+            ("🎬 ये वीडियो भी देखें (पूरा गणित)", pool[0]),
+            ("🔥 अगला वीडियो ज़रूर देखें", pool[1]),
+        ]
+
+    if True:
         # Strip any prior cross-link section if re-run idempotently
         marker_hdr = "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):"
         base = existing_description.split(marker_hdr)[0].strip()
@@ -1075,6 +1125,7 @@ def link_connected_series_videos(
             title=v["title"],
             existing_description=old_desc,
             series_playlists=series_playlist_urls,
+            is_short=bool(v.get("is_short")),
         )
         after_links = _extract_youtube_links(new_desc)
 
@@ -1719,6 +1770,7 @@ def run_channel_maintenance(
                 title=title,
                 existing_description=_build_optimized_description(title, v["description"], v["niche"], v["is_short"]),
                 series_playlists=series_urls,
+                is_short=bool(v["is_short"]),
             )
             tags = _build_optimized_tags(title, v["tags"], v["niche"], v["is_short"])
             if v["is_short"]:
