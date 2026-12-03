@@ -1,25 +1,13 @@
 {
   "episode_id": "2026-11-short-01-credit-card-trap",
-  "youtube_video_id": "93RB8wrXTWk",
-  "youtube_url": "https://www.youtube.com/watch?v=93RB8wrXTWk",
+  "youtube_video_id": "7yy4q19mKek",
+  "youtube_url": "https://www.youtube.com/watch?v=7yy4q19mKek",
   "privacy_status": "public",
-  "published_at_utc": "2026-11-29T18:43:01.798522+00:00",
+  "published_at_utc": "2026-12-03T05:54:53.966729+00:00",
   "retention_hours": 24.0,
-  "cleanup_after_utc": "2026-11-30T18:43:01.798522+00:00",
+  "cleanup_after_utc": "2026-12-04T05:54:53.966729+00:00",
   "source": "youtube_api",
-  "cleaned_up": true,
-  "cleaned_at_utc": "2026-12-01T01:41:05.298824+00:00",
-  "cleanup_summary": {
-    "local_files_deleted": 0,
-    "local_bytes_freed": 0,
-    "github_artifacts_deleted": 1,
-    "github_artifact_names": [
-      "episode-2026-11-short-01-credit-card-trap-46179173371"
-    ],
-    "github_artifact_bytes_freed": 4331054,
-    "github_release_assets_deleted": 0,
-    "github_release_bytes_freed": 0,
-    "total_bytes_freed": 4331054,
-    "errors": []
-  }
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null
 }
