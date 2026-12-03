@@ -31,19 +31,39 @@ from deep_explains.security import ROOT_DIR
 from deep_explains.storyboard_engine import build_episode_package
 from deep_explains.tts_provider import synthesize_narration
 
-# Auto End Screen suggestions - rotating based on episode for max session time
+# Auto End Screen suggestions - ONLY videos that are LIVE public on the channel right now.
+# Old 3-4 min parts (HFl7PByQCUA, WS0iYC_L0_M, e2WVjDukvAo etc.) were DELETED on 2026-12-02 and merged
+# into the 10-14 min masters below — never reference a deleted ID again or the end card/description link 404s.
 END_SCREEN_POOL = [
-    {"id": "HFl7PByQCUA", "title": "₹40,000 Salary में बचत ₹0? 5 Money Traps", "label": "FLAGSHIP DEEP-DIVE"},
-    {"id": "WS0iYC_L0_M", "title": "₹10K/माह × 20 साल: FD vs SIP असली Data", "label": "LATEST 10-MIN LONG"},
+    {"id": "TJDoMCDD8_I", "title": "Psychology of Money: 7 Niyam (11 min)", "label": "BEST LONG #1"},
+    {"id": "maxJ9zL0LP0", "title": "₹40,000 Salary के 5 Money Traps (11 min)", "label": "BEST LONG #2"},
+    {"id": "lrmiOnvzmq4", "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)", "label": "BEST LONG #3"},
+    {"id": "vYvmF57Yu9A", "title": "Richest Man in Babylon: 7 नियम (11 min)", "label": "BABYLON MASTER"},
+    {"id": "vdBrksBG6Hw", "title": "Joseph Murphy: 30-Day Money Reset (12 min)", "label": "MURPHY MASTER"},
     {"id": "93RB8wrXTWk", "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा", "label": "MOST VIEWED SHORT"},
-    {"id": "e2WVjDukvAo", "title": "Joseph Murphy: सिर्फ सोचने से पैसा आता है?", "label": "SERIES PART 1"},
+    {"id": "64hIaMjDk4w", "title": "₹50 Lakh का घर = ₹93 Lakh Cost?", "label": "TOP SHORT"},
+    {"id": "UrU7SPU0SCc", "title": "₹10 Lakh FD का असली Return ₹0?", "label": "TOP SHORT"},
 ]
 
-def get_end_screen_suggestions(episode_id: str) -> list[dict]:
-    """Pick 2 relevant next videos - deterministic rotation so every video suggests fresh next video"""
-    # Simple hash-based rotation so same episode always suggests same 2, but different episodes suggest different combos
-    h = sum(ord(c) for c in episode_id) % len(END_SCREEN_POOL)
-    return [END_SCREEN_POOL[h % len(END_SCREEN_POOL)], END_SCREEN_POOL[(h+1) % len(END_SCREEN_POOL)]]
+# Longs always suggest LONGS (watch-time fuel: a Short end card on a 12-min video wastes the session),
+# Shorts suggest one long + one Short so the vertical audience graduates to long-form.
+LONG_END_IDS = ["TJDoMCDD8_I", "maxJ9zL0LP0", "lrmiOnvzmq4", "vYvmF57Yu9A", "vdBrksBG6Hw"]
+SHORT_END_IDS = ["93RB8wrXTWk", "64hIaMjDk4w", "UrU7SPU0SCc"]
+_POOL_BY_ID = {v["id"]: v for v in END_SCREEN_POOL}
+
+
+def get_end_screen_suggestions(episode_id: str, is_short: bool | None = None) -> list[dict]:
+    """Pick 2 LIVE next videos deterministically: longs -> 2 other longs, shorts -> 1 long + 1 short."""
+    h = sum(ord(c) for c in episode_id)
+    if is_short is True:
+        longs = [i for i in LONG_END_IDS if i != episode_id] or LONG_END_IDS
+        shorts = [i for i in SHORT_END_IDS if i != episode_id] or SHORT_END_IDS
+        return [_POOL_BY_ID[longs[h % len(longs)]], _POOL_BY_ID[shorts[h % len(shorts)]]]
+    if is_short is False:
+        pool = [i for i in LONG_END_IDS if i != episode_id] or LONG_END_IDS
+        return [_POOL_BY_ID[pool[h % len(pool)]], _POOL_BY_ID[pool[(h + 1) % len(pool)]]]
+    # Unknown format (legacy callers): rotate across the whole live pool
+    return [END_SCREEN_POOL[h % len(END_SCREEN_POOL)], END_SCREEN_POOL[(h + 1) % len(END_SCREEN_POOL)]]
 
 
 TOPIC_BANK_PATH = ROOT_DIR / "episodes" / "daily-topic-bank.json"
@@ -56,6 +76,19 @@ def _fmt_mmss(seconds: float) -> str:
     return f"{sec // 60:02d}:{sec % 60:02d}"
 
 
+BASE_TAG_POOL = [
+    "personal finance hindi",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india",
+    "paisa kaise bachaye",
+    "hindi finance explained",
+    "investing for beginners india",
+    "salary saving tips",
+    "deep explains",
+]
+
+
 def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
     """Compile a curated topic blueprint into a full 100%-QC, YPP-safe episode.json."""
     slug = str(spec["slug"])
@@ -63,6 +96,12 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
     is_short = fmt == "short"
     title = str(spec["title"])
     tags = list(spec.get("tags", ["deep explains", "personal finance hindi"]))
+    # Guarantee a healthy Hindi finance tag spread (8-10 strong tags = better search discovery)
+    for _t in BASE_TAG_POOL:
+        if len(tags) >= 10:
+            break
+        if _t not in tags:
+            tags.append(_t)
     pinned = str(spec.get("pinned_comment", "आपकी इस पर क्या राय है? कमेंट में बताएं!"))
 
     scenes: list[dict[str, Any]] = []
@@ -128,14 +167,14 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
             {
                 "id": "scene5_cta",
                 "start": 43.0,
-                "end": 52.0,
+                "end": 55.0,  # 12s end card (user standard: Shorts 12s, Longs 15s)
                 "layout": "end_card",
                 "badge": "आगे देखें 👇",
                 "headline": "अगला Video ज़रूर देखें 👇",
                 "accent": "gold",
                 "narration": str(spec["cta_narration"]),
                 "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
-                "end_suggestions": get_end_screen_suggestions(slug),
+                "end_suggestions": get_end_screen_suggestions(slug, is_short=True),
             },
         ]
     else:
@@ -185,7 +224,7 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
     if not is_short and scenes:
         # Extend total duration by 15s for end card
         end_start = cursor
-        end_suggestions = get_end_screen_suggestions(slug)
+        end_suggestions = get_end_screen_suggestions(slug, is_short=False)
         scenes.append({
             "id": "scene_end_card",
             "start": round(end_start, 2),

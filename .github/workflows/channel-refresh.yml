@@ -6,7 +6,7 @@ on:
       delete_ids:
         description: "Comma-separated old YouTube video IDs to delete before re-posting"
         required: false
-        default: "0FcskBCT1Oc,2a1Wky2TSrw,RUQkRd7uDn8,4zhH5dah0SU"
+        default: ""
       remove_keywords:
         description: "Comma-separated off-niche title keywords to remove (algorithm hygiene)"
         required: false
@@ -14,7 +14,7 @@ on:
       repost_episodes:
         description: "Comma-separated episode folders to re-render with scene images + female voice & re-post PUBLIC"
         required: false
-        default: "episodes/2026-11-short-01-credit-card-trap,episodes/2026-12-short-02-emi-vs-rent-shock,episodes/2026-12-long-01-indian-middle-class-trap"
+        default: ""
       execute:
         description: "Actually delete & re-upload on YouTube? (true = live execution)"
         required: false
@@ -32,7 +32,7 @@ permissions:
 jobs:
   refresh_channel:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -113,10 +113,23 @@ jobs:
               ep_id = ep_path.name
               print(f"\n=== Processing upgraded re-post: {ep_id} ===", flush=True)
 
-              # Clear stale receipt so fresh publish receipt gets written cleanly
-              stale_rec = pathlib.Path("approvals") / f"{ep_id}.published.json"
-              if stale_rec.exists() and do_exec:
-                  stale_rec.unlink()
+              # DUPLICATE GUARD (hard rule): never upload an episode that already has a publish receipt.
+              # Repeated re-post runs previously created 3 identical Babylon uploads = duplicate-content
+              # dilution for the YouTube algorithm. Re-posting now requires an explicit new episode_id.
+              rec_path = pathlib.Path("approvals") / f"{ep_id}.published.json"
+              if rec_path.exists():
+                  try:
+                      prev = json.loads(rec_path.read_text(encoding="utf-8"))
+                  except Exception:
+                      prev = {}
+                  existing_id = str(prev.get("youtube_video_id", ""))
+                  msg = (
+                      f"SKIPPED_DUPLICATE: {ep_id} already published (video {existing_id or 'unknown'}). "
+                      "Delete it first with delete_ids or use a new episode_id."
+                  )
+                  print(msg, flush=True)
+                  results.append({"episode_id": ep_id, "status": "skipped_duplicate", "video_id": existing_id})
+                  continue
 
               # Record fresh owner public approval
               subprocess.run(

@@ -1,8 +1,8 @@
 """Automated Hindi Script, Hook, Pronunciation & Metadata Quality Gate.
 
 Built directly to eliminate the real failure modes observed on @DeepExplainsOfficial:
-1. Leaked stage directions spoken aloud (e.g., 'अगला दृश्य' in Ep 8 V12cFB1vAGs)
-2. Hindi TTS mispronunciations (e.g., 'दबासीर' read as 'बवासीर' in Ep 4 SI_rIVo8zV4)
+1. Leaked stage directions spoken aloud (e.g., 'अगला दृश्य')
+2. Hindi TTS mispronunciations (e.g., 'दबासीर' read as 'बवासीर')
 3. Cold-CTR-killing series suffixes in titles ('Ep 5', 'Niyam 4', 'Part 2')
 4. Dead-zone video lengths (horizontal 2-7 min videos)
 5. Mid-script compliance/disclaimer bloat killing storytelling momentum
@@ -160,6 +160,20 @@ def evaluate_episode(episode: dict[str, Any], config: dict[str, Any] | None = No
         total_duration = max(float(s.get("end", 0.0)) for s in scenes)
     elif "target_seconds" in episode:
         total_duration = float(episode["target_seconds"])
+
+    # Tag hygiene: every upload needs 8-10 strong Hindi search tags (user standard)
+    _tags = episode.get("tags") or []
+    if len(_tags) < 8:
+        findings.append(
+            QCFinding(
+                "warning",
+                "THIN_TAGS",
+                f"Only {len(_tags)} tags — target 8-10 Hindi finance tags for search discovery.",
+                "tags",
+                "Add niche + Hindi keyword tags before publishing.",
+            )
+        )
+        score -= 4
 
     if fmt == "short":
         if total_duration > 58.0:
