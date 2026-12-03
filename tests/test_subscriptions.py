@@ -61,7 +61,12 @@ class TestSubscriptions(unittest.TestCase):
     def test_keep_list_is_case_and_space_tolerant(self):
         for title in ["Kaal Chakra", "KAAL CHAKRA", "  kaal   chakra  ", "Kaal Chakra Hindi"]:
             self.assertTrue(is_protected(title), title)
-        for title in ["Bhajan Samrat", "Kaal", "Chakra", ""]:
+
+    def test_keep_list_survives_styled_unicode_and_emoji(self):
+        # Real live title uses Unicode mathematical-bold letters + a dharma-wheel emoji.
+        for title in ["𝐊𝐚𝐚𝐥 𝐂𝐡𝐚𝐤𝐫𝐚☸️", "𝗞𝗮𝗮𝗹 𝗖𝗵𝗮𝗸𝗿𝗮", "Kaal Chakra ☸️"]:
+            self.assertTrue(is_protected(title), title)
+        for title in ["Bhajan Samrat", "Kaal", "Chakra", "", "😂 हसरा सरपंच 😂", "Dhruv Rathee"]:
             self.assertFalse(is_protected(title), title)
 
     def test_default_keep_list_is_only_kaal_chakra(self):
