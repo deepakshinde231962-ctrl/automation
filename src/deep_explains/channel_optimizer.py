@@ -603,6 +603,32 @@ def optimize_channel_branding(
     if not old_banner_url:
         diagnosis.append("No custom channel banner image set — channel homepage looks unbranded")
 
+    # Append the real series playlist URLs discovered from the live channel (never hardcoded IDs)
+    try:
+        series_pls = youtube.playlists().list(part="snippet", mine=True, maxResults=50).execute().get("items", [])
+        wanted = {
+            "babylon": "Richest Man in Babylon — 7 नियम Masterclass",
+            "murphy": "Joseph Murphy — 30-Day Money Reset",
+        }
+        found: list[str] = []
+        for item in series_pls:
+            t = str(item.get("snippet", {}).get("title", "")).lower()
+            if "babylon" in t and "babylon" not in "".join(found).lower():
+                found.append(f"• {wanted['babylon']}: https://www.youtube.com/playlist?list={item['id']}")
+            elif "murphy" in t and "murphy" not in "".join(found).lower():
+                found.append(f"• {wanted['murphy']}: https://www.youtube.com/playlist?list={item['id']}")
+        if found:
+            block = "📚 पूरी PLAYLISTS (सीरीज़ सही क्रम में देखें):\n" + "\n".join(found)
+            if "📚 पूरी PLAYLISTS" not in description:
+                marker = "\n\nDisclaimer:"
+                description = (
+                    description.replace(marker, f"\n\n{block}\n{marker}", 1)
+                    if marker in description
+                    else f"{description}\n\n{block}"
+                )
+    except Exception:
+        pass
+
     updated_channel_brand = {
         "title": before["title"] or "Deep Explains",
         "description": description.strip()[:990],
@@ -1695,8 +1721,12 @@ def run_channel_maintenance(
                 series_playlists=series_urls,
             )
             tags = _build_optimized_tags(title, v["tags"], v["niche"], v["is_short"])
-            if v["is_short"] and "#shorts" not in desc.lower():
-                desc = f"{desc.rstrip()}\n\n#Shorts #PersonalFinanceHindi #DeepExplains"
+            if v["is_short"]:
+                # A <=90s Short with 3+ "MM:SS - ..." lines makes YouTube show broken chapter markers.
+                if re.search(r"(?m)^\d{1,2}:\d{2}\s+-\s+", desc):
+                    desc = re.sub(r"(?m)^\d{1,2}:\d{2}\s+-\s+.*\n?", "", desc).strip()
+                if "#shorts" not in desc.lower():
+                    desc = f"{desc.rstrip()}\n\n#Shorts #PersonalFinanceHindi #DeepExplains"
 
             changed = (
                 title != v["title"]
@@ -1806,3 +1836,141 @@ def run_channel_maintenance(
                     report["errors"].append({"step": "commentThreads.insert", "video_id": vid, "error": str(exc)[:200]})
 
     return report
+
+
+# ---------------------------------------------------------------------------
+# Auto Binge-Chain: every new publish re-links the PREVIOUS video to it
+# ---------------------------------------------------------------------------
+
+CHAIN_MARKER = "▶️ अगला वीडियो (Next Video)"
+
+
+def chain_new_video_to_previous(
+    youtube: Any,
+    new_video_id: str,
+    new_title: str,
+    is_short: bool,
+    execute: bool = False,
+    lookback: int = 6,
+) -> dict[str, Any]:
+    """Auto-chaining so a viewer who finishes a video is pushed to the newest one.
+
+    YouTube Data API v3 has no end-screen/card write endpoint — the only automatable version of
+    "video khatam hote hi hamari dusri video show ho" is:
+      1. the rendered in-video end_card scene (Longs 15s / Shorts 12s) — already built by daily_factory
+      2. this description-level chain: the most recent uploads of the SAME format get a pinned
+         "अगला वीडियो" line at the top of their description pointing at the new video.
+
+    Only the newest `lookback` same-format videos are touched (keeps quota tiny), and the marker line is
+    replaced idempotently so re-runs never stack duplicates.
+    """
+    report: dict[str, Any] = {
+        "status": "executed" if execute else "dry_run",
+        "new_video_id": new_video_id,
+        "updated": [],
+        "errors": [],
+    }
+    if not new_video_id:
+        return report
+
+    try:
+        uploads = str(
+            ((youtube.channels().list(part="contentDetails", mine=True).execute().get("items") or [{}])[0])
+            .get("contentDetails", {})
+            .get("relatedPlaylists", {})
+            .get("uploads", "")
+        )
+        recent: list[str] = []
+        token: str | None = None
+        while uploads and len(recent) < 40:
+            pl = youtube.playlistItems().list(
+                part="contentDetails", playlistId=uploads, maxResults=25, pageToken=token
+            ).execute()
+            for it in pl.get("items", []):
+                vid = str(it.get("contentDetails", {}).get("videoId", ""))
+                if vid and vid != new_video_id:
+                    recent.append(vid)
+            token = pl.get("nextPageToken")
+            if not token:
+                break
+    except Exception as exc:
+        report["status"] = "quota_exceeded" if _is_quota_error(exc) else "error"
+        report["errors"].append({"step": "list_uploads", "error": str(exc)[:200]})
+        return report
+
+    if not recent:
+        return report
+
+    # Batch metadata fetch so we can pick same-format videos without an API call per candidate
+    try:
+        details = youtube.videos().list(
+            part="snippet,contentDetails", id=",".join(recent[:20]), maxResults=20
+        ).execute()
+    except Exception as exc:
+        report["status"] = "quota_exceeded" if _is_quota_error(exc) else "error"
+        report["errors"].append({"step": "videos.list", "error": str(exc)[:200]})
+        return report
+
+    new_line = f"{CHAIN_MARKER}: {new_title[:70]} — https://www.youtube.com/watch?v={new_video_id}"
+    targets: list[dict[str, Any]] = []
+    for item in details.get("items", []):
+        secs = _parse_iso_duration(str(item.get("contentDetails", {}).get("duration", "")))
+        item_is_short = 0 < secs <= 120
+        if item_is_short != is_short:
+            continue
+        targets.append(
+            {
+                "id": str(item["id"]),
+                "title": str(item.get("snippet", {}).get("title", "")),
+                "description": str(item.get("snippet", {}).get("description", "")),
+                "tags": list(item.get("snippet", {}).get("tags", []) or []),
+            }
+        )
+        if len(targets) >= lookback:
+            break
+
+    for t in targets:
+        desc = t["description"]
+        # drop any previous chain line, then pin the fresh one right at the top
+        kept = [ln for ln in desc.splitlines() if not ln.startswith(CHAIN_MARKER)]
+        while kept and not kept[0].strip():
+            kept.pop(0)
+        new_desc = (new_line + "\n\n" + "\n".join(kept))[:4900]
+        if new_desc.strip() == desc.strip():
+            report["updated"].append({"video_id": t["id"], "status": "unchanged"})
+            continue
+        if execute:
+            try:
+                youtube.videos().update(
+                    part="snippet",
+                    body={
+                        "id": t["id"],
+                        "snippet": {
+                            "title": t["title"],
+                            "description": new_desc,
+                            "tags": t["tags"],
+                            "categoryId": "27",
+                            "defaultLanguage": "hi",
+                            "defaultAudioLanguage": "hi",
+                        },
+                    },
+                ).execute()
+                report["updated"].append({"video_id": t["id"], "status": "chained"})
+            except Exception as exc:
+                if _is_quota_error(exc):
+                    report["status"] = "quota_exceeded"
+                    report["errors"].append({"video_id": t["id"], "error": "quota exhausted"})
+                    return report
+                report["errors"].append({"video_id": t["id"], "error": str(exc)[:200]})
+        else:
+            report["updated"].append({"video_id": t["id"], "status": "would_chain"})
+    return report
+
+
+def _parse_iso_duration(text: str) -> int:
+    """P1DT2H3M4S -> seconds (0 when unparseable)."""
+    m = re.match(r"^P(?:\d+D)?T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?$", text or "")
+    if not m:
+        return 0
+    h, mi, se = (int(x) if x else 0 for x in m.groups())
+    return h * 3600 + mi * 60 + se
