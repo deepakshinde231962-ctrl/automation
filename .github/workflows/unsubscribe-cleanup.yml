@@ -1,0 +1,113 @@
+name: Subscription Cleanup - keep Kaal Chakra only
+
+on:
+  workflow_dispatch:
+    inputs:
+      keep:
+        description: Comma-separated channel titles to KEEP subscribed
+        required: false
+        default: Kaal Chakra
+      execute:
+        description: Actually unsubscribe (IRREVERSIBLE). Leave false for a dry-run list.
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  unsubscribe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify Zero Secret Leaks
+        run: python3 scripts/security_check.py
+
+      - name: Install Dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize YouTube OAuth Secrets (Runtime Only)
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config")
+          cfg.mkdir(parents=True, exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          os.chmod(cfg / "credentials.json", 0o600)
+          os.chmod(cfg / "token.json", 0o600)
+          PY
+
+      - name: Unsubscribe Everything Except Keep-List
+        env:
+          PYTHONPATH: src
+          KEEP_TITLES: ${{ inputs.keep }}
+          DO_EXEC: ${{ inputs.execute }}
+        run: |
+          EXEC_FLAG=""
+          if [ "${DO_EXEC}" = "true" ]; then EXEC_FLAG="--execute"; fi
+          python3 -m deep_explains unsubscribe --keep "${KEEP_TITLES}" ${EXEC_FLAG} > /tmp/unsub_report.json
+          cat /tmp/unsub_report.json
+
+      - name: Shred Runtime OAuth Secrets
+        if: always()
+        run: rm -f config/credentials.json config/token.json
+
+      - name: Post Subscriptions Report Issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+
+          rep = json.loads(pathlib.Path("/tmp/unsub_report.json").read_text(encoding="utf-8"))
+          executed = rep.get("status") == "executed"
+          lines = [
+              "## Subscriptions Cleanup Report",
+              "",
+              f"- **Mode:** `{rep.get('status')}`" + ("" if executed else " (DRY RUN — nothing was removed)"),
+              f"- **Total subscriptions:** {rep.get('total_subscriptions')}",
+              f"- **Kept:** {len(rep.get('kept') or [])} | **Removed:** {rep.get('removed_count', 0)}",
+              f"- **Keep-list:** {', '.join(rep.get('keep_titles') or [])}",
+              "",
+              "### Kept Subscribed",
+          ]
+          for s in rep.get("kept") or []:
+              lines.append(f"- ✅ `{s.get('title')}`")
+          if not rep.get("kept"):
+              lines.append("- _(none matched — check the keep-list spelling!)_")
+          lines += ["", "### " + ("Removed" if executed else "Would Remove")]
+          for s in rep.get("removed") or []:
+              lines.append(f"- ❌ `{s.get('title')}`")
+          if not rep.get("removed"):
+              lines.append("- _(already clean)_")
+          if rep.get("failed"):
+              lines += ["", "### Failed"] + [f"- {f}" for f in rep["failed"][:15]]
+          lines += ["", f"- Workflow Run: {os.environ['RUN_URL']}"]
+          pathlib.Path("/tmp/unsub_issue.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+          PY
+          ISSUE_URL="$(gh issue create --title "[SUBSCRIPTIONS] Cleanup - keep Kaal Chakra only" --body-file /tmp/unsub_issue.md)"
+          gh issue close "${ISSUE_URL}" --comment "Subscription cleanup pass complete."
