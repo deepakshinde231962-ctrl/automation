@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-08-ulip-vs-term-sip",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹1 Lakh/साल ULIP Plan vs Term + SIP: Agent ने ₹28 Lakh का फ़र्क छुपाया!",
+  "ab_title_variants": [
+    "Bank Agent ने ULIP या Endowment बेचा? 15 साल में ₹28 Lakh का नुकसान देख लो!",
+    "Insurance और Investment एक साथ क्यों नहीं करना चाहिए? असली 15-Year Math!"
+  ],
+  "thumbnail": {
+    "badge": "INSURANCE TRAP",
+    "headline": "ULIP = ₹28L LOSS!",
+    "subheadline": "Insurance + Investment मिलाने की सज़ा",
+    "metric_left": {
+      "label": "MIXED PLAN (15 YR)",
+      "value": "₹24 Lakh",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "TERM + SIP",
+      "value": "₹52 Lakh+",
+      "tone": "safe"
+    }
+  },
+  "description": "₹1 Lakh/साल ULIP Plan vs Term + SIP: Agent ने ₹28 Lakh का फ़र्क छुपाया!\n\n₹1 Lakh के पीछे का असली गणित: बैंक रिलेशनशिप मैनेजर आपको यह तुलना कभी नहीं दिखाता Pure Term Insurance = सुरक्षा • Index SIP = ग्रोथ सही सुरक्षा के 3 गोल्डन नियम ₹1 Lakh/साल × 15 साल (₹15 Lakh निवेश) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या बैंक में आपको भी कभी FD के बदले Insurance Investment प्लान पिच किया गया है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "ulip vs term insurance",
+    "endowment policy trap india",
+    "term insurance hindi",
+    "personal finance india",
+    "deep explains",
+    "ulip vs mutual fund sip",
+    "irda insurance commission",
+    "best term insurance india",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "क्या बैंक में आपको भी कभी FD के बदले Insurance Investment प्लान पिच किया गया है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "INSURANCE TRAP",
+      "headline": "Insurance + Investment एक साथ क्यों है सबसे बड़ा Trap?",
+      "subtext": "बैंक रिलेशनशिप मैनेजर आपको यह तुलना कभी नहीं दिखाता",
+      "counter_from": 2400000,
+      "counter_to": 5200000,
+      "accent": "danger",
+      "narration": "बैंक जाते ही अक्सर रिलेशनशिप मैनेजर कहता है — सर यह प्लान ले लो, इंश्योरेंस भी मिलेगा और पंद्रह साल बाद पैसा डबल! लेकिन यही एक फैसला भारतीय परिवारों को अठ्ठाईस लाख रुपये से ज़्यादा महंगा पड़ता है।",
+      "caption": "Insurance + Investment मिक्स प्लान = ₹28 Lakh का फ़र्क!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹1 Lakh/साल × 15 साल (₹15 Lakh निवेश)",
+      "left_label": "Traditional/High-Fee Plan (~5.5%)",
+      "left_value": "₹23.8 Lakh + कम Cover",
+      "left_pct": 46,
+      "right_label": "₹1 Cr Term + ₹88K SIP (12%)",
+      "right_value": "₹36.7L–₹52L+ & 10x Cover",
+      "right_pct": 94,
+      "accent": "gold",
+      "narration": "असली हिसाब देखिए। सालाना एक लाख रुपये के ट्रेडिशनल या हाई-चार्ज मिक्स्ड प्लान में पहले साल भारी कमीशन और चार्ज कटते हैं, लाइफ़ कवर सिर्फ़ दस लाख मिलता है और पंद्रह साल में पाँच-छह परसेंट के हिसाब से करीब तेईस-चौबीस लाख बनते हैं। वहीं सिर्फ़ बारह हज़ार में एक करोड़ का प्योर टर्म इंश्योरेंस लेकर बचे अठ्ठासी हज़ार इंडेक्स एसआईपी में लगाएं, तो कवर दस गुना ज़्यादा और बीस साल में कॉर्पस सत्तावन लाख पार!",
+      "caption": "10× ज़्यादा Life Cover + लाखों रुपये ज़्यादा Wealth!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "COMMISSION REALITY",
+      "headline": "पहले साल के Premium का 25–35% Agent Commission में जाता है!",
+      "stamp": "NEVER MIX INSURANCE & INVESTMENT",
+      "subtext": "Pure Term Insurance = सुरक्षा • Index SIP = ग्रोथ",
+      "accent": "danger",
+      "narration": "एजेंट इन प्लान्स को इतना ज़्यादा इसलिए बेचते हैं क्योंकि पहले साल के प्रीमियम का बड़ा हिस्सा कमीशन में जाता है, जबकि प्योर टर्म इंश्योरेंस और डायरेक्ट म्यूचुअल फंड में उनका फ़ायदा बहुत कम होता है।",
+      "caption": "सुरक्षा और निवेश को हमेशा अलग रखें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "सही सुरक्षा के 3 गोल्डन नियम",
+      "items": [
+        "1. Annual Income का 15–20 गुना Pure Term Plan लें",
+        "2. अलग से Family Health Insurance ज़रूर रखें",
+        "3. Wealth के लिए हमेशा Direct Mutual Fund / Index SIP चुनें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "हमेशा अपनी सालाना कमाई का पंद्रह से बीस गुना प्योर टर्म इंश्योरेंस लें, निवेश को पूरी तरह अलग रखें और किसी भी पॉलिसी पर साइन करने से पहले उसका आईआरआर यानी असली सालाना रिटर्न ज़रूर पूछें।",
+      "caption": "साइन करने से पहले हमेशा Plan का असली IRR पूछें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "यह वीडियो अपने माता-पिता और दोस्तों को ज़रूर भेजें, और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "episode_id": "2026-12-short-08-ulip-vs-term-sip",
+  "youtube_video_id": "kiMfl7s3HIc",
+  "youtube_url": "https://www.youtube.com/watch?v=kiMfl7s3HIc",
+  "privacy_status": "public",
+  "published_at_utc": "2026-12-04T19:28:48.250309+00:00",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2026-12-05T19:28:48.250309+00:00",
+  "source": "youtube_api",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null
+}
