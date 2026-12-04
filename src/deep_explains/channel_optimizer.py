@@ -157,6 +157,36 @@ def _resolve_title_for_video(video_id: str, raw_title: str, niche: str, is_short
     return _clean_and_sharpen_title(raw_title, niche, is_short)
 
 
+def _money_numbers_in(text: str) -> str:
+    """Return the money figures present in a title, e.g. '₹10 Lakh, ₹70,000'."""
+    import re as _re
+
+    hits = _re.findall(r"₹\s?[\d,]+(?:\.\d+)?\s*(?:Lakh|Crore|लाख|करोड़|K)?", str(text or ""))
+    seen, out = set(), []
+    for h in hits:
+        h = " ".join(h.split())
+        if h not in seen:
+            seen.add(h)
+            out.append(h)
+    return ", ".join(out[:3])
+
+
+def _search_snippet_paragraph(title: str, is_short: bool) -> str:
+    """First description paragraph — this is what YouTube shows in search, so lead with keywords."""
+    import re as _re
+
+    money = _money_numbers_in(title)
+    clean = " ".join(_re.sub(r"#\w+", "", str(title or "")).split())
+    # Keep the question part intact — it carries the search intent wording.
+    topic = clean[:110].strip(" -—|")
+    lead = f"{money} का असली गणित" if money else "असली गणित"
+    return (
+        f"{lead}: {topic} — पूरा हिसाब आसान हिंदी में। "
+        "Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — "
+        "असली आँकड़ों (₹) के साथ, बिना किसी हाइप के।"
+    ).strip()[:420]
+
+
 def _build_optimized_description(
     new_title: str,
     old_description: str,
@@ -169,14 +199,18 @@ def _build_optimized_description(
     orig_excerpt = ""
     if clean_old and "Deep Explains" not in clean_old[:120] and len(clean_old) > 25:
         first_para = clean_old.split("\n\n")[0].strip()
-        if len(first_para) > 20 and first_para.lower() != new_title.lower():
+        if len(first_para) > 20 and first_para.lower() != new_title.lower() and first_para[:40].lower() not in new_title.lower():
             orig_excerpt = first_para[:280]
 
     if niche == "finance":
-        hook_line = f"{new_title.replace('#Shorts', '').strip()} — आसान हिंदी में पूरा सच और असली गणित समझिए!"
+        # The first paragraph is the search snippet YouTube renders, so it must lead with the
+        # concrete money numbers and the Hindi search terms for THIS video instead of restating the title.
+        hook_line = _search_snippet_paragraph(new_title, is_short)
+        money_bits = _money_numbers_in(new_title)
         bullets = (
             "इस वीडियो में आप जानेंगे:\n"
-            "• असली डेटा और आसान हिंदी गणित जो ज़्यादातर लोग नज़रअंदाज़ कर देते हैं\n"
+            + (f"• {money_bits} का पूरा गणित — कहाँ पैसा बचता है और कहाँ चुपचाप निकल जाता है\n" if money_bits else "")
+            + "• असली डेटा और आसान हिंदी गणित जो ज़्यादातर लोग नज़रअंदाज़ कर देते हैं\n"
             "• आम गलतियाँ जिनसे आपका पैसा और समय बच सकता है\n"
             "• तुरंत लागू करने योग्य स्मार्ट नियम"
         )
