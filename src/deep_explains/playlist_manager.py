@@ -230,6 +230,27 @@ def ensure_topic_playlist_id(
     created = False
     if existing_id:
         pid = existing_id
+        # KEEP DESCRIPTIONS FRESH: playlist descriptions are a top search-ranking surface on YouTube
+        # and were previously write-once at creation, so improved keyword-rich copy never went live.
+        try:
+            live = youtube.playlists().list(part="snippet", id=pid, maxResults=1).execute()
+            item = (live.get("items") or [{}])[0]
+            live_desc = str(item.get("snippet", {}).get("description", "")).strip()
+            live_title = str(item.get("snippet", {}).get("title", "")).strip()
+            if description and live_desc != description:
+                youtube.playlists().update(
+                    part="snippet",
+                    body={
+                        "id": pid,
+                        "snippet": {
+                            "title": live_title or title,
+                            "description": description[:4900],
+                            "defaultLanguage": "hi",
+                        },
+                    },
+                ).execute()
+        except Exception:
+            pass  # never block a publish on a playlist description refresh
     else:
         resp = (
             youtube.playlists()
