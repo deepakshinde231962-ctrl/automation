@@ -1,0 +1,13 @@
+{
+  "episode_id": "2026-12-long-04-home-loan-prepayment-hack",
+  "youtube_video_id": "Y1EYFmv_e1w",
+  "youtube_url": "https://www.youtube.com/watch?v=Y1EYFmv_e1w",
+  "privacy_status": "public",
+  "published_at_utc": "2026-12-04T05:10:08.433275+00:00",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2026-12-05T05:10:08.433275+00:00",
+  "source": "youtube_api",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null
+}
