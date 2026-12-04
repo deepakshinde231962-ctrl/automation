@@ -222,11 +222,13 @@ def ensure_topic_playlist_id(
 
     state = load_playlist_state(state_path=state_path)
     known = state.setdefault("playlists", {})
-    if key in known and known[key].get("playlist_id"):
-        return str(known[key]["playlist_id"]), False
-
     lookup = existing_by_title if existing_by_title is not None else _list_channel_playlists(youtube)
-    existing_id = lookup.get(title.lower())
+    existing_id = lookup.get(title.lower()) or ""
+
+    # Cached playlist id still needs a copy refresh — an early return here silently froze every
+    # playlist description at its original creation wording.
+    if not existing_id and key in known and known[key].get("playlist_id"):
+        existing_id = str(known[key]["playlist_id"])
     created = False
     if existing_id:
         pid = existing_id
