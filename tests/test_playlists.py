@@ -163,3 +163,68 @@ class TestTopicPlaylists(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestPlaylistDescriptionRefresh(unittest.TestCase):
+    """Playlist copy is a top search-ranking surface — improved wording must actually reach YouTube."""
+
+    class _Fake:
+        def __init__(self, live_desc):
+            self.live_desc = live_desc
+            self.updated = None
+
+        def playlists(self):
+            return self
+
+        def list(self, **kw):
+            return self
+
+        def update(self, part, body):
+            self.updated = body
+            return self
+
+        def execute(self):
+            return {
+                "items": [
+                    {
+                        "id": "PLTEST",
+                        "snippet": {"title": "Credit Card, EMI & Loan Traps Exposed (Hindi)", "description": self.live_desc},
+                    }
+                ]
+            }
+
+    def _spec(self):
+        return {
+            "key": "credit-card-loan-traps",
+            "title": "Credit Card, EMI & Loan Traps Exposed (Hindi)",
+            "description": "BRAND NEW keyword-rich copy " * 20,
+            "keywords": ["credit card"],
+        }
+
+    def test_stale_description_gets_updated(self):
+        from deep_explains.playlist_manager import ensure_topic_playlist_id
+
+        fake = self._Fake("old thin copy")
+        pid, created = ensure_topic_playlist_id(
+            youtube=fake,
+            playlist_spec=self._spec(),
+            existing_by_title={"credit card, emi & loan traps exposed (hindi)": "PLTEST"},
+            state_path=Path("/tmp/_pl_state_refresh.json"),
+        )
+        self.assertEqual(pid, "PLTEST")
+        self.assertFalse(created)
+        self.assertIsNotNone(fake.updated, "live description was not refreshed")
+        self.assertTrue(fake.updated["snippet"]["description"].startswith("BRAND NEW"))
+
+    def test_matching_description_is_not_rewritten(self):
+        from deep_explains.playlist_manager import ensure_topic_playlist_id
+
+        spec = self._spec()
+        fake = self._Fake(spec["description"])
+        ensure_topic_playlist_id(
+            youtube=fake,
+            playlist_spec=spec,
+            existing_by_title={"credit card, emi & loan traps exposed (hindi)": "PLTEST"},
+            state_path=Path("/tmp/_pl_state_refresh2.json"),
+        )
+        self.assertIsNone(fake.updated, "uneccesary write on an already-correct playlist")
