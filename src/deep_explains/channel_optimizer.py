@@ -1942,6 +1942,12 @@ def run_channel_maintenance(
 CHAIN_MARKER = "▶️ अगला वीडियो (Next Video)"
 
 
+def _is_chain_line(line: str) -> bool:
+    """Detect the chain marker even when it carries stray spacing/emoji variants from older runs."""
+    norm = " ".join(str(line).split())
+    return norm.startswith(CHAIN_MARKER) or norm.startswith("▶️ अगला वीडियो")
+
+
 def chain_new_video_to_previous(
     youtube: Any,
     new_video_id: str,
@@ -2028,11 +2034,24 @@ def chain_new_video_to_previous(
 
     for t in targets:
         desc = t["description"]
-        # drop any previous chain line, then pin the fresh one right at the top
-        kept = [ln for ln in desc.splitlines() if not ln.startswith(CHAIN_MARKER)]
-        while kept and not kept[0].strip():
-            kept.pop(0)
-        new_desc = (new_line + "\n\n" + "\n".join(kept))[:4900]
+        lines = [ln for ln in desc.splitlines() if not _is_chain_line(ln)]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+
+        # The chain line MUST NOT become the first line: that is the search snippet YouTube renders,
+        # so a "अगला वीडियो" link there replaces the topic keywords and the video stops ranking.
+        # Keep whatever the description already opened with (our keyword paragraph) and put the
+        # chain line right after it.
+        head: list[str] = []
+        rest: list[str] = lines
+        if lines:
+            head = [lines[0]]
+            rest = lines[1:]
+            # our snippet paragraph may be followed by a blank separator; keep it tidy
+            if rest and not rest[0].strip():
+                rest = rest[1:]
+        body = "\n".join(rest).lstrip()
+        new_desc = "\n\n".join([*head, new_line, body]).strip()[:4900]
         if new_desc.strip() == desc.strip():
             report["updated"].append({"video_id": t["id"], "status": "unchanged"})
             continue
