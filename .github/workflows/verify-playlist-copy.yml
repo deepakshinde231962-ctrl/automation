@@ -33,6 +33,10 @@ jobs:
           (p/"credentials.json").write_text(json.dumps(c), encoding="utf-8")
           (p/"token.json").write_text(json.dumps(t), encoding="utf-8")
           PY
+      - name: Thumbnail status
+        env:
+          PYTHONPATH: src
+        run: python3 scripts/thumb_status.py | tee -a /tmp/pl_report.md
       - name: Verify newest long video
         env:
           PYTHONPATH: src
