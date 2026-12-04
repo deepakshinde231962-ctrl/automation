@@ -36,25 +36,43 @@ jobs:
       - name: Thumbnail status
         env:
           PYTHONPATH: src
-        run: python3 scripts/thumb_status.py | tee -a /tmp/pl_report.md
+        run: python3 scripts/thumb_status.py > /tmp/r_thumb.txt
       - name: Verify newest long video
         env:
           PYTHONPATH: src
-        run: python3 scripts/verify_long_video.py | tee -a /tmp/pl_report.md
+        run: python3 scripts/verify_long_video.py > /tmp/r_long.txt
       - name: Compare live playlist descriptions
         env:
           PYTHONPATH: src
-        run: python3 scripts/playlist_copy_report.py | tee /tmp/pl_report.md
+        run: python3 scripts/playlist_copy_report.py > /tmp/r_playlist.md
       - name: Live description snippets
         env:
           PYTHONPATH: src
-        run: python3 scripts/description_snippet_report.py | tee -a /tmp/pl_report.md
+        run: python3 scripts/description_snippet_report.py > /tmp/r_snippet.txt
 
       - name: Post Playlist Copy Report
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh issue create --title "[PLAYLIST] Keyword-rich descriptions live check" --body-file /tmp/pl_report.md
+          {
+            echo "## Newest long — live health"
+            echo '```'
+            cat /tmp/r_long.txt 2>/dev/null || echo "(missing)"
+            echo '```'
+            echo
+            echo "## Thumbnail status"
+            echo '```'
+            cat /tmp/r_thumb.txt 2>/dev/null || echo "(missing)"
+            echo '```'
+            echo
+            echo "## Search snippets"
+            echo '```'
+            cat /tmp/r_snippet.txt 2>/dev/null || echo "(missing)"
+            echo '```'
+            echo
+            cat /tmp/r_playlist.md 2>/dev/null || echo "(playlist report missing)"
+          } > /tmp/report.md
+          gh issue create --title "[CHANNEL] Copy + thumbnail live check" --body-file /tmp/report.md
       - name: Shred
         if: always()
         run: rm -f config/credentials.json config/token.json
