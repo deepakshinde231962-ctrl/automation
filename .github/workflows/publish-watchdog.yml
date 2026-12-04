@@ -15,6 +15,70 @@ permissions:
   issues: write
 
 jobs:
+  format_gate:
+    # A Long day (Wed/Sun) must NEVER be satisfied by a Short. On 2026-12-02 the long slot was skipped
+    # and the day still counted as "published", so the watchdog stayed silent.
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      needs_long: ${{ steps.fmt.outputs.needs_long }}
+      long_done: ${{ steps.fmt.outputs.long_done }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Is today a Long day, and did a Long actually publish?
+        id: fmt
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib
+
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          now = dt.datetime.now(ist)
+          today = now.date()
+          needs_long = today.isoweekday() in (3, 7)  # Wed / Sun
+
+          long_done = False
+          if needs_long:
+              for p in sorted(pathlib.Path("approvals").glob("*.published.json")):
+                  try:
+                      rec = json.loads(p.read_text(encoding="utf-8"))
+                  except Exception:
+                      continue
+                  ts = str(rec.get("published_at_utc") or "").strip()
+                  if not ts:
+                      continue
+                  try:
+                      when = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(ist)
+                  except Exception:
+                      continue
+                  if when.date() != today:
+                      continue
+                  eid = str(rec.get("episode_id") or "")
+                  if "long" in eid.lower() or str(rec.get("format", "")).lower() == "long":
+                      long_done = True
+                      break
+
+          print(f"{today} {today.strftime('%A')} | needs_long={needs_long} | long_done={long_done}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"needs_long={'true' if needs_long else 'false'}\n")
+              fh.write(f"long_done={'true' if long_done else 'false'}\n")
+          PY
+
+  long_backfill:
+    needs: format_gate
+    if: needs.format_gate.outputs.needs_long == 'true' && needs.format_gate.outputs.long_done == 'false'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Dispatch the factory forcing a Long
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run daily-content-factory.yml --ref main --repo "${{ github.repository }}" \
+            -f format=long -f auto_publish=true -f privacy=public
+          echo "Dispatched daily-content-factory with format=long"
+
   watchdog:
     runs-on: ubuntu-latest
     timeout-minutes: 10
