@@ -35,7 +35,12 @@ jobs:
       - name: Compare live playlist descriptions
         env:
           PYTHONPATH: src
-        run: python3 scripts/check_playlist_copy.py
+        run: python3 scripts/playlist_copy_report.py | tee /tmp/pl_report.md
+      - name: Post Playlist Copy Report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue create --title "[PLAYLIST] Keyword-rich descriptions live check" --body-file /tmp/pl_report.md
       - name: Shred
         if: always()
         run: rm -f config/credentials.json config/token.json
