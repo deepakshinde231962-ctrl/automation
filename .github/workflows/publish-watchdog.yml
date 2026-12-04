@@ -1,0 +1,71 @@
+name: Publish Watchdog - self-heal a missed daily publish
+
+on:
+  schedule:
+    # YouTube quota resets 08:00 UTC; the factory's own slots are best-effort and GitHub DOES drop
+    # cron events under load (2026-12-04: all three morning slots were silently skipped).
+    # These late checks re-fire the factory if nothing was published today in IST.
+    - cron: "37 10 * * *"   # 16:07 IST
+    - cron: "7 14 * * *"    # 19:37 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Did anything publish today (IST)?
+        id: check
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib
+
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          today = dt.datetime.now(ist).date().isoformat()
+          published: list[str] = []
+          for p in sorted(pathlib.Path("approvals").glob("*.published.json")):
+              try:
+                  rec = json.loads(p.read_text(encoding="utf-8"))
+                  ts = str(rec.get("published_at_utc") or "").strip()
+                  if not ts:
+                      continue
+                  if dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(ist).date().isoformat() == today:
+                      published.append(f"{rec.get('episode_id')} ({rec.get('youtube_video_id')})")
+              except Exception:
+                  continue
+
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"published={'true' if published else 'false'}\n")
+              fh.write(f"today={today}\n")
+          print(f"{today} IST published: {published or 'NONE'}")
+          PY
+
+      - name: Re-fire Daily Content Factory if the day has no publish
+        if: steps.check.outputs.published == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TODAY: ${{ steps.check.outputs.today }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          gh workflow run daily-content-factory.yml --ref "${{ github.ref_name }}" -f format=auto
+          echo "Watchdog re-fired the daily factory for ${TODAY} (GitHub dropped the scheduled slot)."
+          {
+            echo "No video was published on **${TODAY} IST** by the late slot, so the watchdog dispatched the daily factory manually."
+            echo ""
+            echo "GitHub scheduled workflows are best-effort and silently drop cron events under load — this is the self-healing path."
+            echo ""
+            echo "- Watchdog run: ${RUN_URL}"
+          } > /tmp/watchdog_body.md
+          gh issue create --title "[WATCHDOG] Missing publish on ${TODAY} - factory re-fired" --body-file /tmp/watchdog_body.md
+
+      - name: Report all-clear
+        if: steps.check.outputs.published == 'true'
+        run: echo "Daily publish confirmed for ${{ steps.check.outputs.today }} IST — nothing to do."
