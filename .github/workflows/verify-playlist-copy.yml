@@ -33,6 +33,10 @@ jobs:
           (p/"credentials.json").write_text(json.dumps(c), encoding="utf-8")
           (p/"token.json").write_text(json.dumps(t), encoding="utf-8")
           PY
+      - name: Inspect series descriptions
+        env:
+          PYTHONPATH: src
+        run: python3 scripts/inspect_series_desc.py | tee -a /tmp/pl_report.md
       - name: Compare live playlist descriptions
         env:
           PYTHONPATH: src
