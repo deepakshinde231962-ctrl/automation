@@ -168,7 +168,9 @@ def _money_numbers_in(text: str) -> str:
         if h not in seen:
             seen.add(h)
             out.append(h)
-    return ", ".join(out[:3])
+    if len(out) <= 1:
+        return out[0] if out else ""
+    return " vs ".join(out[:2])
 
 
 def _search_snippet_paragraph(title: str, is_short: bool) -> str:
