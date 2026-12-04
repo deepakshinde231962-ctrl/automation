@@ -157,17 +157,26 @@ def _resolve_title_for_video(video_id: str, raw_title: str, niche: str, is_short
     return _clean_and_sharpen_title(raw_title, niche, is_short)
 
 
-def _money_numbers_in(text: str) -> str:
-    """Return the money figures present in a title, e.g. '₹10 Lakh, ₹70,000'."""
+def _norm_for_compare(text: str) -> str:
+    """Whitespace/punctuation-insensitive key so a restated title is detected as a duplicate."""
     import re as _re
 
-    hits = _re.findall(r"₹\s?[\d,]+(?:\.\d+)?\s*(?:Lakh|Crore|लाख|करोड़|K)?", str(text or ""))
+    return _re.sub(r"[\s\u200b]+", " ", _re.sub(r"[—–\-|:;,.!?\"'()\[\]]", " ", str(text or ""))).strip().lower()
+
+
+def _money_numbers_in(text: str) -> str:
+    """Return up to two money figures from a title, e.g. '₹50L vs ₹24 Lakh'."""
+    import re as _re
+
+    hits = _re.findall(r"₹\s?[\d,]+(?:\.\d+)?\s*(?:Lakh|Crore|लाख|करोड़|L|K)?", str(text or ""))
     seen, out = set(), []
     for h in hits:
         h = " ".join(h.split())
         if h not in seen:
             seen.add(h)
             out.append(h)
+    # "₹50" is the same figure as "₹50L" truncated — keep only the longer, more specific one
+    out = [h for h in out if not any(h != o and h in o for o in out)]
     if len(out) <= 1:
         return out[0] if out else ""
     return " vs ".join(out[:2])
@@ -197,11 +206,17 @@ def _build_optimized_description(
 ) -> str:
     """Build SEO-rich, YPP-safe Hindi description while preserving useful original notes."""
     clean_old = (old_description or "").strip()
-    # Keep first ~260 chars of original description if meaningful and not already our template
+    # Keep the original first paragraph ONLY when it adds information. A fresh publish opens with the
+    # title repeated, and keeping it pushed the keyword paragraph down to the third line — which is
+    # past where YouTube cuts the search snippet.
     orig_excerpt = ""
     if clean_old and "Deep Explains" not in clean_old[:120] and len(clean_old) > 25:
         first_para = clean_old.split("\n\n")[0].strip()
-        if len(first_para) > 20 and first_para.lower() != new_title.lower() and first_para[:40].lower() not in new_title.lower():
+        looks_like_title = (
+            _norm_for_compare(first_para) == _norm_for_compare(new_title)
+            or _norm_for_compare(first_para) in _norm_for_compare(new_title)
+        )
+        if len(first_para) > 20 and not looks_like_title:
             orig_excerpt = first_para[:280]
 
     if niche == "finance":

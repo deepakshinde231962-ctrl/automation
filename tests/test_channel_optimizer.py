@@ -46,3 +46,38 @@ class TestChainLinePlacement(unittest.TestCase):
         while lines and not lines[0].strip():
             lines.pop(0)
         self.assertEqual(lines[0], keyword_line, "keyword paragraph must stay first")
+
+
+class TestMoneyFigures(unittest.TestCase):
+    """Snippet money contrast must keep suffixes and never truncate ₹50L into ₹50."""
+
+    def test_lakh_suffix_survives(self):
+        from deep_explains.channel_optimizer import _money_numbers_in
+
+        self.assertEqual(_money_numbers_in("₹50L Home Loan 11 साल में ख़त्म! ₹24 Lakh बचाने के हक्स"), "₹50L vs ₹24 Lakh")
+
+    def test_plain_amounts_pair_up(self):
+        from deep_explains.channel_optimizer import _money_numbers_in
+
+        self.assertEqual(_money_numbers_in("₹60,000 Credit Card Bill: ₹3,000 भरे"), "₹60,000 vs ₹3,000")
+
+    def test_no_figures_is_empty(self):
+        from deep_explains.channel_optimizer import _money_numbers_in
+
+        self.assertEqual(_money_numbers_in("'4% Month Guaranteed' Trap Test"), "")
+
+
+class TestFreshPublishSnippet(unittest.TestCase):
+    """A brand-new upload repeats its title in the description; that must not push keywords to line 3."""
+
+    def test_title_repeat_is_not_kept(self):
+        from deep_explains.channel_optimizer import _build_optimized_description
+
+        title = "₹50L Home Loan 11 साल में ख़त्म! ₹24 Lakh बचाने के 3 RBI Hacks"
+        fresh = f"{title}\n\nकमेंट में बताएं: आपका Home Loan कितने साल का है?\n\nरोज़ाना Subscribe करें"
+        out = _build_optimized_description(title, fresh, "finance", False)
+        first = out.split("\n")[0]
+        self.assertTrue(first.startswith("₹50L vs ₹24 Lakh"), first)
+        # the title must not appear as its own paragraph right after
+        paras = [p.strip() for p in out.split("\n\n") if p.strip()]
+        self.assertNotEqual(paras[1] if len(paras) > 1 else "", title)
