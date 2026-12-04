@@ -1008,11 +1008,10 @@ def build_connected_series_description(
             pl_url = series_playlists.get(series_key, "")
             bridge_id, bridge_label = sdata["bridge_next"]
 
-            # Series videos previously jumped straight from the title into links, so their search
-            # snippet was a bare title with no keywords. Give them the same keyword paragraph.
+            # Series videos used to open with the title repeated, so the search snippet YouTube renders
+            # was just the title again with nothing to rank on. Open with the keyword paragraph instead —
+            # YouTube already displays the title above the description, so repeating it wastes the snippet.
             lines: list[str] = [
-                f"{title}",
-                "",
                 _search_snippet_paragraph(title, False),
                 "",
             ]
