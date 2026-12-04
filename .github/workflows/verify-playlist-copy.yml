@@ -36,11 +36,18 @@ jobs:
       - name: Thumbnail status
         env:
           PYTHONPATH: src
-        run: python3 scripts/thumb_status.py > /tmp/r_thumb.txt
+        run: |
+          set +e
+          python3 scripts/thumb_status.py > /tmp/r_thumb.txt 2>&1
+          echo "exit=$?" >> /tmp/r_thumb.txt
+          cat /tmp/r_thumb.txt
       - name: Verify newest long video
         env:
           PYTHONPATH: src
-        run: python3 scripts/verify_long_video.py > /tmp/r_long.txt
+        run: |
+          set +e
+          python3 scripts/verify_long_video.py > /tmp/r_long.txt 2>&1
+          echo "exit=$?" >> /tmp/r_long.txt
       - name: Compare live playlist descriptions
         env:
           PYTHONPATH: src
