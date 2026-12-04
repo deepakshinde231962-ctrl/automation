@@ -1,0 +1,41 @@
+name: Verify Playlist Copy
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --no-cache-dir -r requirements.txt
+      - name: Materialize OAuth
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+          c, t = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          p = pathlib.Path("config"); p.mkdir(exist_ok=True)
+          (p/"credentials.json").write_text(json.dumps(c), encoding="utf-8")
+          (p/"token.json").write_text(json.dumps(t), encoding="utf-8")
+          PY
+      - name: Compare live playlist descriptions
+        env:
+          PYTHONPATH: src
+        run: python3 scripts/check_playlist_copy.py
+      - name: Shred
+        if: always()
+        run: rm -f config/credentials.json config/token.json
