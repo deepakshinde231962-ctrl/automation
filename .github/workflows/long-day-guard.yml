@@ -1,0 +1,95 @@
+name: Long Day Guard - Wed/Sun long must publish
+on:
+  schedule:
+    # Wed/Sun only. Runs mid-afternoon IST so a dropped morning cron still gets one chance today,
+    # and stays well before the 16:07/19:37 generic watchdog.
+    - cron: "22 6 * * 3,7"   # 11:52 IST
+    - cron: "12 8 * * 3,7"   # 13:42 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+concurrency:
+  group: long-day-guard
+  cancel-in-progress: false
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Did a Long publish today (IST)?
+        id: check
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib
+
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          now = dt.datetime.now(ist)
+          today = now.date()
+
+          longs, any_today = [], []
+          for p in sorted(pathlib.Path("approvals").glob("*.published.json")):
+              try:
+                  rec = json.loads(p.read_text(encoding="utf-8"))
+              except Exception:
+                  continue
+              ts = str(rec.get("published_at_utc") or "").strip()
+              if not ts:
+                  continue
+              try:
+                  when = dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone(ist)
+              except Exception:
+                  continue
+              if when.date() != today:
+                  continue
+              eid = str(rec.get("episode_id") or "")
+              vid = str(rec.get("youtube_video_id") or "")
+              any_today.append(vid)
+              if "long" in eid.lower() or str(rec.get("format", "")).lower() == "long":
+                  longs.append(f"{eid} ({vid})")
+
+          done = bool(longs)
+          print(f"{today} {today.strftime('%A')} | longs_today={longs} | done={done}")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"today={today.isoformat()}\n")
+              fh.write(f"done={'true' if done else 'false'}\n")
+              fh.write(f"any_today={','.join(any_today)}\n")
+          PY
+
+      - name: Dispatch the factory forcing a Long
+        if: steps.check.outputs.done == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run daily-content-factory.yml --ref main --repo "${{ github.repository }}" \
+            -f format=long -f auto_publish=true -f privacy=public
+          echo "Long missing on ${{ steps.check.outputs.today }} -> factory dispatched with format=long"
+
+      - name: Open an issue so the action is visible
+        if: steps.check.outputs.done == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TODAY: ${{ steps.check.outputs.today }}
+          ANY: ${{ steps.check.outputs.any_today }}
+        run: |
+          cat > /tmp/lg.md <<MDEOF
+          ### Long Day Guard fired
+
+          - **IST date:** ${TODAY} (Wed/Sun = Long day)
+          - **Long published today:** none
+          - **Other videos today:** ${ANY:-none}
+
+          The daily factory was dispatched manually with \`format=long\` so today still gets its deep-dive video.
+          MDEOF
+          gh issue create --title "[LONG GUARD] No Long on ${TODAY} - factory re-fired" --body-file /tmp/lg.md
+
+      - name: Confirm
+        if: steps.check.outputs.done == 'true'
+        run: echo "Long already live today — nothing to do."
