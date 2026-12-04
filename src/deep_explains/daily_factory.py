@@ -89,6 +89,30 @@ BASE_TAG_POOL = [
 ]
 
 
+def _keyword_summary_line(title: str, spec: dict[str, Any], is_short: bool) -> str:
+    """Craft a keyword-dense first paragraph — the snippet YouTube shows in search results."""
+    bits: list[str] = []
+    for key in ("hook_subtext", "reveal_subtext", "action_headline", "compare_headline"):
+        raw = str(spec.get(key, "") or "").strip()
+        if raw and raw not in bits:
+            bits.append(raw)
+    topics = " ".join(bits)[:220]
+    money = re.findall(r"₹[\d.,]+\s*(?:Lakh|Crore|लाख|करोड़|K)?", title)
+    headline = money[0] if money else ""
+    parts = []
+    if headline:
+        parts.append(f"{headline} के पीछे का असली गणित:")
+    else:
+        parts.append("आज का असली Money Math:")
+    if topics:
+        parts.append(topics)
+    parts.append(
+        "हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की "
+        "आसान व्याख्या — बिना किसी हाइप के।"
+    )
+    return " ".join(parts)[:400]
+
+
 def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
     """Compile a curated topic blueprint into a full 100%-QC, YPP-safe episode.json."""
     slug = str(spec["slug"])
@@ -239,13 +263,11 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
         })
         cursor += 15.0
 
-    # Build rich SEO description (with chapters for long-form + mandatory disclaimer + hashtags)
-    desc_lines = [
-        title,
-        "",
-        "इस वीडियो में हमने आसान हिंदी और असली भारतीय आँकड़ों (₹) के साथ पूरा गणित समझाया है — बिना किसी फालतू हाइप के।",
-        "",
-    ]
+    # Build rich SEO description.
+    # Line 3 is what YouTube shows as the SEARCH SNIPPET and uses for topical ranking — it must carry
+    # real Hindi search keywords for THIS topic, not generic filler that every video shares.
+    keyword_line = _keyword_summary_line(title, spec, is_short)
+    desc_lines = [title, "", keyword_line, ""]
     if not is_short and scenes:
         desc_lines.append("Timestamps / Chapters:")
         for sc in scenes:

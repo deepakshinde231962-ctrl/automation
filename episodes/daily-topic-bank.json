@@ -4973,6 +4973,129 @@
         "deep explains long"
       ],
       "pinned_comment": "इस 7-Step Money Ladder में आज आप किस Step पर हैं (Step 1 से Step 7)? कमेंट में लिखें!"
+    },
+    {
+      "slug": "2027-01-long-15-fd-real-return-inflation-truth",
+      "format": "long",
+      "title": "₹10 Lakh FD = ₹0 असली कमाई? 20 साल का Inflation+Tax सच",
+      "ab_title_variants": [
+        "₹10 Lakh FD पर 7% ब्याज फिर भी ₹0! Inflation + Tax का पूरा गणित",
+        "FD में पैसा रखने से पहले ये 6 आँकड़े देख लो (₹10 Lakh का सच)"
+      ],
+      "badge": "FD KA ASLI SACH",
+      "thumb_headline": "₹10 Lakh FD = ₹0?",
+      "thumb_subheadline": "Inflation + Tax = असली कमाई",
+      "metric_left": "FD 7%",
+      "metric_right": "Real ₹0",
+      "tags": [
+        "fd vs inflation hindi",
+        "fixed deposit real return",
+        "fd tax slab india",
+        "10 lakh fd interest",
+        "real interest rate india",
+        "inflation tax fd math",
+        "fd vs sip comparison",
+        "bank fd safe investment",
+        "personal finance hindi",
+        "deep explains"
+      ],
+      "pinned_comment": "आपका पैसा FD में है, SIP में या दोनों में? अपना split कमेंट में लिखें 👇",
+      "chapters": [
+        {
+          "id": "ch1_hook",
+          "duration": 110,
+          "layout": "shock_hero",
+          "badge": "SHOCKING MATH",
+          "headline": "₹10 Lakh FD = ₹0 असली कमाई?",
+          "subtext": "20 साल बाद असली Worth कितनी?",
+          "counter_from": 70000,
+          "counter_to": 0,
+          "accent": "danger",
+          "narration": "₹10 Lakh FD par 7% interest mila — 20 साल बाद asli kamaayi kitni? Aapne bank mein das lakh rupaye FD mein rakhe. Ek saal baad bank ne aapko sattar hazaar rupaye interest diya — saat percent. Passbook dekhkar laga ki paisa badh gaya. Lekin asli sawaal ye hai — us saal aapki kharidne ki taqat kitni badhi? Iska jawab sattar hazaar nahi hai. Jawab hai: lagbhag kuch bhi nahi. Aur agar aap tees percent tax slab mein hain, to jawab hai — aap peeche gaye. Aaj is video mein hum das lakh ki FD ka poora ganit kholenge, step by step, aur koi cheez chhupayenge nahi. Pehle gross interest. Phir tax ka kat. Phir inflation ka chhupa hua kat. Phir dekhenge ki bees saal mein wahi das lakh FD mein kahan pahunchta hai, aur index SIP mein kahan. Aakhir mein ek chaar-step decision framework milega jo aapke paas jo bhi paisa hai usko sahi jagah baant dega. Ye video koi scheme bechne ke liye nahi hai. Iska maqsad sirf ek hai — aapko wo number dikhana jo bank ki statement mein kabhi nahi chhapta. Kyunki hamare desh mein sabse zyada paisa isliye nahi bacha kyunki logon ne galat jagah invest kiya, balki isliye nahi bacha kyunki unhe asli return ka pata hi nahi chala. To chaliye shuru karte hain pehle step se — gross interest, jo sabko dikhta hai.",
+          "caption": "₹10 Lakh FD • 7% interest • असली कमाई कितनी?"
+        },
+        {
+          "id": "ch2_gross",
+          "duration": 112,
+          "layout": "split_compare",
+          "badge": "STEP 1 — GROSS",
+          "headline": "₹10 Lakh × 7% = ₹70,000 (Gross)",
+          "left_label": "Principal",
+          "left_value": "₹10,00,000",
+          "left_pct": 100,
+          "right_label": "1 साल का Interest",
+          "right_value": "₹70,000",
+          "right_pct": 30,
+          "accent": "gold",
+          "narration": "Step ek: gross interest. Das lakh ka saat percent kya hota hai? Sattar hazaar rupaye saal ka. Yahi wo number hai jo aapki passbook mein chhapta hai, jo bank ka SMS mein aata hai, aur jisse lagta hai ki paisa badh raha hai. Lekin is number ke saath teen chhipi shartein judi hoti hain jo koi nahi batata. Pehli shart: ye sattar hazaar tabhi milenge jab FD poore ek saal chale. Agar aap chhe mahine mein paisa nikaal lete hain to bank aapko kam rate par interest dega — kai banks to bilkul nahi dete. Doosri shart: ye saat percent tab milta hai jab aapne cumulative ya reinvestment option liya ho. Agar aapne monthly payout chuna hai, to interest har mahine aapke savings account mein aata hai, par wo raqam kharch ho jati hai, aur principal ko koi badhotri nahi milti — yani compound ka poora faayda khatam. Teesri shart: saat percent fixed nahi rehta. FD maturity par jab renew karenge tab us din ka rate lagega, jo aaj se kam bhi ho sakta hai. Beech mein rate gir gaya to bank aapko purana rate nahi dega. Ab sochiye — bank ye saat percent aapko kyun de raha hai? Kyunki bank aapka paisa leke kisi aur ko ghar ka loan, car loan ya personal loan pe nau se chaudah percent par de raha hai. Jo farq hai — teen se saat percent — wahi bank ka business hai. Isliye gross interest ko income samajhna sabse badi galti hai. Wo sirf pehla step hai. Agla step hai tax — aur wahan se number tez girti hai.",
+          "caption": "Step 1 — Gross: ₹10L × 7% = ₹70,000"
+        },
+        {
+          "id": "ch3_tax",
+          "duration": 115,
+          "layout": "comparison_cards",
+          "badge": "STEP 2 — TAX",
+          "headline": "Tax लगा → ₹70,000 से ₹49,000 बचे",
+          "left_label": "20% Slab",
+          "left_value": "₹56,000",
+          "left_pct": 80,
+          "right_label": "30% Slab",
+          "right_value": "₹49,000",
+          "right_pct": 70,
+          "accent": "danger",
+          "narration": "Step do: tax. Aur yahan pehli baar sach samne aata hai. FD ka interest aapki taxable income mein judta hai. Yani wo aapki slab ke hisaab se tax hoga — koi chhoot nahi, koi alag section nahi. Agar aapki taxable income bees percent slab mein hai, to sattar hazaar ke interest par chaudah hazaar tax katega — aapke haath mein bachenge chhappan hazaar. Agar aap tees percent slab mein hain, to tax ekkis hazaar hoga, aur bachenge sirf unchaas hazaar. Ek important baat: bank aapko TDS kaatkar interest deta hai, aur wo TDS sirf approximate hota hai. Agar aapki doosri income hai, ya aapne form fifteen G ya form fifteen H submit nahi kiya, to TDS kata jayega aur refund aapko tab milega jab aap return file karenge — jo kai log nahi karte. Yani cash flow ke hisaab se paisa kam aata hai, chahe baad mein adjust ho jaye. Ab ek achhi khabar bhi: agar aapki total income barah lakh se kam hai, to section eighty T T A ke tahat das hazaar tak ki interest income par chhoot mil sakti hai. Senior citizens ke liye section eighty T T B mein pachaas hazaar tak ki chhoot hoti hai. Lekin ye chhota comfort hai — kyunki jo log barah lakh se upar kama rahe hain, unke liye ye chhoot ka koi matlab nahi hai. Aur dhyan dijiye: ek hi saal mein aapki saari FD ka interest joda jata hai — agar aapke paas teen banks mein FD hai, teeno ka interest ek saath jud kar tax hoga. Ab unchaas hazaar bache. Ab aata hai teesra dushman — wo jo statement mein kabhi nahi dikhta.",
+          "caption": "Step 2 — 30% slab par interest ₹49,000 reh jata hai"
+        },
+        {
+          "id": "ch4_inflation",
+          "duration": 118,
+          "layout": "split_compare",
+          "badge": "STEP 3 — INFLATION",
+          "headline": "Inflation 6% → ₹49,000 की Worth ₹46,226",
+          "left_label": "After Tax",
+          "left_value": "₹49,000",
+          "left_pct": 70,
+          "right_label": "Real Value (1 yr baad)",
+          "right_value": "₹46,226",
+          "right_pct": 60,
+          "accent": "danger",
+          "narration": "Step teen: inflation. Aur yahi wo kat hai jo bank ki statement mein kabhi nahi dikhta. Chhe percent ki inflation ka matlab hai ki jo saaman aaj ek rupaye ka hai, wo ek saal baad chhe paise mehnga ho jayega. Yani aapko wahi jeevan shaili chalane ke liye aur chhe percent paisa chahiye. Iska seedha asar: unchaas hazaar rupaye ek saal baad sirf chhiyalis hazaar do sau chhabbis rupaye ki kharidne ki taqat rakhte hain. Dhyan dijiye, aapke account mein unchaas hazaar hain — number kam nahi hua. Lekin us number ki taqat kam ho gayi. Yahi wo farq hai jise hazaar log samajh nahi paate. Agar aap saat percent gross, tees percent tax, chhe percent inflation jodkar dekhein, to aapka asli return hai lagbhag teen point nau percent ka negative. Yani har saal aapka paisa kharidne ki taqat lagbhag chaar percent ghat rahi hai. Ab isi ko hamare desh ke average middle class par lagaiye — ek parivar jiske paas das lakh FD mein hain. Bees saal mein wo paisa number mein badhkar lagbhag chhabbees lakh dikhega. Par agar uski asli kharidne ki taqat dekhein to wo lagbhag saat lakh rupaye ke barabar hogi. Yani bees saal ki mehnat, bees saal ka intezaar, aur asli mein paisa ghat gaya. Ye koi darane wali baat nahi hai — ye seedha ganit hai. Aur isi ganit ki wajah se humare desh mein log FD ko safe samajhkar chupchap garib hote ja rahe hain. Ab sawaal ye hai — to kya karna chahiye? Agla step comparison.",
+          "caption": "₹49,000 ki 1 saal baad worth = ₹46,226"
+        },
+        {
+          "id": "ch5_compare",
+          "duration": 120,
+          "layout": "comparison_cards",
+          "badge": "SIDE BY SIDE",
+          "headline": "20 साल बाद ₹10 Lakh का क्या हुआ?",
+          "left_label": "FD 7% (Post-Tax ~4.9%)",
+          "left_value": "₹26L",
+          "left_pct": 45,
+          "right_label": "Index SIP 12% (Post-Tax ~10.4%)",
+          "right_value": "₹76L",
+          "right_pct": 95,
+          "accent": "safe",
+          "narration": "Ab asli tulna karte hain, aur ye numbers aapko chaunkayenge. Same das lakh rupaye, same bees saal. Pehli taraf FD: saat percent gross, tees percent slab par post-tax lagbhag chaar point nau percent, aur chhe percent inflation ke baad asli return negative. Bees saal mein das lakh FD mein chhabbees lakh rupaye ban jayega gross, par uski kharidne ki taqat lagbhag saat lakh rupaye ke barabar hogi. Yani aapne das lakh lagaye, bees saal intezaar kiya, aur asli mein teen lakh ka nuksan hua. Doosri taraf: index SIP, jismein aapne wahi das lakh lagaya, maan lijiye ek saath. Indian Nifty fifty ka thirty saal ka average CAGR lagbhag twelve percent raha hai. Post-tax, tees percent slab par, ye lagbhag das point chaar percent rehta hai. Bees saal mein das lakh ban jayega lagbhag chhihattar lakh rupaye. Inflation ke baad bhi uski asli kharidne ki taqat lagbhag chaubees lakh rupaye. Ab ek honest baat: SIP guarantee nahi hai. Market girta hai, kai baar bees percent, kai baar pachaas percent. Do hazaar aath ke crash mein sensex lagbhag sattar percent gira tha, aur jo log tab bech gaye unhe bada nuksan hua. Lekin jo log ruke rahe, unke liye agle paanch saal mein recovery hui. Isliye SIP ka rule hai — saat saal se kam ka paisa SIP mein nahi daalte, kyunki tab tak market ka time correction ka mauka nahi milta. Aur FD ka rule hai — jo paisa do se teen saal mein chahiye, wo SIP mein nahi daalte. Do instrument, do kaam — dono ko dushman samajhna galat hai.",
+          "caption": "20 साल: FD ₹26L (real ₹7L) vs SIP ₹76L"
+        },
+        {
+          "id": "ch6_checklist",
+          "duration": 108,
+          "layout": "checklist_cta",
+          "badge": "ACTION PLAN",
+          "headline": "FD kab sahi hai — आपका 4-Step Decision",
+          "items": [
+            "1. Emergency fund (6 महीने का खर्च) FD/RD में ही रखें",
+            "2. 2-3 साल में चाहिए पैसा → Debt/FD ठीक है",
+            "3. 7+ साल का पैसा → Index SIP में डालें",
+            "4. Tax slab 20%+ है तो FD पर 80TTA/80TTB देख लें"
+          ],
+          "cta": "अपना split आज तय करें",
+          "accent": "safe",
+          "narration": "To FD galat nahi hai — galat ye hai ki aap FD ko sab kuch samajh lete hain. Chaar practical rules, jo aap aaj hi apne paise par laga sakte hain. Pehla niyam: apne chhe mahine ka kharcha hamesha FD ya RD mein rakhein — emergency fund ke liye safety chahiye, return nahi. Agar achanak job chali jaye ya hospital ka kharcha aaye, to wahi chhe mahine ka cushion aapko bachayega. Us paise par return ki mat sochiye. Doosra niyam: agar paisa do se teen saal mein chahiye — ghar ka down payment, shaadi, bachche ki school fees — to FD, RD ya debt fund theek hai, kyunki wahan capital preservation zaroori hai. Teesra niyam: saat saal se zyada door ka paisa index SIP mein daalein — kyunki tab tak market ka poora cycle aapke saath kaam karta hai, aur aap crash ke baad recover hone ka waqt de sakte hain. Chautha niyam: agar aapka tax slab bees percent ya usse upar hai, to FD par section eighty T T A aur senior citizens ke liye eighty T T B ki chhoot zaroor check karein, aur agar aap higher slab mein hain to debt fund ke tax treatment ki tulna karein, kyunki wahan bhi farq padta hai. Ek aakhri baat, aur ye sabse zaroori hai: har saal kam se kam ek baar apne poore paise ki list banao — kitna emergency mein, kitna short term mein, kitna long term mein. Jo paisa kisi category mein nahi aata, wo risk mein hai. Ye chaar rules aaj hi lagaiye, aur apne aap ko wo number dikhaiye jo bank kabhi nahi dikhata. Video pasand aaya to subscribe karein aur apne parivar ke saath share karein — kyunki FD ki salah sabko milti hai, par ye ganit kisi nahi deta.",
+          "caption": "FD kab sahi hai — 4 practical rules"
+        }
+      ]
     }
   ]
 }
