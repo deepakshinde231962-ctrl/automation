@@ -1008,8 +1008,12 @@ def build_connected_series_description(
             pl_url = series_playlists.get(series_key, "")
             bridge_id, bridge_label = sdata["bridge_next"]
 
+            # Series videos previously jumped straight from the title into links, so their search
+            # snippet was a bare title with no keywords. Give them the same keyword paragraph.
             lines: list[str] = [
                 f"{title}",
+                "",
+                _search_snippet_paragraph(title, False),
                 "",
             ]
             linked_ids: list[str] = []
