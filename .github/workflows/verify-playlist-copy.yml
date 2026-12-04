@@ -1,4 +1,4 @@
-name: Verify Playlist Copy
+name: Verify Channel Copy
 on:
   workflow_dispatch:
 permissions:
@@ -33,6 +33,10 @@ jobs:
           (p/"credentials.json").write_text(json.dumps(c), encoding="utf-8")
           (p/"token.json").write_text(json.dumps(t), encoding="utf-8")
           PY
+      - name: Live description snippets
+        env:
+          PYTHONPATH: src
+        run: python3 scripts/description_snippet_report.py | tee -a /tmp/pl_report.md
       - name: Compare live playlist descriptions
         env:
           PYTHONPATH: src
