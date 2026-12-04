@@ -36,7 +36,7 @@ jobs:
       - name: Inspect series descriptions
         env:
           PYTHONPATH: src
-        run: python3 scripts/inspect_series_desc.py | tee -a /tmp/pl_report.md
+        run: python3 scripts/inspect_series_desc.py > /tmp/series.txt 2>&1; cat /tmp/series.txt
       - name: Compare live playlist descriptions
         env:
           PYTHONPATH: src
