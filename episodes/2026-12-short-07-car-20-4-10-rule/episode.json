@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-07-car-20-4-10-rule",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹50,000 Salary पर ₹10 Lakh की Car? बैंक खुश — आपकी Wealth 7 साल पीछे!",
+  "ab_title_variants": [
+    "कितनी Salary पर कौन सी Car लेनी चाहिए? 20/4/10 Rule ने बचाए लाखों!",
+    "₹10 Lakh की Car Loan EMI = 7 साल की बचत ख़त्म! ये 3 Numbers पहले देख लो"
+  ],
+  "thumbnail": {
+    "badge": "CAR BUYING MATH",
+    "headline": "₹10L CAR = 7 YR LOSS!",
+    "subheadline": "Car खरीदने का असली 20/4/10 नियम",
+    "metric_left": {
+      "label": "CAR VALUE (5 YR)",
+      "value": "₹4.8L",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "TOTAL PAID",
+      "value": "₹13.9L",
+      "tone": "gold"
+    }
+  },
+  "description": "₹50,000 Salary पर ₹10 Lakh की Car? बैंक खुश — आपकी Wealth 7 साल पीछे!\n\nइस वीडियो में हमने आसान हिंदी और असली भारतीय आँकड़ों (₹) के साथ पूरा गणित समझाया है — बिना किसी फालतू हाइप के।\n\nकमेंट में बताएं: ₹50K-₹80K salary पर नई कार लें या 2-3 साल पुरानी used car? आपकी राय क्या है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "car buying rule india",
+    "20 4 10 rule hindi",
+    "car loan emi trap",
+    "personal finance india",
+    "deep explains",
+    "car emi affordability india",
+    "how much car can i afford salary",
+    "20 4 10 rule explained hindi",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "₹50K-₹80K salary पर नई कार लें या 2-3 साल पुरानी used car? आपकी राय क्या है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "CAR BUYING MATH",
+      "headline": "₹10 Lakh की Car असल में ₹13.9 Lakh की पड़ती है!",
+      "subtext": "EMI + Petrol + Insurance + Depreciation का असली बिल",
+      "counter_from": 1000000,
+      "counter_to": 1390000,
+      "accent": "danger",
+      "narration": "पचास हज़ार सैलरी पर दस लाख की कार लेना कितना महंगा पड़ता है? पाँच साल में वह कार तेरह लाख नब्बे हज़ार ख़र्च करवाकर सिर्फ़ चार लाख अस्सी हज़ार की बचती है!",
+      "caption": "₹10L Car पर ₹13.9L खर्च — 5 साल में Value सिर्फ़ ₹4.8L!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "5 साल में Car Ownership का पूरा बिल",
+      "left_label": "Loan + Interest + Running",
+      "left_value": "₹13.9 Lakh आउटफ़्लो",
+      "left_pct": 94,
+      "right_label": "5 साल बाद Resale Value",
+      "right_value": "₹4.8 Lakh बची",
+      "right_pct": 34,
+      "accent": "gold",
+      "narration": "आठ लाख लोन पर सात साल की ईएमआई, हर साल इंश्योरेंस, सर्विस और पेट्रोल मिलाकर महीने के क़रीब बाईस से पच्चीस हज़ार रुपये सिर्फ़ कार में जाते हैं। यानी पचास हज़ार की आधी सैलरी एक घटती क़ीमत वाली मशीन खा जाती है।",
+      "caption": "महीने के ₹22,000+ सिर्फ़ एक घटती हुई Asset पर!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "THE 20/4/10 RULE",
+      "headline": "कार कभी सैलरी की आधे से ज़्यादा नहीं खानी चाहिए!",
+      "stamp": "APPLY 20/4/10 RULE",
+      "subtext": "20% Down Payment • Max 4 साल Loan • Total Cost <= 10% Income",
+      "accent": "danger",
+      "narration": "असली फाइनेंशियल नियम है बीस-चार-दस। कम से कम बीस परसेंट डाउन पेमेंट, चार साल से लंबा लोन नहीं, और ईएमआई plus पेट्रोल plus इंश्योरेंस आपकी मासिक इनकम के दस से पंद्रह परसेंट से ज़्यादा नहीं।",
+      "caption": "20% Down • Max 4 Yr Loan • <=10-15% Monthly Income!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "पहली Car लेने के 3 समझदार कदम",
+      "items": [
+        "1. कार की On-Road Price अपनी Annual Income के 50% से कम रखें",
+        "2. 2-3 साल पुरानी Certified Used Car पर 35% सीधे बचाएं",
+        "3. Car लेने से पहले 6 महीने की EMI जितनी SIP चलाकर टेस्ट करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "समझदार तरीका यह है कि कार की कीमत सालाना कमाई के आधे से कम रखें, या दो-तीन साल पुरानी अच्छी कंडीशन की सेकंड हैंड कार लेकर सीधे पैंतीस परसेंट डेप्रिसिएशन बचाएं।",
+      "caption": "सालाना कमाई का 50% बजट = Stress-Free Car!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपकी ड्रीम कार कौन सी है और आप 20/4/10 नियम से सहमत हैं? कमेंट में लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
