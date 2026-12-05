@@ -1957,6 +1957,16 @@ def run_channel_maintenance(
 CHAIN_MARKER = "▶️ अगला वीडियो (Next Video)"
 
 
+def _looks_like_search_snippet(line: str) -> bool:
+    """A real snippet paragraph leads with the money contrast or the finance keyword tail."""
+    text = " ".join(str(line or "").split())
+    if not text:
+        return False
+    if "का असली गणित" in text:
+        return True
+    return "Indian Personal Finance" in text and len(text) > 120
+
+
 def _is_chain_line(line: str) -> bool:
     """Detect the chain marker even when it carries stray spacing/emoji variants from older runs."""
     norm = " ".join(str(line).split())
@@ -2054,16 +2064,22 @@ def chain_new_video_to_previous(
             lines.pop(0)
 
         # The chain line MUST NOT become the first line: that is the search snippet YouTube renders,
-        # so a "अगला वीडियो" link there replaces the topic keywords and the video stops ranking.
-        # Keep whatever the description already opened with (our keyword paragraph) and put the
-        # chain line right after it.
+        # so an "अगला वीडियो" link there replaces the topic keywords and the video stops ranking.
+        # Older descriptions were built by the maintenance pass with the chain line already sitting in
+        # position 2, so "keep whatever is first" would faithfully preserve the polluted state — the
+        # first paragraph has to be repaired when it is not a keyword paragraph.
         head: list[str] = []
         rest: list[str] = lines
         if lines:
-            head = [lines[0]]
-            rest = lines[1:]
+            first = lines[0]
+            if _looks_like_search_snippet(first):
+                head = [first]
+                rest = lines[1:]
+            else:
+                # rebuild the snippet from the title we already have, and keep the old opening as body
+                head = [_search_snippet_paragraph(t["title"], False)]
             # our snippet paragraph may be followed by a blank separator; keep it tidy
-            if rest and not rest[0].strip():
+            while rest and not rest[0].strip():
                 rest = rest[1:]
         body = "\n".join(rest).lstrip()
         new_desc = "\n\n".join([*head, new_line, body]).strip()[:4900]
