@@ -7,7 +7,17 @@
   "retention_hours": 24.0,
   "cleanup_after_utc": "2026-12-04T02:30:37.246140+00:00",
   "source": "youtube_api",
-  "cleaned_up": false,
-  "cleaned_at_utc": null,
-  "cleanup_summary": null
+  "cleaned_up": true,
+  "cleaned_at_utc": "2026-12-04T07:42:27.280436+00:00",
+  "cleanup_summary": {
+    "local_files_deleted": 0,
+    "local_bytes_freed": 0,
+    "github_artifacts_deleted": 0,
+    "github_artifact_names": [],
+    "github_artifact_bytes_freed": 0,
+    "github_release_assets_deleted": 0,
+    "github_release_bytes_freed": 0,
+    "total_bytes_freed": 0,
+    "errors": []
+  }
 }

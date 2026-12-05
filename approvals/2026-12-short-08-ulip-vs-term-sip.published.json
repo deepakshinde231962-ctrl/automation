@@ -3,10 +3,10 @@
   "youtube_video_id": "kiMfl7s3HIc",
   "youtube_url": "https://www.youtube.com/watch?v=kiMfl7s3HIc",
   "privacy_status": "public",
-  "published_at_utc": "2026-12-05T00:58:00+00:00",
+  "published_at_utc": "2026-12-04T19:28:48.250309+00:00",
   "retention_hours": 24.0,
-  "cleanup_after_utc": "2026-12-06T00:58:00+00:00",
-  "source": "backfill_after_missing_receipt",
+  "cleanup_after_utc": "2026-12-05T19:28:48.250309+00:00",
+  "source": "youtube_api",
   "cleaned_up": false,
   "cleaned_at_utc": null,
   "cleanup_summary": null
