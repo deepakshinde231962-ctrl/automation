@@ -81,3 +81,30 @@ class TestFreshPublishSnippet(unittest.TestCase):
         # the title must not appear as its own paragraph right after
         paras = [p.strip() for p in out.split("\n\n") if p.strip()]
         self.assertNotEqual(paras[1] if len(paras) > 1 else "", title)
+
+
+class TestChainSnippetRepair(unittest.TestCase):
+    """Maintenance must repair a description where the chain line already sits on top."""
+
+    def test_polluted_opening_is_rebuilt(self):
+        from deep_explains.channel_optimizer import (
+            _is_chain_line,
+            _looks_like_search_snippet,
+            _search_snippet_paragraph,
+        )
+
+        polluted = (
+            "▶️  अगला वीडियो (Next Video): ₹50L Home Loan — https://youtu.be/x\n\n"
+            "₹65 का असली गणित: ₹65 Cr वाला Janitor — पूरा हिसाब आसान हिंदी में।\n\n"
+            "🔗 जुड़े हुए वीडियो ज़रूर देखें (Watch Next):"
+        )
+        self.assertTrue(_is_chain_line(polluted.splitlines()[0]))
+        self.assertFalse(_looks_like_search_snippet(polluted.splitlines()[0]))
+
+        lines = [ln for ln in polluted.splitlines() if not _is_chain_line(ln)]
+        while lines and not lines[0].strip():
+            lines.pop(0)
+        self.assertFalse(_looks_like_search_snippet(lines[0]) is False)
+        # the real snippet paragraph further down IS recognised, so it is not lost
+        self.assertTrue(any(_looks_like_search_snippet(ln) for ln in lines))
+        self.assertTrue(_search_snippet_paragraph("₹65 Cr वाला Janitor", False))

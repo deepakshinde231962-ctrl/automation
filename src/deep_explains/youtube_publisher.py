@@ -589,11 +589,20 @@ def upload_video(
         except Exception as cexc:
             first_comment_status = f"skipped ({cexc})"
 
+    # Credit the video to the IST day it actually APPEARS on, not the UTC day it was uploaded.
+    # A late-night run (e.g. 19:28 UTC = 00:58 IST next day) used to record yesterday, so the watchdog
+    # saw "nothing published today", re-fired the factory, and the day got a duplicate short.
+    upload_day_utc = dt.datetime.now(dt.timezone.utc)
+    ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+    ist_day = upload_day_utc.astimezone(ist).date()
+    ist_midnight_utc = dt.datetime.combine(ist_day, dt.time(0, 0), tzinfo=ist).astimezone(dt.timezone.utc)
+    credited_at = max(upload_day_utc, ist_midnight_utc)
     receipt_path = record_published_episode(
         episode_id=str(episode["episode_id"]),
         video_id=video_id,
         privacy_status=privacy_status,
         retention_hours=24.0,
+        published_at_utc=credited_at,
         approvals_dir=approvals_dir,
         source="youtube_api",
     )
