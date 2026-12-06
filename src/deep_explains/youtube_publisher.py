@@ -363,15 +363,18 @@ def _live_channel_video_ids(youtube: Any, max_results: int = 200) -> set[str]:
 def ensure_keyword_first_description(raw_desc: str, title: str, is_short: bool) -> str:
     """Guarantee that description line 1 is the keyword/money snippet, never the title.
 
-    Fresh episodes ship a description whose first line restates the title (and sometimes a chain
-    marker above it). YouTube renders that first paragraph in search, so it must carry the money
-    numbers and the Hindi finance keywords instead. Idempotent: an already-optimised description is
-    returned untouched.
+    Fresh episodes ship a description whose first paragraph restates the title (and sometimes a chain
+    marker above it). YouTube renders that first paragraph in the search snippet, so it must carry the
+    money numbers and the Hindi finance keywords instead.
+
+    Only the OPENING paragraph is rewritten — chapters, CTA, disclaimer and hashtags are preserved
+    verbatim, because losing the timestamp list also removes YouTube's chapter markers.
+    Idempotent: an already-optimised description is returned untouched.
     """
     from deep_explains.channel_optimizer import (
-        _build_optimized_description,
         _is_chain_line,
         _looks_like_search_snippet,
+        _search_snippet_paragraph,
         detect_video_niche,
     )
 
@@ -382,14 +385,28 @@ def ensure_keyword_first_description(raw_desc: str, title: str, is_short: bool) 
     while lines and (_is_chain_line(lines[0]) or not lines[0].strip()):
         lines.pop(0)
     desc = "\n".join(lines).strip()
+    if not desc:
+        return desc
 
-    first = (desc.split("\n") if desc else [""])[0]
-    if _looks_like_search_snippet(first):
+    # Split into paragraphs so only the first one is ever replaced.
+    paragraphs = [par.strip() for par in desc.split("\n\n") if par.strip()]
+    first_para = paragraphs[0] if paragraphs else ""
+    if _looks_like_search_snippet(first_para.splitlines()[0]):
         return desc  # already keyword-first, do not touch
 
     niche = detect_video_niche(title, desc[:600], [])
-    rebuilt = _build_optimized_description(title, desc, niche, is_short)
-    return rebuilt.strip() or desc
+    snippet = _search_snippet_paragraph(title, is_short)
+    if niche != "finance":
+        snippet = _search_snippet_paragraph(title, is_short)
+
+    rest = paragraphs[1:]
+    # Drop a leftover generic "आज का असली Money Math" filler paragraph: the snippet already carries
+    # those exact keywords, and on a fresh publish it is the old boilerplate line.
+    rest = [
+        par for par in rest
+        if not ("Indian Personal Finance" in par and len(par) < 320 and "00:00" not in par)
+    ]
+    return "\n\n".join([snippet, *rest]).strip()
 
 
 def upload_video(
