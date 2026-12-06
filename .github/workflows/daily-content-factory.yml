@@ -372,6 +372,37 @@ jobs:
             git push
           fi
 
+      - name: Announce the publish on Telegram
+        # Runs after the receipt is written, so the message can carry the real video id.
+        if: ${{ steps.autopub.outputs.published == 'true' && steps.autopub.outputs.youtube_url != '' }}
+        continue-on-error: true
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EP_TITLE: ${{ steps.build.outputs.title }}
+          YT_URL: ${{ steps.autopub.outputs.youtube_url }}
+          PRIVACY: ${{ steps.plan.outputs.privacy }}
+          PL_TITLE: ${{ steps.autopub.outputs.playlist_title }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ] || [ -z "$TELEGRAM_CHAT_ID" ]; then
+            echo "Telegram secrets not configured; skipping the announcement."
+            exit 0
+          fi
+          python3 - > /tmp/tg_msg.txt <<'PY'
+          import os
+          title = os.environ.get("EP_TITLE", "").strip()
+          url = os.environ.get("YT_URL", "").strip()
+          privacy = os.environ.get("PRIVACY", "public")
+          playlist = os.environ.get("PL_TITLE", "").strip()
+          lines = ["🎬 Naya video LIVE", "", f"*{title}*" if title else "", url]
+          if playlist:
+              lines += ["", f"📚 Playlist: {playlist}"]
+          if privacy != "public":
+              lines += ["", f"⚠️ Privacy: {privacy}"]
+          print("\n".join(x for x in lines if x))
+          PY
+          python3 scripts/telegram_notify.py --file /tmp/tg_msg.txt || echo "notify failed (non-blocking)"
+
       - name: Log Live YouTube Post & Close Any Open Review Issue for This Episode
         if: ${{ steps.autopub.outputs.published == 'true' }}
         env:

@@ -185,6 +185,8 @@ jobs:
         if: steps.check.outputs.published == 'false' || steps.live.outputs.confirmed != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           TODAY: ${{ steps.check.outputs.today }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
@@ -198,6 +200,9 @@ jobs:
             echo "- Watchdog run: ${RUN_URL}"
           } > /tmp/watchdog_body.md
           gh issue create --title "[WATCHDOG] Missing publish on ${TODAY} - factory re-fired" --body-file /tmp/watchdog_body.md
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            python3 scripts/telegram_notify.py --file /tmp/watchdog_body.md || echo "telegram notify failed"
+          fi
 
       - name: Report all-clear
         if: steps.check.outputs.published == 'true' && steps.live.outputs.confirmed == 'true'
