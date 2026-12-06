@@ -1,0 +1,74 @@
+name: Verify video live on YouTube
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: YouTube video id to verify
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --no-cache-dir google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+      - name: Query the live API
+        env:
+          VID: ${{ inputs.video_id }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - > /tmp/vv.txt 2>&1 <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src")
+          from deep_explains.youtube_publisher import build_runtime_token_payload, build_youtube_client
+
+          cred, tok = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""))
+          cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok), encoding="utf-8")
+
+          y = build_youtube_client()
+          vid = os.environ["VID"]
+          r = y.videos().list(part="snippet,status,statistics,contentDetails", id=vid).execute()
+          items = r.get("items") or []
+          if not items:
+              print(f"VIDEO NOT FOUND on the channel: {vid}")
+              raise SystemExit(1)
+          v = items[0]
+          sn, stt, det = v["snippet"], v.get("status", {}), v.get("contentDetails", {})
+          print(f"video id     : {v['id']}")
+          print(f"title        : {sn.get('title')}")
+          print(f"channel      : {sn.get('channelTitle')}")
+          print(f"published at : {sn.get('publishedAt')}")
+          print(f"privacy      : {stt.get('privacyStatus')}  upload={stt.get('uploadStatus')}")
+          print(f"duration     : {det.get('duration')}")
+          desc = (sn.get("description") or "").splitlines()
+          print(f"desc chars   : {len(sn.get('description') or '')}")
+          print(f"desc line 1  : {(desc[0] if desc else '')[:110]}")
+          print(f"desc line 2  : {(desc[1] if len(desc) > 1 else '')[:110]}")
+          print(f"tags         : {', '.join((sn.get('tags') or [])[:6])}")
+          print(f"views        : {v.get('statistics', {}).get('viewCount')}")
+          print()
+          ok = stt.get("privacyStatus") == "public" and stt.get("uploadStatus") == "processed"
+          print("LIVE CHECK   : " + ("PUBLIC + PROCESSED ✅" if ok else "NOT PUBLIC / PROCESSING ❌"))
+          pathlib.Path("/tmp/vv_ok").write_text("1" if ok else "0")
+          PY
+          RC=$?
+          cat /tmp/vv.txt
+          { echo "### live video verification"; echo '```'; cat /tmp/vv.txt; echo '```'; } > /tmp/vv.md
+          gh issue create --title "[VERIFY] live video ${{ inputs.video_id }}" --body-file /tmp/vv.md || true
+          exit $RC
