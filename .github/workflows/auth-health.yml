@@ -90,6 +90,14 @@ jobs:
           python3 scripts/token_health_report.py >> /tmp/auth.md 2>&1 || true
           gh issue create --title "[AUTH] YouTube token expired — publishes blocked" --body-file /tmp/auth.md
 
+      - name: Check OAuth branding pages are public
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 scripts/check_legal_urls.py | tee /tmp/urls.txt
+          echo "exit=$?" >> /tmp/urls.txt
+
       - name: Confirm healthy
         if: steps.probe.outputs.healthy == 'true'
         run: |
