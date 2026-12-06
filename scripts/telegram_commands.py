@@ -269,7 +269,13 @@ def main() -> int:
         msg = update.get("message") or {}
         chat = (msg.get("chat") or {}).get("id")
         text = (msg.get("text") or "").strip()
-        if chat is None or not text.startswith("/"):
+        if chat is None:
+            continue
+        if not text.startswith("/"):
+            # A plain message is not a command, but it still has to be confirmed or the poller
+            # re-reads it forever and never reaches the commands queued behind it.
+            if str(chat) == (allowed or str(chat)):
+                _save_offset(int(update.get("update_id", 0)) + 1)
             continue
 
         # First contact: the owner sent /start. Adopt this chat as the notification target so the
@@ -279,8 +285,12 @@ def main() -> int:
             registered = True
             reply(str(chat), "✅ Chat register ho gaya.\n\nAb /status, /video, /publish try karein.\n\n/help se poori list.")
             handled += 1
+            # Confirm the update, otherwise Telegram hands it back on every single poll.
+            _save_offset(int(update.get("update_id", 0)) + 1)
             continue
         if allowed and str(chat) != allowed:
+            # Advance past it so a stranger's message can never block the owner's queue.
+            _save_offset(int(update.get("update_id", 0)) + 1)
             continue  # only the owner drives the channel
         name = text.split()[0].lstrip("/").split("@")[0].lower()
         handler = COMMANDS.get(name)
