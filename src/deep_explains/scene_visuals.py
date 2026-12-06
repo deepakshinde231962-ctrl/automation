@@ -8,6 +8,8 @@ image matched directly to that scene's Hindi/English spoken narration & topic.
 from __future__ import annotations
 
 import base64
+import json
+import os
 from functools import lru_cache
 from pathlib import Path
 from typing import Any
@@ -307,6 +309,34 @@ def _score_text_for_visual(text_lower: str, keywords: tuple[str, ...]) -> int:
             score += 3 if (" " in kw or ord(kw[0]) > 127) else 2
     return score
 
+
+def _load_stock_catalog() -> list[tuple[str, tuple[str, ...]]]:
+    """Turn assets/scene_images/CATALOG.json into extra (filename, keywords) rows.
+
+    Each fetched topic contributes its own words plus the plain-language aliases the matcher already
+    understands, so a stock photo of "house keys" can answer an EMI scene without new plumbing.
+    """
+    path = SCENE_IMAGES_DIR / "CATALOG.json"
+    if not path.exists():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except Exception:
+        return []
+    rows: list[tuple[str, tuple[str, ...]]] = []
+    for topic, entry in data.items():
+        words: list[str] = [topic.replace("_", " ")]
+        words += [w for w in str(entry.get("query", "")).split() if len(w) > 3]
+        for fname in entry.get("files", []) or []:
+            if (SCENE_IMAGES_DIR / fname).exists():
+                rows.append((fname, tuple(dict.fromkeys(words))))
+    return rows
+
+
+if os.environ.get("DEEP_EXPLAINS_STOCK_CATALOG", "1") != "0":
+    _STOCK_ROWS = _load_stock_catalog()
+    if _STOCK_ROWS:
+        VISUAL_CATALOG = list(VISUAL_CATALOG) + _STOCK_ROWS
 
 def select_scene_image_paths(episode: dict[str, Any], scenes: list[dict[str, Any]]) -> list[Path]:
     """Return one exact matched editorial image Path for EVERY scene in `scenes`."""
