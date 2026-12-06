@@ -11,8 +11,12 @@ Files in this folder are plain text ready to paste into Google Sites:
 3. The home page already has the app description
 4. Right panel → **Pages** → **+** → name it `Privacy` → paste `privacy-page.txt`
 5. **Pages** → **+** → name it `Terms` → paste `terms-page.txt`
-6. Top right → **Publish** → choose a web address, e.g. `youtube-agent-deep-explains`
-7. Publish
+6. Top right → **Publish**. The dialog asks for a **Web address** — until you type a slug there, the
+   `Publish` button stays greyed out. Type a slug, e.g. `youtube-agent-deep-explains`. The full URL
+   becomes `https://sites.google.com/view/<slug>`.
+7. **Leave "Request public search engines not to display my site" UNCHECKED.** Tick it and Google cannot
+   crawl the page, which breaks the OAuth branding check.
+8. Confirm **Who can view my site: Anyone**, then click **Publish**.
 
 ## Resulting URLs (example)
 
