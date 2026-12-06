@@ -1,0 +1,89 @@
+name: Repair a live video description (keyword-first)
+on:
+  workflow_dispatch:
+    inputs:
+      video_id:
+        description: YouTube video id to repair
+        required: true
+      execute:
+        description: "true = write the fix to YouTube"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --no-cache-dir -r requirements.txt
+      - name: Repair
+        env:
+          VID: ${{ inputs.video_id }}
+          EXECUTE: ${{ inputs.execute }}
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 - > /tmp/rd.txt 2>&1 <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src")
+          from deep_explains.channel_optimizer import _looks_like_search_snippet
+          from deep_explains.youtube_publisher import (
+              build_runtime_token_payload, build_youtube_client, ensure_keyword_first_description,
+          )
+
+          cred, tok = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""))
+          cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok), encoding="utf-8")
+
+          y = build_youtube_client()
+          vid = os.environ["VID"]
+          v = (y.videos().list(part="snippet", id=vid).execute().get("items") or [None])[0]
+          if not v:
+              print(f"video {vid} not found"); raise SystemExit(1)
+          sn = v["snippet"]
+          title, old = sn["title"], sn.get("description", "")
+          is_short = "#shorts" in (title + old).lower()
+          print(f"title        : {title}")
+          print(f"old line 1   : {(old.splitlines() or [''])[0][:110]}")
+          print(f"old snippet? : {_looks_like_search_snippet((old.splitlines() or [''])[0])}")
+
+          new = ensure_keyword_first_description(old, title, is_short)
+          print(f"new line 1   : {new.splitlines()[0][:110]}")
+          print(f"new snippet? : {_looks_like_search_snippet(new.splitlines()[0])}")
+          print(f"chars: {len(old)} -> {len(new)}")
+
+          if new.strip() == old.strip():
+              print("ALREADY OK — nothing to write")
+          elif os.environ.get("EXECUTE") == "true":
+              y.videos().update(part="snippet", body={"id": vid, "snippet": {
+                  "title": title,
+                  "description": new[:4900],
+                  "tags": sn.get("tags", []),
+                  "categoryId": sn.get("categoryId", "27"),
+                  "defaultLanguage": "hi",
+              }}).execute()
+              print("WRITTEN to YouTube ✅")
+          else:
+              print("dry run (execute=false)")
+          PY
+          RC=$?
+          cat /tmp/rd.txt
+          { echo "### description repair"; echo '```'; cat /tmp/rd.txt; echo '```'; } > /tmp/rd.md
+          gh issue create --title "[REPAIR] description ${{ inputs.video_id }}" --body-file /tmp/rd.md || true
+          exit $RC

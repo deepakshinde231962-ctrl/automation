@@ -360,6 +360,38 @@ def _live_channel_video_ids(youtube: Any, max_results: int = 200) -> set[str]:
     return ids
 
 
+def ensure_keyword_first_description(raw_desc: str, title: str, is_short: bool) -> str:
+    """Guarantee that description line 1 is the keyword/money snippet, never the title.
+
+    Fresh episodes ship a description whose first line restates the title (and sometimes a chain
+    marker above it). YouTube renders that first paragraph in search, so it must carry the money
+    numbers and the Hindi finance keywords instead. Idempotent: an already-optimised description is
+    returned untouched.
+    """
+    from deep_explains.channel_optimizer import (
+        _build_optimized_description,
+        _is_chain_line,
+        _looks_like_search_snippet,
+        detect_video_niche,
+    )
+
+    desc = (raw_desc or "").strip()
+    # The chain marker sits above the snippet after a later upload re-points older videos at the
+    # newest one; it must never occupy line 1 of a fresh upload.
+    lines = desc.splitlines()
+    while lines and (_is_chain_line(lines[0]) or not lines[0].strip()):
+        lines.pop(0)
+    desc = "\n".join(lines).strip()
+
+    first = (desc.split("\n") if desc else [""])[0]
+    if _looks_like_search_snippet(first):
+        return desc  # already keyword-first, do not touch
+
+    niche = detect_video_niche(title, desc[:600], [])
+    rebuilt = _build_optimized_description(title, desc, niche, is_short)
+    return rebuilt.strip() or desc
+
+
 def upload_video(
     episode_dir: Path,
     video_file: Path | None = None,
@@ -384,6 +416,15 @@ def upload_video(
     # and clickable binge-chain Watch Next links so every daily upload fuels session watch time!
     raw_desc = str(episode.get("description", "")).strip()
     is_short_ep = str(episode.get("format", "")).lower() == "short"
+
+    # Never publish a description whose first line repeats the title or carries a chain marker:
+    # YouTube renders that first paragraph as the search snippet, and a title repeat there
+    # throws away every money keyword the episode was optimised for.
+    try:
+        raw_desc = ensure_keyword_first_description(raw_desc, episode["title"], is_short_ep)
+        print(f"[snippet-guard] description line 1: {raw_desc.splitlines()[0][:90]}")
+    except Exception as exc:  # the guard must never block a publish
+        print(f"[snippet-guard] skipped: {exc}")
     if video_file and video_file.exists():
         try:
             import subprocess

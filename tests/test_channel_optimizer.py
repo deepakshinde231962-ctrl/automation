@@ -108,3 +108,42 @@ class TestChainSnippetRepair(unittest.TestCase):
         # the real snippet paragraph further down IS recognised, so it is not lost
         self.assertTrue(any(_looks_like_search_snippet(ln) for ln in lines))
         self.assertTrue(_search_snippet_paragraph("₹65 Cr वाला Janitor", False))
+
+
+# --- publish-time snippet guard: line 1 must be the keyword/money snippet, never the title ---
+
+GUARD_TITLE = "Atomic Habits Money Edition: 1% रोज़ का बदलाव 37× अमीर कैसे बनाता है?"
+GUARD_POLLUTED = (
+    GUARD_TITLE
+    + "\n\nआज का असली Money Math: हिंदी में Indian Personal Finance\n\n"
+    "Timestamps / Chapters:\n00:00 - शुरुआत"
+)
+GUARD_CHAINED = "▶️ अगला वीडियो (Next Video): पिछली वीडियो देखें\n" + GUARD_POLLUTED
+
+
+def test_publish_guard_replaces_title_repeat_with_money_snippet():
+    from deep_explains.channel_optimizer import _looks_like_search_snippet
+    from deep_explains.youtube_publisher import ensure_keyword_first_description
+
+    out = ensure_keyword_first_description(GUARD_POLLUTED, GUARD_TITLE, False)
+    first = out.splitlines()[0]
+    assert first.strip() != GUARD_TITLE
+    assert _looks_like_search_snippet(first)
+
+
+def test_publish_guard_strips_a_chain_marker_off_line_one():
+    from deep_explains.channel_optimizer import _looks_like_search_snippet
+    from deep_explains.youtube_publisher import ensure_keyword_first_description
+
+    out = ensure_keyword_first_description(GUARD_CHAINED, GUARD_TITLE, False)
+    first = out.splitlines()[0]
+    assert not first.startswith("▶️ अगला वीडियो")
+    assert _looks_like_search_snippet(first)
+
+
+def test_publish_guard_is_idempotent():
+    from deep_explains.youtube_publisher import ensure_keyword_first_description
+
+    once = ensure_keyword_first_description(GUARD_POLLUTED, GUARD_TITLE, False)
+    twice = ensure_keyword_first_description(once, GUARD_TITLE, False)
+    assert once == twice
