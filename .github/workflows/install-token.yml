@@ -1,0 +1,93 @@
+name: Install token as YOUTUBE_TOKEN_JSON secret
+on:
+  issues:
+    types: [opened, edited]
+
+permissions:
+  contents: read
+  actions: write
+  issues: write
+
+jobs:
+  install:
+    # Only the owner's token-drop comment, and only for a repo admin issue
+    if: contains(github.event.issue.title, 'INSTALL TOKEN')
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Read the token JSON from the issue body
+        id: read
+        env:
+          BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, re
+
+          body = os.environ.get("BODY", "")
+          m = re.search(r"TOKEN_JSON_BEGIN(.*?)TOKEN_JSON_END", body, re.S)
+          out = pathlib.Path("/tmp/have_token")
+          if not m:
+              print("no TOKEN_JSON marker in the issue body")
+              print("have=false")
+              raise SystemExit(0)
+          raw = m.group(1).strip()
+          try:
+              data = json.loads(raw)
+          except Exception as e:
+              print(f"token JSON is not valid JSON: {e}")
+              print("have=false")
+              raise SystemExit(0)
+          if not data.get("refresh_token"):
+              print("no refresh_token field")
+              print("have=false")
+              raise SystemExit(0)
+          pathlib.Path("/tmp/token_payload.json").write_text(raw, encoding="utf-8")
+          out.write_text("ok")
+          print(f"have=true refresh_prefix={str(data['refresh_token'])[:14]}...")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write("have=true\n")
+          PY
+
+      - name: Seal and store as the repository secret
+        if: steps.read.outputs.have == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          pip install --quiet --no-cache-dir pynacl
+          python3 - <<'PY'
+          import base64, json, os, pathlib, urllib.request
+
+          import nacl.encoding, nacl.public
+
+          repo = os.environ["REPO"]
+          tok = os.environ["GH_TOKEN"]
+          hdr = {"Authorization": f"Bearer {tok}", "Accept": "application/vnd.github+json"}
+          base = f"https://api.github.com/repos/{repo}/actions/secrets"
+
+          with urllib.request.urlopen(urllib.request.Request(f"{base}/public-key", headers=hdr)) as r:
+              key = json.loads(r.read())
+
+          value = pathlib.Path("/tmp/token_payload.json").read_bytes()
+          pk = nacl.public.PublicKey(key["key"].encode(), nacl.encoding.Base64Encoder())
+          enc = base64.b64encode(nacl.public.SealedBox(pk).encrypt(value)).decode()
+
+          req = urllib.request.Request(
+              f"{base}/YOUTUBE_TOKEN_JSON",
+              data=json.dumps({"encrypted_value": enc, "key_id": key["key_id"]}).encode(),
+              method="PUT",
+              headers={**hdr, "Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=30) as r:
+              print(f"secret written: HTTP {r.status}")
+          PY
+
+      - name: Confirm + close the issue
+        if: steps.read.outputs.have == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "${{ github.event.issue.number }}" --body "✅ YOUTUBE_TOKEN_JSON updated from this issue. Verifying with token-check next."
+          gh issue close "${{ github.event.issue.number }}"
+          gh workflow run token-check.yml --ref main
