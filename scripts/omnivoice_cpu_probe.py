@@ -54,11 +54,18 @@ def main() -> int:
     try:
         model = OmniVoice.from_pretrained(model_id, device_map="cpu", dtype=torch.float32)
         step(f"model loaded in {time.time() - t0:.0f}s")
+        # Record the real vocabulary so the instruct string is never guessed again.
+        for attr in ("instruct_vocab", "INSTRUCT_VOCAB", "_INSTRUCT_CATEGORIES"):
+            vocab = getattr(model, attr, None) or getattr(sys.modules.get(type(model).__module__), attr, None)
+            if vocab:
+                step(f"vocab[{attr}]: {str(vocab)[:600]}")
+                break
     except Exception as exc:
         step(f"model load failed: {str(exc)[:300]}")
         return write(verdict)
 
-    instruct = os.environ.get("OMNIVOICE_INSTRUCT", "female, adult, moderate pitch").strip()
+    # The engine validates this string against a fixed taxonomy; "adult" is not a token, "young adult" is.
+    instruct = os.environ.get("OMNIVOICE_INSTRUCT", "female, young adult, moderate pitch").strip()
     rendered: list[dict[str, object]] = []
 
     for label, text, extra in SAMPLES:
