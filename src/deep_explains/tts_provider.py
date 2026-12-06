@@ -31,7 +31,9 @@ from deep_explains.security import require_paid_approval
 DEFAULT_FEMALE_EDGE_VOICE = "hi-IN-SwaraNeural"
 DEFAULT_EDGE_VOICE = DEFAULT_FEMALE_EDGE_VOICE
 DEFAULT_GOOGLE_CHIRP3_VOICE = "hi-IN-Chirp3-HD-Aoede"
-DEFAULT_OMNIVOICE_INSTRUCT = "female, adult, warm, natural"
+# The engine validates these tokens against its own taxonomy; a bad token aborts the render.
+# Valid English items: female/male, child/young adult/elder, <pitch>, <accent>, whisper.
+DEFAULT_OMNIVOICE_INSTRUCT = "female, young adult, moderate pitch"
 DEFAULT_VOICE_REF_AUDIO = Path(__file__).resolve().parents[2] / "assets" / "voices" / "deep_explains_female_ref.mp3"
 DEFAULT_VOICE_REF_TEXT = (
     "साठ हज़ार रुपये का क्रेडिट कार्ड बिल आया, आपने तीन हज़ार रुपये भर दिए, "
