@@ -121,6 +121,10 @@ jobs:
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: |
           set +e
+          # Never let this step end without a verdict: a missing output reads as "" downstream and
+          # the re-fire condition treats that as a miss, so a silent crash looks like a failed publish.
+          echo "confirmed=false" >> "$GITHUB_OUTPUT"
+          echo "debug-secrets: creds=$([ -n "$YOUTUBE_CREDENTIALS_JSON" ] && echo yes || echo no) rt=$([ -n "$REFRESH_TOKEN" ] && echo yes || echo no) tokjson=$([ -n "$YOUTUBE_TOKEN_JSON" ] && echo yes || echo no)"
           python3 - > /tmp/live_out.txt 2>&1 <<'PY'
           import json, os, pathlib, re, sys
           sys.path.insert(0, "src")
