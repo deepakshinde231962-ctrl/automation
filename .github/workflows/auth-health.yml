@@ -1,0 +1,95 @@
+name: YouTube Auth Health (token expiry early warning)
+on:
+  schedule:
+    # Two cheap read-only probes a day, off the congested minutes.
+    - cron: "43 1 * * *"    # 07:13 IST
+    - cron: "17 12 * * *"   # 17:47 IST
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: auth-health
+  cancel-in-progress: false
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install minimal deps
+        run: pip install --no-cache-dir google-api-python-client google-auth google-auth-oauthlib google-auth-httplib2
+
+      - name: Probe the OAuth refresh token (1 quota unit)
+        id: probe
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src")
+          from deep_explains.youtube_publisher import build_runtime_token_payload, build_youtube_client
+
+          out = pathlib.Path("/tmp/probe.txt")
+          if not os.environ.get("YOUTUBE_CREDENTIALS_JSON"):
+              out.write_text("MISSING_SECRETS: YOUTUBE_CREDENTIALS_JSON is empty", encoding="utf-8")
+              print(open(out).read()); raise SystemExit(0)
+
+          try:
+              cred, tok = build_runtime_token_payload(
+                  credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+                  token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+                  refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+              )
+              cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
+              (cfg / "credentials.json").write_text(json.dumps(cred), encoding="utf-8")
+              (cfg / "token.json").write_text(json.dumps(tok), encoding="utf-8")
+              y = build_youtube_client()
+              ch = y.channels().list(part="snippet,statistics", mine=True).execute()
+              item = (ch.get("items") or [{}])[0]
+              subs = item.get("statistics", {}).get("subscriberCount", "?")
+              out.write_text(f"OK: authorised as {item.get('snippet',{}).get('title','?')} ({subs} subs)", encoding="utf-8")
+          except Exception as exc:
+              out.write_text(f"BROKEN: {type(exc).__name__}: {str(exc)[:400]}", encoding="utf-8")
+          finally:
+              for f in ("credentials.json", "token.json"):
+                  try: (pathlib.Path("config") / f).unlink()
+                  except Exception: pass
+          print(pathlib.Path("/tmp/probe.txt").read_text(encoding="utf-8"))
+          PY
+          if grep -q "^BROKEN\|^MISSING_SECRETS" /tmp/probe.txt; then
+            echo "healthy=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "healthy=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Open a re-auth issue (once) when the token is dead
+        if: steps.probe.outputs.healthy == 'false'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          EXISTING=$(gh issue list --state open --search "in:title [AUTH] YouTube token" --json number --jq 'length')
+          if [ "${EXISTING:-0}" -gt 0 ]; then
+            echo "An open [AUTH] issue already exists — not duplicating."
+            exit 0
+          fi
+          cat .github/issue-templates/auth-broken.md > /tmp/auth.md
+          printf "\n\n```\n%s\n```\n" "$(cat /tmp/probe.txt)" >> /tmp/auth.md
+          gh issue create --title "[AUTH] YouTube token expired — publishes blocked" --body-file /tmp/auth.md
+
+      - name: Confirm healthy
+        if: steps.probe.outputs.healthy == 'true'
+        run: |
+          echo "Token is valid: $(cat /tmp/probe.txt)"
