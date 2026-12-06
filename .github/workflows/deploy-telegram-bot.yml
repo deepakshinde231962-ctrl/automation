@@ -1,0 +1,88 @@
+name: Deploy Telegram Serverless bot
+
+on:
+  workflow_dispatch:
+    inputs:
+      migrate:
+        description: "true = apply database migrations after push"
+        required: false
+        default: "false"
+  push:
+    branches: [main]
+    paths:
+      - "telegram_serverless/**"
+      - ".github/workflows/deploy-telegram-bot.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Install the Telegram Serverless CLI
+        run: npm install --no-fund --no-audit --prefix .ci-tgcloud @tgcloud/cli@0.2.0
+
+      - name: Verify the project layout before touching the cloud
+        run: |
+          set -e
+          cd telegram_serverless
+          test -f tgcloud.jsonc || { echo "tgcloud.jsonc missing"; exit 1; }
+          test -f tgcloud/schema.js || { echo "schema.js missing"; exit 1; }
+          test -d tgcloud/handlers || { echo "handlers/ missing"; exit 1; }
+          n=$(find tgcloud/handlers -name '*.js' | wc -l)
+          echo "handlers found: $n"
+          test "$n" -ge 1 || { echo "no handlers"; exit 1; }
+          for f in $(find tgcloud -name '*.js'); do
+            node --check "$f" || { echo "syntax error in $f"; exit 1; }
+          done
+          echo "layout + syntax OK"
+
+      - name: Push to Telegram
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+          TGCLOUD_ASSUME_TTY: "1"
+        run: |
+          if [ -z "$TGCLOUD_TOKEN" ]; then
+            echo "TGCLOUD_TOKEN secret is not set."
+            echo "Get it from @BotFather -> your bot -> Serverless -> CLI Access."
+            exit 1
+          fi
+          CLI="$GITHUB_WORKSPACE/.ci-tgcloud/node_modules/.bin/tgcloud"
+          test -x "$CLI" || { echo "CLI not installed"; exit 1; }
+          cd telegram_serverless
+          "$CLI" status || true
+          "$CLI" push
+
+      - name: Apply database migrations
+        if: ${{ inputs.migrate == 'true' }}
+        env:
+          TGCLOUD_TOKEN: ${{ secrets.TGCLOUD_TOKEN }}
+          TGCLOUD_ASSUME_TTY: "1"
+        run: |
+          CLI="$GITHUB_WORKSPACE/.ci-tgcloud/node_modules/.bin/tgcloud"
+          cd telegram_serverless
+          # migrate asks for confirmation; --yes is not guaranteed across versions, so pipe yesses.
+          yes | "$CLI" migrate || "$CLI" migrate
+
+      - name: Report the outcome
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "### Telegram bot deploy"
+            echo ""
+            echo "- Job status: **${{ job.status }}**"
+            echo "- Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"
+            echo ""
+            echo "Proof it is live: send \`/help\` to the bot in Telegram."
+          } > /tmp/tgdeploy.md
+          gh issue create --title "[TELEGRAM] deploy ${{ job.status }}" --body-file /tmp/tgdeploy.md || true

@@ -1,0 +1,10 @@
+{
+  // Telegram Serverless project for the Deep Explains channel bot.
+  //
+  // This bot is a REMOTE CONTROL, not a compute host: Telegram can't run Python, ffmpeg or hold an
+  // MP4, so every command here dispatches a GitHub Actions workflow (or reads the live YouTube API
+  // through it) and replies with the result. The rendering/uploading stays on Actions.
+  //
+  // Linked with `npx tgcloud login` (or TGCLOUD_TOKEN in CI). Never commit that token.
+  "project_schema_version": 1
+}
