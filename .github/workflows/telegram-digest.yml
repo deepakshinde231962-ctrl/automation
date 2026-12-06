@@ -1,0 +1,42 @@
+name: Telegram daily digest
+
+on:
+  schedule:
+    # 12:00 IST - after the morning publish slot, before the evening one.
+    - cron: "30 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: write
+  issues: read
+
+jobs:
+  digest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Build and send the digest
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - > /tmp/digest.txt <<'PY'
+          import sys
+          sys.path.insert(0, "scripts")
+          from telegram_commands import cmd_status
+          print("☀️ Roz ka update\n")
+          print(cmd_status())
+          PY
+          if [ ! -s /tmp/digest.txt ]; then
+            echo "digest came out empty"; exit 1
+          fi
+          python3 scripts/telegram_notify.py --file /tmp/digest.txt

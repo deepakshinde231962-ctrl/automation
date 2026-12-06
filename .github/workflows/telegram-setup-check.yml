@@ -1,0 +1,102 @@
+name: Telegram setup check
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify the bot token and find the chat id
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 - > /tmp/tg_setup.txt 2>&1 <<'PY'
+          import json, os, sys, urllib.request
+
+          token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+          chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+
+          if not token:
+              print("❌ TELEGRAM_BOT_TOKEN secret is missing.")
+              print()
+              print("1. Telegram par @BotFather kholiye")
+              print("2. /newbot bhejiye, naam aur username chuniye")
+              print("3. Jo token mile (123456:ABC-...) use GitHub secret TELEGRAM_BOT_TOKEN me daaliye")
+              raise SystemExit(1)
+
+          req = urllib.request.Request(f"https://api.telegram.org/bot{token}/getMe")
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  me = json.loads(resp.read())
+          except Exception as exc:
+              print(f"❌ Token rejected: {str(exc)[:160]}")
+              raise SystemExit(1)
+
+          if not me.get("ok"):
+              print(f"❌ Token rejected: {me.get('description')}")
+              raise SystemExit(1)
+
+          bot = me["result"]
+          print(f"✅ Bot token works — @{bot.get('username')} ({bot.get('first_name')})")
+          print()
+
+          if not chat:
+              req = urllib.request.Request(f"https://api.telegram.org/bot{token}/getUpdates")
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  updates = json.loads(resp.read()).get("result", [])
+              found = []
+              for u in updates:
+                  msg = u.get("message") or u.get("channel_post") or {}
+                  c = msg.get("chat") or {}
+                  if c.get("id") is not None and str(c["id"]) not in [f[0] for f in found]:
+                      found.append((str(c["id"]), c.get("username") or c.get("first_name") or c.get("title") or "?"))
+              if found:
+                  print("✅ Chat mil gaya — TELEGRAM_CHAT_ID secret me daaliye:")
+                  for cid, who in found:
+                      print(f"    {cid}   ({who})")
+              else:
+                  print("⚠️ TELEGRAM_CHAT_ID missing aur koi message nahi mila.")
+                  print("   Apne bot ko Telegram par kholiye aur /start bhejiye, phir ye check dobara chalaaiye.")
+              raise SystemExit(0)
+
+          body = json.dumps({
+              "chat_id": chat,
+              "text": "✅ Deep Explains bot connected.\n\n/help bhejiye commands ke liye.",
+              "disable_web_page_preview": True,
+          }).encode()
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/sendMessage",
+              data=body, headers={"Content-Type": "application/json"}, method="POST")
+          try:
+              with urllib.request.urlopen(req, timeout=20) as resp:
+                  sent = json.loads(resp.read())
+          except Exception as exc:
+              print(f"❌ Message bhejne me fail: {str(exc)[:160]}")
+              print("   Chat id galat ho sakta hai. Bot ko /start bhejiye aur dobara check karein.")
+              raise SystemExit(1)
+
+          if sent.get("ok"):
+              print(f"✅ Test message bhej diya chat {chat} par — Telegram check karein.")
+          else:
+              print(f"❌ {sent.get('description')}")
+              raise SystemExit(1)
+          PY
+          RC=$?
+          cat /tmp/tg_setup.txt
+          { echo "### telegram setup check"; echo '```'; cat /tmp/tg_setup.txt; echo '```'; } > /tmp/tg_setup.md
+          gh issue create --title "[TELEGRAM] setup check" --body-file /tmp/tg_setup.md || true
+          exit $RC

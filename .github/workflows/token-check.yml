@@ -23,6 +23,8 @@ jobs:
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           set +e
           python3 - > /tmp/tc_out.txt 2>&1 <<'PY'
@@ -74,4 +76,9 @@ jobs:
             echo '```'
           } > /tmp/tc_issue.md
           gh issue create --title "[TOKEN CHECK] $(date -u +%Y-%m-%dT%H:%MZ)" --body-file /tmp/tc_issue.md || true
+          # The verdict reaches the phone too: a dead token is the failure that silently blocks every
+          # Long, so it must never wait for the owner to open GitHub.
+          if [ -n "$TELEGRAM_BOT_TOKEN" ] && [ -n "$TELEGRAM_CHAT_ID" ]; then
+            python3 scripts/telegram_notify.py --file /tmp/tc_out.txt || echo "telegram notify failed"
+          fi
           exit $RC
