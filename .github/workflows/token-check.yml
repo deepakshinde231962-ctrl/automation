@@ -19,11 +19,14 @@ jobs:
       - name: Probe
         id: p
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        env:
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: |
-          python3 - <<'PY'
+          set +e
+          python3 - > /tmp/tc_out.txt 2>&1 <<'PY'
           import json, os, pathlib, sys
           sys.path.insert(0, "src")
           from deep_explains.youtube_publisher import build_runtime_token_payload, build_youtube_client
@@ -63,3 +66,13 @@ jobs:
                   try: (cfg / f).unlink()
                   except Exception: pass
           PY
+          RC=$?
+          cat /tmp/tc_out.txt
+          {
+            echo "### Token check result"
+            echo '```'
+            cat /tmp/tc_out.txt
+            echo '```'
+          } > /tmp/tc_issue.md
+          gh issue create --title "[TOKEN CHECK] $(date -u +%Y-%m-%dT%H:%MZ)" --body-file /tmp/tc_issue.md || true
+          exit $RC
