@@ -67,6 +67,9 @@ def _hex_to_rgba(hex_color: str, alpha: int = 255) -> tuple[int, int, int, int]:
     return (int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16), alpha)
 
 
+KEN_BURNS_OVERSAMPLE = 1.12
+
+
 def _bake_scene_photo_canvas(
     photo_path: Path,
     width: int,
@@ -77,7 +80,13 @@ def _bake_scene_photo_canvas(
     n_bars: int,
     out_png: Path,
 ) -> Path:
-    """Pre-render a scene's photo backdrop + framed editorial card ONCE per scene via Pillow (25x faster)."""
+    """Pre-render a scene's photo backdrop + framed editorial card ONCE per scene via Pillow (25x faster).
+
+    The canvas is baked at KEN_BURNS_OVERSAMPLE so the compositor can pan a `width x height` window
+    across it (a still backdrop reads as a slideshow; a slow push-in reads as film).
+    """
+    width = int(width * KEN_BURNS_OVERSAMPLE)
+    height = int(height * KEN_BURNS_OVERSAMPLE)
     from PIL import Image, ImageDraw, ImageOps  # type: ignore
 
     photo = Image.open(photo_path).convert("RGB")
@@ -89,15 +98,24 @@ def _bake_scene_photo_canvas(
     bg_fit.putalpha(photo_alpha)
     canvas = Image.alpha_composite(base, bg_fit)
 
-    # Top/bottom editorial gradient scrim so headlines & captions always pop crisply
+    # Top/bottom editorial gradient scrim so headlines & captions always pop crisply.
+    # The tint follows the scene's accent colour, which the storyboard already varies by mood
+    # (shock = warm red, comparison = blue, checklist = green), so consecutive scenes do not
+    # all sit on the same navy wash.
     scrim = Image.new("RGBA", (width, height), (0, 0, 0, 0))
     draw_s = ImageDraw.Draw(scrim)
+    tint = _hex_to_rgba(acc_hex, 255)[:3]
+    base_tint = (5, 8, 20)
+    mix = lambda k: tuple(int(base_tint[i] * (1 - k) + tint[i] * k) for i in range(3))  # noqa: E731
+    edge_rgb = mix(0.22)
+    mid_rgb = mix(0.06)
     for y in range(0, height, 4):
         frac = y / max(1, height - 1)
         # Darker at top & bottom, clearer in middle
         a_f = 0.72 * ((2.0 * frac - 1.0) ** 2) + 0.30
         a_i = max(0, min(230, int(a_f * 255)))
-        draw_s.rectangle([(0, y), (width, min(height, y + 4))], fill=(5, 8, 20, a_i))
+        rgb = edge_rgb if abs(frac - 0.5) > 0.25 else mid_rgb
+        draw_s.rectangle([(0, y), (width, min(height, y + 4))], fill=(*rgb, a_i))
     canvas = Image.alpha_composite(canvas, scrim)
 
     # On 9:16 Shorts, also place a crisp, full-clarity rounded cinema photo card cleanly below hero box
@@ -138,17 +156,58 @@ def _bake_scene_photo_canvas(
     return out_png
 
 
-def _render_composite_worker(task: tuple[str, str | None]) -> bytes:
-    """Render transparent HarfBuzz vector overlay and composite onto pre-baked scene photo canvas."""
+def _ken_burns_frame(
+    canvas_path: Path,
+    width: int,
+    height: int,
+    progress: float,
+    direction: int = 1,
+) -> "object":
+    """Return a `width x height` crop of an oversized canvas, panned across the scene's duration.
+
+    A still photo behind moving text reads as a slide; a slow push-in reads as film. The canvas is
+    rendered at 1.12x so there is always spare pixel to pan into, and the motion is clamped to the
+    canvas bounds so no edge ever shows.
+
+    `direction` alternates per scene (1 = push in from the left, -1 = drift right) so consecutive
+    scenes do not repeat the same move.
+    """
+    from PIL import Image  # type: ignore
+
+    img = Image.open(canvas_path).convert("RGB")
+    cw, ch = img.size
+    zmax = min(cw / width, ch / height)          # how much we can zoom before running out of pixel
+    zoom = 1.0 + 0.10 * max(0.0, min(1.0, progress))   # 1.00 -> 1.10 over the scene
+    crop_w = int(cw / (zoom * zmax))
+    crop_h = int(ch / (zoom * zmax))
+    max_x = max(0, cw - crop_w)
+    max_y = max(0, ch - crop_h)
+    # Horizontal drift with the scene; a third of the vertical range keeps the subject in frame.
+    x = int(max_x * (0.5 + 0.45 * direction * (progress - 0.5)))
+    x = max(0, min(max_x, x))
+    y = int(max_y * 0.5)
+    return img.resize((width, height), Image.Resampling.LANCZOS) if (crop_w, crop_h) == (cw, ch) \
+        else img.crop((x, y, x + crop_w, y + crop_h)).resize((width, height), Image.Resampling.LANCZOS)
+
+def _render_composite_worker(task: tuple[str, str | None, float, int, int, int]) -> bytes:
+    """Render the vector overlay and composite it onto a slowly panning photo canvas.
+
+    Task shape: (svg, bg_path, progress, direction, width, height). `progress` is how far through the
+    scene we are (0..1) and drives the Ken Burns crop, so the backdrop moves while the text is static.
+    """
     import io
     from PIL import Image  # type: ignore
 
-    svg_string, bg_path_str = task
+    svg_string, bg_path_str, progress, direction, width, height = task
     overlay_png = _render_svg_worker(svg_string)
     if not bg_path_str:
         return overlay_png
 
-    bg = Image.open(bg_path_str).convert("RGBA")
+    bg_path = Path(bg_path_str)
+    try:
+        bg = _ken_burns_frame(bg_path, width, height, progress, direction).convert("RGBA")
+    except Exception:
+        bg = Image.open(bg_path).convert("RGBA")
     ov = Image.open(io.BytesIO(overlay_png)).convert("RGBA")
     comp = Image.alpha_composite(bg, ov).convert("RGB")
     buf = io.BytesIO()
@@ -951,13 +1010,22 @@ def render_broadcast_mp4(
                 s_idx = i
                 break
         bg_str = scene_bg_paths[s_idx] if use_pillow_composite else None
+        # Ken Burns: how far through this scene are we, and which way should the camera drift?
+        sc = scenes[s_idx] if scenes else {"start": 0.0, "end": max(target_dur, 0.001)}
+        span = max(0.001, float(sc.get("end", target_dur)) - float(sc.get("start", 0.0)))
+        progress = max(0.0, min(1.0, (t - float(sc.get("start", 0.0))) / span))
+        direction = 1 if s_idx % 2 == 0 else -1
         svg = render_frame_svg(
             episode, scenes, t, target_dur, width, height, include_photos=not use_pillow_composite
         )
-        key = hashlib.sha1(f"{bg_str or ''}|{svg}".encode("utf-8")).hexdigest()
+        # The overlay itself changes with time (captions), so progress must be part of the key or
+        # every frame would reuse the first crop.
+        key = hashlib.sha1(
+            f"{bg_str or ''}|{direction}|{progress:.3f}|{svg}".encode("utf-8")
+        ).hexdigest()
         frame_keys.append(key)
         if key not in unique_tasks:
-            unique_tasks[key] = (svg, bg_str)
+            unique_tasks[key] = (svg, bg_str, progress, direction, width, height)
 
     # Step 2: Render all unique frames in parallel across CPU cores!
     keys_list = list(unique_tasks.keys())
