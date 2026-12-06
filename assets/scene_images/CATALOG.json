@@ -288,7 +288,10 @@
   "scam": {
     "query": "smartphone warning",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_scam_00.jpg",
+      "stock_scam_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "RuinDig/Yuki Uchida",
@@ -300,12 +303,6 @@
         "photographer": "RuinDig/Yuki Uchida",
         "page": "https://commons.wikimedia.org/w/index.php?curid=132436471",
         "license": "by",
-        "source": "openverse"
-      },
-      {
-        "photographer": "History Mind",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=90846268",
-        "license": "by-sa",
         "source": "openverse"
       }
     ]
@@ -369,7 +366,10 @@
   "startup": {
     "query": "small shop owner",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_startup_00.jpg",
+      "stock_startup_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "Department of Foreign Affairs and Trade",
@@ -380,12 +380,6 @@
       {
         "photographer": "Andre Carrotflower",
         "page": "https://commons.wikimedia.org/w/index.php?curid=89699549",
-        "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "w_lemay",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=129605547",
         "license": "by-sa",
         "source": "openverse"
       }
