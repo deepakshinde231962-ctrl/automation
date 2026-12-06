@@ -388,7 +388,10 @@
   "education": {
     "query": "student books",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_education_00.jpg",
+      "stock_education_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "carmichaellibrary",
@@ -399,12 +402,6 @@
       {
         "photographer": "Luis Fernández García",
         "page": "https://commons.wikimedia.org/w/index.php?curid=50577178",
-        "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "Luis Fernández García",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=50581886",
         "license": "by-sa",
         "source": "openverse"
       }
@@ -467,7 +464,10 @@
   "bank": {
     "query": "bank building",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_bank_00.jpg",
+      "stock_bank_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "Shiny Things",
@@ -478,12 +478,6 @@
       {
         "photographer": "Jeffrey Beall",
         "page": "https://commons.wikimedia.org/w/index.php?curid=31409920",
-        "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "Baycrest",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=5005038",
         "license": "by-sa",
         "source": "openverse"
       }
