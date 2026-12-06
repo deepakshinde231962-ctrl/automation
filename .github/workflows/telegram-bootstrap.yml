@@ -1,0 +1,131 @@
+name: Telegram bootstrap (token check + chat registration)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  bootstrap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Verify the token
+        id: verify
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then
+            echo "ok=false" >> "$GITHUB_OUTPUT"
+            echo "TELEGRAM_BOT_TOKEN secret is missing."
+            exit 0
+          fi
+          python3 - > /tmp/me.txt 2>&1 <<'PY'
+          import json, os, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          try:
+              with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/getMe", timeout=20) as r:
+                  me = json.loads(r.read())
+          except Exception as exc:
+              print(f"REJECTED: {str(exc)[:160]}")
+              raise SystemExit(1)
+          if not me.get("ok"):
+              print(f"REJECTED: {me.get('description')}")
+              raise SystemExit(1)
+          b = me["result"]
+          print(f"BOT_OK @{b.get('username')} ({b.get('first_name')})")
+          PY
+          cat /tmp/me.txt
+          if grep -q BOT_OK /tmp/me.txt; then echo "ok=true" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Find the owner chat from recent messages
+        id: chat
+        if: steps.verify.outputs.ok == 'true'
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - > /tmp/chat.txt 2>&1 <<'PY'
+          import json, os, urllib.request
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          configured = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+          if configured:
+              print(f"CHAT_ID {configured}")
+              print("(from the TELEGRAM_CHAT_ID secret)")
+              raise SystemExit(0)
+          with urllib.request.urlopen(f"https://api.telegram.org/bot{token}/getUpdates", timeout=20) as r:
+              updates = json.loads(r.read()).get("result", [])
+          seen = []
+          for u in updates:
+              msg = u.get("message") or u.get("channel_post") or {}
+              c = msg.get("chat") or {}
+              cid = c.get("id")
+              if cid is not None and str(cid) not in [s[0] for s in seen]:
+                  seen.append((str(cid), c.get("username") or c.get("first_name") or "?"))
+          if not seen:
+              print("CHAT_ID none")
+              print("Koi message nahi mila. Bot ko Telegram me kholiye aur /start bhejiye, phir ye workflow dobara chalaiye.")
+              raise SystemExit(0)
+          cid, who = seen[0]
+          print(f"CHAT_ID {cid}")
+          print(f"OWNER {who}")
+          PY
+          cat /tmp/chat.txt
+          CID=$(grep -m1 '^CHAT_ID ' /tmp/chat.txt | awk '{print $2}')
+          if [ -n "$CID" ] && [ "$CID" != "none" ]; then echo "chat_id=$CID" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Remember the chat and say hello
+        if: steps.chat.outputs.chat_id != ''
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ steps.chat.outputs.chat_id }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .telegram
+          echo "$CHAT_ID" > .telegram/chat_id
+          python3 2>/dev/null <<'PY' || echo "hello message failed (non-fatal)"
+          import json, os, urllib.request
+          token, chat = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["CHAT_ID"]
+          body = json.dumps({
+              "chat_id": chat,
+              "text": "✅ Deep Explains bot ready.\n\n/status /video /long /publish /check /audit /help",
+              "disable_web_page_preview": True,
+          }).encode()
+          req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendMessage",
+                                       data=body, headers={"Content-Type": "application/json"}, method="POST")
+          with urllib.request.urlopen(req, timeout=20) as r:
+              print("hello sent")
+          PY
+          git config user.name "deep-explains-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add .telegram/chat_id
+          git commit -m "chore(telegram): register the owner chat id [skip ci]" || echo "nothing to commit"
+          git push || echo "push failed (non-fatal)"
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TOKEN_OK: ${{ steps.verify.outputs.ok }}
+          CHAT: ${{ steps.chat.outputs.chat_id }}
+        run: |
+          {
+            echo "### Telegram bootstrap"
+            echo ""
+            echo "- token valid: **${TOKEN_OK:-false}**"
+            echo "- chat registered: **${CHAT:-not yet}**"
+            echo ""
+            if [ -z "$CHAT" ]; then
+              echo "**Next step:** Telegram me \`@DeepExplainsAutoBot\` kholiye, \`/start\` bhejiye, phir ye workflow dobara chalaiye."
+            else
+              echo "Bot ready — Telegram me \`/help\` bhejiye."
+            fi
+          } > /tmp/bs.md
+          gh issue create --title "[TELEGRAM] bootstrap $(date -u +%H:%MZ)" --body-file /tmp/bs.md || true

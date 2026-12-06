@@ -55,3 +55,6 @@ vendor/
 Thumbs.db
 .vscode/
 .idea/
+# Telegram chat id is committed (it is not a secret) so workflows can find the owner
+
+# Telegram bot state (the committed .telegram/chat_id holds no secret)
