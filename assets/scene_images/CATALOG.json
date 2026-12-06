@@ -1,0 +1,17 @@
+{
+  "gold": {
+    "query": "gold jewellery investment",
+    "source": "openverse",
+    "files": [
+      "stock_gold_00.jpg"
+    ],
+    "credits": [
+      {
+        "photographer": "AbhijithPC1",
+        "page": "https://commons.wikimedia.org/w/index.php?curid=182599577",
+        "license": "by-sa",
+        "source": "openverse"
+      }
+    ]
+  }
+}
