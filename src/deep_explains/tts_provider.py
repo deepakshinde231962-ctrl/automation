@@ -185,6 +185,53 @@ def _stitch_scene_clips_with_pauses(
     return output_audio, timing_json_path
 
 
+def _join_sentence_clips(
+    clips: list[Path],
+    pauses: list[float],
+    out_mp3: Path,
+    gap_dir: Path,
+    ffmpeg_bin: str,
+) -> float:
+    """Join one scene's sentence clips, inserting the prosody pauses between them.
+
+    Returns the pause that should follow the whole scene. Keeping the gaps as real silence (rather
+    than asking the engine for a longer rate) is what makes a question feel answered.
+    """
+    gap_dir.mkdir(parents=True, exist_ok=True)
+    inputs: list[str] = []
+    filters: list[str] = []
+    labels: list[str] = []
+    idx = 0
+    for i, clip in enumerate(clips):
+        inputs += ["-i", str(clip)]
+        lbl = f"c{i}"
+        filters.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=mono[{lbl}]")
+        labels.append(f"[{lbl}]")
+        idx += 1
+        pause = pauses[i] if i < len(pauses) else 0.0
+        # Only the gaps BETWEEN sentences matter here; the scene-level pause is applied later.
+        if i < len(clips) - 1 and pause > 0.01:
+            gap = gap_dir / f"g{i}.wav"
+            subprocess.run(
+                [ffmpeg_bin, "-y", "-f", "lavfi", "-i",
+                 f"anullsrc=r=48000:cl=mono", "-t", f"{pause:.3f}", "-c:a", "pcm_s16le", str(gap)],
+                capture_output=True, text=True,
+            )
+            inputs += ["-i", str(gap)]
+            gl = f"g{i}"
+            filters.append(f"[{idx}:a]aformat=sample_rates=48000:channel_layouts=mono[{gl}]")
+            labels.append(f"[{gl}]")
+            idx += 1
+
+    n = len(labels)
+    filter_complex = ";".join(filters) + f";{''.join(labels)}concat=n={n}:v=0:a=1[out]"
+    cmd = [ffmpeg_bin, "-y", *inputs, "-filter_complex", filter_complex, "-map", "[out]",
+           "-c:a", "libmp3lame", "-q:a", "3", str(out_mp3)]
+    proc = subprocess.run(cmd, capture_output=True, text=True)
+    if proc.returncode != 0 or not out_mp3.exists():
+        raise RuntimeError(f"ffmpeg sentence join failed: {proc.stderr[-600:]}")
+    return pauses[-1] if pauses else 0.0
+
 def _synthesize_scene_edge_tts(
     edge_bin: str,
     text: str,
@@ -490,11 +537,15 @@ def synthesize_narration(
                     )
                 shutil.rmtree(clips_dir, ignore_errors=True)
 
-        # 4. Expressive Per-Scene Male Edge-TTS (zero-key GitHub Actions default)
+        # 4. Expressive Per-Sentence Edge-TTS (zero-key GitHub Actions default)
         elif backend == "edge-tts":
             edge_bin = shutil.which("edge-tts")
             if edge_bin:
-                # Per-scene synthesis + exact millisecond timing + natural breath pauses!
+                # Per-SENTENCE synthesis: each sentence carries its own rate/pitch/pause from the
+                # prosody engine, so a question lifts, a money figure slows, and a warning tightens.
+                # One flat rate per scene is what made the old voice read as a machine.
+                from deep_explains.tts_prosody import scene_delivery
+
                 if ffmpeg_bin and len(scenes) >= 1:
                     clips_dir = output_dir / "_tts_clips"
                     clips_dir.mkdir(parents=True, exist_ok=True)
@@ -503,12 +554,33 @@ def synthesize_narration(
                     for idx, scene in enumerate(scenes):
                         norm, _ = normalize_text_for_tts(str(scene.get("narration", "")).strip())
                         layout = str(scene.get("layout", "shock_hero"))
-                        rate, pitch, pause_after = SCENE_PROSODY.get(layout, ("+3%", "-2Hz", 0.30))
-                        c_mp3 = clips_dir / f"scene_{idx:02d}.mp3"
-                        if not _synthesize_scene_edge_tts(edge_bin, norm, chosen_voice, rate, pitch, c_mp3):
-                            all_ok = False
+                        deliveries = scene_delivery(norm, layout)
+                        if not deliveries:
+                            continue
+                        seg_paths: list[Path] = []
+                        seg_pauses: list[float] = []
+                        for s_i, d in enumerate(deliveries):
+                            seg_mp3 = clips_dir / f"scene_{idx:02d}_s{s_i:02d}.mp3"
+                            if not _synthesize_scene_edge_tts(
+                                edge_bin, d.text, chosen_voice, d.edge_rate(), d.edge_pitch(), seg_mp3
+                            ):
+                                all_ok = False
+                                break
+                            seg_paths.append(seg_mp3)
+                            seg_pauses.append(d.pause_after)
+                        if not all_ok:
                             break
-                        clip_specs_e.append((scene, c_mp3, pause_after))
+                        # Join the sentence clips of this scene into one scene clip, keeping the
+                        # micro-pauses the cues asked for.
+                        scene_mp3 = clips_dir / f"scene_{idx:02d}.mp3"
+                        if len(seg_paths) == 1:
+                            shutil.copy2(seg_paths[0], scene_mp3)
+                            scene_pause = seg_pauses[0]
+                        else:
+                            scene_pause = _join_sentence_clips(
+                                seg_paths, seg_pauses, scene_mp3, clips_dir / f"scene_{idx:02d}_gaps", ffmpeg_bin
+                            )
+                        clip_specs_e.append((scene, scene_mp3, scene_pause))
                     if all_ok and clip_specs_e:
                         _stitch_scene_clips_with_pauses(clip_specs_e, audio_wav, timing_json, ffmpeg_bin)
                         shutil.rmtree(clips_dir, ignore_errors=True)

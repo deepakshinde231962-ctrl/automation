@@ -1,0 +1,120 @@
+name: Voice prosody demo
+
+on:
+  workflow_dispatch:
+    inputs:
+      narration:
+        description: "Line to speak (empty = a real scene from an episode)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg >/dev/null
+          pip install --no-cache-dir -r requirements.txt edge-tts
+
+      - name: Render the same line flat vs with prosody
+        env:
+          NARRATION: ${{ inputs.narration }}
+        run: |
+          set +e
+          python3 - > /tmp/demo.txt 2>&1 <<'PY'
+          import json, os, pathlib, subprocess, shutil, sys
+          sys.path.insert(0, "src")
+          from deep_explains.tts_prosody import scene_delivery
+
+          out = pathlib.Path("/tmp/demo"); out.mkdir(parents=True, exist_ok=True)
+          edge = shutil.which("edge-tts")
+          voice = os.environ.get("EDGE_TTS_VOICE", "hi-IN-SwaraNeural")
+
+          line = (os.environ.get("NARRATION") or "").strip()
+          if not line:
+              ep = json.loads(pathlib.Path("episodes/2026-12-short-02-emi-vs-rent-shock/episode.json").read_text(encoding="utf-8"))
+              line = str(ep["scenes"][0]["narration"]).strip()
+          print(f"line: {line[:100]}\n")
+
+          def synth(text, rate, pitch, dest):
+              subprocess.run([edge, "--voice", voice, f"--rate={rate}", f"--pitch={pitch}",
+                              "--text", text, "--write-media", str(dest)],
+                             capture_output=True, text=True)
+              return dest.exists() and dest.stat().st_size > 200
+
+          # 1. the old way: one flat rate for the whole line
+          flat = out / "old_flat.mp3"
+          ok_flat = synth(line, "+3%", "-2Hz", flat)
+          print(f"flat: ok={ok_flat} size={flat.stat().st_size if flat.exists() else 0}")
+
+          # 2. the new way: per-sentence cues
+          segs = []
+          for i, d in enumerate(scene_delivery(line, "shock_hero")):
+              seg = out / f"new_s{i}.mp3"
+              if synth(d.text, d.edge_rate(), d.edge_pitch(), seg):
+                  segs.append(seg)
+                  print(f"  seg{i} [{d.reason}] rate={d.edge_rate()} pitch={d.edge_pitch()}")
+          final = out / "new_prosody.mp3"
+          if segs:
+              lst = out / "list.txt"
+              lst.write_text("".join(f"file '{s}'\n" for s in segs))
+              subprocess.run(["ffmpeg","-y","-f","concat","-safe","0","-i",str(lst),"-c","copy",str(final)],
+                             capture_output=True)
+          print(f"\nprosody: ok={final.exists()} size={final.stat().st_size if final.exists() else 0}")
+          pathlib.Path("/tmp/demo/ok").write_text("1" if (ok_flat and final.exists()) else "0")
+          PY
+          cat /tmp/demo.txt
+
+      - name: Send both versions to Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then exit 0; fi
+          python3 - <<'PY'
+          import json, os, pathlib, sys, urllib.request
+          sys.path.insert(0, "scripts")
+          from telegram_notify import _token, persisted_chat_id, send
+
+          token = _token(); chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip() or persisted_chat_id()
+          if not chat: raise SystemExit(0)
+
+          log = pathlib.Path("/tmp/demo.txt")
+          send(token, chat, "🎙️ Voice comparison\n\n1️⃣ old_flat = ek hi rate poore line par (jo abhi hai)\n2️⃣ new_prosody = per-sentence cues\n\n" + (log.read_text()[:1200] if log.exists() else ""))
+
+          def send_audio(path, caption):
+              b = "----dfb"; parts = []
+              def f(n, v): parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"{n}\"\r\n\r\n{v}\r\n".encode())
+              f("chat_id", chat); f("caption", caption); f("title", caption)
+              parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"{path.name}\"\r\nContent-Type: audio/mpeg\r\n\r\n".encode())
+              parts.append(path.read_bytes()); parts.append(f"\r\n--{b}--\r\n".encode())
+              req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendAudio",
+                  data=b"".join(parts), headers={"Content-Type": f"multipart/form-data; boundary={b}"}, method="POST")
+              with urllib.request.urlopen(req, timeout=120) as r: return json.loads(r.read()).get("ok")
+
+          d = pathlib.Path("/tmp/demo")
+          for name, cap in [("old_flat.mp3", "1️⃣ OLD — flat rate"), ("new_prosody.mp3", "2️⃣ NEW — prosody cues")]:
+              p = d / name
+              if p.exists() and p.stat().st_size > 200:
+                  try: print(name, send_audio(p, cap))
+                  except Exception as e: print(name, "failed", str(e)[:120])
+          PY
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          { echo "### voice prosody demo"; echo '```'; cat /tmp/demo.txt 2>/dev/null; echo '```'; } > /tmp/vp.md
+          gh issue create --title "[VOICE] prosody demo" --body-file /tmp/vp.md || true
