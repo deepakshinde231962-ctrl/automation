@@ -31,7 +31,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           python3 - <<'PY'
-          import base64, json, os, pathlib, urllib.parse, urllib.request
+          import base64, json, os, pathlib, urllib.error, urllib.parse, urllib.request
 
           if os.environ.get("CS_B64"):
               raw = base64.b64decode(os.environ["CS_B64"]).decode()
@@ -48,12 +48,22 @@ jobs:
               "redirect_uri": "http://localhost:8123/",
               "grant_type": "authorization_code",
           }).encode()
-          req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
+          req = urllib.request.Request(
+              "https://oauth2.googleapis.com/token", data=data,
+              headers={"Content-Type": "application/x-www-form-urlencoded"})
           try:
               with urllib.request.urlopen(req, timeout=30) as r:
                   tok = json.loads(r.read())
+          except urllib.error.HTTPError as e:
+              body_txt = e.read().decode(errors="replace")[:600]
+              msg = f"EXCHANGE FAILED HTTP {e.code}\n{body_txt}\nredirect_uri=http://localhost:8123/"
+              pathlib.Path("/tmp/res.txt").write_text(msg)
+              print(msg)
+              raise SystemExit(1)
           except Exception as e:
-              print(f"EXCHANGE FAILED: {e}")
+              msg = f"EXCHANGE FAILED {type(e).__name__}: {e}"
+              pathlib.Path("/tmp/res.txt").write_text(msg)
+              print(msg)
               raise SystemExit(1)
 
           rt = tok.get("refresh_token")
@@ -112,5 +122,4 @@ jobs:
               f"### OAuth exchange\n\n```\n{res}\n```\n\nsecret: {stored}\n")
           print(pathlib.Path("/tmp/issue.md").read_text())
           PY
-          gh issue create --title "[TOKEN] exchange $(date -u +%H:%MZ)" --body-file /tmp/issue.md || \
-            true
+          gh issue create --title "[TOKEN] exchange $(date -u +%H:%MZ)" --body-file /tmp/issue.md || true
