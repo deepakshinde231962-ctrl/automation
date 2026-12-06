@@ -2,16 +2,12 @@
 
 Site: https://sites.google.com/view/deep-explains-automation
 
-## Pre-check (do this FIRST)
+## Pre-check — DONE
 
-Open both links in a browser. They must load, not 404:
+Both pages are live (verified in the browser):
 
-- https://sites.google.com/view/deep-explains-automation/privacy
-- https://sites.google.com/view/deep-explains-automation/terms
-
-If either 404s: Google Sites → Pages → `+` → create `Privacy` and `Terms`, paste the text from
-`privacy-page.txt` / `terms-page.txt`, then press **Publish** again (new pages are not live until
-re-publishing).
+- https://sites.google.com/view/deep-explains-automation/privacy ✅
+- https://sites.google.com/view/deep-explains-automation/terms ✅
 
 ## On the Branding page
 
