@@ -1,0 +1,80 @@
+name: Audit description line 1 on every live video
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --quiet --no-cache-dir -r requirements.txt
+      - name: Read every description off the live API
+        env:
+          PYTHONPATH: src
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - > /tmp/au.txt 2>&1 <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src")
+          from deep_explains.channel_optimizer import _is_chain_line, _looks_like_search_snippet
+          from deep_explains.youtube_publisher import build_runtime_token_payload, build_youtube_client
+
+          cred, tok = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""))
+          cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok), encoding="utf-8")
+          y = build_youtube_client()
+
+          ch = (y.channels().list(part="contentDetails", mine=True).execute().get("items") or [{}])[0]
+          uploads = ch.get("contentDetails", {}).get("relatedPlaylists", {}).get("uploads", "")
+          ids, page = [], None
+          while uploads:
+              r = y.playlistItems().list(part="contentDetails", playlistId=uploads,
+                                         maxResults=50, pageToken=page).execute()
+              ids += [it["contentDetails"]["videoId"] for it in r.get("items", [])]
+              page = r.get("nextPageToken")
+              if not page:
+                  break
+
+          rows, bad = [], []
+          for i in range(0, len(ids), 50):
+              r = y.videos().list(part="snippet,status", id=",".join(ids[i:i + 50])).execute()
+              for v in r.get("items", []):
+                  sn = v["snippet"]
+                  if (v.get("status") or {}).get("privacyStatus") != "public":
+                      continue
+                  desc = sn.get("description") or ""
+                  first = (desc.splitlines() or [""])[0].strip()
+                  ok = _looks_like_search_snippet(first) and not _is_chain_line(first)
+                  ok = ok and first.lower() != sn["title"].strip().lower()
+                  rows.append((v["id"], sn["title"], first, ok))
+                  if not ok:
+                      bad.append((v["id"], sn["title"], first))
+
+          print(f"scanned {len(rows)} public videos\n")
+          for vid, title, first, ok in rows:
+              print(f"{'OK ' if ok else 'BAD'} {vid}  {title[:44]:44s} | {first[:64]}")
+          print()
+          print(f"RESULT: {len(rows) - len(bad)}/{len(rows)} keyword-first")
+          pathlib.Path("/tmp/au_ok").write_text("1" if not bad else "0")
+          pathlib.Path("/tmp/au_bad.json").write_text(json.dumps(bad), encoding="utf-8")
+          PY
+          RC=$?
+          cat /tmp/au.txt
+          { echo "### description line-1 audit"; echo '```'; tail -40 /tmp/au.txt; echo '```'; } > /tmp/au.md
+          gh issue create --title "[AUDIT] description line 1" --body-file /tmp/au.md || true
+          exit $RC
