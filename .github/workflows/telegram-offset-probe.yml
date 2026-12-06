@@ -1,0 +1,57 @@
+name: Telegram offset probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      offset:
+        description: "getUpdates offset to try"
+        required: true
+        default: "0"
+      confirm:
+        description: "true = actually send this offset (drains the queue)"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call getUpdates with the requested offset
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          OFF: ${{ inputs.offset }}
+          CONFIRM: ${{ inputs.confirm }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.request
+
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          off = int(os.environ["OFF"])
+          confirm = os.environ.get("CONFIRM") == "true"
+
+          payload = {"offset": off, "timeout": 0, "limit": 20}
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/getUpdates",
+              data=json.dumps(payload).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=25) as r:
+              data = json.loads(r.read())
+
+          print(f"offset sent : {off}   (confirm={confirm})")
+          print(f"ok          : {data.get('ok')}")
+          updates = data.get("result", [])
+          print(f"returned    : {len(updates)} update(s)")
+          for u in updates[:6]:
+              msg = u.get("message") or {}
+              print(f"  id={u.get('update_id')} text={str(msg.get('text'))[:30]!r}")
+          if updates:
+              print(f"\nMAX_OFFSET = {max(int(u['update_id']) for u in updates) + 1}")
+          if confirm:
+              print("\nThis call CONFIRMED everything below the offset; Telegram will drop them.")
+          PY
