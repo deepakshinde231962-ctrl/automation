@@ -1,0 +1,172 @@
+name: Prepare tomorrow's video
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode_dir:
+        description: "Episode folder (empty = pick the next one for tomorrow's format)"
+        required: false
+        default: ""
+      publish_on:
+        description: "Publish date (YYYY-MM-DD IST). Empty = tomorrow."
+        required: false
+        default: ""
+      fps:
+        description: "FPS"
+        required: false
+        default: "24"
+  schedule:
+    # 15:30 IST daily: render tomorrow's video today, so the publish slot never waits on a render.
+    - cron: "0 10 * * *"
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+concurrency:
+  group: prepare-tomorrow
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    outputs:
+      ready: ${{ steps.pick.outputs.ready }}
+      episode_id: ${{ steps.pick.outputs.episode_id }}
+      publish_date: ${{ steps.plan.outputs.publish_date }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-deva >/dev/null
+
+      - name: Install dependencies
+        run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Work out tomorrow's format and which episode to prepare
+        id: plan
+        env:
+          INPUT_DIR: ${{ inputs.episode_dir }}
+          INPUT_DATE: ${{ inputs.publish_on }}
+        run: |
+          python3 - <<'PY'
+          import datetime as dt, json, os, pathlib
+
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          raw = (os.environ.get("INPUT_DATE") or "").strip()
+          day = dt.date.fromisoformat(raw) if raw else (dt.datetime.now(ist).date() + dt.timedelta(days=1))
+          long_day = day.weekday() in (2, 6)   # Wed / Sun
+          fmt = "long" if long_day else "short"
+
+          published = {p.name[: -len(".published.json")] for p in pathlib.Path("approvals").glob("*.published.json")}
+          explicit = (os.environ.get("INPUT_DIR") or "").strip().strip("/")
+
+          pick = ""
+          if explicit:
+              pick = pathlib.Path(explicit).name
+          else:
+              # Prefer an unpublished episode whose id matches tomorrow's format.
+              for folder in sorted(pathlib.Path("episodes").glob("*/")):
+                  if not (folder / "episode.json").exists() or folder.name in published:
+                      continue
+                  ep = json.loads((folder / "episode.json").read_text(encoding="utf-8"))
+                  if str(ep.get("format", "")).lower() == fmt:
+                      pick = folder.name
+                      break
+
+          out = pathlib.Path(os.environ["GITHUB_OUTPUT"])
+          with out.open("a") as fh:
+              fh.write(f"format={fmt}\n")
+              fh.write(f"publish_date={day.isoformat()}\n")
+              fh.write(f"weekday={day.strftime('%A')}\n")
+              fh.write(f"episode_id={pick}\n")
+              fh.write(f"explicit={'true' if explicit else 'false'}\n")
+          print(f"publish date : {day} ({day.strftime('%A')}) -> {fmt}")
+          print(f"episode      : {pick or '(none ready — will generate one)'}")
+          PY
+
+      - name: Render today (no publish)
+        id: build
+        env:
+          PYTHONPATH: src
+          TARGET_FMT: ${{ steps.plan.outputs.format }}
+          EXPLICIT_DIR: ${{ steps.plan.outputs.episode_id }}
+          TARGET_FPS: ${{ inputs.fps || '24' }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-SwaraNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Aoede' }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          CMD=(python3 -m deep_explains daily-prepare --format "${TARGET_FMT}" --tts-provider auto --render-mp4 --fps "${TARGET_FPS}" --run-url "${RUN_URL}")
+          if [ -n "${EXPLICIT_DIR}" ]; then
+            CMD+=(--episode-dir "episodes/${EXPLICIT_DIR}")
+          fi
+          "${CMD[@]}" 2>&1 | tee /tmp/prepare.log
+          EP=$(python3 -c "
+          import json,pathlib
+          for line in pathlib.Path('/tmp/prepare.log').read_text(errors='ignore').splitlines():
+              if line.startswith('{') and 'episode_id' in line:
+                  print(json.loads(line)['episode_id']); break
+          " 2>/dev/null || true)
+          if [ -z "$EP" ]; then
+            EP=$(ls -t output 2>/dev/null | head -1)
+          fi
+          echo "episode_id=${EP}" >> "$GITHUB_OUTPUT"
+          test -d "output/${EP}" && echo "output dir exists" || { echo "no render output"; exit 1; }
+
+      - name: Keep the render for tomorrow
+        id: keep
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EP: ${{ steps.build.outputs.episode_id }}
+          PUB_DATE: ${{ steps.plan.outputs.publish_date }}
+        run: |
+          set -e
+          ZIP="/tmp/${EP}-${PUB_DATE}.zip"
+          tar -C "output/${EP}" -czf "$ZIP" .
+          SIZE=$(du -m "$ZIP" | cut -f1)
+          echo "size_mb=${SIZE}" >> "$GITHUB_OUTPUT"
+          if [ "$SIZE" -gt 1900 ]; then echo "render too big for a release asset: ${SIZE}MB"; exit 1; fi
+          # A GitHub Release asset is durable and free; artifacts expire in days.
+          TAG="prepared-${PUB_DATE}"
+          if ! gh release view "$TAG" >/dev/null 2>&1; then
+            gh release create "$TAG" --title "Prepared video for ${PUB_DATE}" \
+              --notes "Rendered ahead of time by prepare-tomorrow.yml. publish-prepared uploads this on ${PUB_DATE}." \
+              --prerelease
+          fi
+          gh release upload "$TAG" "$ZIP" --clobber
+          echo "stored as release asset: $TAG / $(basename "$ZIP")"
+
+      - name: Tell the owner
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EP: ${{ steps.build.outputs.episode_id }}
+          FMT: ${{ steps.plan.outputs.format }}
+          PUB_DATE: ${{ steps.plan.outputs.publish_date }}
+          WD: ${{ steps.plan.outputs.weekday }}
+          STATUS: ${{ job.status }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then exit 0; fi
+          python3 - > /tmp/msg.txt <<'PY'
+          import os
+          ok = os.environ.get("STATUS") == "success"
+          lines = [
+              "📦 Kal ka video ready" if ok else "⚠️ Kal ka video render fail",
+              "",
+              f"Publish: {os.environ.get('PUB_DATE')} ({os.environ.get('WD')})",
+              f"Format : {os.environ.get('FMT')}",
+              f"Episode: {os.environ.get('EP') or '(auto)'}",
+          ]
+          if ok:
+              lines += ["", "Kal subah sirf upload hoga — render ka wait nahi."]
+          print("\n".join(lines))
+          PY
+          python3 scripts/telegram_notify.py --file /tmp/msg.txt || echo "notify failed"
