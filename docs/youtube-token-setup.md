@@ -37,12 +37,16 @@ say "OAuth consent screen → Publish" no longer match what you see.
    > needs **Application home page**, **Application privacy policy link** and a matching
    > **Authorised domain**. Fill those in (order matters — add the domain first, then the links):
    >
+   > **One-time setup:** the repo is private, so GitHub file links 404 for anyone signed out — Google
+   > cannot use them. The `site/` folder is published to GitHub Pages for exactly this reason.
+   > Enable it once: **Settings → Pages → Source: GitHub Actions**.
+   >
    > | Field | Value |
    > |---|---|
-   > | Authorised domains → Add domain | `github.com` |
-   > | Application home page | `https://github.com/deepakshinde231962-ctrl/automation` |
-   > | Application privacy policy link | `https://github.com/deepakshinde231962-ctrl/automation/blob/main/docs/privacy-policy.md` |
-   > | Application Terms of Service link | `https://github.com/deepakshinde231962-ctrl/automation/blob/main/docs/terms-of-service.md` |
+   > | Authorised domains → Add domain | `github.io` |
+   > | Application home page | `https://deepakshinde231962-ctrl.github.io/automation/` |
+   > | Application privacy policy link | `https://deepakshinde231962-ctrl.github.io/automation/privacy.html` |
+   > | Application Terms of Service link | `https://deepakshinde231962-ctrl.github.io/automation/terms.html` |
    >
    > Anything already filled in stays. Then **Save** → back to **Audience** → `Publish app` is enabled.
    >
