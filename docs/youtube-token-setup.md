@@ -107,12 +107,24 @@ Privacy policy    : https://deepakshinde231962-ctrl.github.io/automation/privacy
 Terms of service  : https://deepakshinde231962-ctrl.github.io/automation/terms.html
 ```
 
-### Option B — Google Sites (no repo exposure)
+### Option B — Google Sites (chosen — live now)
 
-1. <https://sites.google.com> → blank site → title it **YouTube Agent**
-2. Paste the app description (the same text as `site/index.html`), plus the privacy and terms text
-3. **Publish** → note the URL: `https://sites.google.com/view/<slug>`
-4. In Branding, use `sites.google.com` as the Authorised domain and those links as home/privacy/terms
+Site: <https://sites.google.com/view/deep-explains-automation>
+
+Paste exactly this into **Branding** (add the domain first, then the three links, then Save):
+
+```
+Authorised domains -> Add domain : sites.google.com
+Application home page            : https://sites.google.com/view/deep-explains-automation
+Application privacy policy link  : https://sites.google.com/view/deep-explains-automation/privacy
+Application Terms of Service link: https://sites.google.com/view/deep-explains-automation/terms
+```
+
+Then **Audience → Publish app → Confirm**. Publishing status becomes **In production**.
+
+**Only after that**, generate a new token — a token created before publishing keeps the 7-day lifetime.
+
+> Verified reachable from a GitHub Actions runner (`scripts/check_legal_urls.py`).
 
 ## Getting a working token right now
 
