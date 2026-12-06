@@ -57,8 +57,9 @@ jobs:
           REPO: ${{ github.repository }}
         run: |
           pip install --quiet --no-cache-dir pynacl
-          python3 - <<'PY'
-          import base64, json, os, pathlib, urllib.request
+          set +e
+          python3 - > /tmp/install_out.txt 2>&1 <<'PY'
+          import base64, json, os, pathlib, traceback, urllib.error, urllib.request
 
           import nacl.encoding, nacl.public
 
@@ -82,6 +83,11 @@ jobs:
           with urllib.request.urlopen(req, timeout=30) as r:
               print(f"secret written: HTTP {r.status}")
           PY
+          RC=$?
+          cat /tmp/install_out.txt
+          { echo "### install-token result"; echo '```'; cat /tmp/install_out.txt; echo '```'; } > /tmp/inst.md
+          gh issue comment "${{ github.event.issue.number }}" --body-file /tmp/inst.md
+          exit $RC
 
       - name: Confirm + close the issue
         if: steps.read.outputs.have == 'true'
