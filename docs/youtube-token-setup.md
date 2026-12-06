@@ -32,6 +32,20 @@ say "OAuth consent screen → Publish" no longer match what you see.
    Branding page"* — go to **Branding** in the left sidebar and fill every field marked with `*`:
    App name, User support email, Developer contact information. Save.
 
+   > **`Publish app` stays disabled even with a complete Branding page?** This is a widely reported
+   > Google console trap (Oct 2026): the button does not enable from the app name + emails alone. It
+   > needs **Application home page**, **Application privacy policy link** and a matching
+   > **Authorised domain**. Fill those in (order matters — add the domain first, then the links):
+   >
+   > | Field | Value |
+   > |---|---|
+   > | Authorised domains → Add domain | `github.com` |
+   > | Application home page | `https://github.com/deepakshinde231962-ctrl/automation` |
+   > | Application privacy policy link | `https://github.com/deepakshinde231962-ctrl/automation/blob/main/docs/privacy-policy.md` |
+   > | Application Terms of Service link | `https://github.com/deepakshinde231962-ctrl/automation/blob/main/docs/terms-of-service.md` |
+   >
+   > Anything already filled in stays. Then **Save** → back to **Audience** → `Publish app` is enabled.
+   >
    > **DO NOT upload an App logo.** The Branding page states: *"After you upload a logo, you will need
    > to submit your app for verification"*. The logo is optional; uploading it turns a 2-minute publish
    > into a verification review. Leave it empty.
