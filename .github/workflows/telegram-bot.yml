@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   actions: write
   issues: write
 
@@ -35,3 +35,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: python3 scripts/telegram_commands.py
+
+      - name: Commit the chat id the bot just registered
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f .telegram/chat_id ]; then
+            echo "no chat id registered yet"; exit 0
+          fi
+          if git diff --quiet -- .telegram/chat_id 2>/dev/null; then
+            echo "chat id unchanged"; exit 0
+          fi
+          git config user.name "deep-explains-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add .telegram/chat_id
+          git commit -m "chore(telegram): register the owner chat id [skip ci]"
+          git push || echo "push failed (non-fatal)"

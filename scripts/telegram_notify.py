@@ -19,6 +19,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import pathlib
 import sys
 import time
 import urllib.error
@@ -27,6 +28,23 @@ import urllib.request
 
 API = "https://api.telegram.org/bot{token}/{method}"
 MAX_LEN = 4000  # Telegram caps a message at 4096; leave room for the "(1/2)" counter
+
+# The bot registers its own chat id on the first /start, so the owner only has to paste ONE secret.
+# The committed file is the fallback whenever TELEGRAM_CHAT_ID is not configured.
+CHAT_ID_FILE = pathlib.Path(__file__).resolve().parents[1] / ".telegram" / "chat_id"
+
+
+def persisted_chat_id() -> str:
+    """Chat id committed by the bot's first /start, or "" when it has not registered yet."""
+    try:
+        return CHAT_ID_FILE.read_text(encoding="utf-8").strip()
+    except Exception:
+        return ""
+
+
+def save_chat_id(chat_id: str) -> None:
+    CHAT_ID_FILE.parent.mkdir(parents=True, exist_ok=True)
+    CHAT_ID_FILE.write_text(str(chat_id).strip() + "\n", encoding="utf-8")
 
 
 def _token() -> str:
@@ -131,7 +149,7 @@ def main() -> int:
         send(token, chat_id, "✅ Deep Explains bot connected — channel updates yahin aayenge.")
         return 0
 
-    chat_id = (args.chat_id or "").strip()
+    chat_id = (args.chat_id or "").strip() or persisted_chat_id()
     if not chat_id:
         raise SystemExit("TELEGRAM_CHAT_ID is not set (run with --discover to find it)")
 

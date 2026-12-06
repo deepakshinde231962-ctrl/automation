@@ -23,6 +23,9 @@ import sys
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from telegram_notify import save_chat_id  # noqa: E402  (same folder, no package)
+
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 API = "https://api.telegram.org/bot{token}/{method}"
 
@@ -234,11 +237,21 @@ def main() -> int:
 
     allowed = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
     handled = 0
+    registered = False
     for update in updates:
         msg = update.get("message") or {}
         chat = (msg.get("chat") or {}).get("id")
         text = (msg.get("text") or "").strip()
         if chat is None or not text.startswith("/"):
+            continue
+
+        # First contact: the owner sent /start. Adopt this chat as the notification target so the
+        # TELEGRAM_CHAT_ID secret is optional — one secret is enough to bring the bot up.
+        if not allowed and not registered:
+            save_chat_id(str(chat))
+            registered = True
+            reply(str(chat), "✅ Chat register ho gaya.\n\nAb /status, /video, /publish try karein.\n\n/help se poori list.")
+            handled += 1
             continue
         if allowed and str(chat) != allowed:
             continue  # only the owner drives the channel
