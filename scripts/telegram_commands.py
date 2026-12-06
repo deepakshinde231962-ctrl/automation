@@ -222,10 +222,37 @@ COMMANDS = {
 }
 
 
+STATE_FILE = ROOT / ".telegram" / "offset"
+
+
+def _load_offset() -> int:
+    """Highest confirmed update_id. Telegram only drops an update once a HIGHER offset is sent,
+    so the previous run's high-water mark is persisted instead of restarting at 0 every time."""
+    candidates = []
+    env = (os.environ.get("TELEGRAM_OFFSET") or "").strip()
+    if env.isdigit():
+        candidates.append(int(env))
+    try:
+        raw = STATE_FILE.read_text(encoding="utf-8").strip()
+        if raw.isdigit():
+            candidates.append(int(raw))
+    except Exception:
+        pass
+    return max(candidates) if candidates else 0
+
+
+def _save_offset(update_id: int) -> None:
+    try:
+        STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
+        STATE_FILE.write_text(str(update_id) + "\n", encoding="utf-8")
+    except Exception:
+        pass
+
+
 def main() -> int:
     """Handle the newest pending message from the owner."""
     token = _token()
-    offset = int(os.environ.get("TELEGRAM_OFFSET", "0"))
+    offset = _load_offset()
     req = urllib.request.Request(
         API.format(token=token, method="getUpdates"),
         data=json.dumps({"offset": offset, "timeout": 0}).encode("utf-8"),
@@ -264,6 +291,7 @@ def main() -> int:
         reply(str(chat), out)
         handled += 1
         print(f"handled {name} for {chat}")
+        _save_offset(int(update.get("update_id", 0)) + 1)
 
     print(f"{handled} command(s) handled")
     return 0
