@@ -19,6 +19,7 @@ import json
 import os
 import pathlib
 import sys
+import time
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -168,13 +169,32 @@ def pixabay(topic: str, query: str, key: str) -> list[dict]:
         for h in data.get("hits", [])
     ]
 
-def download(item: dict, index: int) -> str:
+DELAY_BETWEEN_DOWNLOADS = 1.5  # Wikimedia returns 429 below roughly one request per second
+
+
+def download(item: dict, index: int, attempt: int = 1) -> str:
+    """Download one photo, backing off instead of dropping the topic on a 429."""
     name = f"stock_{item['topic']}_{index:02d}.jpg"
     dest = OUT_DIR / name
-    req = urllib.request.Request(item["url"], headers={"User-Agent": "deep-explains-bot"})
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        dest.write_bytes(resp.read())
-    return name
+    if dest.exists() and dest.stat().st_size > 20_000:
+        return name
+    req = urllib.request.Request(
+        item["url"],
+        headers={"User-Agent": "deep-explains-bot/1.0 (educational Hindi finance channel)"},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=60) as resp:
+            dest.write_bytes(resp.read())
+        return name
+    except urllib.error.HTTPError as exc:
+        if exc.code == 429 and attempt <= 3:
+            wait = 5 * attempt
+            print(f"   429 throttled, waiting {wait}s (attempt {attempt})")
+            time.sleep(wait)
+            return download(item, index, attempt + 1)
+        raise
+    finally:
+        time.sleep(DELAY_BETWEEN_DOWNLOADS)
 
 
 def main() -> int:
