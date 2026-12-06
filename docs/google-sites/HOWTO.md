@@ -6,6 +6,8 @@ Files in this folder are plain text ready to paste into Google Sites:
 
 ## Steps
 
+See also: `BRANDING-CHECKLIST.md` for the exact Branding values.
+
 1. <https://sites.google.com> → blank site
 2. Set the site name (top left "Enter site name") to **YouTube Agent**
 3. The home page already has the app description
