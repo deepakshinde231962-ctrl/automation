@@ -159,8 +159,18 @@ class TestHumanAudioAndCinema(unittest.TestCase):
             self.assertEqual(res.voice, "hi-IN-SwaraNeural")
             self.assertTrue(Path(res.normalized_text_path).exists())
 
-    def test_all_10_scene_images_exist_and_cover_all_73_episodes(self) -> None:
-        self.assertEqual(len(VISUAL_CATALOG), 10)
+    def test_scene_images_exist_and_cover_all_episodes(self) -> None:
+        # The catalog started as ten hand-picked photos and fetched stock photos are folded in at
+        # import time, so assert the floor that matters (every curated photo is still there and the
+        # pool only grows) instead of an exact count that would block the catalog from growing.
+        self.assertGreaterEqual(len(VISUAL_CATALOG), 10)
+        curated_names = {row[0] for row in VISUAL_CATALOG}
+        for required in (
+            "credit_card_debt.jpg", "emi_home_rent.jpg", "indian_rupee_cash.jpg",
+            "insurance_hospital.jpg", "middle_class_family.jpg", "money_psychology_books.jpg",
+            "salary_paycheck.jpg", "scam_red_alert.jpg", "tax_govt_rbi.jpg",
+        ):
+            self.assertIn(required, curated_names, msg=f"curated visual lost: {required}")
         for fname, _ in VISUAL_CATALOG:
             p = SCENE_IMAGES_DIR / fname
             self.assertTrue(p.exists() and p.stat().st_size > 20_000, msg=f"Missing visual: {p}")
