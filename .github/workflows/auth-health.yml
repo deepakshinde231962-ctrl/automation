@@ -87,6 +87,7 @@ jobs:
           fi
           cat .github/issue-templates/auth-broken.md > /tmp/auth.md
           printf "\n\n```\n%s\n```\n" "$(cat /tmp/probe.txt)" >> /tmp/auth.md
+          python3 scripts/token_health_report.py >> /tmp/auth.md 2>&1 || true
           gh issue create --title "[AUTH] YouTube token expired — publishes blocked" --body-file /tmp/auth.md
 
       - name: Confirm healthy
