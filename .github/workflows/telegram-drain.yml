@@ -1,0 +1,123 @@
+name: Telegram drain and reply
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirm_offset:
+        description: "Advanced: send this offset to Telegram (drops everything below it)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  drain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Read, answer and confirm every pending update
+        id: drain
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          FORCE_OFFSET: ${{ inputs.confirm_offset }}
+          REPO: ${{ github.repository }}
+        run: |
+          set +e
+          python3 - > /tmp/drain.txt 2>&1 <<'PY'
+          import json, os, pathlib, sys, urllib.request
+
+          sys.path.insert(0, "scripts")
+          from telegram_notify import save_chat_id
+          from telegram_commands import COMMANDS, cmd_help, _dispatch  # noqa
+
+          token = os.environ["TELEGRAM_BOT_TOKEN"]
+          configured = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip()
+          force = (os.environ.get("FORCE_OFFSET") or "").strip()
+
+          def api(method, payload):
+              req = urllib.request.Request(
+                  f"https://api.telegram.org/bot{token}/{method}",
+                  data=json.dumps(payload).encode(),
+                  headers={"Content-Type": "application/json"},
+                  method="POST",
+              )
+              with urllib.request.urlopen(req, timeout=25) as r:
+                  return json.loads(r.read())
+
+          # Start from the stored high-water mark; echo it back so we see the real queue.
+          state = pathlib.Path(".telegram/offset")
+          start = int(force) if force.isdigit() else (
+              int(state.read_text().strip()) if state.exists() and state.read_text().strip().isdigit() else 0
+          )
+          print(f"offset sent: {start}")
+
+          body = api("getUpdates", {"offset": start, "timeout": 0, "limit": 50})
+          updates = body.get("result", [])
+          print(f"updates returned: {len(updates)}\n")
+
+          if not updates:
+              print("✅ Queue already empty — nothing pending.")
+              raise SystemExit(0)
+
+          handled = 0
+          chat_seen = configured
+          for u in updates:
+              uid = int(u.get("update_id", 0))
+              msg = u.get("message") or {}
+              chat = str((msg.get("chat") or {}).get("id") or "")
+              text = str(msg.get("text") or "").strip()
+              print(f"update {uid} chat={chat} text={text[:40]!r}")
+
+              if chat and not chat_seen:
+                  save_chat_id(chat)
+                  chat_seen = chat
+                  print(f"  registered chat {chat}")
+                  api("sendMessage", {"chat_id": chat, "text": "✅ Bot connected. /help bhejiye."})
+
+              if text.startswith("/") and chat_seen and chat == chat_seen:
+                  name = text.split()[0].lstrip("/").split("@")[0].lower()
+                  handler = COMMANDS.get(name)
+                  try:
+                      out = handler() if handler else f"❓ /{name} nahi pata.\n\n{cmd_help()}"
+                  except Exception as exc:
+                      out = f"⚠️ /{name} fail: {str(exc)[:200]}"
+                  api("sendMessage", {"chat_id": chat, "text": out[:4000], "disable_web_page_preview": True})
+                  print(f"  replied to /{name}")
+                  handled += 1
+
+              # CONFIRM: the next call with a higher offset drops this one for good.
+              nxt = uid + 1
+              api("getUpdates", {"offset": nxt, "timeout": 0, "limit": 1})
+              state.parent.mkdir(parents=True, exist_ok=True)
+              state.write_text(f"{nxt}\n")
+              print(f"  confirmed up to {nxt}")
+
+          print(f"\nhandled {handled} command(s); queue drained")
+          PY
+          RC=$?
+          cat /tmp/drain.txt
+          { echo "### telegram drain"; echo '```'; cat /tmp/drain.txt; echo '```'; } > /tmp/drain.md
+          gh issue create --title "[TELEGRAM] drain $(date -u +%H:%MZ)" --body-file /tmp/drain.md || true
+          exit $RC
+
+      - name: Commit the advanced offset
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if [ ! -f .telegram/offset ]; then echo "no offset written"; exit 0; fi
+          git config user.name "deep-explains-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add .telegram/ 2>/dev/null || true
+          git diff --cached --quiet && { echo "nothing to commit"; exit 0; }
+          git commit -m "chore(telegram): drain updates [skip ci]"
+          git push || echo "push failed (non-fatal)"
