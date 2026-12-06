@@ -81,6 +81,39 @@ What changes: refresh tokens stop expiring after 7 days.
 
 ---
 
+## Three ways to make the token permanent
+
+| Option | Works free? | Effort | Token lifetime |
+|---|---|---|---|
+| **A. Make this repo public** → GitHub Pages | ✅ yes | 1 click + branding | Permanent |
+| **B. Google Sites** (sites.google.com) | ✅ yes | ~10 min | Permanent |
+| **C. Keep Testing** + refresh token every 7 days | ✅ yes | 2 min every week | 7 days |
+
+> `Publish app` needs an **Application home page + privacy policy link on an Authorised domain**, and the
+> domain must be one you can prove you own in **Search Console**. A third-party page (someone else's
+> github.io / Google Sites) does NOT satisfy that. This is why the free "use any URL" advice fails.
+
+### Option A — publish the site from this repo (recommended)
+
+GitHub Pages on a **private** repo needs a paid plan. Making this repo public is free, but it exposes the
+whole codebase and commit history — only do this if that is acceptable.
+
+Then: **Settings → Pages → Source: GitHub Actions**, and use
+
+```
+Authorised domain : github.io
+Home page         : https://deepakshinde231962-ctrl.github.io/automation/
+Privacy policy    : https://deepakshinde231962-ctrl.github.io/automation/privacy.html
+Terms of service  : https://deepakshinde231962-ctrl.github.io/automation/terms.html
+```
+
+### Option B — Google Sites (no repo exposure)
+
+1. <https://sites.google.com> → blank site → title it **YouTube Agent**
+2. Paste the app description (the same text as `site/index.html`), plus the privacy and terms text
+3. **Publish** → note the URL: `https://sites.google.com/view/<slug>`
+4. In Branding, use `sites.google.com` as the Authorised domain and those links as home/privacy/terms
+
 ## Getting a working token right now
 
 ### 1. Get `client_secret.json`
