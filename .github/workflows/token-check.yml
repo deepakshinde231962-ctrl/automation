@@ -19,11 +19,10 @@ jobs:
       - name: Probe
         id: p
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        env:
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           set +e
           python3 - > /tmp/tc_out.txt 2>&1 <<'PY'
