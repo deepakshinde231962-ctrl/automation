@@ -1,0 +1,153 @@
+name: OmniVoice CPU probe
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "diffusion steps (16 = fast, 32 = quality)"
+        required: false
+        default: "16"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Show the runner we are asking to do this
+        run: |
+          echo "cores: $(nproc)"
+          free -m | awk 'NR==1||NR==2'
+          df -h / | tail -1
+
+      - name: Install OmniVoice (CPU torch)
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --no-cache-dir \
+            --extra-index-url https://download.pytorch.org/whl/cpu \
+            torch torchaudio
+          python -m pip install --no-cache-dir omnivoice soundfile
+          python - <<'PY'
+          import torch
+          print("torch", torch.__version__, "cuda", torch.cuda.is_available())
+          import omnivoice
+          print("omnivoice ok")
+          PY
+
+      - name: Render two Hindi lines on CPU
+        id: render
+        env:
+          OMNIVOICE_STEPS: ${{ inputs.steps }}
+          OMNIVOICE_INSTRUCT: "female, adult, moderate pitch"
+          HF_HUB_ENABLE_HF_TRANSFER: "0"
+        run: |
+          mkdir -p /tmp/omni_probe
+          set +e
+          python scripts/omnivoice_cpu_probe.py 2>&1 | tee /tmp/omni_probe/log.txt
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+          ls -la /tmp/omni_probe || true
+
+      - name: Report the verdict on an issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "### OmniVoice CPU probe"
+            echo ""
+            echo '```'
+            tail -40 /tmp/omni_probe/log.txt 2>/dev/null || echo "(no log)"
+            echo '```'
+            if [ -f /tmp/omni_probe/verdict.json ]; then
+              echo ""
+              echo '```json'
+              cat /tmp/omni_probe/verdict.json
+              echo '```'
+            fi
+          } > /tmp/probe.md
+          gh issue create --title "[VOICE] OmniVoice CPU probe" --body-file /tmp/probe.md || true
+
+      - name: Send the samples to Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "no bot token"; exit 0; fi
+          python3 - <<'PY'
+          import json, os, pathlib, sys, urllib.request
+          sys.path.insert(0, "scripts")
+          from telegram_notify import persisted_chat_id, send, _token
+
+          token = _token()
+          chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip() or persisted_chat_id()
+          if not chat:
+              print("no chat id yet"); raise SystemExit(0)
+
+          probe = pathlib.Path("/tmp/omni_probe")
+          verdict = probe / "verdict.json"
+          summary = []
+          if verdict.exists():
+              v = json.loads(verdict.read_text(encoding="utf-8"))
+              summary.append("🧪 OmniVoice CPU probe")
+              summary.append(f"ok: {v.get('ok')}")
+              for st in (v.get("steps") or [])[-6:]:
+                  summary.append(f"• {st}")
+              if v.get("peak_ram_mb"):
+                  summary.append(f"peak RAM: {v['peak_ram_mb']:.0f} MB")
+          else:
+              summary.append("🧪 OmniVoice CPU probe — no verdict produced")
+
+          send(token, chat, "\n".join(summary))
+
+          # sendAudio needs multipart; build it by hand (no requests dependency here)
+          wavs = sorted(probe.glob("*.wav"))
+          for wav in wavs:
+              boundary = "----deepExplainsBoundary"
+              parts = []
+              def field(name, value):
+                  parts.append(
+                      f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode()
+                  )
+              field("chat_id", chat)
+              field("title", wav.stem)
+              parts.append(
+                  f"--{boundary}\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"{wav.name}\"\r\n"
+                  f"Content-Type: audio/wav\r\n\r\n".encode()
+              )
+              parts.append(wav.read_bytes())
+              parts.append(f"\r\n--{boundary}--\r\n".encode())
+              body = b"".join(parts)
+              req = urllib.request.Request(
+                  f"https://api.telegram.org/bot{token}/sendAudio",
+                  data=body,
+                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+                  method="POST",
+              )
+              try:
+                  with urllib.request.urlopen(req, timeout=90) as r:
+                      ok = json.loads(r.read()).get("ok")
+                      print(f"sent {wav.name}: {ok}")
+              except Exception as exc:
+                  print(f"failed to send {wav.name}: {str(exc)[:200]}")
+              # Telegram only fetches the file when it knows the chat; the sendMessage above did that.
+          print("done")
+          PY
+
+      - name: Keep the samples for inspection
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omnivoice-cpu-samples
+          path: /tmp/omni_probe
+          if-no-files-found: ignore
+          retention-days: 7
