@@ -47,7 +47,7 @@ jobs:
         id: render
         env:
           OMNIVOICE_STEPS: ${{ inputs.steps }}
-          OMNIVOICE_INSTRUCT: "female, adult, moderate pitch"
+          OMNIVOICE_INSTRUCT: "female, young adult, moderate pitch"
           HF_HUB_ENABLE_HF_TRANSFER: "0"
         run: |
           mkdir -p /tmp/omni_probe
