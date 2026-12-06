@@ -116,6 +116,7 @@ jobs:
       - name: Confirm the claimed videos are actually live on YouTube
         id: live
         env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
@@ -123,8 +124,6 @@ jobs:
           set +e
           # Never let this step end without a verdict: a missing output reads as "" downstream and
           # the re-fire condition treats that as a miss, so a silent crash looks like a failed publish.
-          echo "confirmed=false" >> "$GITHUB_OUTPUT"
-          echo "debug-secrets: creds=$([ -n "$YOUTUBE_CREDENTIALS_JSON" ] && echo yes || echo no) rt=$([ -n "$REFRESH_TOKEN" ] && echo yes || echo no) tokjson=$([ -n "$YOUTUBE_TOKEN_JSON" ] && echo yes || echo no)"
           python3 - > /tmp/live_out.txt 2>&1 <<'PY'
           import json, os, pathlib, re, sys
           sys.path.insert(0, "src")
@@ -133,9 +132,12 @@ jobs:
           claimed = json.loads(pathlib.Path("/tmp/claimed.json").read_text(encoding="utf-8"))
           ids = [m.group(1) for c in claimed for m in [re.search(r"\(([A-Za-z0-9_-]{11})\)$", c)] if m]
 
+          verdict = {"value": "false", "note": "no verdict reached"}
+
           def emit(value: str, note: str) -> None:
-              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
-                  fh.write(f"confirmed={value}\n")
+              # Written exactly once, at the end: GitHub takes the LAST value, and a duplicate
+              # confirmed=false here used to shadow the real result and fake a missed publish.
+              verdict["value"], verdict["note"] = value, note
               print(note)
 
           if not ids:
@@ -172,6 +174,8 @@ jobs:
               emit("true", f"confirmed live on YouTube: {[v['id'] for v in live]}")
           else:
               emit("false", "receipt exists but NOT public/processed on YouTube — treating today as a miss")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"confirmed={verdict['value']}\n")
           PY
           cat /tmp/live_out.txt
           {
