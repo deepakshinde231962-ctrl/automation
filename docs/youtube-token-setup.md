@@ -20,11 +20,19 @@ So the token was always going to die on day 7. The fix is to publish the OAuth a
 
 ## Permanent fix — publish the OAuth app (~5 minutes)
 
-1. Open <https://console.cloud.google.com/apis/credentials/consent>
-2. Make sure the correct Google Cloud project is selected (the one holding your OAuth client)
-3. The page shows **Publishing status: Testing**
+**The console UI changed in 2025.** Google split the old "OAuth consent screen" into the
+**Google Auth Platform** with separate Branding / Audience / Data access pages, so walkthroughs that
+say "OAuth consent screen → Publish" no longer match what you see.
+
+1. Open <https://console.cloud.google.com/auth/audience?project=YOUR_PROJECT>
+   (or: **Google Auth Platform** → **Audience** in the left sidebar)
+2. Confirm the correct project is selected in the top bar
+3. Under **Publishing status** you will see **Testing**
 4. Click **PUBLISH APP** → confirm
-5. Status becomes **In production**
+5. Publishing status becomes **In production**
+
+> **Order matters:** publish the app *before* generating a new token. A token created while the app is
+> still in Testing inherits the 7-day lifetime no matter when you create it.
 
 What changes: refresh tokens stop expiring after 7 days.
 
