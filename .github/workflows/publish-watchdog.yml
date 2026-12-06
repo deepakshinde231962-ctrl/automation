@@ -170,6 +170,14 @@ jobs:
               emit("false", "receipt exists but NOT public/processed on YouTube — treating today as a miss")
           PY
           cat /tmp/live_out.txt
+          {
+            echo "### watchdog live check (${{ steps.check.outputs.today }} IST)"
+            echo "receipt published: ${{ steps.check.outputs.published }}"
+            echo '```'
+            cat /tmp/live_out.txt
+            echo '```'
+          } > /tmp/wd_live.md
+          gh issue create --title "[WATCHDOG-DEBUG] live check" --body-file /tmp/wd_live.md || true
 
       - name: Re-fire Daily Content Factory if the day has no publish
         if: steps.check.outputs.published == 'false' || steps.live.outputs.confirmed != 'true'
