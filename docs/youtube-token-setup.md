@@ -1,3 +1,7 @@
+> **Current state (2026-12-06):** the OAuth app is **In production** and a production refresh token is
+> installed. See [`token-runbook.md`](token-runbook.md) for the exact no-PKCE mint procedure and the
+> secrets layout. This page keeps the longer historical walkthrough.
+
 # YouTube OAuth Token — why it died and how to make it permanent
 
 ## What happened
