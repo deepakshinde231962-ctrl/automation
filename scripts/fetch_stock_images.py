@@ -52,7 +52,7 @@ TOPIC_QUERIES: dict[str, list[str]] = {
     "bank": ["bank building", "bank counter"],
 }
 
-PER_PAGE = 3
+PER_PAGE = 2
 
 
 def _get(url: str, headers: dict) -> dict:
@@ -169,7 +169,7 @@ def pixabay(topic: str, query: str, key: str) -> list[dict]:
         for h in data.get("hits", [])
     ]
 
-DELAY_BETWEEN_DOWNLOADS = 1.5  # Wikimedia returns 429 below roughly one request per second
+DELAY_BETWEEN_DOWNLOADS = 1.0  # Wikimedia returns 429 below roughly one request per second
 
 
 def download(item: dict, index: int, attempt: int = 1) -> str:
@@ -233,7 +233,8 @@ def main() -> int:
         if pixabay_key:
             chain.append(("pixabay", lambda q: pixabay(topic, q, pixabay_key)))
         chain.append(("openverse", lambda q: openverse(topic, q)))
-        chain.append(("wikimedia", lambda q: wikimedia(topic, q)))
+        if os.environ.get("ALLOW_WIKIMEDIA") == "1":
+            chain.append(("wikimedia", lambda q: wikimedia(topic, q)))
 
         for query in queries:
             if items:
