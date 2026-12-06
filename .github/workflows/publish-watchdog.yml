@@ -113,10 +113,12 @@ jobs:
           pathlib.Path("/tmp/claimed.json").write_text(json.dumps(published), encoding="utf-8")
           PY
 
+      - name: Install YouTube API client
+        run: pip install --quiet --no-cache-dir -r requirements.txt
+
       - name: Confirm the claimed videos are actually live on YouTube
         id: live
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
@@ -178,14 +180,6 @@ jobs:
               fh.write(f"confirmed={verdict['value']}\n")
           PY
           cat /tmp/live_out.txt
-          {
-            echo "### watchdog live check (${{ steps.check.outputs.today }} IST)"
-            echo "receipt published: ${{ steps.check.outputs.published }}"
-            echo '```'
-            cat /tmp/live_out.txt
-            echo '```'
-          } > /tmp/wd_live.md
-          gh issue create --title "[WATCHDOG-DEBUG] live check" --body-file /tmp/wd_live.md || true
 
       - name: Re-fire Daily Content Factory if the day has no publish
         if: steps.check.outputs.published == 'false' || steps.live.outputs.confirmed != 'true'
