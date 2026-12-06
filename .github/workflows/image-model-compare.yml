@@ -1,0 +1,108 @@
+name: Image model compare (key-free)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --no-cache-dir pillow requests
+
+      - name: Generate the same scene with every key-free model
+        id: gen
+        run: |
+          mkdir -p /tmp/img_compare
+          set +e
+          python3 scripts/image_model_compare.py 2>&1 | tee /tmp/img_compare/log.txt
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo "### image model compare"
+            echo '```'
+            cat /tmp/img_compare/log.txt 2>/dev/null || echo "(no log)"
+            echo '```'
+          } > /tmp/report.md
+          gh issue create --title "[VISUAL] image model compare" --body-file /tmp/report.md || true
+
+      - name: Send the samples to Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then echo "no token"; exit 0; fi
+          python3 - <<'PY'
+          import json, os, pathlib, sys, urllib.request
+          sys.path.insert(0, "scripts")
+          from telegram_notify import _token, persisted_chat_id, send
+
+          token = _token()
+          chat = (os.environ.get("TELEGRAM_CHAT_ID") or "").strip() or persisted_chat_id()
+          if not chat:
+              print("no chat"); raise SystemExit(0)
+
+          probe = pathlib.Path("/tmp/img_compare")
+          v = probe / "verdict.json"
+          lines = ["🎨 Image models (key-free) — same scene, same Hindi text"]
+          if v.exists():
+              data = json.loads(v.read_text(encoding="utf-8"))
+              for r in data.get("results", []):
+                  ok = r.get("ok") and (r.get("compose") or {}).get("ok")
+                  lines.append(f"{'✅' if ok else '❌'} {r.get('model')}: {r.get('sec')}s"
+                               + (f", {r.get('bytes', 0)//1024}KB" if r.get('ok') else f" — {r.get('error')}"))
+          send(token, chat, "\n".join(lines))
+
+          def send_photo(path, caption):
+              boundary = "----dfb"
+              parts = []
+              def field(name, value):
+                  parts.append(f"--{boundary}\r\nContent-Disposition: form-data; name=\"{name}\"\r\n\r\n{value}\r\n".encode())
+              field("chat_id", chat)
+              field("caption", caption)
+              parts.append(
+                  f"--{boundary}\r\nContent-Disposition: form-data; name=\"photo\"; filename=\"{path.name}\"\r\n"
+                  f"Content-Type: image/jpeg\r\n\r\n".encode())
+              parts.append(path.read_bytes())
+              parts.append(f"\r\n--{boundary}--\r\n".encode())
+              req = urllib.request.Request(
+                  f"https://api.telegram.org/bot{token}/sendPhoto",
+                  data=b"".join(parts),
+                  headers={"Content-Type": f"multipart/form-data; boundary={boundary}"},
+                  method="POST")
+              with urllib.request.urlopen(req, timeout=90) as r:
+                  return json.loads(r.read()).get("ok")
+
+          for f in sorted(probe.glob("*.jpg")):
+              if f.name.endswith("_raw.jpg"):
+                  continue
+              try:
+                  print(f"{f.name}: {send_photo(f, f.stem)}")
+              except Exception as exc:
+                  print(f"{f.name} failed: {str(exc)[:150]}")
+          print("done")
+          PY
+
+      - name: Keep the images
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: image-model-compare
+          path: /tmp/img_compare
+          if-no-files-found: ignore
+          retention-days: 7
