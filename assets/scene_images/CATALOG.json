@@ -151,7 +151,10 @@
   "sip": {
     "query": "investment chart",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_sip_00.jpg",
+      "stock_sip_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "Codehydro (Alexander Zhikun He)",
@@ -163,12 +166,6 @@
         "photographer": "Stanford Institute for Human-Centered Artificial Intelligence (permission obtained by email from the AI index research manager)",
         "page": "https://commons.wikimedia.org/w/index.php?curid=149137855",
         "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "forextime.com",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=102154648",
-        "license": "by",
         "source": "openverse"
       }
     ]
@@ -256,7 +253,10 @@
   "tax": {
     "query": "calculator documents",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_tax_00.jpg",
+      "stock_tax_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "Benreis",
@@ -268,12 +268,6 @@
         "photographer": "Akollegger",
         "page": "https://commons.wikimedia.org/w/index.php?curid=149897113",
         "license": "by",
-        "source": "openverse"
-      },
-      {
-        "photographer": "Rama & Musée Bolo",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=17132485",
-        "license": "by-sa",
         "source": "openverse"
       }
     ]
