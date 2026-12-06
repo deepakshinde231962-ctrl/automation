@@ -73,7 +73,10 @@
   "rent": {
     "query": "apartment building",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_rent_00.jpg",
+      "stock_rent_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "Mark Ahsmann",
@@ -84,12 +87,6 @@
       {
         "photographer": "Steven Fruitsmaak",
         "page": "https://commons.wikimedia.org/w/index.php?curid=4872535",
-        "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "Rudy Cano",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=98020234",
         "license": "by-sa",
         "source": "openverse"
       }
@@ -126,7 +123,10 @@
   "savings": {
     "query": "coins jar",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_savings_00.jpg",
+      "stock_savings_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "The British Museum, Richard Abdy, 2016-12-09 16:18:22",
@@ -137,12 +137,6 @@
       {
         "photographer": "The British Museum, Ian Richardson, 2014-07-04 16:40:02",
         "page": "https://commons.wikimedia.org/w/index.php?curid=55184911",
-        "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "Billjones94",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=106143782",
         "license": "by-sa",
         "source": "openverse"
       }
