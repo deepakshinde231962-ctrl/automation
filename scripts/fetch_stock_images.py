@@ -95,6 +95,79 @@ def unsplash(topic: str, query: str, key: str) -> list[dict]:
     ]
 
 
+def openverse(topic: str, query: str, _key: str = "") -> list[dict]:
+    """Openverse - WordPress-run CC search. No API key, no signup."""
+    url = (
+        "https://api.openverse.org/v1/images/"
+        f"?q={urllib.parse.quote(query)}&page_size={PER_PAGE}&license_type=all-cc"
+        "&mature=false&size=large"
+    )
+    data = _get(url, {"User-Agent": "deep-explains-bot/1.0"})
+    out = []
+    for r in data.get("results", []):
+        if not r.get("url"):
+            continue
+        out.append({
+            "source": "openverse",
+            "photo_id": r.get("id", ""),
+            "photographer": r.get("creator") or "unknown",
+            "page": r.get("foreign_landing_url") or "",
+            "url": r["url"],
+            "license": r.get("license", ""),
+            "topic": topic,
+        })
+    return out[:PER_PAGE]
+
+
+def wikimedia(topic: str, query: str, _key: str = "") -> list[dict]:
+    """Wikimedia Commons - no API key. Editorial photos, attribution required (recorded)."""
+    q = urllib.parse.quote(f"{query} filetype:bitmap")
+    url = (
+        "https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*"
+        f"&generator=search&gsrsearch={q}&gsrnamespace=6&gsrlimit={PER_PAGE}"
+        "&prop=imageinfo&iiprop=url|extmetadata|size&iiurlwidth=1920"
+    )
+    data = _get(url, {"User-Agent": "deep-explains-bot/1.0 (educational channel)"})
+    pages = (data.get("query") or {}).get("pages") or {}
+    out = []
+    for page in pages.values():
+        info = (page.get("imageinfo") or [{}])[0]
+        src = info.get("thumburl") or info.get("url")
+        if not src or not str(src).lower().endswith((".jpg", ".jpeg", ".png")):
+            continue
+        meta = info.get("extmetadata") or {}
+        out.append({
+            "source": "wikimedia",
+            "photo_id": str(page.get("pageid", "")),
+            "photographer": (meta.get("Artist") or {}).get("value", "unknown"),
+            "page": info.get("descriptionurl", ""),
+            "url": src,
+            "license": (meta.get("LicenseShortName") or {}).get("value", ""),
+            "topic": topic,
+        })
+    return out[:PER_PAGE]
+
+
+def pixabay(topic: str, query: str, key: str) -> list[dict]:
+    """Pixabay - free key, instant. Used only when PIXABAY_API_KEY is present."""
+    url = (
+        f"https://pixabay.com/api/?key={key}&q={urllib.parse.quote(query)}"
+        f"&image_type=photo&orientation=horizontal&per_page={PER_PAGE}&safesearch=true"
+    )
+    data = _get(url, {"User-Agent": "deep-explains-bot"})
+    return [
+        {
+            "source": "pixabay",
+            "photo_id": str(h.get("id", "")),
+            "photographer": h.get("user", ""),
+            "page": h.get("pageURL", ""),
+            "url": h.get("largeImageURL") or h.get("webformatURL", ""),
+            "license": "Pixabay License",
+            "topic": topic,
+        }
+        for h in data.get("hits", [])
+    ]
+
 def download(item: dict, index: int) -> str:
     name = f"stock_{item['topic']}_{index:02d}.jpg"
     dest = OUT_DIR / name
@@ -112,10 +185,8 @@ def main() -> int:
     pexels_key = (os.environ.get("PEXELS_API_KEY") or "").strip()
     unsplash_key = (os.environ.get("UNSPLASH_ACCESS_KEY") or "").strip()
     if not pexels_key and not unsplash_key:
-        print("Neither PEXELS_API_KEY nor UNSPLASH_ACCESS_KEY is set.")
-        print("Pexels: https://www.pexels.com/api/  (free, instant)")
-        print("Unsplash: https://unsplash.com/developers  (free, 50 req/hour)")
-        return 2
+        # No signup exists for Openverse or Wikimedia, so a keyless run is the normal path now.
+        print("No API key set - using the keyless sources (Openverse, then Wikimedia Commons).")
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     catalog: dict[str, dict] = {}
@@ -129,13 +200,36 @@ def main() -> int:
         if topic in catalog and catalog[topic].get("files"):
             print(f"{topic}: already have {len(catalog[topic]['files'])}, skipping")
             continue
-        try:
-            items = pexels(topic, query, pexels_key) if pexels_key else unsplash(topic, query, unsplash_key)
-        except urllib.error.HTTPError as exc:
-            print(f"{topic}: HTTP {exc.code} {exc.reason}")
-            continue
-        except Exception as exc:
-            print(f"{topic}: {str(exc)[:120]}")
+        items: list[dict] = []
+        # Try every configured source in order, then the keyless ones. Pexels paused new key
+        # issuance (Dec 2026) and Unsplash can gate apps, so the keyless path must work alone.
+        chain = []
+        if pexels_key:
+            chain.append(("pexels", lambda: pexels(topic, query, pexels_key)))
+        if unsplash_key:
+            chain.append(("unsplash", lambda: unsplash(topic, query, unsplash_key)))
+        pixabay_key = (os.environ.get("PIXABAY_API_KEY") or "").strip()
+        if pixabay_key:
+            chain.append(("pixabay", lambda: pixabay(topic, query, pixabay_key)))
+        chain.append(("openverse", lambda: openverse(topic, query)))
+        chain.append(("wikimedia", lambda: wikimedia(topic, query)))
+
+        for name, fn in chain:
+            try:
+                got = fn()
+            except urllib.error.HTTPError as exc:
+                print(f"  {name}: HTTP {exc.code}")
+                continue
+            except Exception as exc:
+                print(f"  {name}: {str(exc)[:100]}")
+                continue
+            if got:
+                items = got
+                print(f"  {name}: {len(got)} result(s)")
+                break
+            print(f"  {name}: no results")
+        if not items:
+            print(f"{topic}: nothing usable from any source")
             continue
         if not items:
             print(f"{topic}: no results")
@@ -150,7 +244,8 @@ def main() -> int:
             "query": query,
             "source": items[0]["source"],
             "files": files,
-            "credits": [{"photographer": it["photographer"], "page": it["page"]} for it in items],
+            "credits": [{"photographer": it["photographer"], "page": it["page"],
+                         "license": it.get("license", ""), "source": it["source"]} for it in items],
         }
         added += len(files)
         print(f"{topic}: +{len(files)} -> {files}")

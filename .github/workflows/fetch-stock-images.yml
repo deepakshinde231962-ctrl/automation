@@ -1,4 +1,4 @@
-name: Fetch stock photos
+name: Fetch stock photos (keyless by default)
 
 on:
   workflow_dispatch:
@@ -26,6 +26,7 @@ jobs:
         env:
           PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}
           UNSPLASH_ACCESS_KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
           TOPICS: ${{ inputs.topics }}
         run: |
           set +e
