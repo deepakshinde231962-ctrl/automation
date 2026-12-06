@@ -28,27 +28,27 @@ OUT_DIR = ROOT / "assets" / "scene_images"
 CATALOG = OUT_DIR / "CATALOG.json"
 
 # Topic -> the search phrase that actually returns usable editorial photos.
-TOPIC_QUERIES = {
-    "credit_card": "credit card payment india",
-    "emi": "home loan document signing",
-    "rent": "apartment keys handover",
-    "salary": "indian office worker salary",
-    "savings": "savings jar coins",
-    "sip": "investment charts screen",
-    "mutual_fund": "financial graphs monitor",
-    "stock_market": "stock market screen india",
-    "insurance": "hospital insurance paperwork",
-    "tax": "tax documents calculator",
-    "gold": "gold jewellery investment",
-    "inflation": "grocery prices rising",
-    "scam": "phone scam warning",
-    "family_budget": "family kitchen budget planning",
-    "retirement": "elderly couple savings",
-    "startup": "small business owner shop",
-    "education": "student studying books",
-    "real_estate": "indian apartment building",
-    "upi": "mobile payment qr code",
-    "bank": "bank branch counter",
+TOPIC_QUERIES: dict[str, list[str]] = {
+    "credit_card": ["credit card", "plastic card payment"],
+    "emi": ["house keys", "home loan"],
+    "rent": ["apartment building", "house keys"],
+    "salary": ["indian rupees money", "office work desk"],
+    "savings": ["coins jar", "money savings"],
+    "sip": ["investment chart", "stock chart"],
+    "mutual_fund": ["financial chart", "business graph"],
+    "stock_market": ["stock market chart", "trading screen"],
+    "insurance": ["hospital paperwork", "medical documents"],
+    "tax": ["calculator documents", "tax form"],
+    "gold": ["gold jewellery", "gold coins"],
+    "inflation": ["grocery shopping", "vegetable market"],
+    "scam": ["smartphone warning", "phone scam"],
+    "family_budget": ["family kitchen", "family home"],
+    "retirement": ["elderly couple", "pension money"],
+    "startup": ["small shop owner", "business meeting"],
+    "education": ["student books", "study desk"],
+    "real_estate": ["apartment building india", "residential tower"],
+    "upi": ["mobile payment", "qr code phone"],
+    "bank": ["bank building", "bank counter"],
 }
 
 PER_PAGE = 3
@@ -201,33 +201,41 @@ def main() -> int:
             print(f"{topic}: already have {len(catalog[topic]['files'])}, skipping")
             continue
         items: list[dict] = []
+        queries = TOPIC_QUERIES.get(topic) or [topic.replace("_", " ")]
         # Try every configured source in order, then the keyless ones. Pexels paused new key
         # issuance (Dec 2026) and Unsplash can gate apps, so the keyless path must work alone.
         chain = []
         if pexels_key:
-            chain.append(("pexels", lambda: pexels(topic, query, pexels_key)))
+            chain.append(("pexels", lambda q: pexels(topic, q, pexels_key)))
         if unsplash_key:
-            chain.append(("unsplash", lambda: unsplash(topic, query, unsplash_key)))
+            chain.append(("unsplash", lambda q: unsplash(topic, q, unsplash_key)))
         pixabay_key = (os.environ.get("PIXABAY_API_KEY") or "").strip()
         if pixabay_key:
-            chain.append(("pixabay", lambda: pixabay(topic, query, pixabay_key)))
-        chain.append(("openverse", lambda: openverse(topic, query)))
-        chain.append(("wikimedia", lambda: wikimedia(topic, query)))
+            chain.append(("pixabay", lambda q: pixabay(topic, q, pixabay_key)))
+        chain.append(("openverse", lambda q: openverse(topic, q)))
+        chain.append(("wikimedia", lambda q: wikimedia(topic, q)))
 
-        for name, fn in chain:
-            try:
-                got = fn()
-            except urllib.error.HTTPError as exc:
-                print(f"  {name}: HTTP {exc.code}")
-                continue
-            except Exception as exc:
-                print(f"  {name}: {str(exc)[:100]}")
-                continue
-            if got:
-                items = got
-                print(f"  {name}: {len(got)} result(s)")
+        for query in queries:
+            if items:
                 break
-            print(f"  {name}: no results")
+            q_used = query
+            for name, fn in chain:
+                try:
+                    got = fn(q_used)
+                except urllib.error.HTTPError as exc:
+                    print(f"  {name}[{q_used}]: HTTP {exc.code}")
+                    continue
+                except Exception as exc:
+                    print(f"  {name}[{q_used}]: {str(exc)[:100]}")
+                    continue
+                if got:
+                    for g in got:
+                        g["_query"] = q_used
+                    items = got
+                    print(f"  {name}[{q_used}]: {len(got)} result(s)")
+                    break
+            if not items:
+                print(f"  no results for '{q_used}'")
         if not items:
             print(f"{topic}: nothing usable from any source")
             continue
@@ -241,7 +249,7 @@ def main() -> int:
             except Exception as exc:
                 print(f"  download failed: {str(exc)[:100]}")
         catalog[topic] = {
-            "query": query,
+            "query": items[0].get("_query") or queries[0],
             "source": items[0]["source"],
             "files": files,
             "credits": [{"photographer": it["photographer"], "page": it["page"],
