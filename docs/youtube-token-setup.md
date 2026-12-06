@@ -28,13 +28,24 @@ say "OAuth consent screen → Publish" no longer match what you see.
    (or: **Google Auth Platform** → **Audience** in the left sidebar)
 2. Confirm the correct project is selected in the top bar
 3. Under **Publishing status** you will see **Testing**
-4. Click **PUBLISH APP** → confirm
-5. Publishing status becomes **In production**
+4. **If `Publish app` is greyed out**, the page says *"you must complete your configuration on the
+   Branding page"* — go to **Branding** in the left sidebar and fill every field marked with `*`:
+   App name, User support email, Developer contact information. Save.
+5. Come back to **Audience** → `Publish app` is now enabled → click it → **Confirm**
+6. Publishing status becomes **In production**
 
 > **Order matters:** publish the app *before* generating a new token. A token created while the app is
 > still in Testing inherits the 7-day lifetime no matter when you create it.
 
 What changes: refresh tokens stop expiring after 7 days.
+
+### If the button stays disabled
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| `Publish app` greyed out | Unfinished Branding configuration | Fill App name / support email / developer contact on **Branding** |
+| `Make internal` greyed out | App user type is **External** | Not needed — keep External |
+| Asked for verification | `youtube.upload` is a sensitive scope | Skip it; unverified apps can still publish to your own channel
 
 > **Do you need Google verification?** `youtube.upload` is a *sensitive* scope, so Google may show an
 > "unverified app" warning and may ask for verification. You do **not** have to complete verification to
