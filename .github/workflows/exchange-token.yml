@@ -1,0 +1,116 @@
+name: Exchange OAuth code for refresh token
+on:
+  workflow_dispatch:
+    inputs:
+      code:
+        description: "Authorization code from the localhost callback URL"
+        required: true
+      client_secret_b64:
+        description: "base64 of the client_secret JSON (optional if YOUTUBE_CREDENTIALS_JSON secret already holds the NEW secret)"
+        required: false
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  exchange:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install --no-cache-dir google-auth-oauthlib requests
+      - name: Exchange
+        env:
+          CODE: ${{ inputs.code }}
+          CS_B64: ${{ inputs.client_secret_b64 }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, urllib.parse, urllib.request
+
+          if os.environ.get("CS_B64"):
+              raw = base64.b64decode(os.environ["CS_B64"]).decode()
+          else:
+              raw = os.environ.get("YOUTUBE_CREDENTIALS_JSON", "")
+          cfg = json.loads(raw)
+          body = cfg.get("installed") or cfg.get("web") or cfg
+          cid, csec = body["client_id"], body["client_secret"]
+
+          data = urllib.parse.urlencode({
+              "code": os.environ["CODE"],
+              "client_id": cid,
+              "client_secret": csec,
+              "redirect_uri": "http://localhost:8123/",
+              "grant_type": "authorization_code",
+          }).encode()
+          req = urllib.request.Request("https://oauth2.googleapis.com/token", data=data)
+          try:
+              with urllib.request.urlopen(req, timeout=30) as r:
+                  tok = json.loads(r.read())
+          except Exception as e:
+              print(f"EXCHANGE FAILED: {e}")
+              raise SystemExit(1)
+
+          rt = tok.get("refresh_token")
+          out = pathlib.Path("/tmp/res.txt")
+          if not rt:
+              out.write_text("NO REFRESH TOKEN\n" + json.dumps({k: "***" for k in tok}, indent=2))
+          else:
+              payload = {
+                  "token": tok.get("access_token"),
+                  "refresh_token": rt,
+                  "token_uri": "https://oauth2.googleapis.com/token",
+                  "client_id": cid,
+                  "client_secret": csec,
+                  "scopes": tok.get("scope", "").split(),
+              }
+              pathlib.Path("/tmp/token_payload.json").write_text(json.dumps(payload, indent=2))
+              out.write_text(f"REFRESH TOKEN OK len={len(rt)} prefix={rt[:14]}...")
+          print(out.read_text())
+
+      - name: Store as secret + report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GH_PAT_FOR_SECRETS }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import base64, json, os, pathlib, urllib.request
+
+          res = pathlib.Path("/tmp/res.txt").read_text() if pathlib.Path("/tmp/res.txt").exists() else "no result"
+          token_file = pathlib.Path("/tmp/token_payload.json")
+          stored = "not attempted"
+          if token_file.exists():
+              pat = os.environ.get("GH_TOKEN", "")
+              if not pat:
+                  stored = "no GH_PAT_FOR_SECRETS secret -> paste manually"
+              else:
+                  value = base64.b64encode(token_file.read_bytes()).decode()
+                  url = f"https://api.github.com/repos/{os.environ['REPO']}/actions/secrets/YOUTUBE_TOKEN_JSON"
+                  import nacl.public, nacl.encoding  # type: ignore
+                  req = urllib.request.Request(url + "/public-key",
+                                               headers={"Authorization": f"Bearer {pat}",
+                                                        "Accept": "application/vnd.github+json"})
+                  with urllib.request.urlopen(req) as r:
+                      key = json.loads(r.read())
+                  pk = nacl.public.PublicKey(key["key"].encode(), nacl.encoding.Base64Encoder())
+                  sealed = nacl.public.SealedBox(pk).encrypt(token_file.read_bytes())
+                  body = json.dumps({"encrypted_value": base64.b64encode(sealed).decode(),
+                                     "key_id": key["key_id"]}).encode()
+                  req = urllib.request.Request(url, data=body, method="PUT",
+                                               headers={"Authorization": f"Bearer {pat}",
+                                                        "Accept": "application/vnd.github+json",
+                                                        "Content-Type": "application/json"})
+                  with urllib.request.urlopen(req) as r:
+                      stored = f"stored (HTTP {r.status})"
+          pathlib.Path("/tmp/issue.md").write_text(
+              f"### OAuth exchange\n\n```\n{res}\n```\n\nsecret: {stored}\n")
+          print(pathlib.Path("/tmp/issue.md").read_text())
+          PY
+          gh issue create --title "[TOKEN] exchange $(date -u +%H:%MZ)" --body-file /tmp/issue.md || \
+            true
