@@ -500,8 +500,33 @@ def upload_video(
         ) from exc
 
     youtube = build_youtube_client()
-    media = MediaFileUpload(str(video_file), mimetype="video/mp4", resumable=True)
-    response = youtube.videos().insert(part="snippet,status", body=payload, media_body=media).execute()
+
+    # YouTube quota is per-PROJECT and resets 08:00 UTC. A retry with backoff turns a transient 5xx or a
+    # "rateLimitExceeded" into a successful publish instead of a silently failed day, and a hard quota
+    # stop now raises a message the workflow can put in an issue.
+    import time as _time
+
+    response: dict[str, Any] = {}
+    last_exc: Exception | None = None
+    for attempt in range(1, 4):
+        try:
+            media = MediaFileUpload(str(video_file), mimetype="video/mp4", resumable=True)
+            response = youtube.videos().insert(part="snippet,status", body=payload, media_body=media).execute()
+            break
+        except Exception as exc:
+            last_exc = exc
+            status = getattr(getattr(exc, "resp", None), "status", None)
+            msg = str(exc)
+            hard_quota = status in (403,) and ("quotaExceeded" in msg or "quota" in msg.lower())
+            if hard_quota:
+                raise RuntimeError(
+                    f"YouTube daily quota exhausted for this project — publish blocked until 08:00 UTC. Details: {msg[:300]}"
+                ) from exc
+            if attempt < 3:
+                _time.sleep(15 * attempt)
+                continue
+            raise RuntimeError(f"YouTube upload failed after 3 attempts: {msg[:400]}") from exc
+
     video_id = str(response.get("id", ""))
 
     # Best-effort custom 1280x720 PNG thumbnail upload (if rendered next to MP4)
