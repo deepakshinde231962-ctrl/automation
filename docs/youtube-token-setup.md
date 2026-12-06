@@ -31,6 +31,15 @@ say "OAuth consent screen → Publish" no longer match what you see.
 4. **If `Publish app` is greyed out**, the page says *"you must complete your configuration on the
    Branding page"* — go to **Branding** in the left sidebar and fill every field marked with `*`:
    App name, User support email, Developer contact information. Save.
+
+   > **DO NOT upload an App logo.** The Branding page states: *"After you upload a logo, you will need
+   > to submit your app for verification"*. The logo is optional; uploading it turns a 2-minute publish
+   > into a verification review. Leave it empty.
+   >
+   > **Leave these empty too:** Application home page, privacy policy link, Terms of Service link,
+   > Authorised domains. They are optional and only matter for public verification.
+
+   A greyed-out **Save** button means the values are already stored — nothing pending.
 5. Come back to **Audience** → `Publish app` is now enabled → click it → **Confirm**
 6. Publishing status becomes **In production**
 
