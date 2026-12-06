@@ -113,10 +113,17 @@ class TestChainSnippetRepair(unittest.TestCase):
 # --- publish-time snippet guard: line 1 must be the keyword/money snippet, never the title ---
 
 GUARD_TITLE = "Atomic Habits Money Edition: 1% रोज़ का बदलाव 37× अमीर कैसे बनाता है?"
+GUARD_CHAPTERS = (
+    "Timestamps / Chapters:\n"
+    "00:00 - शुरुआत\n"
+    "02:20 - अच्छी Money Habit को आसान बनाओ\n"
+    "05:58 - 20-Second Friction"
+)
 GUARD_POLLUTED = (
     GUARD_TITLE
-    + "\n\nआज का असली Money Math: हिंदी में Indian Personal Finance\n\n"
-    "Timestamps / Chapters:\n00:00 - शुरुआत"
+    + "\n\nआज का असली Money Math: हिंदी में Indian Personal Finance, EMI, Credit Card\n\n"
+    + GUARD_CHAPTERS
+    + "\n\n#DeepExplains #PersonalFinanceHindi"
 )
 GUARD_CHAINED = "▶️ अगला वीडियो (Next Video): पिछली वीडियो देखें\n" + GUARD_POLLUTED
 
@@ -129,6 +136,18 @@ def test_publish_guard_replaces_title_repeat_with_money_snippet():
     first = out.splitlines()[0]
     assert first.strip() != GUARD_TITLE
     assert _looks_like_search_snippet(first)
+
+
+def test_publish_guard_keeps_chapters_disclaimer_and_hashtags():
+    """Losing the timestamp block would also remove YouTube's chapter markers."""
+    from deep_explains.youtube_publisher import ensure_keyword_first_description
+
+    out = ensure_keyword_first_description(GUARD_POLLUTED, GUARD_TITLE, False)
+    assert "00:00 - शुरुआत" in out
+    assert "02:20 - अच्छी Money Habit" in out
+    assert "05:58 - 20-Second Friction" in out
+    assert "#DeepExplains" in out
+    assert len(out) >= len(GUARD_CHAPTERS)
 
 
 def test_publish_guard_strips_a_chain_marker_off_line_one():
