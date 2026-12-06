@@ -1,0 +1,76 @@
+name: Telegram diagnose
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Inspect pending updates
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set +e
+          python3 - > /tmp/diag.txt 2>&1 <<'PY'
+          import json, os, urllib.request
+
+          token = (os.environ.get("TELEGRAM_BOT_TOKEN") or "").strip()
+          if not token:
+              print("❌ TELEGRAM_BOT_TOKEN missing")
+              raise SystemExit(1)
+
+          # Telegram keeps an update unconfirmed until a getUpdates with a HIGHER offset is called.
+          # Polling with offset=0 therefore reprocesses the same message forever: every run answers
+          # the same command and the queue never drains. Print what is actually sitting there.
+          req = urllib.request.Request(
+              f"https://api.telegram.org/bot{token}/getUpdates",
+              data=json.dumps({"offset": 0, "timeout": 0, "limit": 20}).encode(),
+              headers={"Content-Type": "application/json"},
+              method="POST",
+          )
+          with urllib.request.urlopen(req, timeout=25) as r:
+              data = json.loads(r.read())
+
+          if not data.get("ok"):
+              print(f"❌ getUpdates failed: {data.get('description')}")
+              raise SystemExit(1)
+
+          updates = data.get("result", [])
+          print(f"pending updates: {len(updates)}")
+          print()
+          for u in updates:
+              msg = u.get("message") or {}
+              chat = msg.get("chat") or {}
+              print(f"update_id={u.get('update_id')}  "
+                    f"chat={chat.get('id')}  "
+                    f"from={((msg.get('from') or {}).get('first_name') or '?')}  "
+                    f"text={str(msg.get('text'))[:40]!r}")
+          print()
+          if updates:
+              ids = [int(u.get("update_id", 0)) for u in updates]
+              print(f"MAX_OFFSET = {max(ids) + 1}")
+              print("Isko repository variable TELEGRAM_OFFSET me daal dein, warna bot wahi purana")
+              print("message baar baar padhta rahega.")
+          else:
+              print("✅ Queue khaali hai — koi pending message nahi.")
+              print("   Matlab aapka /help already process ho chuka hai (ya Telegram ne drop kar diya).")
+              print("   Bot ko dobara /help bhejiye aur turant ye diagnose chalaiye.")
+          PY
+          RC=$?
+          cat /tmp/diag.txt
+          { echo "### telegram diagnose"; echo '```'; cat /tmp/diag.txt; echo '```'; } > /tmp/diag.md
+          gh issue create --title "[TELEGRAM] diagnose" --body-file /tmp/diag.md || true
+          exit $RC
