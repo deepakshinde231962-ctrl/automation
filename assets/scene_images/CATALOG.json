@@ -167,7 +167,10 @@
   "mutual_fund": {
     "query": "financial chart",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_mutual_fund_00.jpg",
+      "stock_mutual_fund_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "LeoBlanchette",
@@ -178,12 +181,6 @@
       {
         "photographer": "Created by Suzie Nussel (user:Suzie Nussel (WMF))",
         "page": "https://commons.wikimedia.org/w/index.php?curid=49215417",
-        "license": "by-sa",
-        "source": "openverse"
-      },
-      {
-        "photographer": "M Tracy Hunter",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=33396671",
         "license": "by-sa",
         "source": "openverse"
       }
@@ -269,7 +266,10 @@
   "inflation": {
     "query": "grocery shopping",
     "source": "openverse",
-    "files": [],
+    "files": [
+      "stock_inflation_00.jpg",
+      "stock_inflation_01.jpg"
+    ],
     "credits": [
       {
         "photographer": "Johann Schediwy",
@@ -281,12 +281,6 @@
         "photographer": "L. W. Yang",
         "page": "https://commons.wikimedia.org/w/index.php?curid=4249340",
         "license": "by",
-        "source": "openverse"
-      },
-      {
-        "photographer": "Unknown authorUnknown author",
-        "page": "https://commons.wikimedia.org/w/index.php?curid=91776768",
-        "license": "cc0",
         "source": "openverse"
       }
     ]
