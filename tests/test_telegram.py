@@ -80,3 +80,44 @@ def test_help_names_every_command_the_bot_answers():
 def test_command_table_matches_help():
     for name in ("status", "video", "long", "publish", "check", "help"):
         assert name in tc.COMMANDS, name
+
+
+# --- offset handling: Telegram only drops an update once a HIGHER offset is confirmed ---
+
+def test_offset_starts_at_zero_without_state(tmp_path, monkeypatch):
+    monkeypatch.delenv("TELEGRAM_OFFSET", raising=False)
+    monkeypatch.setattr(tc, "STATE_FILE", tmp_path / "offset")
+    assert tc._load_offset() == 0
+
+
+def test_offset_reads_the_persisted_high_water_mark(tmp_path, monkeypatch):
+    state = tmp_path / "offset"
+    state.write_text("156443526\n", encoding="utf-8")
+    monkeypatch.delenv("TELEGRAM_OFFSET", raising=False)
+    monkeypatch.setattr(tc, "STATE_FILE", state)
+    assert tc._load_offset() == 156443526
+
+
+def test_offset_takes_the_max_of_env_and_state(tmp_path, monkeypatch):
+    state = tmp_path / "offset"
+    state.write_text("100\n", encoding="utf-8")
+    monkeypatch.setenv("TELEGRAM_OFFSET", "250")
+    monkeypatch.setattr(tc, "STATE_FILE", state)
+    assert tc._load_offset() == 250
+
+
+def test_saving_offset_round_trips(tmp_path, monkeypatch):
+    state = tmp_path / "nested" / "offset"
+    monkeypatch.setattr(tc, "STATE_FILE", state)
+    tc._save_offset(156443526)
+    assert state.read_text(encoding="utf-8").strip() == "156443526"
+    monkeypatch.delenv("TELEGRAM_OFFSET", raising=False)
+    assert tc._load_offset() == 156443526
+
+
+def test_offset_ignores_garbage(tmp_path, monkeypatch):
+    state = tmp_path / "offset"
+    state.write_text("not-a-number\n", encoding="utf-8")
+    monkeypatch.delenv("TELEGRAM_OFFSET", raising=False)
+    monkeypatch.setattr(tc, "STATE_FILE", state)
+    assert tc._load_offset() == 0
