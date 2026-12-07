@@ -5,6 +5,10 @@ on:
     # YouTube quota resets 08:00 UTC; the factory's own slots are best-effort and GitHub DOES drop
     # cron events under load (2026-12-04: all three morning slots were silently skipped).
     # These late checks re-fire the factory if nothing was published today in IST.
+    # The morning slot is 09:30 IST. Waiting until 16:07 meant a dropped cron cost the whole day, so
+    # the first check now runs 40 minutes after the slot and the later ones keep retrying.
+    - cron: "10 4 * * *"    # 09:40 IST - give publish-prepared 10 minutes to finish
+    - cron: "37 7 * * *"    # 13:07 IST
     - cron: "37 10 * * *"   # 16:07 IST
     - cron: "7 14 * * *"    # 19:37 IST
   workflow_dispatch:
@@ -190,12 +194,25 @@ jobs:
           TODAY: ${{ steps.check.outputs.today }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          gh workflow run daily-content-factory.yml --ref "${{ github.ref_name }}" -f format=auto
-          echo "Watchdog re-fired the daily factory for ${TODAY} (GitHub dropped the scheduled slot)."
+          # Prefer publishing the render that is already prepared: no re-render, no re-TTS, and the
+          # video was quality-checked last night. Only fall back to the factory if none exists.
+          TAG="prepared-${TODAY}"
+          if gh release view "$TAG" >/dev/null 2>&1 && [ -n "$(gh release view "$TAG" --json assets --jq '.assets[].name' 2>/dev/null)" ]; then
+            echo "Found $TAG - publishing the prepared render instead of re-rendering."
+            gh workflow run publish-prepared.yml --ref "${{ github.ref_name }}" -f publish_on="${TODAY}" -f privacy=public
+            ACTION="published the render that was already prepared (${TAG})"
+          else
+            echo "No prepared render for ${TODAY} - re-firing the factory."
+            gh workflow run daily-content-factory.yml --ref "${{ github.ref_name }}" -f format=auto
+            ACTION="re-fired the content factory (nothing was prepared for ${TODAY})"
+          fi
+          echo "Watchdog action for ${TODAY}: ${ACTION}"
           {
             echo "No video is publicly live on YouTube for **${TODAY} IST** (checked against the live API, not just the local receipt), so the watchdog dispatched the factory manually."
             echo ""
             echo "GitHub scheduled workflows are best-effort and silently drop cron events under load — this is the self-healing path."
+            echo ""
+            echo "Action taken: ${ACTION}"
             echo ""
             echo "- Watchdog run: ${RUN_URL}"
           } > /tmp/watchdog_body.md

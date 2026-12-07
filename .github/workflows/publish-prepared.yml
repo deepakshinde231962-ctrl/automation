@@ -79,7 +79,10 @@ jobs:
         env:
           EP: ${{ steps.dl.outputs.episode_id }}
         run: |
-          test -d "episodes/${EP}" || { echo "episode spec missing for ${EP}"; exit 1; }
+          # The prepared release carries only output/<slug>/, never episodes/<slug>/. Prepare-tomorrow
+          # can invent a brand-new episode, so a missing folder is normal, not a failure - rebuild the
+          # minimum spec from the render instead of refusing to publish.
+          python3 scripts/publish_prepared.py "${EP}" "output/${EP}"
           ls "episodes/${EP}"
 
       - name: Publish to YouTube
