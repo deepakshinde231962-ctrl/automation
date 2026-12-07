@@ -1,0 +1,57 @@
+name: Rebuild a prepared render with its spec
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish_on:
+        description: "Prepared release date (YYYY-MM-DD)"
+        required: true
+      episode_dir:
+        description: "Episode folder that produced the render (empty = infer from the zip name)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+  actions: write
+  issues: write
+
+jobs:
+  respec:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Put the spec back inside the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PUB: ${{ inputs.publish_on }}
+          EP_DIR: ${{ inputs.episode_dir }}
+        run: |
+          set -e
+          TAG="prepared-${PUB}"
+          gh release download "$TAG" --dir /tmp/prep --clobber
+          ZIP=$(ls /tmp/prep/*.zip | head -1)
+          EP=$(basename "$ZIP" | sed -E 's/-[0-9]{4}-[0-9]{2}-[0-9]{2}\.zip$//')
+          echo "episode: $EP"
+          WORK=/tmp/work; mkdir -p "$WORK"
+          tar -C "$WORK" -xzf "$ZIP"
+          if [ -f "${WORK}/episode.json" ]; then
+            echo "spec already inside the zip - nothing to do"
+            exit 0
+          fi
+          SRC="${EP_DIR:-episodes/${EP}}"
+          if [ -f "${SRC}/episode.json" ]; then
+            cp "${SRC}/episode.json" "${WORK}/episode.json"
+            echo "bundled spec from ${SRC}"
+          else
+            echo "no spec on disk for ${EP} either - cannot fix this release this way"
+            exit 1
+          fi
+          tar -C "$WORK" -czf "/tmp/${EP}-${PUB}.zip" .
+          gh release upload "$TAG" "/tmp/${EP}-${PUB}.zip" --clobber
+          echo "re-uploaded with the spec inside"
