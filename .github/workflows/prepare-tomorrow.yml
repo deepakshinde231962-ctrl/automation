@@ -129,6 +129,15 @@ jobs:
         run: |
           set -e
           ZIP="/tmp/${EP}-${PUB_DATE}.zip"
+          # Ship the episode spec inside the render. Publish needs episodes/<slug>/ for the QC gate and
+          # for the title/description; rebuilding it from the mp4 alone cannot pass QC, which is exactly
+          # how a fully rendered video ended up unpublishable on 2026-12-07.
+          if [ -f "episodes/${EP}/episode.json" ]; then
+            cp "episodes/${EP}/episode.json" "output/${EP}/episode.json"
+            echo "bundled episode spec into the render"
+          else
+            echo "WARNING: no episodes/${EP}/episode.json to bundle - publish will have to rebuild it"
+          fi
           tar -C "output/${EP}" -czf "$ZIP" .
           SIZE=$(du -m "$ZIP" | cut -f1)
           echo "size_mb=${SIZE}" >> "$GITHUB_OUTPUT"

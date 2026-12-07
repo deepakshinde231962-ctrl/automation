@@ -40,7 +40,7 @@ def spec_from_render(out_dir: pathlib.Path, episode_id: str) -> dict:
         mp4 = candidates[0]
 
     meta: dict = {}
-    for name in ("metadata.json", "episode.meta.json", "manifest.json"):
+    for name in ("episode.json", "metadata.json", "episode.meta.json", "manifest.json"):
         p = out_dir / name
         if p.exists():
             try:
