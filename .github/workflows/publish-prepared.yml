@@ -121,8 +121,33 @@ jobs:
             echo "published=true" >> "$GITHUB_OUTPUT"
             echo "url=$(python3 -c 'import json;print(json.load(open(\"/tmp/pub.json\")).get(\"url\",\"\"))')" >> "$GITHUB_OUTPUT"
           else
-            tail -12 /tmp/pub_err.txt >&2
+            tail -40 /tmp/pub_err.txt >&2
             echo "published=failed" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Report a failed upload where it can be read
+        if: steps.pub.outputs.published == 'failed'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          EP: ${{ steps.dl.outputs.episode_id }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          set +e
+          {
+            echo "### upload failed for ${EP}"
+            echo ""
+            echo "Run: ${RUN_URL}"
+            echo ""
+            echo '```'
+            tail -40 /tmp/pub_err.txt 2>/dev/null || echo "(no stderr captured)"
+            echo '```'
+          } > /tmp/fail.md
+          cat /tmp/fail.md >> "$GITHUB_STEP_SUMMARY"
+          gh issue create --title "[PUBLISH] upload failed for ${EP}" --body-file /tmp/fail.md || true
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
+            python3 scripts/telegram_notify.py --file /tmp/fail.md || echo "telegram notify failed"
           fi
 
       - name: Clean up the prepared asset
