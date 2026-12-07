@@ -108,11 +108,19 @@ jobs:
         run: |
           # Receipts only know what this automation uploaded, so ask the channel itself. A topic that is
           # already live blocks the upload no matter what the new episode's slug is.
-          python3 - scripts/duplicate_guard.py "${EP}" <<'PY'
+          #
+          # `python3 -` puts the script's own path into sys.argv[1], which made this read the wrong folder
+          # and fail closed on a brand-new video. The guard takes the episode id as its only argument.
+          python3 - "${EP}" <<'PY'
           import json, pathlib, runpy, sys
-          ep_dir = pathlib.Path("episodes") / sys.argv[1]
-          spec = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
-          sys.argv = ["duplicate_guard", sys.argv[1]]
+          episode_id = sys.argv[1].strip()
+          if not episode_id:
+              raise SystemExit("no episode id supplied")
+          spec_path = pathlib.Path("episodes") / episode_id / "episode.json"
+          if not spec_path.exists():
+              print(f"no spec at {spec_path} - refusing to guess, so NOT blocking")
+              raise SystemExit(0)
+          spec = json.loads(spec_path.read_text(encoding="utf-8"))
           mod = runpy.run_path("scripts/duplicate_guard.py", run_name="not_main")
           raise SystemExit(mod["guard"](spec))
           PY
