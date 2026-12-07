@@ -1,0 +1,73 @@
+name: Debug publish failure
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "Failed publish run id"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pull the failed job log
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RID: ${{ inputs.run_id }}
+        run: |
+          set +e
+          JOB=$(gh api "repos/${{ github.repository }}/actions/runs/${RID}/jobs" --jq '.jobs[0].id')
+          echo "job: $JOB"
+          gh api "repos/${{ github.repository }}/actions/jobs/${JOB}/logs" > /tmp/full.log 2>/tmp/err.txt
+          echo "log bytes: $(wc -c < /tmp/full.log)"
+          # the interesting part is the publish step's own output
+          python3 - <<'PY'
+          import pathlib, re
+          raw = pathlib.Path("/tmp/full.log").read_text(errors="ignore")
+          # GitHub prefixes each line with a timestamp and the step name
+          lines = raw.splitlines()
+          start = None
+          for i, l in enumerate(lines):
+              if "Publish to YouTube" in l:
+                  start = i
+                  break
+          seg = lines[start:start + 120] if start is not None else lines[-160:]
+          clean = [re.sub(r"^\S+ ", "", l) for l in seg]
+          pathlib.Path("/tmp/excerpt.txt").write_text("\n".join(clean))
+          print("\n".join(clean[-60:]))
+          PY
+
+      - name: Send to Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then exit 0; fi
+          python3 - <<'PY'
+          import pathlib, sys
+          sys.path.insert(0, "scripts")
+          from telegram_notify import _token, persisted_chat_id, send
+          t = _token(); c = persisted_chat_id()
+          if not c: raise SystemExit(0)
+          body = pathlib.Path("/tmp/excerpt.txt").read_text(errors="ignore") if pathlib.Path("/tmp/excerpt.txt").exists() else "(no excerpt)"
+          send(t, c, "🔍 Publish failure log\n\n" + body[-3000:])
+          print("sent")
+          PY
+
+      - name: Post the excerpt as an issue too
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          { echo "### publish failure excerpt"; echo '```'; cat /tmp/excerpt.txt 2>/dev/null | tail -60; echo '```'; } > /tmp/b.md
+          gh issue create --title "[DEBUG] publish failure log" --body-file /tmp/b.md || true
