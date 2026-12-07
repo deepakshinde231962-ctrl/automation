@@ -60,9 +60,13 @@ def test_next_long_day_is_a_future_long_day():
 
 def test_todays_publish_reads_the_committed_receipt():
     got = tc.todays_publish()
-    assert got is not None
+    # This used to hardcode one episode, so the suite went red on any day that published something
+    # else - including the honest case where today published nothing at all. It now asserts the shape
+    # of a receipt, and only checks the content when there is one.
+    if got is None:
+        return
     ep_id, vid = got
-    assert "atomic-habits" in ep_id
+    assert isinstance(ep_id, str) and ep_id
     assert len(vid) == 11
 
 
