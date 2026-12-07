@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-09-emergency-fund-30days",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "Medical Bill = ₹0 Savings? 90% लोग ये Emergency Mistake करते हैं!",
+  "ab_title_variants": [
+    "Emergency Fund कितना और कहाँ रखें? 3-Bucket Indian Formula!",
+    "Job Loss या Hospital Bill आने पर कर्ज़ से कैसे बचें? 60-Second Blueprint!"
+  ],
+  "thumbnail": {
+    "badge": "SURVIVAL RULE #1",
+    "headline": "1 BILL = ₹0 SAVED!",
+    "subheadline": "90% लोग ये गलती करते हैं",
+    "metric_left": {
+      "label": "WITHOUT FUND",
+      "value": "36% Loan",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "WITH 6M FUND",
+      "value": "0% Debt",
+      "tone": "safe"
+    }
+  },
+  "description": "Medical Bill = ₹0 Savings? 90% लोग ये Emergency Mistake करते हैं!\n\n₹0  के पीछे का असली गणित: अचानक Job Loss या Hospital Bill सब कुछ तोड़ सकता है 20% Savings • 40% Sweep-in FD • 40% Liquid Fund आज से शुरू करने के 3 कदम ₹30,000/महीने ज़रूरी खर्च के लिए कितना Fund? हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आज की तारीख़ में आपका Emergency Fund कितने महीने के खर्च को कवर कर सकता है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "emergency fund india",
+    "how much emergency fund hindi",
+    "liquid fund vs fd",
+    "financial planning india",
+    "deep explains",
+    "emergency fund kaise banaye",
+    "liquid fund sip",
+    "job loss financial planning",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "आज की तारीख़ में आपका Emergency Fund कितने महीने के खर्च को कवर कर सकता है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "SURVIVAL RULE #1",
+      "headline": "निवेश शुरू करने से पहले यह ₹1.8 Lakh Shield ज़रूरी है!",
+      "subtext": "अचानक Job Loss या Hospital Bill सब कुछ तोड़ सकता है",
+      "counter_from": 0,
+      "counter_to": 180000,
+      "accent": "danger",
+      "narration": "क्या एक बड़ा हॉस्पिटल बिल आपकी पूरी बचत ज़ीरो कर सकता है? अस्सी परसेंट भारतीय परिवार इमरजेंसी फंड न होने से सीधे क्रेडिट कार्ड और पर्सनल लोन के जाल में फँस जाते हैं।",
+      "caption": "1 Medical Bill = Personal Loan Trap — अगर Emergency Fund नहीं!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹30,000/महीने ज़रूरी खर्च के लिए कितना Fund?",
+      "left_label": "सिर्फ़ ज़रूरी खर्च × 6 महीने",
+      "left_value": "₹1,80,000 Target",
+      "left_pct": 85,
+      "right_label": "जहाँ NEVER नहीं रखना चाहिए",
+      "right_value": "Stocks / Crypto (Risk!)",
+      "right_pct": 25,
+      "accent": "gold",
+      "narration": "इसका हिसाब बहुत सीधा है। अपने महीने के सिर्फ़ ज़रूरी खर्च जोड़ें — किराया, राशन, बिजली, ईएमआई और स्कूल फ़ीस। मान लीजिए यह तीस हज़ार हैं। तो छह महीने यानी एक लाख अस्सी हज़ार रुपये आपका इमरजेंसी फंड होना चाहिए। इसे कभी शेयर बाज़ार में न रखें, क्योंकि मुसीबत अक्सर मार्केट गिरने के साथ आती है।",
+      "caption": "सिर्फ़ ज़रूरी खर्च × 6 महीने = ₹1.8 Lakh Shield!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "3-BUCKET STORAGE",
+      "headline": "Emergency Fund एक जगह नहीं — 3 लेयर में रखें!",
+      "stamp": "INSTANT ACCESS + INTEREST",
+      "subtext": "20% Savings • 40% Sweep-in FD • 40% Liquid Fund",
+      "accent": "danger",
+      "narration": "इसे रखने का सबसे बढ़िया तरीका है तीन बकेट। बीस परसेंट अलग सेविंग्स अकाउंट में तुरंत यूपीआई या एटीएम के लिए, चालीस परसेंट ऑटो-स्वीप एफडी में और चालीस परसेंट इंस्टेंट-रिडेम्प्शन लिक्विड म्यूचुअल फंड में, ताकि छह से सात परसेंट ब्याज भी मिलता रहे।",
+      "caption": "20% Cash/Savings + 40% Sweep FD + 40% Liquid Fund!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "आज से शुरू करने के 3 कदम",
+      "items": [
+        "1. पहले 1 महीने का खर्च जोड़कर Mini-Shield बनाएं",
+        "2. अलग बैंक अकाउंट में रखें ताकि रोज़ खर्च न हो",
+        "3. पूरा 6 महीने होने के बाद ही Aggressive SIP बढ़ाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "एक दिन में छह महीने का फंड नहीं बनता। पहले एक महीने का मिनी इमरजेंसी फंड बनाएं और हर महीने सैलरी का पंद्रह परसेंट उसमें डालें। जब यह कवच तैयार होगा, तभी आप बिना डरे अमीर बन पाएंगे।",
+      "caption": "पहले 1 Month Mini-Fund → फिर 6 Months Full Shield!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपका इमरजेंसी फंड कितने महीने का तैयार है? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
