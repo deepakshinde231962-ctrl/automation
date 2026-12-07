@@ -156,6 +156,42 @@ jobs:
             python3 scripts/telegram_notify.py --file /tmp/fail.md || echo "telegram notify failed"
           fi
 
+      - name: Diagnose the publish step line by line
+        if: steps.pub.outputs.published != 'true' && steps.pub.outputs.published != 'duplicate_blocked'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          EP: ${{ steps.dl.outputs.episode_id }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          set +e
+          {
+            echo "### publish diagnostics for ${EP}"
+            echo ""
+            echo "- published output: '${{ steps.pub.outputs.published }}'"
+            echo "- credentials secret set: $([ -n "$YOUTUBE_CREDENTIALS_JSON" ] && echo yes || echo NO)"
+            echo "- credentials first char: '$(printf %s "$YOUTUBE_CREDENTIALS_JSON" | head -c 1)'"
+            echo "- credentials length: ${#YOUTUBE_CREDENTIALS_JSON}"
+            echo "- token secret set: $([ -n "$YOUTUBE_TOKEN_JSON" ] && echo yes || echo no)"
+            echo "- refresh token set: $([ -n "$REFRESH_TOKEN" ] && echo yes || echo no)"
+            echo "- episode spec: $(ls episodes/${EP}/episode.json 2>/dev/null || echo MISSING)"
+            echo "- mp4: $(ls -la output/${EP}/*.mp4 2>/dev/null | awk '{print $5" bytes"}' || echo MISSING)"
+            echo ""
+            echo "#### approve output"
+            echo '```'
+            cat /tmp/approve_out.txt 2>/dev/null || echo "(no approve output - the step died before approve)"
+            echo '```'
+            echo "#### upload output"
+            echo '```'
+            cat /tmp/pub_err.txt 2>/dev/null || echo "(no upload output)"
+            echo '```'
+          } > /tmp/diag.md
+          cat /tmp/diag.md >> "$GITHUB_STEP_SUMMARY"
+          cat /tmp/diag.md
+          gh issue create --title "[DIAG] publish step failed for ${EP}" --body-file /tmp/diag.md || true
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then python3 scripts/telegram_notify.py --file /tmp/diag.md || true; fi
+
       - name: Clean up the prepared asset
         if: steps.pub.outputs.published == 'true'
         env:
