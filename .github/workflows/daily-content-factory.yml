@@ -266,6 +266,23 @@ jobs:
             echo "Episode ${EP_ID} already published; skipping duplicate upload."
             exit 0
           fi
+          # A receipt only exists if a previous run committed one. On 2026-12-07 the same Short went up
+          # nine times because the upload succeeded and the receipt commit did not, so the guard below
+          # asks YouTube instead of trusting local state.
+          if ! python3 - "${EP_ID}" <<'PY'
+          import json, pathlib, runpy, sys
+          spec_path = pathlib.Path("episodes") / sys.argv[1] / "episode.json"
+          if not spec_path.exists():
+              raise SystemExit(0)
+          spec = json.loads(spec_path.read_text(encoding="utf-8"))
+          mod = runpy.run_path("scripts/duplicate_guard.py", run_name="not_main")
+          raise SystemExit(mod["guard"](spec))
+          PY
+          then
+            echo "published=duplicate_blocked" >> "$GITHUB_OUTPUT"
+            echo "This topic is already live on the channel; skipping the upload."
+            exit 0
+          fi
           if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || { [ -z "$YOUTUBE_TOKEN_JSON" ] && [ -z "$REFRESH_TOKEN" ]; }; then
             echo "published=missing_secrets" >> "$GITHUB_OUTPUT"
             echo "YouTube secrets not configured; falling back to review Issue."
