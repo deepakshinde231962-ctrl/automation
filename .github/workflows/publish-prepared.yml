@@ -113,8 +113,13 @@ jobs:
           PY
           ALLOW_PUB=""; PRIV_FLAG="--privacy ${PRIVACY}"
           if [ "${PRIVACY}" = "public" ]; then ALLOW_PUB="--allow-public"; PRIV_FLAG="--public"; fi
-          python3 -m deep_explains approve "episodes/${EP}" --by "Deepak (prepared publish)" ${ALLOW_PUB} \
-            --notes "Publish of a render prepared ahead of time"
+          if ! python3 -m deep_explains approve "episodes/${EP}" --by "Deepak (prepared publish)" ${ALLOW_PUB} \
+               --notes "Publish of a render prepared ahead of time" > /tmp/approve_out.txt 2>&1; then
+            echo "approval blocked - see the report issue"
+            cat /tmp/approve_out.txt > /tmp/pub_err.txt
+            echo "published=failed" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
           if python3 -m deep_explains upload "episodes/${EP}" \
                --video "output/${EP}/${EP}.mp4" ${PRIV_FLAG} --execute > /tmp/pub.json 2> /tmp/pub_err.txt; then
             python3 -c "import json;d=json.load(open('/tmp/pub.json'));print(d.get('url'))"
@@ -145,7 +150,8 @@ jobs:
             echo '```'
           } > /tmp/fail.md
           cat /tmp/fail.md >> "$GITHUB_STEP_SUMMARY"
-          gh issue create --title "[PUBLISH] upload failed for ${EP}" --body-file /tmp/fail.md || true
+          gh issue create --title "[PUBLISH] upload failed for ${EP}" --body-file /tmp/fail.md || \
+            gh issue comment "$(gh issue list -L 1 --search 'in:title [PUBLISH] upload failed' --json number --jq '.[0].number')" --body-file /tmp/fail.md || true
           if [ -n "$TELEGRAM_BOT_TOKEN" ]; then
             python3 scripts/telegram_notify.py --file /tmp/fail.md || echo "telegram notify failed"
           fi
