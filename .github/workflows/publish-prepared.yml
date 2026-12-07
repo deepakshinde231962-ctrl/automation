@@ -157,7 +157,7 @@ jobs:
           fi
 
       - name: Diagnose the publish step line by line
-        if: steps.pub.outputs.published != 'true' && steps.pub.outputs.published != 'duplicate_blocked'
+        if: always() && steps.pub.outputs.published != 'true' && steps.pub.outputs.published != 'duplicate_blocked'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EP: ${{ steps.dl.outputs.episode_id }}
