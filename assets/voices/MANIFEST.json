@@ -1,0 +1,9 @@
+{
+  "ref_audio": "deep_explains_female_ref.mp3",
+  "ref_text_file": "deep_explains_female_ref.txt",
+  "known_source_clip": "output/2026-12-short-03-4-percent-scam-math/_voice01_scenes/scene_00.mp3",
+  "known_source_episode": "episodes/2026-12-short-03-4-percent-scam-math/episode.json",
+  "known_source_scene": 0,
+  "status": "sidecar_written_pending_rebuild",
+  "note": "Clip and transcript must be the same utterance. scripts/build_voice_ref.py rebuilds both from the known scene clip."
+}

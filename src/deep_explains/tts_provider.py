@@ -35,10 +35,31 @@ DEFAULT_GOOGLE_CHIRP3_VOICE = "hi-IN-Chirp3-HD-Aoede"
 # Valid English items: female/male, child/young adult/elder, <pitch>, <accent>, whisper.
 DEFAULT_OMNIVOICE_INSTRUCT = "female, young adult, moderate pitch"
 DEFAULT_VOICE_REF_AUDIO = Path(__file__).resolve().parents[2] / "assets" / "voices" / "deep_explains_female_ref.mp3"
-DEFAULT_VOICE_REF_TEXT = (
+DEFAULT_VOICE_REF_TEXT_FILE = DEFAULT_VOICE_REF_AUDIO.with_suffix(".txt")
+FALLBACK_VOICE_REF_TEXT = (
     "साठ हज़ार रुपये का क्रेडिट कार्ड बिल आया, आपने तीन हज़ार रुपये भर दिए, "
     "लेकिन आपका कर्ज़ सिर्फ नौ सौ रुपये कम हुआ! आइए समझते हैं बैंक का ये छुपा हुआ गणित।"
 )
+
+
+def voice_ref_text(path: Path | None = None) -> str:
+    """The words spoken in the reference clip.
+
+    Cloning conditions on the clip AND its transcript, so a transcript that does not match the audio
+    teaches the model a wrong alignment. The sidecar file is the source of truth; the constant is only a
+    fallback for a checkout that lost the sidecar.
+    """
+    sidecar = (path or DEFAULT_VOICE_REF_AUDIO).with_suffix(".txt")
+    try:
+        text = sidecar.read_text(encoding="utf-8").strip()
+        if text:
+            return text
+    except OSError:
+        pass
+    return FALLBACK_VOICE_REF_TEXT
+
+
+DEFAULT_VOICE_REF_TEXT = voice_ref_text()
 
 # Per-scene expressive female conversational prosody (native neural speed — ZERO atempo artifacts!
 # Keeps Shorts crisp & engaging ~55-62s for higher Shorts Shelf retention while staying natural & warm.)
@@ -337,6 +358,14 @@ def _try_omnivoice_python(
     if prompt_pt and Path(prompt_pt).exists():
         clone_prompt = VoiceClonePrompt.load(prompt_pt)
     elif ref_audio and Path(ref_audio).exists():
+        # Passing a transcript that does not match the clip is worse than passing none, so only send it
+        # when the sidecar actually describes this file.
+        sidecar = Path(ref_audio).with_suffix(".txt")
+        verified = sidecar.exists() and ref_text.strip() == sidecar.read_text(encoding="utf-8").strip()
+        if ref_text and not verified:
+            print(f"[omnivoice] no matching transcript for {Path(ref_audio).name}; "
+                  f"cloning on the audio alone")
+            ref_text = ""
         clone_prompt = model.create_voice_clone_prompt(
             ref_audio=ref_audio,
             ref_text=ref_text or None,
@@ -353,15 +382,63 @@ def _try_omnivoice_python(
         norm, _ = normalize_text_for_tts(raw)
         layout = str(scene.get("layout", "shock_hero"))
         _, _, pause_after = SCENE_PROSODY.get(layout, ("+3%", "-2Hz", 0.30))
-        kwargs: dict[str, Any] = {"text": norm, "num_step": num_step}
-        if clone_prompt is not None:
-            kwargs["voice_clone_prompt"] = clone_prompt
+        # Same prosody source as edge-tts, expressed in OmniVoice's own controls: `speed` is a real
+        # multiplier here, so a question can slow down and a warning can tighten.
+        from deep_explains.tts_prosody import scene_delivery
+
+        deliveries = scene_delivery(norm, layout)
+        base_speed = float(os.environ.get("OMNIVOICE_SPEED", "1.0"))
+        if len(deliveries) <= 1:
+            speed = base_speed
         else:
-            kwargs["instruct"] = instruct
-        audio = model.generate(**kwargs)
+            # The scene's overall cue is the average of its sentences; per-sentence variation is applied
+            # by synthesizing each sentence and joining them below.
+            speed = base_speed
+
+        seg_paths: list[Path] = []
+        seg_pauses: list[float] = []
+        base_speed_env = base_speed
+        for d_i, d in enumerate(deliveries or [type("D", (), {"text": norm, "rate_pct": 0, "pause_after": pause_after})()]):
+            kwargs: dict[str, Any] = {"text": d.text, "num_step": num_step}
+            spd = round(base_speed_env * (1.0 + d.rate_pct / 100.0), 3)
+            if abs(spd - 1.0) > 0.001:
+                kwargs["speed"] = spd
+            if clone_prompt is not None:
+                kwargs["voice_clone_prompt"] = clone_prompt
+            else:
+                kwargs["instruct"] = instruct
+            audio = model.generate(**kwargs)
+            seg = clips_dir / f"scene_{idx:02d}_s{d_i:02d}.wav"
+            sf.write(str(seg), audio[0], 24000)
+            seg_paths.append(seg)
+            seg_pauses.append(getattr(d, "pause_after", pause_after))
         wav_path = clips_dir / f"scene_{idx:02d}.wav"
-        sf.write(str(wav_path), audio[0], 24000)
-        clip_specs.append((scene, wav_path, pause_after))
+        if len(seg_paths) == 1:
+            shutil.copy2(seg_paths[0], wav_path)
+        else:
+            # Insert the prosody pauses between sentences, exactly as the edge-tts path does.
+            pieces = []
+            for k, seg in enumerate(seg_paths):
+                pieces.append(seg)
+                gap = seg_pauses[k] if k < len(seg_pauses) else 0.0
+                if k < len(seg_paths) - 1 and gap > 0.01 and ffmpeg_bin:
+                    gap_wav = clips_dir / f"scene_{idx:02d}_g{k}.wav"
+                    subprocess.run(
+                        [ffmpeg_bin, "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                         "-t", f"{gap:.3f}", "-c:a", "pcm_s16le", str(gap_wav)],
+                        capture_output=True, text=True,
+                    )
+                    pieces.append(gap_wav)
+            concat_list = clips_dir / f"scene_{idx:02d}_list.txt"
+            concat_list.write_text("".join(f"file '{p.name}'\n" for p in pieces), encoding="utf-8")
+            subprocess.run(
+                [ffmpeg_bin, "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+                 "-c:a", "pcm_s16le", str(wav_path)],
+                capture_output=True, text=True, cwd=str(clips_dir),
+            )
+        if not wav_path.exists():
+            wav_path = seg_paths[0]
+        clip_specs.append((scene, wav_path, seg_pauses[-1] if seg_pauses else pause_after))
 
     if not clip_specs:
         return None
