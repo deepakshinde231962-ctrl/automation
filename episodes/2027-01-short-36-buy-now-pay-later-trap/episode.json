@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-36-buy-now-pay-later-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "'Pay Later in 30 Days' का छुपा नुकसान: CIBIL पर 10 Loans का दाग!",
+  "ab_title_variants": [
+    "BNPL और Pay Later Apps इस्तेमाल करते हो? आपकी CIBIL Report में ये दिख रहा है!",
+    "₹500 का खाना Pay Later पर = Personal Loan Entry! ये 45 सेकंड का सच देखो"
+  ],
+  "thumbnail": {
+    "badge": "BNPL HIDDEN RISK",
+    "headline": "PAY LATER = LOAN!",
+    "subheadline": "CIBIL Report में Consumer Loan Entry",
+    "metric_left": {
+      "label": "APP CALLS IT",
+      "value": "Easy Pay Later",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "CIBIL RECORDS",
+      "value": "Unsecured Loan",
+      "tone": "danger"
+    }
+  },
+  "description": "'Pay Later in 30 Days' का छुपा नुकसान: CIBIL पर 10 Loans का दाग!\n\nआज का असली Money Math: ज़्यादातर BNPL Apps असल में NBFC Consumer Loans होते हैं! सिर्फ़ App Uninstall करने से BNPL Account बंद नहीं होता — NOC लें! BNPL Trap से बचने के 3 नियम Normal UPI/Debit vs Pay Later (BNPL) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपने कभी अपनी CIBIL Report खुद चेक की है? उसमें कितने Active Accounts दिखे?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "bnpl trap india",
+    "pay later effect on cibil score",
+    "unsecured consumer loan cibil",
+    "credit score tips hindi",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या आपने कभी अपनी CIBIL Report खुद चेक की है? उसमें कितने Active Accounts दिखे?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "BNPL HIDDEN RISK",
+      "headline": "क्या ₹500 का खाना Pay Later पर लेने से CIBIL में Loan खुल जाता है?",
+      "subtext": "ज़्यादातर BNPL Apps असल में NBFC Consumer Loans होते हैं!",
+      "counter_from": 0,
+      "counter_to": 36,
+      "accent": "danger",
+      "narration": "क्या आप शॉपिंग और फ़ूड ऐप्स पर बाई नाउ पे लेटर इस्तेमाल करते हैं? सावधान! जिसे आप छोटा सा फ़ीचर समझ रहे हैं, वह आपकी सिबिल रिपोर्ट में अनसिक्योर्ड कंज्यूमर लोन के रूप में दर्ज होता है!",
+      "caption": "Pay Later Apps = आपकी CIBIL Report में Unsecured Loan!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Normal UPI/Debit vs Pay Later (BNPL)",
+      "left_label": "BNPL / Pay Later Apps",
+      "left_value": "NBFC Loan + 24–36% Late Penalty",
+      "left_pct": 92,
+      "right_label": "UPI / Debit Budget",
+      "right_value": "Zero Loan Accounts + Zero Fee",
+      "right_pct": 18,
+      "accent": "gold",
+      "narration": "अगर आप चार-पाँच ऐप्स पर पे लेटर चालू कर देते हैं, तो होम लोन लेने के वक़्त बैंक देखता है कि आपके नाम पर पाँच छोटे अनसिक्योर्ड लोन चल रहे हैं। और एक दिन की देरी पर भी भारी लेट फ़ीस के साथ छत्तीस परसेंट तक ब्याज और सिबिल में डिफ़ॉल्ट मार्क लग जाता है!",
+      "caption": "4-5 Pay Later Apps = Home Loan के समय Red Flag!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "CREDIT REPORT AUDIT",
+      "headline": "साल में 1 बार अपनी Free CIBIL Report में अजनबी BNPL Loans चेक करें!",
+      "stamp": "CLOSE UNUSED BNPL",
+      "subtext": "सिर्फ़ App Uninstall करने से BNPL Account बंद नहीं होता — NOC लें!",
+      "accent": "danger",
+      "narration": "सबसे बड़ी गलती — लोग ऐप डिलीट कर देते हैं और सोचते हैं अकाउंट बंद हो गया। नहीं! जब तक आप कस्टमर केयर को मेल करके लिखित में क्लोज़र और एनओसी न लें, वह लोन सिबिल में खुला रहता है।",
+      "caption": "App Delete करने से Account बंद नहीं होता — लिखित Closure लें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "BNPL Trap से बचने के 3 नियम",
+      "items": [
+        "1. इस्तेमाल न होने वाले सभी Pay Later अकाउंट ईमेल से बंद कराएं",
+        "2. साल में 1 बार अपनी Free Credit Report डाउनलोड करके चेक करें",
+        "3. छोटे रोज़ के खर्च हमेशा अपने Bank Balance/UPI से ही करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "दो हज़ार की शॉपिंग के लिए अपनी होम लोन की साख ख़राब न करें। आज ही अपने पुराने पे लेटर अकाउंट चेक करें।",
+      "caption": "पुराने Pay Later Accounts बंद करें + CIBIL Report चेक करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने कभी अपनी सिबिल रिपोर्ट में कोई ऐसा पे लेटर लोन देखा है जिसे आप भूल गए थे? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
