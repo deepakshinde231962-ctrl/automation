@@ -1,0 +1,165 @@
+name: Channel doctor - duplicates, protect winners, verify a video
+
+on:
+  workflow_dispatch:
+    inputs:
+      remove_duplicates:
+        description: "Delete clearly weaker duplicate copies? (winners are never touched)"
+        required: false
+        default: "false"
+      verify_video_id:
+        description: "Video ID to inspect in detail (title/desc/tags/views)"
+        required: false
+        default: ""
+  schedule:
+    # Mon 11:10 IST — after the morning publish, before the day gets busy.
+    - cron: "40 5 * * 1"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  doctor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Read the live channel
+        id: read
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          set +e
+          python3 scripts/channel_doctor_dupes.py 2>&1 | tee /tmp/doctor/log.txt
+          echo "rc=${PIPESTATUS[0]}" >> "$GITHUB_OUTPUT"
+
+      - name: Delete only the clearly weaker duplicates
+        if: inputs.remove_duplicates == 'true'
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src"); sys.path.insert(0, "scripts")
+          import channel_doctor_dupes as doc
+
+          verdict = json.loads(pathlib.Path("/tmp/doctor/verdict.json").read_text(encoding="utf-8"))
+          removable = verdict.get("removable") or []
+          if not removable:
+              print("nothing is a clearly weaker duplicate - leaving the channel alone")
+              raise SystemExit(0)
+          y = doc.client()
+          for r in removable:
+              # last guard: never delete something above the protect floor
+              if r["views"] >= verdict["protect_floor"]:
+                  print(f"SKIP {r['id']} - it is above the protect floor ({r['views']} views)")
+                  continue
+              try:
+                  y.videos().delete(id=r["id"]).execute()
+                  print(f"deleted duplicate {r['id']} ({r['views']} views) "
+                        f"keeping {r['keep_id']} ({r['keep_views']} views)")
+              except Exception as exc:
+                  print(f"could not delete {r['id']}: {str(exc)[:140]}")
+          PY
+
+      - name: Inspect one video in full
+        if: inputs.verify_video_id != ''
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          VID: ${{ inputs.verify_video_id }}
+        run: |
+          python3 - <<'PY'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src"); sys.path.insert(0, "scripts")
+          import channel_doctor_dupes as doc
+
+          y = doc.client()
+          v = y.videos().list(part="snippet,statistics,status,contentDetails,topicDetails",
+                              id=os.environ["VID"]).execute()["items"][0]
+          sn, st = v["snippet"], v.get("statistics", {})
+          lines = [
+              f"### video {v['id']}",
+              "",
+              f"- title      : {sn.get('title')}",
+              f"- published  : {sn.get('publishedAt')}",
+              f"- privacy    : {(v.get('status') or {}).get('privacyStatus')}",
+              f"- views      : {st.get('viewCount', 0)}  likes: {st.get('likeCount', 0)}  comments: {st.get('commentCount', 0)}",
+              f"- duration   : {(v.get('contentDetails') or {}).get('duration')}",
+              f"- tags       : {', '.join(sn.get('tags') or []) or '(none)'}",
+              f"- categoryId : {sn.get('categoryId')}",
+              f"- defaultLang: {sn.get('defaultLanguage')} / {sn.get('defaultAudioLanguage')}",
+              f"- desc chars : {len(sn.get('description') or '')}",
+              "",
+              "#### description",
+              "```",
+              (sn.get("description") or "")[:900],
+              "```",
+          ]
+          text = "\n".join(lines)
+          pathlib.Path("/tmp/doctor/verify.md").write_text(text, encoding="utf-8")
+          print(text)
+          PY
+
+      - name: Report on an issue
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+
+          vp = pathlib.Path("/tmp/doctor/verdict.json")
+          parts = ["## channel doctor", ""]
+          if vp.exists():
+              v = json.loads(vp.read_text(encoding="utf-8"))
+              parts += [
+                  f"- public videos: **{v['video_count']}**",
+                  f"- median views: **{v['median_views']:.0f}**",
+                  f"- protect floor: **{v['protect_floor']:.0f}** views",
+                  f"- protected (untouched): **{len(v['protected'])}**",
+                  f"- duplicate sets: **{len(v['duplicate_groups'])}**",
+                  f"- removable: **{len(v['removable'])}**",
+                  "",
+              ]
+              if v["duplicate_groups"]:
+                  parts.append("### duplicate sets")
+                  for g in v["duplicate_groups"]:
+                      parts.append("- " + " | ".join(f"{x['id']} ({x['views']} views)" for x in g))
+                  parts.append("")
+              if v["removable"]:
+                  parts.append("### removable (clearly weaker copies)")
+                  for r in v["removable"]:
+                      parts.append(f"- {r['id']} — {r['views']} views (keep {r['keep_id']} with {r['keep_views']})")
+                  parts.append("")
+              if v["protected"]:
+                  parts.append("### protected — do not touch")
+                  for p in v["protected"][:12]:
+                      parts.append(f"- {p['id']} — {p['views']} views — {p['title'][:60]}")
+                  parts.append("")
+          vf = pathlib.Path("/tmp/doctor/verify.md")
+          if vf.exists():
+              parts.append(vf.read_text())
+          log = pathlib.Path("/tmp/doctor/log.txt")
+          if log.exists():
+              parts += ["### log", "```", log.read_text()[-1500:], "```"]
+          body = "\n".join(parts)
+          pathlib.Path("/tmp/doctor/report.md").write_text(body, encoding="utf-8")
+          print(body)
+          PY
+          gh issue create --title "[DOCTOR] channel audit $(date -u +%Y-%m-%d)" --body-file /tmp/doctor/report.md || true
+          if [ -n "$TELEGRAM_BOT_TOKEN" ]; then python3 scripts/telegram_notify.py --file /tmp/doctor/report.md || true; fi
