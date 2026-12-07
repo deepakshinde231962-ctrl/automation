@@ -120,6 +120,9 @@ jobs:
             echo "published=failed" >> "$GITHUB_OUTPUT"
             exit 0
           fi
+          echo "MARKER approve-ok"
+          exec 2>/tmp/stage_err.txt
+          set -x
           echo "MARKER upload-start $(date -u +%H:%M:%S)"
           set +e
           python3 -m deep_explains upload "episodes/${EP}" \
@@ -188,6 +191,10 @@ jobs:
             echo "#### approve output"
             echo '```'
             cat /tmp/approve_out.txt 2>/dev/null || echo "(no approve output - the step died before approve)"
+            echo '```'
+            echo "#### stage trace"
+            echo '```'
+            cat /tmp/stage_err.txt 2>/dev/null | tail -40 || echo "(no stage trace)"
             echo '```'
             echo "#### upload output"
             echo '```'
