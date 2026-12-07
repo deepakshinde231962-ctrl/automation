@@ -66,8 +66,20 @@ jobs:
           fi
           mkdir -p /tmp/prepared
           gh release download "$TAG" --dir /tmp/prepared --clobber
-          ZIP=$(ls /tmp/prepared/*.zip | head -1)
+          ZIP=$(ls /tmp/prepared/*.zip 2>/dev/null | head -1)
+          if [ -z "$ZIP" ]; then
+            # Two renders can share a release tag when a day is re-prepared. Take the newest asset by
+            # name instead of failing on an ambiguous glob.
+            ZIP=$(ls -t /tmp/prepared/*.zip 2>/dev/null | head -1)
+          fi
+          if [ -z "$ZIP" ]; then
+            echo "found=false" >> "$GITHUB_OUTPUT"
+            echo "No zip inside $TAG"
+            exit 0
+          fi
           EP=$(basename "$ZIP" | sed -E 's/-[0-9]{4}-[0-9]{2}-[0-9]{2}\.zip$//')
+          echo "resolved zip : $(basename "$ZIP")"
+          echo "resolved ep  : ${EP}"
           echo "episode_id=${EP}" >> "$GITHUB_OUTPUT"
           echo "found=true" >> "$GITHUB_OUTPUT"
           mkdir -p "output/${EP}"
@@ -87,7 +99,7 @@ jobs:
 
       - name: Refuse to publish a topic that is already on the channel
         id: dupe
-        if: steps.dl.outputs.found == 'true'
+        if: steps.dl.outputs.found == 'true' && steps.dl.outputs.episode_id != ''
         env:
           EP: ${{ steps.dl.outputs.episode_id }}
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
