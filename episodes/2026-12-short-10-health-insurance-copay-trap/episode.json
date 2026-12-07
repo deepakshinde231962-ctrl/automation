@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-10-health-insurance-copay-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹10L Health Cover था, फिर भी ₹3.5L जेब से! 3 Clauses चेक करो",
+  "ab_title_variants": [
+    "Health Insurance Claim Reject क्यों होता है? 3 छिपे हुए Clauses अभी चेक करो!",
+    "सस्ता Health Insurance लेने की सज़ा: Room Rent Cap ने ₹3.5 Lakh डुबो दिए!"
+  ],
+  "thumbnail": {
+    "badge": "HEALTH CLAIM TRAP",
+    "headline": "₹10L COVER ≠ SAFE!",
+    "subheadline": "Room Rent Cap = ₹3.5L Cut",
+    "metric_left": {
+      "label": "HOSPITAL BILL",
+      "value": "₹6.0L",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "OUT OF POCKET",
+      "value": "₹3.5L",
+      "tone": "danger"
+    }
+  },
+  "description": "₹10L Health Cover था, फिर भी ₹3.5L जेब से! 3 Clauses चेक करो\n\n₹10 के पीछे का असली गणित: सस्ती पॉलिसी का 1% Room Rent Cap पूरा बिल काट देता है No Room Rent Limit • Zero Co-Pay • No Disease Sub-Limits सही Health Policy चुनने के 3 नियम 1% Room Rent Cap का खतरनाक असर हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपने कभी अपनी Health Insurance policy में Room Rent Cap चेक किया है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "health insurance room rent limit",
+    "health insurance claim rejection india",
+    "proportionate deduction hindi",
+    "personal finance india",
+    "deep explains",
+    "health insurance clauses india",
+    "room rent capping health insurance",
+    "irda health insurance rules",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "क्या आपने कभी अपनी Health Insurance policy में Room Rent Cap चेक किया है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "HEALTH CLAIM TRAP",
+      "headline": "₹10 Lakh Policy होने पर भी ₹3.5 Lakh जेब से क्यों?!",
+      "subtext": "सस्ती पॉलिसी का 1% Room Rent Cap पूरा बिल काट देता है",
+      "counter_from": 0,
+      "counter_to": 350000,
+      "accent": "danger",
+      "narration": "दस लाख का हेल्थ इंश्योरेंस होने पर भी छह लाख के बिल में साढ़े तीन लाख जेब से क्यों कटते हैं? चलिए इस छिपे नियम का सच देखते हैं।",
+      "caption": "₹10L Policy + ₹6L Bill — फिर भी ₹3.5L जेब से?!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "1% Room Rent Cap का खतरनाक असर",
+      "left_label": "Policy Limit (1% = ₹5K/दिन)",
+      "left_value": "आपने ₹10K कमरा लिया",
+      "left_pct": 50,
+      "right_label": "Proportionate Deduction",
+      "right_value": "पूरे बिल पर 50% Cut!",
+      "right_pct": 95,
+      "accent": "gold",
+      "narration": "इस जाल को कहते हैं प्रोपोर्शनेट डिडक्शन। अगर आपकी पाँच लाख की पॉलिसी में एक परसेंट यानी पाँच हज़ार रुपये रूम रेंट कैप है और आप दस हज़ार वाला सिंगल कमरा लेते हैं, तो कंपनी सिर्फ़ कमरे का अंतर नहीं काटती — बल्कि डॉक्टर फ़ीस, सर्जरी और टेस्ट सब पर पचास परसेंट कटौती लगा देती है!",
+      "caption": "रूम डबल लिया → डॉक्टर और सर्जरी का बिल भी आधा कटा!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "3 HIDDEN CLAUSES",
+      "headline": "सिर्फ़ Premium मत देखो — Policy के ये 3 शब्द चेक करो!",
+      "stamp": "ZERO ROOM RENT CAP",
+      "subtext": "No Room Rent Limit • Zero Co-Pay • No Disease Sub-Limits",
+      "accent": "danger",
+      "narration": "दूसरा जाल है को-पेमेंट, जहाँ हर बिल का दस से बीस परसेंट आपको खुद देना पड़ता है। तीसरा है डिज़ीज़ सब-लिमिट, जिसमें मोतियाबिंद या घुटने के ऑपरेशन पर अधिकतम सीमा लगी होती है।",
+      "caption": "Room Rent Cap + Co-Pay + Sub-Limit = Claim Shock!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "सही Health Policy चुनने के 3 नियम",
+      "items": [
+        "1. 'No Room Rent Limit' वाली Policy ही चुनें",
+        "2. Zero Co-Pay और Zero Disease Sub-Limit चेक करें",
+        "3. Medical History हमेशा 100% ईमानदारी से declare करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही अपनी या माता-पिता की पॉलिसी का पीडीएफ खोलकर रूम रेंट कैप, को-पे और वेटिंग पीरियड ज़रूर चेक करें। दो हज़ार सस्ता प्रीमियम बचाने के चक्कर में लाखों का क्लेम जोखिम में न डालें।",
+      "caption": "आज ही Policy PDF में 'Room Rent' और 'Co-Pay' सर्च करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "यह ज़रूरी जानकारी अपने परिवार के व्हाट्सऐप ग्रुप में शेयर करें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
