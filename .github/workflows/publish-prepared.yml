@@ -85,8 +85,28 @@ jobs:
           python3 scripts/publish_prepared.py "${EP}" "output/${EP}"
           ls "episodes/${EP}"
 
-      - name: Publish to YouTube
+      - name: Refuse to publish a topic that is already on the channel
+        id: dupe
         if: steps.dl.outputs.found == 'true'
+        env:
+          EP: ${{ steps.dl.outputs.episode_id }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          # Receipts only know what this automation uploaded, so ask the channel itself. A topic that is
+          # already live blocks the upload no matter what the new episode's slug is.
+          python3 - scripts/duplicate_guard.py "${EP}" <<'PY'
+          import json, pathlib, runpy, sys
+          ep_dir = pathlib.Path("episodes") / sys.argv[1]
+          spec = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+          sys.argv = ["duplicate_guard", sys.argv[1]]
+          mod = runpy.run_path("scripts/duplicate_guard.py", run_name="not_main")
+          raise SystemExit(mod["guard"](spec))
+          PY
+
+      - name: Publish to YouTube
+        if: steps.dl.outputs.found == 'true' && steps.dupe.outputs.duplicate != 'true'
         id: pub
         env:
           PYTHONPATH: src

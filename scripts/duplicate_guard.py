@@ -1,0 +1,88 @@
+"""Stop the channel from ever publishing the same episode twice.
+
+Two things went wrong and both are fixed here:
+
+1. The old guard trusted `approvals/<episode_id>.published.json`. If an upload succeeded but the receipt
+   commit failed - which happens - the next run saw no receipt and uploaded again.
+2. Even with receipts, dedup keyed on episode_id. The factory can invent a second episode about the same
+   topic with a different slug, so "Emergency fund" could publish many times as different "episodes".
+
+So the guard asks YouTube what is already there and compares on meaning: a normalised title, then the
+opening of the script. A topic already on the channel blocks a new upload whatever its slug is called.
+"""
+from __future__ import annotations
+
+import os
+import re
+import sys
+from typing import Any
+
+# How much of the narration opening counts as "the same video". Shorts open with the hook, so the first
+# sentence is the strongest fingerprint available without embedding the whole script.
+HOOK_CHARS = 90
+
+
+def norm(text: str) -> str:
+    """Strip everything that differs between two uploads of the same video."""
+    t = (text or "").lower()
+    t = re.sub(r"#\w+", " ", t)
+    t = re.sub(r"[₹$%!?|—–\-–:,.()\[\]\"'“”‘’।॥]", " ", t)
+    t = re.sub(r"\b(shorts?|video|full|new|hindi|हिंदी|subscribe|करें)\b", " ", t)
+    return " ".join(w for w in t.split() if len(w) > 2)
+
+
+def title_key(title: str) -> str:
+    """What makes this the same episode: its topic words, order-independent."""
+    return " ".join(sorted(norm(title).split()))
+
+
+def hook_key(narration_or_description: str) -> str:
+    return " ".join(norm(narration_or_description)[:HOOK_CHARS].split())
+
+
+def already_published(episode: dict[str, Any], existing: list[dict]) -> dict | None:
+    """Return the live video that already covers this episode, if one exists."""
+    want_title = title_key(str(episode.get("title", "")))
+    # Both sides of the hook comparison must be the text YouTube actually stores: the description.
+    want_desc = hook_key(str(episode.get("description", "")))
+
+    for v in existing:
+        if v.get("privacy") != "public":
+            continue
+        if want_title and title_key(v.get("title", "")) == want_title:
+            return v
+        v_hook = hook_key(str(v.get("description", "")))
+        if want_desc and v_hook and v_hook == want_desc:
+            return v
+    return None
+
+
+def guard(episode: dict[str, Any]) -> int:
+    """Exit non-zero when this episode must not be uploaded."""
+    existing: list[dict] = []
+    if os.environ.get("DUPLICATE_GUARD_OFF") == "1":
+        print("duplicate guard disabled by DUPLICATE_GUARD_OFF")
+        return 0
+    try:
+        sys.path.insert(0, "scripts")
+        import channel_doctor_dupes as doc
+
+        existing = doc.all_uploads(doc.client())
+    except Exception as exc:
+        # A dead API must not block a publish by itself; the receipt check still applies downstream.
+        print(f"duplicate guard could not read the channel ({str(exc)[:120]}) - continuing")
+        return 0
+
+    hit = already_published(episode, existing)
+    if hit:
+        print(f"BLOCKED: this topic is already on the channel as {hit['id']} "
+              f"({hit['views']} views) - '{hit['title'][:70]}'")
+        with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as fh:
+            fh.write("duplicate=true\n")
+            fh.write(f"existing_video={hit['id']}\n")
+        return 1
+
+    print(f"no duplicate found among {len(existing)} live videos")
+    with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as fh:
+        fh.write("duplicate=false\n")
+    return 0
