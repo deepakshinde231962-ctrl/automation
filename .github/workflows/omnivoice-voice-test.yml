@@ -1,0 +1,134 @@
+name: OmniVoice voice test (reference clone + prosody)
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "diffusion steps (12 fast / 24 quality)"
+        required: false
+        default: "24"
+      episode_dir:
+        description: "Episode to narrate"
+        required: false
+        default: "2026-12-short-09-emergency-fund-30days"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-deva >/dev/null
+
+      - name: Install OmniVoice (CPU torch)
+        run: |
+          python -m pip install --quiet --upgrade pip
+          python -m pip install --no-cache-dir \
+            --extra-index-url https://download.pytorch.org/whl/cpu torch torchaudio
+          python -m pip install --no-cache-dir omnivoice soundfile --quiet
+          python -c "import torch, omnivoice; print('torch', torch.__version__, 'cuda', torch.cuda.is_available())"
+
+      - name: Confirm the reference pairing before spending compute
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          clip = pathlib.Path("assets/voices/deep_explains_female_ref.mp3")
+          text = pathlib.Path("assets/voices/deep_explains_female_ref.txt")
+          print("clip :", clip.exists(), clip.stat().st_size if clip.exists() else 0, "bytes")
+          print("text :", text.exists())
+          if text.exists():
+              t = text.read_text(encoding="utf-8").strip()
+              print("words:", len(t.split()))
+              print("text :", t[:120])
+          import subprocess
+          r = subprocess.run(["ffprobe","-v","error","-show_entries","format=duration",
+                              "-of","default=nw=1:nk=1",str(clip)], capture_output=True, text=True)
+          print("duration:", r.stdout.strip(), "sec")
+          PY
+
+      - name: Narrate the episode with the reference voice
+        id: render
+        env:
+          PYTHONPATH: src
+          OMNIVOICE_STEPS: ${{ inputs.steps }}
+          OMNIVOICE_SPEED: "1.0"
+          OMNIVOICE_INSTRUCT: "female, young adult, moderate pitch"
+          HF_HUB_ENABLE_HF_TRANSFER: "0"
+          EP: ${{ inputs.episode_dir }}
+        run: |
+          set +e
+          mkdir -p /tmp/voice
+          python3 - > /tmp/voice/log.txt 2>&1 <<'PY'
+          import json, os, pathlib, sys, time
+          sys.path.insert(0, "src")
+          from deep_explains.tts_provider import synthesize_narration
+
+          ep_dir = pathlib.Path("episodes") / os.environ["EP"]
+          ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+          out = pathlib.Path("/tmp/voice/out"); out.mkdir(parents=True, exist_ok=True)
+          print(f"episode: {ep.get('episode_id')} scenes={len(ep.get('scenes') or [])}")
+          t0 = time.time()
+          res = synthesize_narration(ep, out, provider="omnivoice")
+          print(f"took {time.time()-t0:.1f}s")
+          print(f"provider={res.provider} voice={res.voice} status={res.status}")
+          print(f"audio={res.audio_path}")
+          p = pathlib.Path(res.audio_path)
+          print(f"exists={p.exists()} size={p.stat().st_size if p.exists() else 0}")
+          pathlib.Path("/tmp/voice/ok").write_text("1" if p.exists() and p.stat().st_size > 10000 else "0")
+          PY
+          cat /tmp/voice/log.txt
+          echo "ok=$(cat /tmp/voice/ok 2>/dev/null || echo 0)" >> "$GITHUB_OUTPUT"
+
+      - name: Send the voice to Telegram
+        if: always()
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ -z "$TELEGRAM_BOT_TOKEN" ]; then exit 0; fi
+          python3 - <<'PY'
+          import json, os, pathlib, sys, urllib.request
+          sys.path.insert(0, "scripts")
+          from telegram_notify import _token, persisted_chat_id, send
+
+          token, chat = _token(), persisted_chat_id()
+          if not chat: raise SystemExit(0)
+          log = pathlib.Path("/tmp/voice/log.txt")
+          ok = pathlib.Path("/tmp/voice/ok").read_text().strip() == "1" if pathlib.Path("/tmp/voice/ok").exists() else False
+          send(token, chat, ("🎙️ OmniVoice + aapki reference audio\n\n" if ok else "⚠️ OmniVoice render fail\n\n")
+               + (log.read_text()[:1200] if log.exists() else ""))
+
+          audio = None
+          for cand in pathlib.Path("/tmp/voice/out").glob("voiceover.*"):
+              audio = cand; break
+          if audio and audio.stat().st_size > 10000:
+              b = "----x"; parts = []
+              def f(n, v): parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"{n}\"\r\n\r\n{v}\r\n".encode())
+              f("chat_id", chat); f("caption", "OmniVoice — cloned from your reference clip"); f("title", "OmniVoice voice")
+              parts.append(f"--{b}\r\nContent-Disposition: form-data; name=\"audio\"; filename=\"{audio.name}\"\r\nContent-Type: audio/mpeg\r\n\r\n".encode())
+              parts.append(audio.read_bytes()); parts.append(f"\r\n--{b}--\r\n".encode())
+              req = urllib.request.Request(f"https://api.telegram.org/bot{token}/sendAudio",
+                  data=b"".join(parts), headers={"Content-Type": f"multipart/form-data; boundary={b}"}, method="POST")
+              with urllib.request.urlopen(req, timeout=180) as r:
+                  print("audio sent:", json.loads(r.read()).get("ok"))
+          PY
+
+      - name: Report
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          { echo "### OmniVoice voice test"; echo '```'
+            cat /tmp/voice/log.txt 2>/dev/null; echo '```'
+            echo "render ok: ${{ steps.render.outputs.ok }}"
+          } > /tmp/ot.md
+          gh issue create --title "[VOICE] OmniVoice reference clone test" --body-file /tmp/ot.md || true
