@@ -47,3 +47,27 @@ def test_empty_channel_allows_the_publish():
 def test_same_opening_description_blocks_even_if_the_title_differs():
     existing = [live("y", "Totally Different Wording Here", desc=EP["description"])]
     assert dg.already_published(EP, existing) is not None
+
+
+def test_direct_vs_regular_is_not_a_duplicate_of_a_different_fund_shorts():
+    # This false positive blocked a brand-new video: both titles contained "direct", "regular", "fund".
+    a = "'Regular' लिखा तो ₹18L गायब! Direct vs Regular Mutual Fund"
+    b = "₹10K/महीना × 20 साल: FD vs Gold vs SIP — असली Indian Data!"
+    assert dg.titles_match(a, b) is False
+
+
+def test_a_title_always_matches_itself():
+    t = "'Regular' लिखा तो ₹18L गायब! Direct vs Regular Mutual Fund"
+    assert dg.titles_match(t, t) is True
+
+
+def test_same_episode_with_a_different_tail_still_matches():
+    a = "Medical Bill = ₹0 Savings? 90% Emergency Mistake"
+    b = "Medical Bill = ₹0 Savings? 90% लोग ये Emergency Mistake करते हैं! #shorts"
+    assert dg.titles_match(a, b) is True
+
+
+def test_unrelated_titles_do_not_match():
+    a = "SIP 5 साल Late? ₹1.49 Crore गायब! Age 25 vs 30 का सच"
+    b = "₹50,000 Salary पर ₹10 Lakh की Car? बैंक खुश"
+    assert dg.titles_match(a, b) is False

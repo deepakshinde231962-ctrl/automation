@@ -22,6 +22,15 @@ from typing import Any
 HOOK_CHARS = 90
 
 
+# Words that appear in this channel's titles without saying what the episode is about. Comparing on these
+# is how "Direct vs Regular" and "Regular लिखा तो ₹18L गायब" started matching each other.
+STOPWORDS = {
+    "लिखा", "गायब", "बड़ा", "बड़ी", "सच", "असली", "पीछे", "बाद", "आपकी", "आपका", "आपने", "कैसे",
+    "क्या", "कितना", "कहाँ", "यही", "वही", "सिर्फ", "सिर्फ़", "लोग", "करते", "हैं", "होता", "होती",
+    "direct", "regular", "vs",
+}
+
+
 def norm(text: str) -> str:
     """Strip everything that differs between two uploads of the same video."""
     t = (text or "").lower()
@@ -34,6 +43,27 @@ def norm(text: str) -> str:
 def title_key(title: str) -> str:
     """What makes this the same episode: its topic words, order-independent."""
     return " ".join(sorted(norm(title).split()))
+
+
+def content_words(title: str) -> set[str]:
+    """The words that actually identify the episode, longest first so the key is stable."""
+    words = {w for w in norm(title).split() if len(w) > 3 and w not in STOPWORDS}
+    return words
+
+
+def titles_match(a: str, b: str) -> bool:
+    """Two titles describe the same episode only when most of their content words agree.
+
+    A containment test is not enough: "Direct vs Regular Mutual Fund" is a strict subset of the words in a
+    different episode about a related idea, and matching on subsets is what blocked a brand-new video.
+    """
+    if norm(a) and norm(a) == norm(b):
+        return True
+    wa, wb = content_words(a), content_words(b)
+    if len(wa) < 2 or len(wb) < 2:
+        return False
+    shared = wa & wb
+    return len(shared) / max(len(wa), len(wb)) >= 0.8
 
 
 def hook_key(narration_or_description: str) -> str:
@@ -49,7 +79,7 @@ def already_published(episode: dict[str, Any], existing: list[dict]) -> dict | N
     for v in existing:
         if v.get("privacy") != "public":
             continue
-        if want_title and title_key(v.get("title", "")) == want_title:
+        if want_title and titles_match(str(episode.get("title", "")), v.get("title", "")):
             return v
         v_hook = hook_key(str(v.get("description", "")))
         if want_desc and v_hook and v_hook == want_desc:
