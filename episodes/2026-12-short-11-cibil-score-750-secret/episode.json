@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-11-cibil-score-750-secret",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "CIBIL 680 vs 780 = Home Loan पर ₹7.2L का फ़र्क! 30-Day Fix",
+  "ab_title_variants": [
+    "CIBIL Score 750+ कैसे रखें? ये 1 गलती आपका Score 60 Points गिरा देती है!",
+    "₹40 Lakh Home Loan पर ₹7.2 Lakh बचाता है सिर्फ़ आपका CIBIL Score!"
+  ],
+  "thumbnail": {
+    "badge": "CIBIL SCORE MATH",
+    "headline": "CIBIL = ₹7.2L SAVED!",
+    "subheadline": "680 vs 780 Score का असली फ़र्क",
+    "metric_left": {
+      "label": "CIBIL 680 RATE",
+      "value": "9.6%",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "CIBIL 780 RATE",
+      "value": "8.5%",
+      "tone": "safe"
+    }
+  },
+  "description": "CIBIL 680 vs 780 = Home Loan पर ₹7.2L का फ़र्क! 30-Day Fix\n\n₹7.2 के पीछे का असली गणित: बैंक अच्छा स्कोर होने पर सीधे ब्याज दर कम कर देते हैं ₹1L Limit पर ₹80K खर्च = बैंक को लगता है आप Credit-Hungry हैं CIBIL 780+ ले जाने के 3 पक्के नियम ₹40 Lakh Loan (20 साल) पर ब्याज दर का असर हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपका CIBIL Score 750 से ऊपर है? इसे बढ़ाने में सबसे ज़्यादा क्या काम आया?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "cibil score kaise badhaye",
+    "cibil score 750 tips hindi",
+    "home loan interest rate cibil",
+    "credit card utilization",
+    "deep explains",
+    "cibil score badhane ke tarike",
+    "credit utilization 30 percent rule",
+    "cibil score home loan",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "क्या आपका CIBIL Score 750 से ऊपर है? इसे बढ़ाने में सबसे ज़्यादा क्या काम आया?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "CIBIL SCORE MATH",
+      "headline": "सिर्फ़ 100 CIBIL Points की क़ीमत = ₹7.2 Lakh!",
+      "subtext": "बैंक अच्छा स्कोर होने पर सीधे ब्याज दर कम कर देते हैं",
+      "counter_from": 0,
+      "counter_to": 720000,
+      "accent": "danger",
+      "narration": "क्या आप जानते हैं छह सौ अस्सी बनाम सात सौ अस्सी सिबिल स्कोर के बीच होम लोन पर सीधे ₹7.2 लाख का फ़र्क पड़ता है?",
+      "caption": "CIBIL 680 vs 780 = Home Loan पर ₹7.2 Lakh का फ़र्क!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹40 Lakh Loan (20 साल) पर ब्याज दर का असर",
+      "left_label": "680 Score (9.6% ब्याज)",
+      "left_value": "₹50.3 Lakh कुल ब्याज",
+      "left_pct": 95,
+      "right_label": "780 Score (8.5% ब्याज)",
+      "right_value": "₹43.1 Lakh कुल ब्याज",
+      "right_pct": 78,
+      "accent": "gold",
+      "narration": "आठ दशमलव पाँच बनाम नौ दशमलव छह परसेंट — सुनने में सिर्फ़ एक दशमलव एक परसेंट का अंतर लगता है। पर बीस साल की अवधि में यही छोटा सा अंतर आपकी जेब से सात लाख बीस हज़ार रुपये ज़्यादा निकलवा लेता है।",
+      "caption": "सिर्फ़ 1.1% कम ब्याज = ₹7.2 Lakh आपकी जेब में!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SCORE KILLER",
+      "headline": "Time पर Bill भरने के बाद भी Score क्यों गिरता है?",
+      "stamp": "KEEP UTILIZATION < 30%",
+      "subtext": "₹1L Limit पर ₹80K खर्च = बैंक को लगता है आप Credit-Hungry हैं",
+      "accent": "danger",
+      "narration": "लोग पूछते हैं कि मैं हर बिल टाइम पर भरता हूँ, फिर भी सिबिल क्यों गिरा? कारण है क्रेडिट यूटिलाइज़ेशन। अगर एक लाख की लिमिट में आप हर महीने अस्सी हज़ार खर्च करते हैं, तो सिबिल एल्गोरिद्म आपको हाई-रिस्क मानकर स्कोर गिरा देता है।",
+      "caption": "Limit का 30% से ज़्यादा इस्तेमाल = CIBIL Score Down!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "CIBIL 780+ ले जाने के 3 पक्के नियम",
+      "items": [
+        "1. Credit Card खर्च हमेशा Limit के 30% से कम रखें",
+        "2. Auto-Debit सेट करें — एक Late Payment 60 Points गिराता है",
+        "3. एक साथ 4–5 Loan/Card Apps में Apply कभी न करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "स्कोर तेज़ी से सुधारने के लिए कार्ड का इस्तेमाल तीस परसेंट से नीचे रखें, फुल पेमेंट ऑटो-डेबिट पर लगाएं और बार-बार अलग-अलग ऐप्स में लोन अप्लाई करके हार्ड इंक्वायरी न बढ़ाएं।",
+      "caption": "<30% Utilization + Auto-Pay + No Hard Inquiries!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपका मौजूदा सिबिल स्कोर कितना है? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
