@@ -1,49 +1,37 @@
-name: Show a failed run's own summary
+name: Show a failed run's annotations
 
 on:
   workflow_dispatch:
     inputs:
       run_id:
-        description: "run id"
+        description: "run id to inspect"
         required: true
 
 permissions:
   actions: read
   contents: read
+  issues: write
 
 jobs:
   show:
     runs-on: ubuntu-latest
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
-      - name: Dump annotations and summary
+
+      - name: Collect annotations
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           RID: ${{ inputs.run_id }}
         run: |
-          echo "=== ANNOTATIONS ==="
-          gh api "repos/${{ github.repository }}/actions/runs/${RID}/jobs" \
-            --jq '.jobs[] | .id' | while read -r JOB; do
-            echo "--- job $JOB"
-            gh api "repos/${{ github.repository }}/check-runs/${JOB}/annotations" 2>/dev/null \
-              | python3 -c "
-import json,sys
-try:
-    for a in json.load(sys.stdin):
-        print(f\"[{a.get('annotation_level')}] {a.get('message','')[:400]}\")
-        print(f\"  file: {a.get('path')} line {a.get('start_line')}\")
-except Exception as e:
-    print('  (none)', e)
-"
+          set +e
+          OUT=/tmp/ann.txt
+          : > "$OUT"
+          for JOB in $(gh api "repos/${{ github.repository }}/actions/runs/${RID}/jobs" --jq '.jobs[].id'); do
+            echo "--- job ${JOB}" >> "$OUT"
+            gh api "repos/${{ github.repository }}/check-runs/${JOB}/annotations" >> "$OUT" 2>/dev/null
+            echo >> "$OUT"
           done
-          echo
-          echo "=== STEP SUMMARY (raw html text) ==="
-          gh api "repos/${{ github.repository }}/actions/runs/${RID}" --jq '.html_url'
-          { echo "### annotations for run ${RID}"; echo '```'
-            gh api "repos/${{ github.repository }}/actions/runs/${RID}/jobs" --jq '.jobs[] | .id' | while read -r JOB; do
-              gh api "repos/${{ github.repository }}/check-runs/${JOB}/annotations" 2>/dev/null | head -c 3000
-            done
-            echo '```'
-          } > /tmp/ann.md
-          echo "---"
-          head -c 3000 /tmp/ann.md
+          head -c 4000 "$OUT"
+          { echo "### annotations for run ${RID}"; echo '```'; head -c 3500 "$OUT"; echo '```'; } > /tmp/body.md
+          gh issue create --title "[ANNOT] failed run ${RID}" --body-file /tmp/body.md || true
