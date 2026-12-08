@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-12-delay-sip-5yr-cost",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "SIP 5 साल Late? ₹1.49 Crore गायब! Age 25 vs 30 का सच",
+  "ab_title_variants": [
+    "25 की उम्र में SIP vs 30 की उम्र में SIP: सिर्फ़ 5 साल की देरी = ₹1.49 Crore गायब!",
+    "'अगले साल से Invest करूँगा' बोलने की क़ीमत = ₹1.49 Crore! Shocking Compounding Math"
+  ],
+  "thumbnail": {
+    "badge": "COST OF DELAY",
+    "headline": "5 YR LATE = ₹1.49 CR!",
+    "subheadline": "Age 25 vs Age 30 SIP Math",
+    "metric_left": {
+      "label": "START AT 30",
+      "value": "₹1.70 Cr",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "START AT 25",
+      "value": "₹3.19 Cr",
+      "tone": "safe"
+    }
+  },
+  "description": "SIP 5 साल Late? ₹1.49 Crore गायब! Age 25 vs 30 का सच\n\n₹1.49 Crore के पीछे का असली गणित: आपने सिर्फ़ ₹6 Lakh बचाए — पर खोए ₹1.49 Crore कम रकम से आज शुरू करना > बड़ी रकम से 5 साल बाद शुरू करना आज ही शुरू करने के 3 आसान स्टेप ₹10,000/महीना SIP (12% CAGR, Age 55 तक) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आपने किस उम्र में अपनी पहली SIP या बचत शुरू की थी?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "cost of delaying sip",
+    "compounding power hindi",
+    "age 25 vs 30 sip",
+    "mutual fund sip india",
+    "deep explains",
+    "sip delay cost hindi",
+    "best age to start sip india",
+    "compounding calculator india",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "आपने किस उम्र में अपनी पहली SIP या बचत शुरू की थी?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "COST OF DELAY",
+      "headline": "सिर्फ़ 5 साल की देरी की क़ीमत = ₹1.49 Crore!",
+      "subtext": "आपने सिर्फ़ ₹6 Lakh बचाए — पर खोए ₹1.49 Crore",
+      "counter_from": 17000000,
+      "counter_to": 31900000,
+      "accent": "danger",
+      "narration": "अरे अभी तो उम्र ही क्या है, तीस साल के बाद इन्वेस्टिंग शुरू करूँगा! अगर आप भी यही सोचते हैं, तो सुन लीजिए — सिर्फ़ पाँच साल की यह देरी रिटायरमेंट पर आपसे एक करोड़ उनचास लाख रुपये छीन लेती है।",
+      "caption": "'30 के बाद शुरू करूँगा' = ₹1.49 Crore का नुकसान!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹10,000/महीना SIP (12% CAGR, Age 55 तक)",
+      "left_label": "Age 25 से शुरू (₹36L निवेश)",
+      "left_value": "₹3.19 Crore कॉर्पस",
+      "left_pct": 98,
+      "right_label": "Age 30 से शुरू (₹30L निवेश)",
+      "right_value": "₹1.70 Crore कॉर्पस",
+      "right_pct": 53,
+      "accent": "gold",
+      "narration": "सीधा गणित देखिए। पच्चीस की उम्र में दस हज़ार महीने की एसआईपी शुरू करने वाला पचपन तक छत्तीस लाख लगाता है और बारह परसेंट औसत रिटर्न पर तीन करोड़ उन्नीस लाख बनाता है। तीस की उम्र में शुरू करने वाला तीस लाख लगाता है और सिर्फ़ एक करोड़ सत्तर लाख तक पहुँचता है।",
+      "caption": "₹6 Lakh कम लगाए — पर ₹1.49 Crore कम बने!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "COMPOUNDING TRUTH",
+      "headline": "Compounding के आखिरी 5 साल पहले 25 साल से ज़्यादा कमाते हैं!",
+      "stamp": "TIME BEATS AMOUNT",
+      "subtext": "कम रकम से आज शुरू करना > बड़ी रकम से 5 साल बाद शुरू करना",
+      "accent": "danger",
+      "narration": "आपने पहले पाँच साल में सिर्फ़ छह लाख रुपये नहीं लगाए, लेकिन उस देरी ने कंपाउंडिंग के आखिरी पाँच सबसे विस्फोटक साल काट दिए। निवेश में बड़ी रकम से ज़्यादा ताक़तवर होता है सही समय पर शुरुआत।",
+      "caption": "Amount से ज़्यादा Powerful है Time in the Market!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "आज ही शुरू करने के 3 आसान स्टेप",
+      "items": [
+        "1. परफ़ेक्ट टाइम का इंतज़ार छोड़ें — ₹500 या ₹1,000 से आज शुरू करें",
+        "2. सैलरी आने के अगले दिन Auto-SIP सेट करें",
+        "3. हर साल Increment पर SIP कम से कम 10% बढ़ाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "दस हज़ार से शुरू करना ज़रूरी नहीं। अगर आज सिर्फ़ एक या दो हज़ार रुपये से भी आदत डाल ली, तो कंपाउंडिंग की घड़ी आज से आपके लिए चलने लगेगी।",
+      "caption": "आज ₹1,000 से शुरू करो — कल का इंतज़ार मत करो!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपने किस उम्र में पहला निवेश शुरू किया था? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
