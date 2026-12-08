@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-13-mutual-fund-regular-vs-direct",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "'Regular' लिखा तो ₹18L गायब! Direct vs Regular Mutual Fund",
+  "ab_title_variants": [
+    "अपने Mutual Fund में ये 1 शब्द अभी चेक करो — ₹18 Lakh बच सकते हैं!",
+    "Regular vs Direct Mutual Fund: सिर्फ़ 1% Commission 20 साल में कितना खाता है?"
+  ],
+  "thumbnail": {
+    "badge": "1-WORD ₹18L LEAK",
+    "headline": "1 WORD = ₹18L LOSS!",
+    "subheadline": "Regular vs Direct Mutual Fund",
+    "metric_left": {
+      "label": "REGULAR PLAN",
+      "value": "₹81 Lakh",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "DIRECT PLAN",
+      "value": "₹99 Lakh",
+      "tone": "safe"
+    }
+  },
+  "description": "'Regular' लिखा तो ₹18L गायब! Direct vs Regular Mutual Fund\n\n₹18 के पीछे का असली गणित: वही Fund, वही Manager — पर ₹18 Lakh गायब! बिना Advisor मदद के Regular Plan रखना सीधा नुकसान है आज चेक करने के 3 आसान कदम ₹10,000/महीना SIP × 20 साल (एक ही फंड!) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: अभी चेक करके बताएं — आपके Mutual Fund के नाम में Direct लिखा है या Regular?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "direct vs regular mutual fund hindi",
+    "mutual fund expense ratio",
+    "sip commission truth",
+    "personal finance india",
+    "deep explains",
+    "regular vs direct fund hindi",
+    "mutual fund commission 1 percent",
+    "direct growth vs regular",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "अभी चेक करके बताएं — आपके Mutual Fund के नाम में Direct लिखा है या Regular?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "1-WORD ₹18L LEAK",
+      "headline": "आपके Mutual Fund के नाम में 'Regular' लिखा है क्या?",
+      "subtext": "वही Fund, वही Manager — पर ₹18 Lakh गायब!",
+      "counter_from": 0,
+      "counter_to": 1800000,
+      "accent": "danger",
+      "narration": "अभी अपना म्यूचुअल फंड ऐप खोलिए और अपने फंड का पूरा नाम पढ़िए। अगर उसमें रेगुलर लिखा है, तो आप बिना जाने ही बीस साल में अठारह लाख रुपये कमीशन में देने वाले हैं!",
+      "caption": "फंड के नाम में 'Regular' = 20 साल में ₹18 Lakh Commission!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹10,000/महीना SIP × 20 साल (एक ही फंड!)",
+      "left_label": "Regular Plan (1% Extra Fee)",
+      "left_value": "₹81.5 Lakh मिले",
+      "left_pct": 78,
+      "right_label": "Direct Plan (0% Agent Fee)",
+      "right_value": "₹99.9 Lakh मिले",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "सुनने में एक परसेंट एक्स्ट्रा एक्सपेंस रेशियो बहुत छोटा लगता है। लेकिन यह एक परसेंट हर साल आपके मुनाफ़े पर नहीं, बल्कि पूरे पोर्टफोलियो से कटता है। बीस साल में एक ही म्यूचुअल फंड के डायरेक्ट प्लान में निनानवे लाख और रेगुलर प्लान में सिर्फ़ इक्यासी लाख बनते हैं।",
+      "caption": "सिर्फ़ 1% सालाना Fee → 20 साल में ₹18.4 Lakh गायब!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SAME PORTFOLIO",
+      "headline": "Regular और Direct में एक ही Shares होते हैं — सिर्फ़ Commission का फ़र्क है!",
+      "stamp": "CHECK YOUR PLAN TODAY",
+      "subtext": "बिना Advisor मदद के Regular Plan रखना सीधा नुकसान है",
+      "accent": "danger",
+      "narration": "दोनों प्लान में वही कंपनियाँ और वही फंड मैनेजर होता है। रेगुलर प्लान तभी ठीक है जब कोई सेबी-रजिस्टर्ड डिस्ट्रीब्यूटर सच में आपका पोर्टफोलियो मैनेज कर रहा हो। खुद रिसर्च करने वालों के लिए डायरेक्ट प्लान हमेशा बेहतर है।",
+      "caption": "खुद निवेश करते हैं तो हमेशा 'Direct Growth' चुनें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "आज चेक करने के 3 आसान कदम",
+      "items": [
+        "1. Portfolio में 'Regular' vs 'Direct' नाम चेक करें",
+        "2. नई SIP हमेशा Direct Growth Plan में ही शुरू करें",
+        "3. पुराने Units स्विच करते वक़्त 1-साल LTCG & Exit Load ध्यान रखें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही अपना स्टेटमेंट चेक करें। पुरानी यूनिट्स एक साल बाद स्विच करने से एग्ज़िट लोड और शॉर्ट-टर्म टैक्स दोनों बच सकते हैं, और नई एसआईपी हमेशा डायरेक्ट प्लान में रखें।",
+      "caption": "नई SIP = Direct Growth | पुराने Units = Exit Load चेक करके स्विच!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपका म्यूचुअल फंड डायरेक्ट है या रेगुलर? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
