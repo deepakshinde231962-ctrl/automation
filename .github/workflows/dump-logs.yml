@@ -1,0 +1,66 @@
+name: Dump run logs as an issue
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_id:
+        description: "run id"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+
+jobs:
+  dump:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download the run's logs zip
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RID: ${{ inputs.run_id }}
+        run: |
+          set +e
+          mkdir -p /tmp/logs
+          gh api "repos/${{ github.repository }}/actions/runs/${RID}/logs" > /tmp/logs.zip 2>/tmp/err.txt
+          echo "bytes: $(wc -c < /tmp/logs.zip)"; head -2 /tmp/err.txt
+          unzip -o -q /tmp/logs.zip -d /tmp/logs 2>/dev/null
+          find /tmp/logs -type f | head -20
+
+      - name: Extract the publish failure
+        run: |
+          set +e
+          python3 - <<'PY'
+          import pathlib, re
+          files = list(pathlib.Path("/tmp/logs").rglob("*.txt"))
+          print(f"log files: {len(files)}")
+          keep = []
+          for f in files:
+              txt = f.read_text(errors="ignore")
+              if "Auto-Publish" in f.name or "autopilot" in f.name.lower():
+                  keep.append(txt)
+          blob = "\n".join(keep) if keep else "\n".join(f.read_text(errors="ignore") for f in files)
+          lines = blob.splitlines()
+          idx = [i for i, l in enumerate(lines) if "Auto-Publish" in l]
+          seg = lines[idx[0]:idx[0] + 200] if idx else lines[-250:]
+          clean = [re.sub(r"^\S+Z?\s+", "", l) for l in seg]
+          out = "\n".join(clean)
+          pathlib.Path("/tmp/excerpt.txt").write_text(out[-6000:] or "(empty)")
+          print(out[-6000:])
+          PY
+
+      - name: Post it
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RID: ${{ inputs.run_id }}
+        run: |
+          { echo "### publish log for run ${RID}"; echo '```'
+            cat /tmp/excerpt.txt 2>/dev/null | tail -90
+            echo '```'
+          } > /tmp/b.md
+          gh issue create --title "[LOG] run ${RID}" --body-file /tmp/b.md || true
