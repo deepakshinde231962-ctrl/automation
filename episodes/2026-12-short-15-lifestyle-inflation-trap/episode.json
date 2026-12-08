@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-15-lifestyle-inflation-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹50K से ₹1.5L Salary, फिर भी ₹0 Saving? Lifestyle Trap!",
+  "ab_title_variants": [
+    "Salary 3 गुना बढ़ी फिर भी पैसा क्यों नहीं बचता? Lifestyle Inflation का सच!",
+    "₹1.5 Lakh कमाकर भी Broke क्यों रहते हैं लोग? 50 सेकंड में समझो!"
+  ],
+  "thumbnail": {
+    "badge": "SALARY TRAP",
+    "headline": "3× SALARY = ₹0 SAVE!",
+    "subheadline": "Lifestyle Inflation का छुपा ज़हर",
+    "metric_left": {
+      "label": "SALARY JUMP",
+      "value": "+₹1 Lakh",
+      "tone": "safe"
+    },
+    "metric_right": {
+      "label": "EMI + UPGRADE",
+      "value": "+₹98,000",
+      "tone": "danger"
+    }
+  },
+  "description": "₹50K से ₹1.5L Salary, फिर भी ₹0 Saving? Lifestyle Trap!\n\n₹50K के पीछे का असली गणित: इसे कहते हैं Lifestyle Inflation — अमीरी का सबसे बड़ा दुश्मन बाकी 50% से आराम से ज़िंदगी अपग्रेड करो — बिना गिल्ट! Lifestyle Trap से बचने के 3 नियम ₹30,000 Hike मिलने पर दो अलग रास्ते हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: सैलरी बढ़ने पर आप सबसे पहले क्या अपग्रेड करते हैं — लाइफस्टाइल या SIP?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "lifestyle inflation hindi",
+    "high salary zero savings",
+    "psychology of money india",
+    "wealth building habits",
+    "deep explains",
+    "salary hike trap india",
+    "lifestyle creep hindi",
+    "50 percent hike rule",
+    "personal finance hindi",
+    "money tips india"
+  ],
+  "pinned_comment": "सैलरी बढ़ने पर आप सबसे पहले क्या अपग्रेड करते हैं — लाइफस्टाइल या SIP?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "SALARY TRAP",
+      "headline": "सैलरी ₹50K से ₹1.5 Lakh हो गई — बचत अभी भी ज़ीरो?",
+      "subtext": "इसे कहते हैं Lifestyle Inflation — अमीरी का सबसे बड़ा दुश्मन",
+      "counter_from": 50000,
+      "counter_to": 150000,
+      "accent": "danger",
+      "narration": "क्या आपने नोटिस किया है? जब सैलरी पचास हज़ार थी तब भी महीने के अंत में जेब खाली थी, और आज डेढ़ लाख होने पर भी वही हाल है। समस्या आपकी सैलरी नहीं — लाइफ़स्टाइल इन्फ़्लेशन है।",
+      "caption": "₹50K हो या ₹1.5L — हर Hike के साथ खर्चे भी बढ़ जाते हैं!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹30,000 Hike मिलने पर दो अलग रास्ते",
+      "left_label": "नया iPhone + Car EMI + बड़ा फ्लैट",
+      "left_value": "₹0 Extra Wealth",
+      "left_pct": 92,
+      "right_label": "50% Upgrade + 50% Extra SIP",
+      "right_value": "₹75 Lakh+ (15 साल में)",
+      "right_pct": 85,
+      "accent": "gold",
+      "narration": "जैसे ही तीस हज़ार का इंक्रीमेंट लगता है, दिमाग़ तुरंत महंगा फ़ोन, बड़ा किराया, महंगी कार ईएमआई और वीकेंड डिनर अपग्रेड कर लेता है। यानी बढ़ी हुई पूरी सैलरी अगले पांच साल की नई ईएमआई में गिरवी हो जाती है।",
+      "caption": "बढ़ी सैलरी = नई EMI? यही है Golden Handcuffs Trap!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "THE 50% HIKE RULE",
+      "headline": "हर Salary Hike का कम से कम 50% सीधा Investments में लॉक करो!",
+      "stamp": "BEAT LIFESTYLE CREEP",
+      "subtext": "बाकी 50% से आराम से ज़िंदगी अपग्रेड करो — बिना गिल्ट!",
+      "accent": "danger",
+      "narration": "इसका सबसे प्रैक्टिकल इलाज है फिफ़्टी परसेंट हाइक रूल। हर सैलरी बढ़ोतरी का आधा हिस्सा उसी दिन एसआईपी में बढ़ाएं और आधे से शौक पूरे करें। इससे लाइफ़स्टाइल भी सुधरती है और वेल्थ रॉकेट की तरह बढ़ती है।",
+      "caption": "50% Hike → SIP बढ़ाओ | 50% Hike → Lifestyle Enjoy करो!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Lifestyle Trap से बचने के 3 नियम",
+      "items": [
+        "1. 72-Hour Rule: ₹5,000 से बड़ी खरीद 3 दिन टालें",
+        "2. दिखावे के लिए EMI कभी न लें — लोग 10 मिनट बाद भूल जाते हैं",
+        "3. हर Appraisal के दिन Auto-SIP तुरंत अपडेट करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "याद रखिए, असली अमीरी वह नहीं जो महंगी कार और घड़ी में दिखती है — असली अमीरी वह पैसा है जो आपने खर्च नहीं किया।",
+      "caption": "असली अमीरी = वह पैसा जो आपके लिए काम कर रहा है!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने कभी सैलरी बढ़ने के बाद खर्च और तेज़ी से बढ़ते देखा है? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
