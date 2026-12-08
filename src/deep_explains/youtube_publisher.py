@@ -514,11 +514,23 @@ def upload_video(
     except Exception as exc:  # the guard must never block a publish
         print(f"[publish-guard] skipped: {exc}")
 
+    # Clean before building the payload. YouTube answers a description containing an angle bracket with a
+    # bare 400 "invalid video description", which reads like a quota or auth problem and cost a full day of
+    # content on 2026-12-08 when a single ">" sat inside a sentence.
+    from deep_explains.youtube_text import clean_description, clean_tags, clean_title, problems
+
+    _title = clean_title(episode["title"])
+    _desc = clean_description(raw_desc)
+    _tags = clean_tags(list(episode.get("tags", [])))
+    for label, value in (("title", _title), ("description", _desc)):
+        if problems(value):
+            raise UploadBlockedError(f"YouTube would reject the {label}: {', '.join(problems(value))}")
+
     payload = {
         "snippet": {
-            "title": episode["title"],
-            "description": raw_desc[:4900],
-            "tags": episode.get("tags", []),
+            "title": _title,
+            "description": _desc,
+            "tags": _tags,
             "categoryId": "27",
             "defaultLanguage": "hi",
             "defaultAudioLanguage": "hi",
