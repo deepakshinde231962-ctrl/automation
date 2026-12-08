@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-14-salary-50-30-20-india",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹35,000 Salary में भी ₹10,000 कैसे बचाएं? Indian 50/30/20 Upgrade Rule!",
+  "ab_title_variants": [
+    "कम Salary में बचत कैसे करें? महीने की 1 तारीख का यह Formula सब बदल देगा!",
+    "₹35,000 Salary Breakdown: Rent, Rashan और फिर भी हर महीने ₹8,000+ SIP!"
+  ],
+  "thumbnail": {
+    "badge": "SALARY FORMULA",
+    "headline": "₹35K SALARY → ₹8K SIP!",
+    "subheadline": "Pay Yourself First का असली नियम",
+    "metric_left": {
+      "label": "OLD HABIT",
+      "value": "₹0 Saved",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "1ST DATE RULE",
+      "value": "₹8,000/mo",
+      "tone": "safe"
+    }
+  },
+  "description": "₹35,000 Salary में भी ₹10,000 कैसे बचाएं? Indian 50/30/20 Upgrade Rule!\n\n₹35,000  के पीछे का असली गणित: ₹35,000 सैलरी में प्रैक्टिकल भारतीय बजट फॉर्मूला ₹7,500/महीना × 15 साल (12% SIP) = ₹37.8 Lakh! अगली Salary के लिए 3 कदम ₹35,000 Salary का Smart 60 / 20 / 20 Indian Split हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आप महीने की शुरुआत में सेव करते हैं या महीने के अंत में?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "salary budgeting india",
+    "35000 salary saving plan",
+    "50 30 20 rule hindi",
+    "pay yourself first india",
+    "deep explains",
+    "salary saving tricks india",
+    "pay yourself first rule hindi",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "आप महीने की शुरुआत में सेव करते हैं या महीने के अंत में?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "SALARY FORMULA",
+      "headline": "महीने के अंत में बचत कभी नहीं होती — 1 तारीख़ को होती है!",
+      "subtext": "₹35,000 सैलरी में प्रैक्टिकल भारतीय बजट फॉर्मूला",
+      "counter_from": 0,
+      "counter_to": 8000,
+      "accent": "danger",
+      "narration": "पैंतीस हज़ार सैलरी आती है और पच्चीस तारीख़ तक अकाउंट खाली? ज़्यादातर लोग पहले पूरा महीना खर्च करते हैं और जो बचा उसे सेव करने की सोचते हैं — लेकिन अंत में कुछ बचता ही नहीं।",
+      "caption": "पहले खर्च + फिर बचत = हमेशा ₹0 Savings!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹35,000 Salary का Smart 60 / 20 / 20 Indian Split",
+      "left_label": "60% ज़रूरी खर्च (Needs)",
+      "left_value": "₹21,000 (Rent/Food)",
+      "left_pct": 60,
+      "right_label": "20% पहले Save + 20% Wants",
+      "right_value": "₹7K–₹8K Auto-SIP",
+      "right_pct": 40,
+      "accent": "gold",
+      "narration": "भारतीय शहरों में पचास-तीस-बीस कई बार मुश्किल होता है, इसलिए साठ-बीस-बीस नियम अपनाएं। साठ परसेंट यानी इक्कीस हज़ार ज़रूरी खर्च के लिए। सैलरी आते ही एक तारीख़ को बीस परसेंट यानी सात से आठ हज़ार ऑटो-डेबिट से सीधे बचत और एसआईपी में। बचे हुए बीस परसेंट से बिना गिल्ट शौक पूरे करें।",
+      "caption": "60% Needs • 20% 1st-Date Auto-Save • 20% Guilt-Free Fun!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "WARREN BUFFETT RULE",
+      "headline": "Income − Savings = Expenses (उल्टा फॉर्मूला ही अमीर बनाता है!)",
+      "stamp": "PAY YOURSELF FIRST",
+      "subtext": "₹7,500/महीना × 15 साल (12% SIP) = ₹37.8 Lakh!",
+      "accent": "danger",
+      "narration": "सोचिए, पैंतीस हज़ार सैलरी से शुरू हुई यही साढ़े सात हज़ार की ऑटो-एसआईपी पंद्रह साल में करीब अड़तीस लाख रुपये बन जाती है — और सैलरी बढ़ने पर हर इंक्रीमेंट का आधा हिस्सा एसआईपी में जोड़ते जाएं।",
+      "caption": "₹7,500/महीना भी 15 साल में ₹37.8 Lakh बन जाता है!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "अगली Salary के लिए 3 कदम",
+      "items": [
+        "1. दो Bank Account रखें: 1 Salary/Save + 1 Monthly Spend",
+        "2. 2 तारीख़ को Auto-SIP और Emergency Transfer सेट करें",
+        "3. हर Increment का 50% सीधा Investments में बढ़ाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अगले महीने सैलरी आते ही पहले अपने भविष्य को पे करें, फिर बाकी खर्च करें। सिर्फ़ इस एक बदलाव से तीन महीने में आपका बैंक बैलेंस बदलता दिखेगा।",
+      "caption": "2-Account System अपनाओ — बचत अपने आप होगी!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपकी सैलरी का कितना परसेंट हर महीने सेव हो पाता है? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vdBrksBG6Hw",
+          "title": "Joseph Murphy: 30-Day Money Reset (12 min)",
+          "label": "MURPHY MASTER"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
