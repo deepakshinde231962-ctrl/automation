@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-16-nps-tax-retirement-math",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹5,000/महीना NPS में डालो — रिटायरमेंट पर ₹1.13 Crore + हर महीने Pension!",
+  "ab_title_variants": [
+    "Private Job वालों की Pension कैसे बनेगी? NPS का ₹1.13 Crore वाला सच!",
+    "NPS अच्छा है या Lock-In Trap? 55 सेकंड में Pros, Cons और असली Math!"
+  ],
+  "thumbnail": {
+    "badge": "RETIREMENT MATH",
+    "headline": "₹5K/MO = ₹1.13 CR!",
+    "subheadline": "NPS से Private Job Pension Plan",
+    "metric_left": {
+      "label": "INVESTED (30 YR)",
+      "value": "₹18 Lakh",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "CORPUS AT 60",
+      "value": "₹1.13 Cr",
+      "tone": "safe"
+    }
+  },
+  "description": "₹5,000/महीना NPS में डालो — रिटायरमेंट पर ₹1.13 Crore + हर महीने Pension!\n\n₹5,000 के पीछे का असली गणित: ₹5,000/महीना × 30 साल = ₹1.13 Crore कॉर्पस New Tax Regime में भी Employer NPS पर 14% तक Tax Benefit NPS में निवेश के 3 स्मार्ट नियम NPS Tier-1 (10% औसत रिटर्न, Age 30→60) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: Retirement के लिए आप किस पर ज़्यादा भरोसा करते हैं — NPS, EPF या Mutual Fund SIP?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "nps scheme india hindi",
+    "national pension system calculation",
+    "private job retirement plan india",
+    "nps tax benefit",
+    "deep explains",
+    "tax saving tips india",
+    "80c 80d deduction hindi",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "Retirement के लिए आप किस पर ज़्यादा भरोसा करते हैं — NPS, EPF या Mutual Fund SIP?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "RETIREMENT MATH",
+      "headline": "Private Job में सरकारी पेंशन नहीं — पर ये Option है!",
+      "subtext": "₹5,000/महीना × 30 साल = ₹1.13 Crore कॉर्पस",
+      "counter_from": 1800000,
+      "counter_to": 11300000,
+      "accent": "danger",
+      "narration": "प्राइवेट नौकरी वालों की सबसे बड़ी चिंता है — साठ साल के बाद सरकारी पेंशन नहीं आएगी, तो घर कैसे चलेगा? लेकिन तीस की उम्र में सिर्फ़ पाँच हज़ार रुपये महीने से भी एक करोड़ तेरह लाख रुपये का रिटायरमेंट फंड बन सकता है!",
+      "caption": "₹5,000/महीना × 30 साल = ₹1.13 Crore Retirement Fund!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "NPS Tier-1 (10% औसत रिटर्न, Age 30→60)",
+      "left_label": "60% Tax-Free एकमुश्त",
+      "left_value": "₹68 Lakh Cash",
+      "left_pct": 60,
+      "right_label": "40% Annuity Pension",
+      "right_value": "₹22,500+/महीना जीवनभर",
+      "right_pct": 85,
+      "accent": "gold",
+      "narration": "नेशनल पेंशन सिस्टम यानी एनपीएस में तीस साल तक पाँच हज़ार महीने यानी कुल अठारह लाख लगाने पर दस परसेंट औसत रिटर्न से क़रीब एक करोड़ तेरह लाख रुपये बनते हैं। साठ की उम्र में साठ परसेंट यानी अड़सठ लाख पूरी तरह टैक्स-फ़्री हाथ में मिलते हैं और बचे चालीस परसेंट से हर महीने क़रीब बाईस हज़ार से अधिक जीवनभर पेंशन बनती है।",
+      "caption": "₹68L Tax-Free Cash + ₹22,500+/महीना Lifetime Pension!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "HONEST PROS & CONS",
+      "headline": "सबसे कम Fee (0.09%) — पर साठ साल तक Lock-In भी है!",
+      "stamp": "KNOW THE LOCK-IN RULE",
+      "subtext": "New Tax Regime में भी Employer NPS पर 14% तक Tax Benefit",
+      "accent": "danger",
+      "narration": "एनपीएस का सबसे बड़ा फ़ायदा है इसका बेहद कम ख़र्च और अनुशासन — आप बीच में पैसा निकालकर खर्च नहीं कर सकते। और अगर कंपनी कॉर्पोरेट एनपीएस देती है, तो न्यू टैक्स रेजीम में भी अच्छा टैक्स बचता है। लेकिन इसकी कमी है साठ साल का लंबा लॉक-इन।",
+      "caption": "Lowest Fee (0.09%) + Discipline — पर 60 तक Lock-In!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "NPS में निवेश के 3 स्मार्ट नियम",
+      "items": [
+        "1. 40 साल से कम उम्र में Active Choice (75% Equity) चुनें",
+        "2. सिर्फ़ Retirement का पैसा डालें — Emergency पैसा नहीं",
+        "3. बाकी लचीलेपन के लिए साथ में Index Mutual Fund SIP चलाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "इसलिए पूरा पैसा एनपीएस में न डालें — इसे अपने रिटायरमेंट बेस के रूप में रखें और बाक़ी लचीले लक्ष्य के लिए डायरेक्ट म्यूचुअल फंड एसआईपी साथ चलाएं।",
+      "caption": "NPS (Base Pension) + Index SIP (Full Flexibility)!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आप एनपीएस या ईपीएफ में निवेश करते हैं? कमेंट में लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
