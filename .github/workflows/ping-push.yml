@@ -1,0 +1,10 @@
+name: Ping on push
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/ping-push.yml']
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "push-triggered job ran"
