@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-17-stepup-sip-magic",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹5,000 SIP से ₹1 Crore कैसे बनेगा? सिर्फ़ 10% Step-Up का कमाल!",
+  "ab_title_variants": [
+    "₹5,000 महीने से ₹1 Crore? Normal SIP vs 10% Step-Up SIP का चौंकाने वाला फ़र्क!",
+    "छोटी Salary से ₹1 Crore बनाने का सबसे आसान भारतीय फॉर्मूला — Step-Up SIP!"
+  ],
+  "thumbnail": {
+    "badge": "₹1 CRORE BLUEPRINT",
+    "headline": "₹5K SIP → ₹1 CRORE!",
+    "subheadline": "हर साल सिर्फ़ 10% Step-Up का जादू",
+    "metric_left": {
+      "label": "NORMAL ₹5K SIP",
+      "value": "₹49.9L",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "10% STEP-UP SIP",
+      "value": "₹99.4L+",
+      "tone": "safe"
+    }
+  },
+  "description": "₹5,000 SIP से ₹1 Crore कैसे बनेगा? सिर्फ़ 10% Step-Up का कमाल!\n\n₹5,000  के पीछे का असली गणित: हर साल बस ₹500 बढ़ाने से दोगुना पैसा बनता है ज़्यादातर Mutual Fund Apps में 1-Click Auto Step-Up ऑप्शन है आज करने के 3 आसान काम 20 साल में ₹5,000 SIP (12% औसत रिटर्न) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आपकी अभी कितनी SIP चल रही है और क्या उसमें Step-Up ऑन है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "step up sip calculator hindi",
+    "5000 sip for 20 years",
+    "1 crore from sip india",
+    "mutual fund tips hindi",
+    "deep explains",
+    "sip calculator hindi",
+    "best sip for beginners",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "आपकी अभी कितनी SIP चल रही है और क्या उसमें Step-Up ऑन है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "₹1 CRORE BLUEPRINT",
+      "headline": "सिर्फ़ ₹5,000/महीने की SIP से भी ₹1 Crore संभव है!",
+      "subtext": "हर साल बस ₹500 बढ़ाने से दोगुना पैसा बनता है",
+      "counter_from": 4990000,
+      "counter_to": 9940000,
+      "accent": "danger",
+      "narration": "लोग सोचते हैं एक करोड़ बनाने के लिए हर महीने पच्चीस हज़ार रुपये लगाने पड़ते हैं। गलत! अगर आप आज सिर्फ़ पाँच हज़ार रुपये महीने से शुरू करें और हर साल बस दस परसेंट बढ़ाएं, तो बीस साल में एक करोड़ के क़रीब पहुँच सकते हैं।",
+      "caption": "₹5,000 SIP + 10% Annual Step-Up = लगभग ₹1 Crore!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "20 साल में ₹5,000 SIP (12% औसत रिटर्न)",
+      "left_label": "Fixed ₹5,000/महीना",
+      "left_value": "₹49.9 Lakh बना",
+      "left_pct": 50,
+      "right_label": "10% हर साल Step-Up",
+      "right_value": "₹99.4 Lakh (~₹1 Cr!)",
+      "right_pct": 99,
+      "accent": "gold",
+      "narration": "फ़र्क देखिए। बीस साल तक पाँच हज़ार फिक्स रखने पर उनचास लाख नब्बे हज़ार बनते हैं। लेकिन दूसरे साल पाँच हज़ार पाँच सौ, तीसरे साल छह हज़ार पचास यानी हर साल सैलरी बढ़ने के साथ सिर्फ़ दस परसेंट बढ़ाने पर वही फंड दोगुना होकर निन्यानवे लाख चालीस हज़ार पहुँच जाता है!",
+      "caption": "Normal SIP: ₹49.9L → 10% Step-Up: ₹99.4 Lakh!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "WHY IT WORKS",
+      "headline": "सैलरी हर साल 8–10% बढ़ती है — तो SIP Fixed क्यों रहे?",
+      "stamp": "TURN ON AUTO STEP-UP",
+      "subtext": "ज़्यादातर Mutual Fund Apps में 1-Click Auto Step-Up ऑप्शन है",
+      "accent": "danger",
+      "narration": "अधिकतर लोग पाँच साल पहले शुरू की गई पाँच हज़ार की एसआईपी कभी बढ़ाते ही नहीं, जबकि उनका खर्च दोगुना हो चुका होता है। आज लगभग हर म्यूचुअल फंड ऐप में ऑटो स्टेप-अप का फ़ीचर फ़्री मिलता है।",
+      "caption": "अपनी पुरानी SIP में आज ही 10% Auto Step-Up ऑन करें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "आज करने के 3 आसान काम",
+      "items": [
+        "1. ₹5,000 या अपनी क्षमता से Low-Cost Index SIP शुरू करें",
+        "2. ऐप में 10% Annual Step-Up सेट करें",
+        "3. मार्केट गिरने पर SIP कभी Pause न करें — सस्ते Units मिलते हैं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही अपने निवेश ऐप में जाइए और सालाना दस परसेंट ऑटो स्टेप-अप चालू कीजिए। बीस साल बाद आपका भविष्य आपको शुक्रिया कहेगा।",
+      "caption": "Auto Step-Up ON करो — बाकी काम Compounding करेगा!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने अपनी एसआईपी में स्टेप-अप चालू किया है? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
