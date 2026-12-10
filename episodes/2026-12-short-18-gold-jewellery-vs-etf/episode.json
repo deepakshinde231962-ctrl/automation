@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-18-gold-jewellery-vs-etf",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹1 Lakh के Gold गहनों पर पहले ही दिन ₹18,000 Loss! Gold ETF vs Jewellery",
+  "ab_title_variants": [
+    "निवेश के लिए Gold Jewellery क्यों है सबसे बड़ा Loss? ₹1 Lakh का असली बिल!",
+    "Gold में Invest करने का सबसे स्मार्ट भारतीय तरीका — Jewellery vs Gold ETF!"
+  ],
+  "thumbnail": {
+    "badge": "GOLD BUYING TRUTH",
+    "headline": "DAY 1 = ₹18K LOSS!",
+    "subheadline": "Making Charge + GST का छुपा बिल",
+    "metric_left": {
+      "label": "JEWELLERY COST",
+      "value": "15–20% Cut",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "GOLD ETF FEE",
+      "value": "~0.5%/yr",
+      "tone": "safe"
+    }
+  },
+  "description": "₹1 Lakh के Gold गहनों पर पहले ही दिन ₹18,000 Loss! Gold ETF vs Jewellery\n\n₹1 Lakh के पीछे का असली गणित: 15% Making Charge + 3% GST वापस कभी नहीं मिलता Digital Gold में भी 3% GST + 3% Spread कटता है — ETF सस्ता है सोने में निवेश के 3 स्मार्ट नियम ₹1 Lakh निवेश: Jewellery vs Gold ETF हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: निवेश के लिए आप क्या चुनते हैं — Physical Gold, Digital Gold, या Gold ETF?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "gold etf vs jewellery hindi",
+    "digital gold hidden charges",
+    "best way to invest in gold india",
+    "personal finance hindi",
+    "deep explains",
+    "gold investment india",
+    "gold vs sip",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi"
+  ],
+  "pinned_comment": "निवेश के लिए आप क्या चुनते हैं — Physical Gold, Digital Gold, या Gold ETF?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "GOLD BUYING TRUTH",
+      "headline": "₹1 Lakh का सोना खरीदा — दुकान से निकलते ही ₹82,000 बचा!",
+      "subtext": "15% Making Charge + 3% GST वापस कभी नहीं मिलता",
+      "counter_from": 100000,
+      "counter_to": 82000,
+      "accent": "danger",
+      "narration": "जब आप निवेश समझकर एक लाख रुपये के सोने के गहने ख़रीदते हैं, तो दुकान से बाहर कदम रखते ही उसकी कीमत अठारह हज़ार रुपये गिर जाती है! आइए पैंतालीस सेकंड में इसका असली गणित देखते हैं।",
+      "caption": "दुकान से निकलते ही ₹1 Lakh का Gold = ₹82,000!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹1 Lakh निवेश: Jewellery vs Gold ETF",
+      "left_label": "Gold Jewellery (15% Making + 3% GST)",
+      "left_value": "₹82,000 का असल सोना",
+      "left_pct": 82,
+      "right_label": "Gold ETF / Mutual Fund",
+      "right_value": "₹99,500 का 24K शुद्ध सोना",
+      "right_pct": 99,
+      "accent": "gold",
+      "narration": "गहने ख़रीदते समय बारह से बीस परसेंट मेकिंग चार्ज और तीन परसेंट जीएसटी जुड़ता है, और बेचते वक़्त जौहरी एक रुपया मेकिंग वापस नहीं देता। यानी आपका पहला दो साल का रिटर्न सिर्फ़ ब्रेक-ईवन करने में चला जाता है। वहीं गोल्ड ईटीएफ में न मेकिंग चार्ज, न शुद्धता का डर और न लॉकर का किराया।",
+      "caption": "Gold ETF = 0% Making Charge • 99.5% 24K Purity • 0 Locker Fee!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SMART SEPARATION",
+      "headline": "पहनने के लिए Jewellery लो — निवेश के लिए हमेशा Gold ETF!",
+      "stamp": "ZERO MAKING CHARGE",
+      "subtext": "Digital Gold में भी 3% GST + 3% Spread कटता है — ETF सस्ता है",
+      "accent": "danger",
+      "narration": "ध्यान रखें, कई ऐप्स पर मिलने वाले डिजिटल गोल्ड में भी ख़रीदते वक़्त तीन परसेंट जीएसटी और बेचते वक़्त तीन परसेंट स्प्रेड कट जाता है। निवेश के लिए सबसे कम ख़र्च वाला विकल्प है गोल्ड ईटीएफ या गोल्ड म्यूचुअल फंड।",
+      "caption": "Digital Gold पर भी 6% Spread+GST — Gold ETF सबसे सस्ता!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "सोने में निवेश के 3 स्मार्ट नियम",
+      "items": [
+        "1. Total Portfolio का सिर्फ़ 10–15% Gold में रखें",
+        "2. Investment के लिए Low-Expense Gold ETF / Fund चुनें",
+        "3. Jewellery सिर्फ़ पहनने और परिवार के शौक के लिए लें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अगली बार शादी या त्योहार के लिए गहने ज़रूर ख़रीदें, लेकिन जब लक्ष्य सिर्फ़ वेल्थ बनाना हो तो हमेशा गोल्ड ईटीएफ या गोल्ड फंड चुनें।",
+      "caption": "शौक = Jewellery | निवेश = Gold ETF (10–15% Portfolio)!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आप सोने में कैसे निवेश करते हैं — गहने, सिक्के या गोल्ड ईटीएफ? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vdBrksBG6Hw",
+          "title": "Joseph Murphy: 30-Day Money Reset (12 min)",
+          "label": "MURPHY MASTER"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
