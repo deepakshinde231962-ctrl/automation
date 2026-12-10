@@ -1,0 +1,43 @@
+name: List live channel videos
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Read the channel and report
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          set +e
+          python3 - <<'PY' | tee /tmp/cl.txt
+          import json, pathlib, sys
+          sys.path.insert(0, "src"); sys.path.insert(0, "scripts")
+          import channel_doctor_dupes as doc
+          vs = doc.all_uploads(doc.client())
+          pub = [v for v in vs if v.get("privacy") == "public"]
+          pub.sort(key=lambda v: v.get("published_at",""), reverse=True)
+          print(f"public videos: {len(pub)}\n")
+          for v in pub:
+              print(f"{v['published_at'][:10]}  {v['views']:>5} views  {v['id']}  {v['title'][:58]}")
+          pathlib.Path("/tmp/pub.json").write_text(json.dumps(pub, ensure_ascii=False))
+          PY
+          { echo "### live channel"; echo '```'; cat /tmp/cl.txt; echo '```'; } > /tmp/b.md
+          gh issue create --title "[CHANNEL] live videos" --body-file /tmp/b.md || true
