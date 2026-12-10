@@ -1,0 +1,36 @@
+name: Guard debug - why was this blocked?
+
+on:
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: "episode folder name"
+        required: true
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  debug:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Explain the guard verdict
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          EP: ${{ inputs.episode }}
+        run: |
+          set +e
+          python3 scripts/guard_debug.py "episodes/${EP}/episode.json" 2>&1 | tee /tmp/gd.txt
+          { echo "### guard debug for ${EP}"; echo '```'; tail -60 /tmp/gd.txt; echo '```'; } > /tmp/b.md
+          gh issue create --title "[GUARD] ${EP}" --body-file /tmp/b.md || true
