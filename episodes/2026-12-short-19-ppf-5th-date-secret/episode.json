@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-19-ppf-5th-date-secret",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "PPF में 6 तारीख़ को जमा किया = पूरे महीने का ब्याज ₹0! ये RBI/Govt Rule जान लो",
+  "ab_title_variants": [
+    "PPF Account वालों की सबसे बड़ी गलती: 5 तारीख़ के बाद जमा करने पर ₹1.2 Lakh Loss!",
+    "PPF का 5th Date Rule जो 90% लोग नहीं जानते — 15 साल में लाखों का फ़र्क!"
+  ],
+  "thumbnail": {
+    "badge": "PPF 5TH DATE RULE",
+    "headline": "6 TARIKH = ₹0 INTEREST!",
+    "subheadline": "PPF में पैसा कब डालें — असली नियम",
+    "metric_left": {
+      "label": "AFTER 5TH APRIL",
+      "value": "11M Interest",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "1–5 APRIL",
+      "value": "12M Interest",
+      "tone": "safe"
+    }
+  },
+  "description": "PPF में 6 तारीख़ को जमा किया = पूरे महीने का ब्याज ₹0! ये RBI/Govt Rule जान लो\n\n₹0 के पीछे का असली गणित: सरकार हर महीने 5 से 30 तारीख़ के Minimum Balance पर ब्याज देती है मासिक जमा करते हैं तो हर महीने की 1 से 4 तारीख़ के बीच करें PPF से Max Return पाने के 3 कदम ₹1.5 Lakh/साल × 15 साल (7.1% PPF) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आप PPF में 5 तारीख़ से पहले पैसा डालते थे या आज पहली बार यह नियम जाना?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "ppf 5th date rule",
+    "ppf calculation hindi",
+    "ppf interest rule india",
+    "tax free investment india",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या आप PPF में 5 तारीख़ से पहले पैसा डालते थे या आज पहली बार यह नियम जाना?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "PPF 5TH DATE RULE",
+      "headline": "PPF में 6 तारीख़ को पैसा डाला तो पूरे महीने का ब्याज ज़ीरो!",
+      "subtext": "सरकार हर महीने 5 से 30 तारीख़ के Minimum Balance पर ब्याज देती है",
+      "counter_from": 0,
+      "counter_to": 269000,
+      "accent": "danger",
+      "narration": "अगर आपका पीपीएफ अकाउंट है और आप हर महीने की दस या पंद्रह तारीख़ को पैसा डालते हैं, तो आप खुद अपने हाथों लाखों रुपये का टैक्स-फ़्री ब्याज छोड़ रहे हैं!",
+      "caption": "PPF में 5 तारीख़ के बाद जमा = उस महीने का ब्याज ₹0!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹1.5 Lakh/साल × 15 साल (7.1% PPF)",
+      "left_label": "6th से 30th के बीच जमा",
+      "left_value": "हर साल 1 महीना Loss",
+      "left_pct": 72,
+      "right_label": "1st से 5th April के बीच जमा",
+      "right_value": "+₹2.69 Lakh Extra Tax-Free!",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "नियम बहुत साफ़ है। पीपीएफ का ब्याज हर महीने की पाँच तारीख़ से लेकर महीने के आखिरी दिन के बीच के सबसे कम बैलेंस पर गिना जाता है। यानी छह तारीख़ को डाला गया पैसा उस पूरे महीने एक रुपया ब्याज नहीं कमाता! अगर आप सालाना डेढ़ लाख रुपये पाँच अप्रैल से पहले जमा करते हैं, तो पंद्रह साल में आपको क़रीब दो लाख उनहत्तर हज़ार रुपये एक्स्ट्रा टैक्स-फ़्री ब्याज मिलता है।",
+      "caption": "1–5 April जमा करने पर 15 साल में +₹2.69 Lakh Extra!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "ZERO EXTRA INVESTMENT",
+      "headline": "एक भी रुपया ज़्यादा नहीं लगाया — बस तारीख़ बदली!",
+      "stamp": "DEPOSIT BEFORE 5TH",
+      "subtext": "मासिक जमा करते हैं तो हर महीने की 1 से 4 तारीख़ के बीच करें",
+      "accent": "danger",
+      "narration": "और अगर आप एकमुश्त नहीं बल्कि हर महीने जमा करते हैं, तब भी हर महीने की पहली से चौथी तारीख़ के बीच ऑटो-ट्रांसफर सेट कर दें ताकि एक भी दिन का ब्याज बर्बाद न हो।",
+      "caption": "Monthly जमा करते हैं तो हमेशा 1st–4th को डालें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "PPF से Max Return पाने के 3 कदम",
+      "items": [
+        "1. Lumpsum डालना हो तो 1 से 5 April के बीच जमा करें",
+        "2. Monthly SIP हो तो हर महीने 1–4 तारीख़ Auto-Transfer सेट करें",
+        "3. 15 साल बाद ज़रूरत न हो तो 5-5 साल के Block में Extend करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही अपने कैलेंडर में पाँच अप्रैल और हर महीने की पहली तारीख़ का रिमाइंडर लगाएं, और यह ट्रिक अपने परिवार को ज़रूर बताएं।",
+      "caption": "कैलेंडर में 1–5 April रिमाइंडर अभी सेट करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपको पीपीएफ का पाँच तारीख़ वाला नियम पहले से पता था? कमेंट करें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
