@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-21-rule-of-72-doubling",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "Rule of 72: आपका पैसा कितने साल में Double होगा? 5-Second Mental Trick!",
+  "ab_title_variants": [
+    "कोई भी Agent आपको बेवकूफ़ नहीं बना पाएगा — बस ये 'Rule of 72' सीख लो!",
+    "आपका पैसा कब Double और Inflation से कब Half होगा? Rule of 72 & 70!"
+  ],
+  "thumbnail": {
+    "badge": "5-SECOND MATH",
+    "headline": "RULE OF 72 TRICK!",
+    "subheadline": "पैसा कब Double होगा — 5 सेकंड में जानो",
+    "metric_left": {
+      "label": "6% FD DOUBLE",
+      "value": "12 साल",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "12% SIP DOUBLE",
+      "value": "6 साल",
+      "tone": "safe"
+    }
+  },
+  "description": "Rule of 72: आपका पैसा कितने साल में Double होगा? 5-Second Mental Trick!\n\nआज का असली Money Math: सिर्फ़ 72 को ब्याज दर से भाग दो — 5 सेकंड में सच सामने 7% महंगाई पर हर 10 साल में ₹1 Lakh की ताक़त ₹50,000 रह जाती है इस ट्रिक को रोज़ ऐसे इस्तेमाल करें Rule of 72 का सीधा कमाल हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: Quick Quiz: Rule of 72 के हिसाब से 9% ब्याज पर पैसा कितने साल में Double होगा? कमेंट में बताएं!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "rule of 72 hindi",
+    "rule of 70 inflation",
+    "finance math tricks india",
+    "double money formula",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "Quick Quiz: Rule of 72 के हिसाब से 9% ब्याज पर पैसा कितने साल में Double होगा? कमेंट में बताएं!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "5-SECOND MATH",
+      "headline": "बिना Calculator पता करो — आपका पैसा कब Double होगा!",
+      "subtext": "सिर्फ़ 72 को ब्याज दर से भाग दो — 5 सेकंड में सच सामने",
+      "counter_from": 12,
+      "counter_to": 6,
+      "accent": "danger",
+      "narration": "जब कोई एजेंट आपसे कहे कि इस स्कीम में बारह साल में पैसा डबल हो जाएगा, तो क्या यह बढ़िया डील है? बिना कैलकुलेटर पाँच सेकंड में जांचने का तरीका है — रूल ऑफ़ सेवेंटी टू!",
+      "caption": "72 ÷ Interest Rate = पैसा Double होने के साल!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Rule of 72 का सीधा कमाल",
+      "left_label": "6% Bank FD (72 ÷ 6)",
+      "left_value": "12 साल में Double",
+      "left_pct": 48,
+      "right_label": "12% Index SIP (72 ÷ 12)",
+      "right_value": "सिर्फ़ 6 साल में Double!",
+      "right_pct": 96,
+      "accent": "gold",
+      "narration": "बस बहत्तर को सालाना रिटर्न से भाग दीजिए। छह परसेंट ब्याज पर बहत्तर भाग छह बराबर बारह साल में पैसा डबल। यानी जो स्कीम बारह साल में पैसा डबल बोलती है, वह सिर्फ़ छह परसेंट रिटर्न दे रही है! वहीं बारह परसेंट रिटर्न पर बहत्तर भाग बारह यानी सिर्फ़ छह साल में पैसा डबल होता है।",
+      "caption": "'12 साल में डबल' का मतलब सिर्फ़ 6% रिटर्न — कोई जादू नहीं!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "BONUS: RULE OF 70",
+      "headline": "70 ÷ Inflation = आपके पैसे की ताक़त कब आधी होगी!",
+      "stamp": "RULE OF 72 & 70",
+      "subtext": "7% महंगाई पर हर 10 साल में ₹1 Lakh की ताक़त ₹50,000 रह जाती है",
+      "accent": "danger",
+      "narration": "अब इसी का उल्टा — रूल ऑफ़ सेवेंटी। सत्तर को महंगाई दर से भाग दें। सात परसेंट महंगाई पर सत्तर भाग सात बराबर दस साल। मतलब आज के एक लाख रुपये दस साल बाद आज के सिर्फ़ पचास हज़ार के बराबर सामान ख़रीद पाएंगे।",
+      "caption": "7% Inflation = हर 10 साल में पैसे की Value आधी!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "इस ट्रिक को रोज़ ऐसे इस्तेमाल करें",
+      "items": [
+        "1. कोई भी 'Double in X Years' पिच सुनते ही 72 ÷ X करें",
+        "2. 18% Credit Card कर्ज़ सिर्फ़ 4 साल में डबल हो जाता है — बचें!",
+        "3. हमेशा Inflation (6-7%) से ज़्यादा रिटर्न वाले Assets चुनें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "याद रखिए, रूल ऑफ़ सेवेंटी टू कर्ज़ पर भी चलता है। छत्तीस परसेंट क्रेडिट कार्ड ब्याज पर आपका कर्ज़ सिर्फ़ दो साल में दोगुना हो जाता है।",
+      "caption": "36% Credit Card कर्ज़ = सिर्फ़ 2 साल में Double!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "यह पाँच सेकंड का फ़ॉर्मूला कैसा लगा? कमेंट में 72 ÷ 9 का जवाब लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
