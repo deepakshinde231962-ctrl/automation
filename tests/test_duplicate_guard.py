@@ -44,9 +44,12 @@ def test_empty_channel_allows_the_publish():
     assert dg.already_published(EP, []) is None
 
 
-def test_same_opening_description_blocks_even_if_the_title_differs():
-    existing = [live("y", "Totally Different Wording Here", desc=EP["description"])]
-    assert dg.already_published(EP, existing) is not None
+def test_a_shared_description_template_does_not_mean_the_same_video():
+    # Every episode's description opens with the same generated boilerplate, so comparing descriptions
+    # matched unrelated videos and blocked new ones. Only the title identifies an episode.
+    other = {"id": "y", "title": "Totally Different Wording Here", "views": 9,
+             "privacy": "public", "description": EP["description"]}
+    assert dg.already_published(EP, [other]) is None
 
 
 def test_direct_vs_regular_is_not_a_duplicate_of_a_different_fund_shorts():

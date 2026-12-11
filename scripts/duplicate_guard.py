@@ -81,9 +81,11 @@ def already_published(episode: dict[str, Any], existing: list[dict]) -> dict | N
             continue
         if want_title and titles_match(str(episode.get("title", "")), v.get("title", "")):
             return v
-        v_hook = hook_key(str(v.get("description", "")))
-        if want_desc and v_hook and v_hook == want_desc:
-            return v
+        # Description matching was removed: every episode on this channel is generated from one template,
+        # so the opening of the description is boilerplate shared by all of them. It matched unrelated
+        # videos constantly and blocked brand-new episodes. The title is the only field that identifies
+        # the episode.
+        _ = want_desc
     return None
 
 
