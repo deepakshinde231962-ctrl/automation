@@ -71,3 +71,21 @@ def test_unrelated_titles_do_not_match():
     a = "SIP 5 साल Late? ₹1.49 Crore गायब! Age 25 vs 30 का सच"
     b = "₹50,000 Salary पर ₹10 Lakh की Car? बैंक खुश"
     assert dg.titles_match(a, b) is False
+
+
+def test_guard_allows_the_publish_when_it_cannot_reach_a_verdict(monkeypatch):
+    # Every internal failure used to propagate and stop the publish, so a bug in the safety net cost whole
+    # days of content. A guard that cannot prove a duplicate must never block a new video.
+    def boom(*_a, **_k):
+        raise RuntimeError("channel read exploded")
+
+    monkeypatch.setattr(dg, "already_published", boom)
+    monkeypatch.delenv("DUPLICATE_GUARD_OFF", raising=False)
+    monkeypatch.setenv("GITHUB_OUTPUT", "/dev/null")
+    assert dg.guard({"title": "anything", "scenes": []}) == 0
+
+
+def test_guard_never_raises_on_a_broken_episode(monkeypatch):
+    monkeypatch.delenv("DUPLICATE_GUARD_OFF", raising=False)
+    monkeypatch.setenv("GITHUB_OUTPUT", "/dev/null")
+    assert dg.guard({}) == 0

@@ -93,17 +93,26 @@ def guard(episode: dict[str, Any]) -> int:
     if os.environ.get("DUPLICATE_GUARD_OFF") == "1":
         print("duplicate guard disabled by DUPLICATE_GUARD_OFF")
         return 0
+
+    # The guard is a safety net, not a gate. Every failure inside it - a missing dependency, an API hiccup,
+    # a parsing surprise, a crash in the comparison itself - used to propagate and stop the publish, so a
+    # bug in the safety net silently cost whole days of content. Any internal failure now means "cannot
+    # prove this is a duplicate", which must never block a genuine new video.
     try:
         sys.path.insert(0, "scripts")
         import channel_doctor_dupes as doc
 
         existing = doc.all_uploads(doc.client())
-    except Exception as exc:
-        # A dead API must not block a publish by itself; the receipt check still applies downstream.
-        print(f"duplicate guard could not read the channel ({str(exc)[:120]}) - continuing")
+        hit = already_published(episode, existing)
+    except SystemExit:
+        raise
+    except BaseException as exc:  # noqa: BLE001 - a crash here must not stop the channel
+        print(f"duplicate guard could not reach a verdict ({type(exc).__name__}: {str(exc)[:160]})")
+        print("  -> allowing the publish (the guard only blocks on positive evidence)")
+        with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as fh:
+            fh.write("duplicate=false\n")
         return 0
 
-    hit = already_published(episode, existing)
     if hit:
         print(f"BLOCKED: this topic is already on the channel as {hit['id']} "
               f"({hit['views']} views) - '{hit['title'][:70]}'")
