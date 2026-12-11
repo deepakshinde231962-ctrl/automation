@@ -113,22 +113,14 @@ jobs:
           # and fail closed on a brand-new video. The guard takes the episode id as its only argument.
           echo "guard input EP='${EP}'"
           ls -la "episodes/${EP}/episode.json" 2>&1 | head -2
-          python3 - "${EP}" <<'PY'
-          import json, pathlib, runpy, sys
-          episode_id = sys.argv[1].strip()
-          print(f"guard: episode_id={episode_id!r}")
-          if not episode_id:
-              raise SystemExit("no episode id supplied")
-          spec_path = pathlib.Path("episodes") / episode_id / "episode.json"
-          if not spec_path.exists():
-              print(f"no spec at {spec_path} - refusing to guess, so NOT blocking")
-              raise SystemExit(0)
-          spec = json.loads(spec_path.read_text(encoding="utf-8"))
-          mod = runpy.run_path("scripts/duplicate_guard.py", run_name="not_main")
-          rc = mod["guard"](spec)
-          print(f"guard returned {rc}")
-          raise SystemExit(0)
-          PY
+          python3 scripts/guard_report.py "${EP}" > /tmp/guard.txt 2>&1 || true
+          cat /tmp/guard.txt
+          if grep -q "^VERDICT: BLOCK" /tmp/guard.txt; then
+            echo "duplicate=true" >> "$GITHUB_OUTPUT"
+            echo "the guard found a live video covering this episode - not publishing"
+            exit 0
+          fi
+          echo "duplicate=false" >> "$GITHUB_OUTPUT"
 
       - name: Publish to YouTube
         if: steps.dl.outputs.found == 'true' && steps.dupe.outputs.duplicate != 'true'
