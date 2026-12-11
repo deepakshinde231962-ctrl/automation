@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-22-old-vs-new-tax-regime",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "New vs Old Tax Regime: ₹12L Salary पर किसमें बचेगा ज़्यादा Tax?",
+  "ab_title_variants": [
+    "New Tax Regime या Old Tax Regime? बस 1 नंबर चेक करके सही फैसला लो!",
+    "₹12 Lakh Salary पर ₹0 Tax या ₹75,000 Tax? Old vs New Regime Breakdown!"
+  ],
+  "thumbnail": {
+    "badge": "INCOME TAX GUIDE",
+    "headline": "OLD vs NEW TAX!",
+    "subheadline": "किसमें बचेगा सबसे ज़्यादा पैसा?",
+    "metric_left": {
+      "label": "NO DEDUCTIONS",
+      "value": "New Wins",
+      "tone": "safe"
+    },
+    "metric_right": {
+      "label": "HIGH HRA+LOAN",
+      "value": "Check Math",
+      "tone": "gold"
+    }
+  },
+  "description": "New vs Old Tax Regime: ₹12L Salary पर किसमें बचेगा ज़्यादा Tax?\n\n₹12 के पीछे का असली गणित: सिर्फ़ अपनी Total Deductions जोड़ो — 30 सेकंड में जवाब पक्का! New Regime में Corporate NPS (14%) का फ़ायदा अभी भी मिलता है Tax चुनने के 3 स्मार्ट कदम कब New Tax Regime जीतता है vs कब Old? हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: इस फाइनेंशियल ईयर में आपके लिए कौन सा Regime बेहतर निकला — Old या New?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "old vs new tax regime india",
+    "income tax saving tips hindi",
+    "12 lakh salary tax india",
+    "corporate nps new regime",
+    "deep explains",
+    "tax saving tips india",
+    "80c 80d deduction hindi",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "इस फाइनेंशियल ईयर में आपके लिए कौन सा Regime बेहतर निकला — Old या New?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "INCOME TAX GUIDE",
+      "headline": "हर साल टैक्स भरते समय Old या New Regime में कन्फ़्यूज़न?",
+      "subtext": "सिर्फ़ अपनी Total Deductions जोड़ो — 30 सेकंड में जवाब पक्का!",
+      "counter_from": 0,
+      "counter_to": 75000,
+      "accent": "danger",
+      "narration": "सैलरी आने के बाद हर कर्मचारी का सबसे बड़ा सवाल — ओल्ड टैक्स रेजीम चुनूँ या न्यू टैक्स रेजीम? ग़लत ऑप्शन चुनने से हर साल तीस से पचास हज़ार रुपये बेवजह टैक्स में चले जाते हैं।",
+      "caption": "ग़लत Tax Regime चुनने से ₹30K–₹50K बेवजह Tax में!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "कब New Tax Regime जीतता है vs कब Old?",
+      "left_label": "New Regime (Simple & Zero Proof)",
+      "left_value": "₹75K Std Deduction + Rebate",
+      "left_pct": 88,
+      "right_label": "Old Regime (Heavy Claims)",
+      "right_value": "तभी बेहतर जब >₹4.25L+ छूट",
+      "right_pct": 62,
+      "accent": "gold",
+      "narration": "सीधा नियम समझिए। न्यू टैक्स रेजीम में पचहत्तर हज़ार रुपये का स्टैंडर्ड डिडक्शन और बढ़ी हुई रिबेट के कारण बारह लाख तक की सामान्य सैलरी आय पर टैक्स का बोझ लगभग शून्य या बेहद कम हो जाता है, और आपको कोई रसीद या ज़बरदस्ती इंश्योरेंस नहीं ख़रीदना पड़ता। वहीं ओल्ड रेजीम तभी फ़ायदेमंद होता है जब आपके पास बड़ा एचआरए, दो लाख होम लोन ब्याज, एटीसी और हेल्थ इंश्योरेंस मिलाकर भारी डिडक्शन हों।",
+      "caption": "भारी HRA + Home Loan नहीं? → New Tax Regime जीतता है!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "BIGGEST TAX MISTAKE",
+      "headline": "सिर्फ़ ₹15K Tax बचाने के लिए ₹1.5 Lakh खराब Policy में मत फँसाओ!",
+      "stamp": "INVEST FOR WEALTH, NOT JUST TAX",
+      "subtext": "New Regime में Corporate NPS (14%) का फ़ायदा अभी भी मिलता है",
+      "accent": "danger",
+      "narration": "सबसे बड़ी गलती जो लोग मार्च में करते हैं — तीस हज़ार टैक्स बचाने के चक्कर में डेढ़ लाख रुपये किसी पाँच परसेंट रिटर्न वाली खराब पॉलिसी में पंद्रह साल के लिए लॉक कर देना। टैक्स बचत हमेशा सही एसेट के साथ होनी चाहिए।",
+      "caption": "March में जल्दबाज़ी करके खराब Policy कभी मत खरीदना!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Tax चुनने के 3 स्मार्ट कदम",
+      "items": [
+        "1. Income Tax Portal के Free Calculator में दोनों Regime Compare करें",
+        "2. Employer से Corporate NPS (80CCD-2) के बारे में पूछें",
+        "3. Salaried लोग हर साल ITR भरते वक़्त Regime बदल सकते हैं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अच्छी बात यह है कि सैलरीड कर्मचारी हर साल आईटीआर फाइल करते समय कैलकुलेशन देखकर ज़्यादा बचत वाला रेजीम चुन सकते हैं।",
+      "caption": "Salaried लोग हर साल कम टैक्स वाला Regime चुन सकते हैं!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "इस साल आपने ओल्ड चुना या न्यू टैक्स रेजीम? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vdBrksBG6Hw",
+          "title": "Joseph Murphy: 30-Day Money Reset (12 min)",
+          "label": "MURPHY MASTER"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
