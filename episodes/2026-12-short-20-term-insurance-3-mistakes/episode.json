@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-20-term-insurance-3-mistakes",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "Term Insurance लेते समय ये 3 गलतियाँ = परिवार का ₹1 Crore Claim Reject!",
+  "ab_title_variants": [
+    "₹1 Crore Term Insurance का Claim Reject क्यों होता है? 3 Fatal Mistakes!",
+    "Term Insurance Buying Guide (60 Sec): ये 3 चीज़ें ग़लत भरी तो पैसा डूब जाएगा!"
+  ],
+  "thumbnail": {
+    "badge": "TERM CLAIM SHIELD",
+    "headline": "₹1 CR CLAIM REJECT?!",
+    "subheadline": "Term Plan में ये 3 गलतियाँ मत करना",
+    "metric_left": {
+      "label": "WRONG FORM",
+      "value": "₹0 Payout",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "HONEST FORM",
+      "value": "₹1 Cr Safe",
+      "tone": "safe"
+    }
+  },
+  "description": "Term Insurance लेते समय ये 3 गलतियाँ = परिवार का ₹1 Crore Claim Reject!\n\n₹1 Crore के पीछे का असली गणित: सिर्फ़ फॉर्म भरते वक़्त की गई 3 छोटी गलतियों की वजह से MWP Act से Claim का पैसा सिर्फ़ पत्नी/बच्चों को मिलता है — कोई कर्ज़दार नहीं छू सकता Term Plan लेने के 3 पक्के नियम Claim पास कराने बनाम Reject कराने वाली आदतें हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपने MWP Act के बारे में पहले सुना था? कमेंट में Yes या No लिखें!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "term insurance mistakes india",
+    "mwp act term insurance hindi",
+    "term plan claim rejection",
+    "personal finance india",
+    "deep explains",
+    "insurance mistakes india",
+    "term vs ulip hindi",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "क्या आपने MWP Act के बारे में पहले सुना था? कमेंट में Yes या No लिखें!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "TERM CLAIM SHIELD",
+      "headline": "15 साल Premium भरा — फिर भी परिवार का ₹1 Crore Claim Reject!",
+      "subtext": "सिर्फ़ फॉर्म भरते वक़्त की गई 3 छोटी गलतियों की वजह से",
+      "counter_from": 10000000,
+      "counter_to": 0,
+      "accent": "danger",
+      "narration": "क्या आप जानते हैं सालों तक प्रीमियम भरने के बाद भी परिवार का एक करोड़ रुपये का टर्म इंश्योरेंस क्लेम रिजेक्ट हो सकता है? भारत में ज़्यादातर रिजेक्शन सिर्फ़ तीन गलतियों से होते हैं।",
+      "caption": "सालों Premium भरा — फिर भी Claim Reject क्यों होता है?"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Claim पास कराने बनाम Reject कराने वाली आदतें",
+      "left_label": "सस्ते के चक्कर में बातें छुपाना",
+      "left_value": "Non-Disclosure = Reject",
+      "left_pct": 92,
+      "right_label": "100% Honest Declaration + MWP",
+      "right_value": "Rock-Solid ₹1 Cr Cover",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "पहली गलती — प्रीमियम बचाने के लिए स्मोकिंग, शराब या पहले से मौजूद बीमारी छुपाना। अस्पताल की रिपोर्ट में सच सामने आते ही क्लेम रद्द हो जाता है। दूसरी गलती — सिर्फ़ आठ सौ रुपये बचाने के लिए अस्सी साल तक का प्लान लेना, जबकि साठ-पैंसठ की उम्र के बाद बच्चे आत्मनिर्भर हो जाते हैं और अस्सी साल का प्रीमियम दोगुना होता है।",
+      "caption": "Smoking/बीमारी छुपाना = सीधा Claim Rejection!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SECRET LEGAL SHIELD",
+      "headline": "शादीशुदा हैं तो Form भरते वक़्त 'MWP Act' टिक ज़रूर करें!",
+      "stamp": "USE MWP ACT CLAUSE",
+      "subtext": "MWP Act से Claim का पैसा सिर्फ़ पत्नी/बच्चों को मिलता है — कोई कर्ज़दार नहीं छू सकता",
+      "accent": "danger",
+      "narration": "तीसरी गलती — शादीशुदा पुरुषों का एमडब्ल्यूपी एक्ट के तहत पॉलिसी न लेना। अगर किसी पर होम लोन या बिज़नेस कर्ज़ है, तो एमडब्ल्यूपी एक्ट गारंटी देता है कि टर्म इंश्योरेंस का पैसा सिर्फ़ पत्नी और बच्चों को मिलेगा, कोई बैंक या लेनदार उस पर दावा नहीं कर सकता।",
+      "caption": "MWP Act = परिवार के ₹1 Cr पर कोई Lender दावा नहीं कर सकता!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Term Plan लेने के 3 पक्के नियम",
+      "items": [
+        "1. Health, Smoking व Income 100% सच लिखें — कभी न छुपाएं",
+        "2. Cover सालाना इनकम का 15–20 गुना और उम्र 60–65 साल तक रखें",
+        "3. शादीशुदा हों तो पॉलिसी खरीदते वक़्त ही MWP Act चुनें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "टर्म इंश्योरेंस में कभी रिटर्न ऑफ़ प्रीमियम वाला महंगा विकल्प न लें। सिंपल, सस्ता और ईमानदार प्योर टर्म प्लान ही परिवार का सबसे मज़बूत कवच है।",
+      "caption": "Pure Term Plan + 100% Honesty + MWP Act = Safe Family!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "यह जानकारी हर कमाने वाले व्यक्ति तक पहुँचाएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
