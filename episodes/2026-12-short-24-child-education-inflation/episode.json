@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-24-child-education-inflation",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "आज की ₹15 Lakh College Degree = 15 साल बाद ₹62 Lakh! Parents का Wake-Up Call",
+  "ab_title_variants": [
+    "बच्चों की पढ़ाई पर 10% Education Inflation! आज ₹5,000 SIP नहीं की तो बाद में Loan!",
+    "₹15 Lakh की Degree 15 साल में ₹62 Lakh की होगी — Parents ये Calculation देख लें!"
+  ],
+  "thumbnail": {
+    "badge": "EDUCATION INFLATION",
+    "headline": "₹15L → ₹62 LAKH!",
+    "subheadline": "10% Education Inflation का सच",
+    "metric_left": {
+      "label": "DEGREE TODAY",
+      "value": "₹15 Lakh",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "15 YEARS LATER",
+      "value": "₹62 Lakh",
+      "tone": "danger"
+    }
+  },
+  "description": "आज की ₹15 Lakh College Degree = 15 साल बाद ₹62 Lakh! Parents का Wake-Up Call\n\n₹15 Lakh के पीछे का असली गणित: ₹15 Lakh की इंजीनियरिंग/MBA 15 साल में ₹62 Lakh की होगी बेटी के लिए SSY (8.2% Tax-Free) + Equity SIP सबसे मज़बूत कॉम्बो है Parents के लिए 3 स्मार्ट नियम 15 साल में ₹62 Lakh जमा करने के 2 रास्ते हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: बच्चों के भविष्य के लिए आप कौन सा ऑप्शन चुन रहे हैं — SSY, PPF, या Mutual Fund SIP?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "child education planning india",
+    "education inflation india hindi",
+    "sukanya samriddhi yojana vs sip",
+    "parents financial planning",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "बच्चों के भविष्य के लिए आप कौन सा ऑप्शन चुन रहे हैं — SSY, PPF, या Mutual Fund SIP?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "EDUCATION INFLATION",
+      "headline": "सामान्य महंगाई 6% है — पर पढ़ाई की महंगाई 10% है!",
+      "subtext": "₹15 Lakh की इंजीनियरिंग/MBA 15 साल में ₹62 Lakh की होगी",
+      "counter_from": 1500000,
+      "counter_to": 6200000,
+      "accent": "danger",
+      "narration": "क्या आप जानते हैं आज की ₹15 लाख की कॉलेज डिग्री पंद्रह साल बाद ₹62 लाख की होगी? अगर आपके घर में छोटा बच्चा है, तो यह पचास सेकंड का गणित ज़रूर देखें।",
+      "caption": "10% Education Inflation: ₹15L Degree → 15 साल में ₹62 Lakh!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "15 साल में ₹62 Lakh जमा करने के 2 रास्ते",
+      "left_label": "6% Child Insurance/FD",
+      "left_value": "₹21,300/महीना लगेगा!",
+      "left_pct": 95,
+      "right_label": "12% Equity Index SIP",
+      "right_value": "₹12,300/महीना (42% कम!)",
+      "right_pct": 55,
+      "accent": "gold",
+      "narration": "भारत में हायर एजुकेशन की फ़ीस हर साल दस परसेंट की रफ़्तार से बढ़ रही है। अगर आप छह परसेंट वाली चाइल्ड पॉलिसी में बचत करेंगे तो हर महीने इक्कीस हज़ार रुपये से ज़्यादा लगेंगे। वहीं बारह परसेंट औसत रिटर्न वाली डायरेक्ट इंडेक्स एसआईपी में सिर्फ़ बारह हज़ार तीन सौ रुपये महीने — यानी बयालीस परसेंट कम बोझ!",
+      "caption": "Child Insurance से 42% कम पैसे में Index SIP Goal पूरा करती है!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "EMOTIONAL MARKETING TRAP",
+      "headline": "बच्चे के नाम वाली 'Child Plan' Policy कम Return देती है!",
+      "stamp": "USE GOAL-BASED SIP",
+      "subtext": "बेटी के लिए SSY (8.2% Tax-Free) + Equity SIP सबसे मज़बूत कॉम्बो है",
+      "accent": "danger",
+      "narration": "कंपनियाँ माता-पिता की भावनाओं का इस्तेमाल करके कम रिटर्न वाले चाइल्ड प्लान बेचती हैं। अगर बेटी है तो सुकन्या समृद्धि योजना का आठ दशमलव दो परसेंट टैक्स-फ़्री आधार और साथ में इक्विटी इंडेक्स एसआईपी सबसे मज़बूत जोड़ी है।",
+      "caption": "बेटी के लिए SSY + Index SIP = Tax-Free Safety + High Growth!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Parents के लिए 3 स्मार्ट नियम",
+      "items": [
+        "1. पहले अपना Retirement + Term Plan सुरक्षित करें — पढ़ाई का लोन मिल जाता है, रिटायरमेंट का नहीं",
+        "2. 10+ साल का समय है तो Equity Index SIP से Goal Plan करें",
+        "3. कॉलेज से 3 साल पहले पैसा धीरे-धीरे Safe FD/Debt में शिफ्ट करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "और सबसे ज़रूरी — कॉलेज के तीन साल पहले इक्विटी का पैसा सुरक्षित एफडी में शिफ्ट कर दें ताकि ऐन एडमिशन के वक़्त मार्केट गिरने का कोई जोखिम न रहे।",
+      "caption": "लक्ष्य से 3 साल पहले Equity से Safe Debt में Shift करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "यह वीडियो हर माता-पिता के साथ शेयर करें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vdBrksBG6Hw",
+          "title": "Joseph Murphy: 30-Day Money Reset (12 min)",
+          "label": "MURPHY MASTER"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
