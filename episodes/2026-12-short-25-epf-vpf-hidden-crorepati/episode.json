@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-25-epf-vpf-hidden-crorepati",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "बिना Share Market के ₹1.8 Crore! Salaried का छुपा हथियार: EPF+VPF",
+  "ab_title_variants": [
+    "EPF को बीच में निकालने की सज़ा = ₹1.2 Crore Loss! 8.25% Tax-Free Magic!",
+    "Job Change पर PF मत निकालो — ₹1.8 Crore बनाने का सबसे Safe तरीका!"
+  ],
+  "thumbnail": {
+    "badge": "EPF 8.25% MAGIC",
+    "headline": "EPF = ₹1.8 CRORE!",
+    "subheadline": "Job Change पर PF निकालने की सज़ा",
+    "metric_left": {
+      "label": "WITHDRAW AT 32",
+      "value": "₹4L Cash",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "HOLD TILL 58",
+      "value": "₹31L+ From Same 4L",
+      "tone": "safe"
+    }
+  },
+  "description": "बिना Share Market के ₹1.8 Crore! Salaried का छुपा हथियार: EPF+VPF\n\n₹1.8 Crore के पीछे का असली गणित: 8.25% सरकारी चक्रवृद्धि ब्याज को बीच में कभी मत तोड़ो ₹2.5 Lakh/साल से ज़्यादा Employee Contribution के ब्याज पर टैक्स लगता है EPF से करोड़पति बनने के 3 नियम 30 साल की नौकरी में EPF की ताक़त (8.25%) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपका पुरानी कंपनी का EPF नई कंपनी में Transfer हो चुका है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "epf calculation hindi",
+    "vpf tax limit 2.5 lakh",
+    "pf transfer vs withdraw",
+    "salaried retirement india",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या आपका पुरानी कंपनी का EPF नई कंपनी में Transfer हो चुका है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "EPF 8.25% MAGIC",
+      "headline": "Job बदलते ही PF निकाला? आपने ₹27 Lakh का Tax-Free ब्याज खो दिया!",
+      "subtext": "8.25% सरकारी चक्रवृद्धि ब्याज को बीच में कभी मत तोड़ो",
+      "counter_from": 400000,
+      "counter_to": 3140000,
+      "accent": "danger",
+      "narration": "नौकरी बदलते ही चार लाख का पीएफ़ निकाल लिया? क्या आप जानते हैं वही चार लाख सवा आठ परसेंट ब्याज पर रिटायरमेंट तक ₹31 लाख चालीस हज़ार बन जाता!",
+      "caption": "आज निकाले गए ₹4 Lakh PF = रिटायरमेंट पर ₹31.4 Lakh!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "30 साल की नौकरी में EPF की ताक़त (8.25%)",
+      "left_label": "बार-बार PF निकालना",
+      "left_value": "Tax भी कटा + Wealth ₹0",
+      "left_pct": 25,
+      "right_label": "Transfer करते रहना (₹10K/mo + 7% Hike)",
+      "right_value": "₹1.8 Crore+ Tax-Free!",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "ईपीएफ़ भारत का सबसे बेहतरीन सुरक्षित डेट निवेश है — सवा आठ परसेंट के आसपास सालाना टैक्स-फ़्री ब्याज, वह भी एम्प्लॉयर के बराबर योगदान के साथ। पांच साल से पहले पीएफ़ निकालने पर टैक्स भी कटता है और कंपाउंडिंग की पूरी ताक़त टूट जाती है।",
+      "caption": "Job बदलने पर PF Withdraw नहीं — Online UAN Transfer करें!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "VPF TAX LIMIT RULE",
+      "headline": "सालाना ₹2.5 Lakh तक Employee EPF+VPF योगदान पूरी तरह Tax-Free!",
+      "stamp": "NEVER WITHDRAW EPF EARLY",
+      "subtext": "₹2.5 Lakh/साल से ज़्यादा Employee Contribution के ब्याज पर टैक्स लगता है",
+      "accent": "danger",
+      "narration": "अगर आप सुरक्षित रिटर्न बढ़ाना चाहते हैं, तो वॉलंटरी प्रोविडेंट फंड यानी वीपीएफ़ के ज़रिए सालाना ढाई लाख रुपये की टैक्स-फ़्री सीमा तक अपना योगदान बढ़ा सकते हैं।",
+      "caption": "₹2.5L/साल तक Employee EPF+VPF = 100% Tax-Free!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "EPF से करोड़पति बनने के 3 नियम",
+      "items": [
+        "1. Job बदलते ही UAN पोर्टल पर Old PF को New Account में Transfer करें",
+        "2. ई-नॉमिनेशन (e-Nomination) आज ही पूरा करें",
+        "3. EPF को सिर्फ़ Retirement Shield रखें — शौक के लिए कभी न निकालें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही अपना यूएएन पासबुक लॉगिन करके चेक करें कि पुरानी कंपनी का पीएफ़ ट्रांसफर हुआ है या नहीं, और ई-नॉमिनेशन ज़रूर अपडेट रखें।",
+      "caption": "आज UAN Passbook चेक करें: Transfer + e-Nomination!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने कभी नौकरी बदलते वक़्त पीएफ़ निकाला है या ट्रांसफर किया? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
