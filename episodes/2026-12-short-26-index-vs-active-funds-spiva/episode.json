@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-26-index-vs-active-funds-spiva",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "80% Active Mutual Funds खुद Nifty 50 को नहीं हरा पाते! (SPIVA India Data)",
+  "ab_title_variants": [
+    "Best Mutual Fund ढूँढना बंद करो! SPIVA Report का चौंकाने वाला भारतीय डेटा!",
+    "Nifty 50 Index Fund vs Active Large-Cap Fund: किसने ज़्यादा पैसा बनाया?"
+  ],
+  "thumbnail": {
+    "badge": "SPIVA INDIA DATA",
+    "headline": "80% FUNDS FAIL!",
+    "subheadline": "Nifty 50 Index vs Active Funds",
+    "metric_left": {
+      "label": "ACTIVE LARGE-CAP",
+      "value": "80% Behind",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "NIFTY 50 INDEX",
+      "value": "0.15% Fee",
+      "tone": "safe"
+    }
+  },
+  "description": "80% Active Mutual Funds खुद Nifty 50 को नहीं हरा पाते! (SPIVA India Data)\n\nआज का असली Money Math: S&P SPIVA India Report: लंबी अवधि में ज़्यादातर Large-Cap पीछे Core Portfolio (60%+) = Low-Cost Index Fund • No Fund Manager Risk Simple 2-Fund Portfolio के 3 नियम Active Large-Cap vs Nifty 50 Index Fund हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आपके Portfolio में अभी कितने Mutual Funds हैं? (ईमानदारी से नंबर लिखें!)\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "nifty 50 index fund vs active fund",
+    "spiva india report hindi",
+    "best mutual fund strategy india",
+    "expense ratio hindi",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "आपके Portfolio में अभी कितने Mutual Funds हैं? (ईमानदारी से नंबर लिखें!)",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "SPIVA INDIA DATA",
+      "headline": "महंगे Fund Manager को 1.5% Fee देकर भी कम Return क्यों?!",
+      "subtext": "S&P SPIVA India Report: लंबी अवधि में ज़्यादातर Large-Cap पीछे",
+      "counter_from": 0,
+      "counter_to": 80,
+      "accent": "danger",
+      "narration": "क्या आपका महंगा म्यूचुअल फंड खुद निफ़्टी फिफ़्टी को हरा पा रहा है? स्पाइवा इंडिया रिपोर्ट के अनुसार लंबी अवधि में अस्सी परसेंट एक्टिव लार्ज-कैप फंड्स इंडेक्स से पीछे रह जाते हैं!",
+      "caption": "लंबे समय में ~80% Active Large-Cap Funds, Index से पीछे!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Active Large-Cap vs Nifty 50 Index Fund",
+      "left_label": "Active Fund (High Fee + Risk)",
+      "left_value": "0.8%–1.8% Expense Ratio",
+      "left_pct": 85,
+      "right_label": "Nifty 50 Direct Index Fund",
+      "right_value": "सिर्फ़ 0.15%–0.20% Fee!",
+      "right_pct": 15,
+      "accent": "gold",
+      "narration": "कारण बहुत सीधा है। पहला, लार्ज-कैप में गिनती की सौ बड़ी कंपनियाँ हैं जहाँ हर फंड मैनेजर के पास लगभग वही जानकारी होती है। दूसरा, एक्टिव फंड की ऊँची फ़ीस हर साल आपका रिटर्न काटती है। वहीं निफ़्टी फिफ़्टी इंडेक्स फंड बिना किसी गेसिंग के भारत की टॉप पचास कंपनियों में सिर्फ़ शून्य दशमलव एक-पाँच परसेंट ख़र्च पर निवेश करता है।",
+      "caption": "Top 50 Indian Companies — वो भी सिर्फ़ ~0.15% Fee में!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "WARREN BUFFETT ADVICE",
+      "headline": "जो कंपनियाँ कमज़ोर पड़ती हैं, Index उन्हें अपने आप बाहर कर देता है!",
+      "stamp": "KEEP INVESTING SIMPLE",
+      "subtext": "Core Portfolio (60%+) = Low-Cost Index Fund • No Fund Manager Risk",
+      "accent": "danger",
+      "narration": "इंडेक्स फंड का सबसे बड़ा जादू है सेल्फ़-क्लीनिंग। जो कंपनी पिछड़ती है वह निफ़्टी से बाहर हो जाती है और नई विजेता कंपनी अपने आप अंदर आ जाती है। आपको बार-बार फंड बदलने का झंझट ही नहीं।",
+      "caption": "Index अपने आप कमज़ोर कंपनी बाहर और विजेता अंदर लाता है!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Simple 2-Fund Portfolio के 3 नियम",
+      "items": [
+        "1. 10–12 Mutual Funds मत भरें — ज़्यादातर में एक ही Shares होते हैं",
+        "2. Core के लिए 1 Low-Cost Nifty 50 / Nifty LargeMidcap Index रखें",
+        "3. Expense Ratio और Tracking Error हमेशा कम चुनें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "इन्वेस्टिंग को जितना सिंपल रखेंगे, उतना ज़्यादा पैसा बनेगा। दस अलग-अलग फंड रखने के बजाय एक या दो अच्छे इंडेक्स फंड पर बीस साल टिके रहना सबसे कारगर रणनीति है।",
+      "caption": "10 फंड्स की भीड़ नहीं — 1–2 Simple Index Funds काफ़ी हैं!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपके पोर्टफोलियो में कुल कितने म्यूचुअल फंड हैं? कमेंट में संख्या लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
