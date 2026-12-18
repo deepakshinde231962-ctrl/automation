@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-29-rent-inflation-vs-salary",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "किराया हर साल 10% बढ़ता है — पर Salary 7%! Metro Cities का 30% Rent Rule",
+  "ab_title_variants": [
+    "आप अपनी Salary का कितना % किराए पर देते हैं? 30% से ऊपर है तो ये Danger Sign है!",
+    "Mumbai-Bengaluru-Pune Rent Shock: किराए से अपनी बचत कैसे बचाएं?"
+  ],
+  "thumbnail": {
+    "badge": "METRO RENT RULE",
+    "headline": "RENT > 30% = TRAP!",
+    "subheadline": "शहरों में सैलरी बचाने का स्मार्ट नियम",
+    "metric_left": {
+      "label": "DANGER ZONE",
+      "value": "45% Rent",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "SAFE CAP",
+      "value": "<=25–30%",
+      "tone": "safe"
+    }
+  },
+  "description": "किराया हर साल 10% बढ़ता है — पर Salary 7%! Metro Cities का 30% Rent Rule\n\nआज का असली Money Math: मकान मालिक हर 11 महीने में 10% Rent बढ़ाता है 11-Month Renewal पर 5% Hike के लिए Negotiate करना आपका हक़ है किराया बचाने के 3 प्रैक्टिकल कदम ₹60,000 Salary पर Rent का 10-साल का असर हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आप किस शहर में रहते हैं और सैलरी का कितना % किराए में जाता है? कमेंट में बताएं!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "rent rule salary india",
+    "metro city rent saving tips",
+    "bangalore pune mumbai rent",
+    "personal finance hindi",
+    "deep explains",
+    "salary saving tricks india",
+    "pay yourself first rule hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi"
+  ],
+  "pinned_comment": "आप किस शहर में रहते हैं और सैलरी का कितना % किराए में जाता है? कमेंट में बताएं!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "METRO RENT RULE",
+      "headline": "सैलरी का 40% से ज़्यादा किराए में जाता है? आप चुपचाप पीछे छूट रहे हैं!",
+      "subtext": "मकान मालिक हर 11 महीने में 10% Rent बढ़ाता है",
+      "counter_from": 45,
+      "counter_to": 25,
+      "accent": "danger",
+      "narration": "किराया हर साल दस परसेंट बढ़ता है पर सैलरी सात परसेंट — तो सैलरी का कितना हिस्सा किराए में देना सुरक्षित है? मेट्रो शहरों के लिए असली नियम सुनिए।",
+      "caption": "Rent 10% बढ़ा vs Salary 7% — कितना Rent Safe है?"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹60,000 Salary पर Rent का 10-साल का असर",
+      "left_label": "₹26,000 Rent (43% Income)",
+      "left_value": "सिर्फ़ ₹4,000 बचे",
+      "left_pct": 92,
+      "right_label": "₹16,000 Smart Rent (26%)",
+      "right_value": "₹10K Extra SIP = ₹23L (10 Yr!)",
+      "right_pct": 52,
+      "accent": "gold",
+      "narration": "मान लीजिए साठ हज़ार सैलरी है। अगर आप छब्बीस हज़ार किराया देते हैं, तो बचत मुश्किल हो जाती है। वहीं दस हज़ार सस्ता फ़्लैट या शेयरिंग चुनकर वही दस हज़ार एसआईपी में लगाएं, तो दस साल में तेईस लाख रुपये का घर का डाउन पेमेंट तैयार हो जाता है!",
+      "caption": "₹10K कम किराया → 10 साल में ₹23 Lakh Down Payment तैयार!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "THE 25–30% CAP",
+      "headline": "किराया + बिजली + Maintenance कभी Take-Home का 30% पार न करे!",
+      "stamp": "CAP RENT UNDER 30%",
+      "subtext": "11-Month Renewal पर 5% Hike के लिए Negotiate करना आपका हक़ है",
+      "accent": "danger",
+      "narration": "अधिकतर किरायेदार ग्यारह महीने बाद मकान मालिक के दस परसेंट बढ़ाने पर चुपचाप मान जाते हैं, जबकि एक अच्छे, समय पर किराया देने वाले किरायेदार को खोना मकान मालिक के लिए ज़्यादा महंगा है। पाँच से सात परसेंट पर नेगोशिएट ज़रूर करें।",
+      "caption": "अच्छे Tenant के पास Negotiate करने की पूरी ताक़त होती है!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "किराया बचाने के 3 प्रैक्टिकल कदम",
+      "items": [
+        "1. Total Housing Cost Take-Home Salary के 25–30% के भीतर रखें",
+        "2. 2–3 km आगे अच्छी Metro/Bus connectivity से 30% Rent बचाएं",
+        "3. Renewal से 45 दिन पहले 5–7% Hike पर शांति से बात करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "किराए पर बचाया गया हर एक हज़ार रुपये सीधे आपके अपने घर के डाउन पेमेंट को नज़दीक लाता है।",
+      "caption": "Rent पर बचे ₹10K = आपके खुद के घर का Down Payment!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपके शहर में अभी वन-बीएचके या टू-बीएचके का किराया कितना चल रहा है? शहर और किराया कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
