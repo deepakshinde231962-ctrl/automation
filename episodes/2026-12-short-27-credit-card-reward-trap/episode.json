@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-27-credit-card-reward-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹500 Cashback के लालच में ₹8,000 Extra खर्च! Card Rewards Trap",
+  "ab_title_variants": [
+    "Credit Card Cashback से सच में कौन अमीर होता है — आप या बैंक?",
+    "5% Cashback का लालच: Credit Card Spending 18% ज़्यादा कैसे हो जाती है?"
+  ],
+  "thumbnail": {
+    "badge": "REWARDS PSYCHOLOGY",
+    "headline": "₹500 BACK → ₹8K SPENT!",
+    "subheadline": "Cashback के नाम पर Overspending",
+    "metric_left": {
+      "label": "CASHBACK WON",
+      "value": "₹500",
+      "tone": "safe"
+    },
+    "metric_right": {
+      "label": "EXTRA IMPULSE SPEND",
+      "value": "₹8,000",
+      "tone": "danger"
+    }
+  },
+  "description": "₹500 Cashback के लालच में ₹8,000 Extra खर्च! Card Rewards Trap\n\n₹500  के पीछे का असली गणित: बैंक आपको Rewards मुफ़्त में नहीं — ज़्यादा खर्च करवाने के लिए देते हैं जो सामान Cash में नहीं खरीदते, वह Card से भी मत खरीदो Credit Card के 3 स्मार्ट नियम Milestone Target का असली गणित हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आप महीने में क्रेडिट कार्ड से सिर्फ़ ज़रूरी खर्च करते हैं या Milestone के चक्कर में एक्स्ट्रा भी हो जाता है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "credit card cashback trap",
+    "credit card psychology hindi",
+    "credit card rules india",
+    "smart money habits",
+    "deep explains",
+    "car loan india",
+    "car buying mistakes",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "आप महीने में क्रेडिट कार्ड से सिर्फ़ ज़रूरी खर्च करते हैं या Milestone के चक्कर में एक्स्ट्रा भी हो जाता है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "REWARDS PSYCHOLOGY",
+      "headline": "₹500 के Cashback के लिए ₹8,000 का फालतू सामान खरीद लिया!",
+      "subtext": "बैंक आपको Rewards मुफ़्त में नहीं — ज़्यादा खर्च करवाने के लिए देते हैं",
+      "counter_from": 500,
+      "counter_to": 8000,
+      "accent": "danger",
+      "narration": "पाँच परसेंट कैशबैक और फ़्री एयरपोर्ट लाउंज देखकर लगता है कि हम बैंक से ज़्यादा होशियार हैं। लेकिन बैंक हर रिवॉर्ड पॉइंट पर आपसे औसतन दस से अठारह परसेंट ज़्यादा खर्च करवा लेता है!",
+      "caption": "₹500 Cashback के लालच में ₹8,000 Extra खर्च!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Milestone Target का असली गणित",
+      "left_label": "₹10,000 और खर्च करो = ₹500 Voucher",
+      "left_value": "Net जेब से गए ₹9,500",
+      "left_pct": 95,
+      "right_label": "सिर्फ़ ज़रूरी बिल पर Reward",
+      "right_value": "असली 100% Free Saving",
+      "right_pct": 35,
+      "accent": "gold",
+      "narration": "याद कीजिए जब ऐप नोटिफ़िकेशन भेजता है — सिर्फ़ दस हज़ार और खर्च कीजिए और पाँच सौ का वाउचर पाइए! लोग वाउचर के चक्कर में ऐसी चीज़ें ख़रीद लेते हैं जिनकी ज़रूरत ही नहीं थी। यानी पाँच सौ बचाने के चक्कर में नौ हज़ार पाँच सौ का नुकसान!",
+      "caption": "माइलस्टोन पूरा करने के लिए खर्च = हमेशा आपका Loss!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SMART CARD RULE",
+      "headline": "Credit Card को Debit Card की तरह चलाओ — तभी Reward असली है!",
+      "stamp": "NEVER CHASE POINTS",
+      "subtext": "जो सामान Cash में नहीं खरीदते, वह Card से भी मत खरीदो",
+      "accent": "danger",
+      "narration": "क्रेडिट कार्ड एक तेज़ चाकू की तरह है — सही इस्तेमाल से सालाना दस-पंद्रह हज़ार की असली बचत होती है, और ग़लत इस्तेमाल से जेब कटती है। वही खर्च कार्ड पर डालें जो आप हर हाल में करने वाले थे — जैसे बिजली, राशन और बीमा।",
+      "caption": "सिर्फ़ पहले से तय Bills पर Card चलाएं — Extra Shopping पर नहीं!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Credit Card के 3 स्मार्ट नियम",
+      "items": [
+        "1. हर Swipe के समय Bank Account में उतना Cash पहले से हो",
+        "2. Annual Fee बचाने के लिए कभी फालतू Shopping न करें",
+        "3. Lifetime Free या Clear Cashback कार्ड ही चुनें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अगर आप हर महीने पूरा बिल समय पर भरते हैं और पॉइंट्स के पीछे नहीं भागते, सिर्फ़ तभी क्रेडिट कार्ड आपके लिए फ़ायदेमंद है।",
+      "caption": "Full Bill Auto-Pay + Zero Impulse Buying = Real Rewards!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपके पास कितने क्रेडिट कार्ड हैं और क्या आप रिवॉर्ड्स का सही इस्तेमाल कर पाते हैं? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
