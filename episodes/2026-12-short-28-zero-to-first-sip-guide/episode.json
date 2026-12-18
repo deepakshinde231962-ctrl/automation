@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-28-zero-to-first-sip-guide",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "पहली Mutual Fund SIP कैसे शुरू करें? 4-Step Beginner Checklist!",
+  "ab_title_variants": [
+    "Mutual Fund Beginner? सिर्फ़ 50 सेकंड में जानो पहली SIP कैसे शुरू करें!",
+    "₹500 से पहली SIP शुरू करने से पहले ये 4 चीज़ें चेक कर लो — Zero Mistakes!"
+  ],
+  "thumbnail": {
+    "badge": "BEGINNER GUIDE",
+    "headline": "FIRST SIP IN 4 STEPS!",
+    "subheadline": "₹500 से सुरक्षित शुरुआत कैसे करें",
+    "metric_left": {
+      "label": "START AMOUNT",
+      "value": "₹500/mo",
+      "tone": "safe"
+    },
+    "metric_right": {
+      "label": "KEY CHECK",
+      "value": "Direct Growth",
+      "tone": "gold"
+    }
+  },
+  "description": "पहली Mutual Fund SIP कैसे शुरू करें? 4-Step Beginner Checklist!\n\nआज का असली Money Math: सिर्फ़ 4 आसान चेकलिस्ट से Zero-Mistake शुरुआत करें 1–2 साल में चाहिए तो FD या Liquid Fund चुनें — Equity नहीं आज शुरू करने के 4 स्टेप Beginner के लिए सही बनाम ग़लत शुरुआत हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: Beginner के तौर पर SIP शुरू करने में आपका सबसे बड़ा डाउट क्या है? कमेंट में पूछें!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "how to start sip for beginners india",
+    "mutual fund beginner guide hindi",
+    "direct growth vs idcw",
+    "nifty 50 index sip",
+    "deep explains",
+    "sip calculator hindi",
+    "best sip for beginners",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "Beginner के तौर पर SIP शुरू करने में आपका सबसे बड़ा डाउट क्या है? कमेंट में पूछें!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "BEGINNER GUIDE",
+      "headline": "पहली Mutual Fund SIP शुरू करनी है — पर डर लगता है?",
+      "subtext": "सिर्फ़ 4 आसान चेकलिस्ट से Zero-Mistake शुरुआत करें",
+      "counter_from": 500,
+      "counter_to": 500000,
+      "accent": "danger",
+      "narration": "क्या आप पहली बार म्यूचुअल फंड एसआईपी शुरू करना चाहते हैं लेकिन हज़ारों फंड्स देखकर कन्फ़्यूज़ हैं? पचास सेकंड में चार ऐसे आसान नियम जानिए जिनसे एक बिगिनर कभी गलती नहीं करता।",
+      "caption": "पहली SIP शुरू करनी है? बस ये 4 नियम याद रखो!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Beginner के लिए सही बनाम ग़लत शुरुआत",
+      "left_label": "गलत: 10 Thematic/Small-Cap Funds",
+      "left_value": "High Risk + भारी Confusion",
+      "left_pct": 88,
+      "right_label": "सही: 1 Nifty 50 Direct Growth",
+      "right_value": "Top 50 Companies + Low Fee",
+      "right_pct": 95,
+      "accent": "gold",
+      "narration": "पहला नियम — शुरुआत कभी थीमैटिक या स्मॉल-कैप फंड से न करें। एक सिंपल निफ़्टी फिफ़्टी इंडेक्स फंड भारत की पचास सबसे बड़ी कंपनियों में पैसा लगाता है। दूसरा नियम — हमेशा डायरेक्ट और ग्रोथ ऑप्शन चुनें, रेगुलर या आईडीसीडब्ल्यू नहीं।",
+      "caption": "हमेशा चुनें: Nifty 50 Index → Direct → Growth Plan!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "5-YEAR MINIMUM RULE",
+      "headline": "Equity Mutual Fund सिर्फ़ 5+ साल के पैसे के लिए है!",
+      "stamp": "5+ YEAR HORIZON",
+      "subtext": "1–2 साल में चाहिए तो FD या Liquid Fund चुनें — Equity नहीं",
+      "accent": "danger",
+      "narration": "तीसरा नियम — इक्विटी म्यूचुअल फंड में वही पैसा डालें जिसकी पाँच साल से पहले ज़रूरत न हो। और चौथा नियम — सैलरी आने के दो दिन बाद ऑटो-पे लगाएं ताकि हर महीने बिना भूले निवेश हो।",
+      "caption": "5+ साल का समय + Salary के 2 दिन बाद Auto-Pay!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "आज शुरू करने के 4 स्टेप",
+      "items": [
+        "1. PAN + Aadhaar + Bank से 5 मिनट में Free KYC पूरा करें",
+        "2. 1 Low-Cost Nifty 50 Direct Growth Index Fund चुनें",
+        "3. ₹500 या ₹1,000 से शुरू कर 2 तारीख़ का Auto-Pay लगाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "याद रखिए, सबसे बड़ा नुकसान मार्केट गिरने से नहीं बल्कि शुरुआत को सालों टालने से होता है। आज छोटी रकम से सही आदत डालिए।",
+      "caption": "आज ₹500 से सही आदत शुरू करो!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने अपनी पहली एसआईपी शुरू कर ली है? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
