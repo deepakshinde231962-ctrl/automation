@@ -1,0 +1,132 @@
+{
+  "episode_id": "2026-12-short-30-60-day-wealth-reset",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "नया साल 2027 शुरू होने से पहले ये 5 Money Moves कर लो — पूरा साल Stress-Free!",
+  "ab_title_variants": [
+    "2027 Money Reset: सिर्फ़ 5 काम जो आपकी पूरी Financial Life बदल देंगे!",
+    "सिर्फ़ 1 रविवार में अपना पूरा Money System सेट करो — 5-Step Indian Checklist!"
+  ],
+  "thumbnail": {
+    "badge": "2027 MONEY RESET",
+    "headline": "5 MONEY MOVES 2027!",
+    "subheadline": "1 रविवार में पूरा Financial System सेट",
+    "metric_left": {
+      "label": "WITHOUT SYSTEM",
+      "value": "Monthly Stress",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "AUTO SYSTEM",
+      "value": "Auto Wealth",
+      "tone": "safe"
+    }
+  },
+  "description": "नया साल 2027 शुरू होने से पहले ये 5 Money Moves कर लो — पूरा साल Stress-Free!\n\nआज का असली Money Math: अमीर बनने के लिए रोज़ मेहनत नहीं, एक बार सही System चाहिए हर महीने निर्णय लेने की ज़रूरत ही ख़त्म कर दो इस रविवार की 5-Point Checklist Manual Saving vs Automated Money System हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: इन 5 Money Moves में से आपका स्कोर अभी कितना है (0/5 से 5/5)? कमेंट में लिखें!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "2027 financial planning india",
+    "money reset checklist hindi",
+    "automate personal finance",
+    "wealth system india",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "इन 5 Money Moves में से आपका स्कोर अभी कितना है (0/5 से 5/5)? कमेंट में लिखें!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "2027 MONEY RESET",
+      "headline": "सिर्फ़ 1 रविवार के 2 घंटे — और पूरा 2027 Auto-Pilot पर!",
+      "subtext": "अमीर बनने के लिए रोज़ मेहनत नहीं, एक बार सही System चाहिए",
+      "counter_from": 0,
+      "counter_to": 5,
+      "accent": "danger",
+      "narration": "हर साल लोग सोचते हैं कि इस साल पक्का पैसे बचाऊँगा, और फरवरी आते-आते सब भूल जाते हैं। कारण है — आप इच्छाशक्ति के भरोसे हैं, सिस्टम के नहीं! आइए पाँच ऐसे कदम देखते हैं जो एक रविवार में आपका पूरा साल ऑटो-पायलट पर डाल देंगे।",
+      "caption": "Willpower फेल होती है — Automated Money System जीतता है!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Manual Saving vs Automated Money System",
+      "left_label": "महीने के अंत में सोचना",
+      "left_value": "80% लोग 2 महीने में छोड़ देते हैं",
+      "left_pct": 82,
+      "right_label": "1st-Week Auto-Debit System",
+      "right_value": "12 महीने लगातार Wealth Growth",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "पहला कदम, सभी फालतू सब्सक्रिप्शन और बेकार बैंक अकाउंट बंद करें। दूसरा, छह महीने के इमरजेंसी फंड और हेल्थ व टर्म इंश्योरेंस का सालाना ऑडिट करें। तीसरा, हर क्रेडिट कार्ड पर फुल ऑटो-पे और तीस परसेंट लिमिट अलर्ट लगाएं।",
+      "caption": "Unused Subscriptions Cancel + Insurance Audit + Card Auto-Pay!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SET IT & FORGET IT",
+      "headline": "सैलरी के 2 दिन बाद Auto-SIP + 10% Step-Up = असली Freedom!",
+      "stamp": "AUTOMATE YOUR WEALTH",
+      "subtext": "हर महीने निर्णय लेने की ज़रूरत ही ख़त्म कर दो",
+      "accent": "danger",
+      "narration": "चौथा कदम, सैलरी आने के दो दिन बाद डायरेक्ट इंडेक्स एसआईपी ऑटो-डेबिट पर लगाएं और दस परसेंट सालाना स्टेप-अप ऑन करें। पाँचवाँ कदम, अपने हर बैंक, पीएफ़ और डीमैट खाते में नॉमिनी अपडेट करके एक पासवर्ड-प्रोटेक्टेड फ़ैमिली शीट बनाएं।",
+      "caption": "Auto-SIP + 10% Step-Up + हर Account में Nominee Update!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "इस रविवार की 5-Point Checklist",
+      "items": [
+        "1. फालतू Subscriptions व extra accounts बंद करें",
+        "2. Emergency Fund + Health/Term Policy check करें",
+        "3. Salary +2 दिन Auto-SIP (10% Step-Up) & Nominees अपडेट करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "सिर्फ़ यह एक रविवार का अनुशासन आने वाले दस सालों में आपको लाखों रुपये और गहरी मानसिक शांति देगा।",
+      "caption": "इस रविवार 2 घंटे दो → अगला पूरा साल Stress-Free!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "इन पाँच में से आप कितने कदम पहले ही पूरे कर चुके हैं? कमेंट में स्कोर लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
