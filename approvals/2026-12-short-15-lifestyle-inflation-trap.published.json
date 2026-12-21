@@ -1,0 +1,13 @@
+{
+  "episode_id": "2026-12-short-15-lifestyle-inflation-trap",
+  "youtube_video_id": "mvVQnkaFol8",
+  "youtube_url": "https://www.youtube.com/watch?v=mvVQnkaFol8",
+  "privacy_status": "public",
+  "published_at_utc": "2026-12-21T11:17:36.135013+00:00",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2026-12-22T11:17:36.135013+00:00",
+  "source": "youtube_api",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null
+}
