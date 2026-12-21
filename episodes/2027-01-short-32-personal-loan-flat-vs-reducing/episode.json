@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-32-personal-loan-flat-vs-reducing",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "'10% Flat Rate' असल में 18% Interest है! Personal Loan का बड़ा धोखा",
+  "ab_title_variants": [
+    "10% Flat vs 10% Reducing Balance: ₹5 Lakh Loan पर ₹1.1 Lakh Extra कैसे कटता है?",
+    "Loan Agent 'सिर्फ़ 9% Flat' बोले तो तुरंत रुक जाओ — असली Interest लगभग Double है!"
+  ],
+  "thumbnail": {
+    "badge": "LOAN RATE TRICK",
+    "headline": "10% FLAT = 18% REAL!",
+    "subheadline": "Personal & Bike Loan का छुपा गणित",
+    "metric_left": {
+      "label": "AGENT SAYS",
+      "value": "10% Flat",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "REAL EFFECTIVE",
+      "value": "~18% p.a.",
+      "tone": "danger"
+    }
+  },
+  "description": "'10% Flat Rate' असल में 18% Interest है! Personal Loan का बड़ा धोखा\n\nआज का असली Money Math: Flat Rate पूरे 5 साल शुरुआती पूरी रकम पर ब्याज वसूलता है Flat Rate × 1.8 = लगभग असली Reducing Interest Rate Loan साइन करने से पहले 3 चेक ₹5 Lakh Loan (5 साल) — 10% Flat vs 10% Reducing हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या किसी Agent ने आपको कभी सस्ता 'Flat Rate Loan' पिच किया है? कमेंट में बताएं!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "flat vs reducing interest rate hindi",
+    "personal loan trap india",
+    "rbi key fact statement apr",
+    "bike loan interest calculation",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या किसी Agent ने आपको कभी सस्ता 'Flat Rate Loan' पिच किया है? कमेंट में बताएं!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "LOAN RATE TRICK",
+      "headline": "एजेंट बोला 'सिर्फ़ 10% Flat ब्याज' — असल में आप 18% दे रहे हैं!",
+      "subtext": "Flat Rate पूरे 5 साल शुरुआती पूरी रकम पर ब्याज वसूलता है",
+      "counter_from": 10,
+      "counter_to": 18,
+      "accent": "danger",
+      "narration": "क्या कोई लोन एजेंट आपको दस परसेंट फ़्लैट रेट पर सस्ता पर्सनल या बाइक लोन ऑफर कर रहा है? रुकिए! गणित के हिसाब से दस परसेंट फ़्लैट रेट असल में लगभग अठारह परसेंट सालाना ब्याज होता है!",
+      "caption": "10% Flat Interest = लगभग 18% Reducing Interest!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹5 Lakh Loan (5 साल) — 10% Flat vs 10% Reducing",
+      "left_label": "10% Reducing Balance",
+      "left_value": "₹1.37 Lakh कुल ब्याज",
+      "left_pct": 55,
+      "right_label": "10% Flat Rate Trap",
+      "right_value": "₹2.50 Lakh कुल ब्याज!",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "फ़र्क देखिए। रिड्यूसिंग बैलेंस लोन में जैसे-जैसे आप ईएमआई चुकाते हैं, बचे हुए कर्ज़ पर ब्याज घटता जाता है। लेकिन फ़्लैट रेट में चौथे साल जब आपने अस्सी परसेंट लोन चुका दिया होता है, तब भी बैंक पूरे शुरुआती पाँच लाख पर ब्याज जोड़ता रहता है!",
+      "caption": "₹1.13 Lakh Extra ब्याज सिर्फ़ एक शब्द 'Flat' की वजह से!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "RBI KFS RULE",
+      "headline": "लोन लेने से पहले हमेशा 'APR' और Key Fact Statement माँगें!",
+      "stamp": "ASK FOR REDUCING APR",
+      "subtext": "Flat Rate × 1.8 = लगभग असली Reducing Interest Rate",
+      "accent": "danger",
+      "narration": "आसान ट्रिक याद रखिए — जब भी कोई फ़्लैट रेट बताए, उसे एक दशमलव आठ से गुणा कर दें, असली ब्याज दर सामने आ जाएगी। आरबीआई नियम के तहत हर लेंडर को आपको की-फ़ैक्ट स्टेटमेंट में असली एपीआर बताना अनिवार्य है।",
+      "caption": "Shortcut: Flat Rate × 1.8 = असली Reducing Interest Rate!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Loan साइन करने से पहले 3 चेक",
+      "items": [
+        "1. हमेशा पूछें: 'Reducing Balance APR कितना है?'",
+        "2. RBI Key Fact Statement (KFS) में Processing Fee जोड़कर देखें",
+        "3. दो बैंक के ऑफ़र हमेशा Total Payable Amount से Compare करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अगली बार बाइक, कंज्यूमर या पर्सनल लोन लेते समय फ़्लैट शब्द सुनते ही सावधान हो जाएं और हमेशा कुल चुकाई जाने वाली रकम की तुलना करें।",
+      "caption": "हमेशा Total Payable Amount और Reducing APR चेक करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने पहले कभी फ़्लैट बनाम रिड्यूसिंग ब्याज का फ़र्क सुना था? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
