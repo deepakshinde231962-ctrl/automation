@@ -1019,13 +1019,19 @@ def render_broadcast_mp4(
             episode, scenes, t, target_dur, width, height, include_photos=not use_pillow_composite
         )
         # The overlay itself changes with time (captions), so progress must be part of the key or
-        # every frame would reuse the first crop.
+        # every frame would reuse the first crop. But it must be QUANTIZED progress: render_frame_svg
+        # already snaps settled holds to 2-second steps, and hashing raw progress (:.3f) made every
+        # single frame unique anyway - 15,840 full-HD composites for an 11-minute Long, all held in RAM,
+        # which is why Long renders ran 80+ minutes and died with the runner. Rounding to 1% steps
+        # (one Ken Burns jump of <0.1% zoom roughly once a second - invisible) lets identical holds
+        # actually share one rendered frame.
+        q_progress = round(progress + 1e-9, 2)
         key = hashlib.sha1(
-            f"{bg_str or ''}|{direction}|{progress:.3f}|{svg}".encode("utf-8")
+            f"{bg_str or ''}|{direction}|{q_progress:.2f}|{svg}".encode("utf-8")
         ).hexdigest()
         frame_keys.append(key)
         if key not in unique_tasks:
-            unique_tasks[key] = (svg, bg_str, progress, direction, width, height)
+            unique_tasks[key] = (svg, bg_str, q_progress, direction, width, height)
 
     # Step 2: Render all unique frames in parallel across CPU cores!
     keys_list = list(unique_tasks.keys())
