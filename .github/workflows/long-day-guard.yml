@@ -3,8 +3,12 @@ on:
   schedule:
     # Wed/Sun only. Runs mid-afternoon IST so a dropped morning cron still gets one chance today,
     # and stays well before the 16:07/19:37 generic watchdog.
-    - cron: "22 6 * * 3,7"   # 11:52 IST
-    - cron: "12 8 * * 3,7"   # 13:42 IST
+    # Separate Wed (3) and Sun (0) lines: the combined "3,7" form never produced a single scheduled
+    # run in two weeks (every run on record is a push from 2026-12-11), while daily crons fired fine.
+    - cron: "22 6 * * 3"   # Wed 11:52 IST
+    - cron: "22 6 * * 0"   # Sun 11:52 IST
+    - cron: "12 8 * * 3"   # Wed 13:42 IST
+    - cron: "12 8 * * 0"   # Sun 13:42 IST
   workflow_dispatch:
 
 permissions:

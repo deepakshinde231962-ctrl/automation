@@ -315,6 +315,29 @@ def _review_marker_path(episode_id: str, approvals_dir: Path) -> Path:
     return approvals_dir / f"{episode_id}.review_ready.json"
 
 
+def _review_marker_is_fresh(episode_id: str, approvals_dir: Path) -> bool:
+    """True only when this episode was queued within the last day.
+
+    The marker used to hide an episode permanently: it is written on every prepare and never cleared, so
+    any episode that was rendered once but not published (a failed upload, a blocked duplicate, a day the
+    factory simply ran out of slots) became invisible to selection forever. That is how the two genuine
+    Long episodes sat unselectable for weeks while the factory burned its Wed/Sun slots on already-live
+    January episodes. A marker older than a day proves nothing - if the episode had published, its receipt
+    would say so - so stale markers are ignored and the episode is picked again.
+    """
+    marker = _review_marker_path(episode_id, approvals_dir)
+    if not marker.exists():
+        return False
+    try:
+        data = json.loads(marker.read_text(encoding="utf-8"))
+        when = dt.datetime.fromisoformat(str(data.get("prepared_at_utc", "")).replace("Z", "+00:00"))
+    except Exception:
+        return False
+    if when.tzinfo is None:
+        when = when.replace(tzinfo=dt.timezone.utc)
+    return (dt.datetime.now(dt.timezone.utc) - when) < dt.timedelta(hours=24)
+
+
 def select_or_generate_next_episode(
     preferred_format: str | None = None,
     episodes_dir: Path | None = None,
@@ -341,7 +364,7 @@ def select_or_generate_next_episode(
                 continue
             if published_manifest_path(ep_id, app_root).exists():
                 continue
-            if not include_already_queued and _review_marker_path(ep_id, app_root).exists():
+            if not include_already_queued and _review_marker_is_fresh(ep_id, app_root):
                 continue
             return ep_json.parent, False
 
