@@ -438,6 +438,26 @@ def _render_karaoke_caption_lines(
     return "".join(svg_out)
 
 
+ANIM_WINDOWS_SECONDS = {
+    "shock_hero": 2.4,
+    "split_bars": 1.35,
+    "stamp_alert": 0.65,
+    "comparison_cards": 0.75,
+    "checklist_cta": 2.2,
+    "end_card": 1.5,
+}
+
+
+def anim_window_seconds(layout: str) -> float:
+    """Seconds at the start of a scene where its entrance animation plays.
+
+    Shared by render_frame_svg (which steps animation at ~12Hz and snaps later holds to 2s buckets)
+    and by render_broadcast_mp4's SVG cache, which must bucket timestamps by exactly the same rule -
+    if the two ever disagree, the cache would hand back a frame from the wrong moment.
+    """
+    return ANIM_WINDOWS_SECONDS.get(layout, 1.0)
+
+
 def render_frame_svg(
     episode: dict[str, Any],
     scenes: list[dict[str, Any]],
@@ -467,15 +487,7 @@ def render_frame_svg(
     # Quantize ambient motion outside active animation windows so static subtitle holds
     # reuse cached PNG frames cleanly (10x faster 1080p renders with zero visual loss).
     layout = str(scene.get("layout", "shock_hero"))
-    anim_windows = {
-        "shock_hero": 2.4,
-        "split_bars": 1.35,
-        "stamp_alert": 0.65,
-        "comparison_cards": 0.75,
-        "checklist_cta": 2.2,
-        "end_card": 1.5,
-    }
-    anim_win = anim_windows.get(layout, 1.0)
+    anim_win = anim_window_seconds(layout)
     in_anim = local_t <= anim_win
 
     # During animation step smoothly at ~12Hz; during settled holds snap cleanly to subtitle step
@@ -1001,6 +1013,7 @@ def render_broadcast_mp4(
     # Step 1: Collect unique SVGs across the timeline (huge speedup on static reading holds!)
     frame_keys: list[str] = []
     unique_tasks: dict[str, tuple[str, str | None]] = {}
+    svg_cache: dict[tuple, str] = {}
     for fi in range(total_frames):
         t = fi / fps
         # Determine active scene index for pre-baked photo backdrop
@@ -1015,9 +1028,27 @@ def render_broadcast_mp4(
         span = max(0.001, float(sc.get("end", target_dur)) - float(sc.get("start", 0.0)))
         progress = max(0.0, min(1.0, (t - float(sc.get("start", 0.0))) / span))
         direction = 1 if s_idx % 2 == 0 else -1
-        svg = render_frame_svg(
-            episode, scenes, t, target_dur, width, height, include_photos=not use_pillow_composite
-        )
+        # render_frame_svg snaps settled holds to 2-second buckets and animation windows to 12Hz steps,
+        # so generating the SVG for all 24 (or 12) frames in a bucket produces identical strings at
+        # full cost. Bucket by the same rule and generate once per bucket; the representative timestamp
+        # is the bucket start, which is exactly the `t` the SVG itself would quantize to.
+        _start = float(sc.get("start", 0.0))
+        _local = max(0.0, t - _start)
+        if _local <= anim_window_seconds(str(sc.get("layout", "shock_hero"))):
+            _bucket = ("a", s_idx, round(_local * 12.0))
+            _bucket_t = _start + round(_local * 12.0) / 12.0
+        else:
+            _bucket = ("h", s_idx, int(t // 2))
+            _bucket_t = float(int(t // 2) * 2)
+        svg = svg_cache.get(_bucket)
+        if svg is None:
+            svg = render_frame_svg(
+                episode, scenes, _bucket_t, target_dur, width, height,
+                include_photos=not use_pillow_composite,
+            )
+            svg_cache[_bucket] = svg
+        # Crop progress follows the bucket too, so every frame in a bucket shares one composite.
+        progress = max(0.0, min(1.0, (_bucket_t - _start) / span))
         # The overlay itself changes with time (captions), so progress must be part of the key or
         # every frame would reuse the first crop. But it must be QUANTIZED progress: render_frame_svg
         # already snaps settled holds to 2-second steps, and hashing raw progress (:.3f) made every
