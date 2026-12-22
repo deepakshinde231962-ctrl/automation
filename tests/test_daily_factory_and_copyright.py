@@ -13,6 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from deep_explains.copyright_guard import evaluate_copyright_and_ypp
 from deep_explains.daily_factory import (
     TOPIC_BANK_PATH,
+    select_or_generate_next_episode,
     build_episode_from_topic_spec,
     extract_episode_id_from_issue_body,
     parse_post_command,
@@ -161,3 +162,52 @@ class TestCopyrightAndDailyFactory(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TestSelectionStaleMarkers(unittest.TestCase):
+    """A review marker used to hide an episode forever, draining the selection pool.
+
+    Every prepare writes `<episode>.review_ready.json` and nothing ever cleared it, so an episode that was
+    rendered once but not published became unselectable. The factory marched alphabetically past the two
+    genuine unpublished Long episodes on every Wed/Sun and picked already-live January episodes instead.
+    """
+
+    def _episode(self, root: Path, ep_id: str) -> None:
+        d = root / ep_id
+        d.mkdir(parents=True)
+        (d / "episode.json").write_text(json.dumps(
+            {"episode_id": ep_id, "format": "long", "title": ep_id}), encoding="utf-8")
+
+    def _marker(self, approvals: Path, ep_id: str, when: str) -> None:
+        approvals.mkdir(parents=True, exist_ok=True)
+        (approvals / f"{ep_id}.review_ready.json").write_text(json.dumps(
+            {"episode_id": ep_id, "prepared_at_utc": when}), encoding="utf-8")
+
+    def test_stale_marker_no_longer_hides_the_episode(self) -> None:
+        import datetime as _dt
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            self._episode(eps, "2026-12-long-07-first")
+            self._episode(eps, "2027-01-long-08-second")
+            stale = (_dt.datetime.now(_dt.timezone.utc) - _dt.timedelta(days=10)).isoformat()
+            self._marker(apps, "2026-12-long-07-first", stale)
+            picked, generated = select_or_generate_next_episode(
+                preferred_format="long", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=Path(tmp) / "no-bank.json")
+            self.assertFalse(generated)
+            self.assertEqual(picked.name, "2026-12-long-07-first")
+
+    def test_fresh_marker_still_skips_for_the_rest_of_the_day(self) -> None:
+        import datetime as _dt
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            self._episode(eps, "2026-12-long-07-first")
+            self._episode(eps, "2027-01-long-08-second")
+            fresh = _dt.datetime.now(_dt.timezone.utc).isoformat()
+            self._marker(apps, "2026-12-long-07-first", fresh)
+            picked, _generated = select_or_generate_next_episode(
+                preferred_format="long", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=Path(tmp) / "no-bank.json")
+            self.assertEqual(picked.name, "2027-01-long-08-second")

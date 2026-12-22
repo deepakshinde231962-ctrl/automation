@@ -92,3 +92,37 @@ def test_guard_never_raises_on_a_broken_episode(monkeypatch):
     monkeypatch.delenv("DUPLICATE_GUARD_OFF", raising=False)
     monkeypatch.setenv("GITHUB_OUTPUT", "/dev/null")
     assert dg.guard({}) == 0
+
+
+def test_guard_records_a_receipt_for_an_already_live_video(monkeypatch, tmp_path):
+    # Live videos uploaded before receipts existed (or whose receipt commit was lost) kept being handed to
+    # the factory by selection, which burned whole days - Wednesdays included - on blocked duplicates.
+    # The guard has just proven the video exists, so it records that proof where selection looks for it.
+    import json
+    import sys as _sys
+    import types as _types
+
+    fake = _types.ModuleType("channel_doctor_dupes")
+    fake.client = lambda: object()
+    fake.all_uploads = lambda _c: [{
+        "id": "LgE6gr-rPtY", "title": "2027 Money Masterclass: Financial Freedom Steps",
+        "privacy": "public", "views": 16, "published_at": "2026-12-02T10:00:00Z",
+    }]
+    monkeypatch.setitem(_sys.modules, "channel_doctor_dupes", fake)
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "approvals").mkdir()
+    monkeypatch.setenv("GITHUB_OUTPUT", str(tmp_path / "out.txt"))
+    monkeypatch.delenv("DUPLICATE_GUARD_OFF", raising=False)
+
+    ep = {"episode_id": "2027-01-long-13-complete-2027-indian-investor-masterclass",
+          "title": "2027 Money Masterclass: Financial Freedom Steps"}
+    assert dg.guard(ep) == 1
+
+    receipt = json.loads((tmp_path / "approvals" / f"{ep['episode_id']}.published.json").read_text(encoding="utf-8"))
+    assert receipt["youtube_video_id"] == "LgE6gr-rPtY"
+    assert receipt["published_at_utc"] == "2026-12-02T10:00:00Z"
+
+    # A second verdict must not overwrite the reconciled receipt.
+    assert dg.guard(ep) == 1
+    again = json.loads((tmp_path / "approvals" / f"{ep['episode_id']}.published.json").read_text(encoding="utf-8"))
+    assert again == receipt

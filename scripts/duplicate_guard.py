@@ -89,6 +89,43 @@ def already_published(episode: dict[str, Any], existing: list[dict]) -> dict | N
     return None
 
 
+def _record_reconciled_receipt(episode: dict[str, Any], hit: dict[str, Any]) -> None:
+    """Write the missing published receipt for a video that is already live.
+
+    Several live videos have no `approvals/<episode>.published.json` (uploaded before receipts existed, or
+    the receipt commit was lost that day). Episode selection trusts receipts, so it kept handing the same
+    already-live episodes to the factory, which burned whole days - Wednesdays included - on duplicates.
+    The guard has just proven the video exists, so record that proof where selection looks for it. One
+    blocked attempt then permanently retires the episode instead of repeating daily. Never raises: a
+    receipt write must not become a new way for the safety net to break a publish.
+    """
+    try:
+        import datetime as _dt
+        import json as _json
+        import pathlib as _pl
+
+        ep_id = str(episode.get("episode_id") or "").strip()
+        if not ep_id:
+            return
+        path = _pl.Path("approvals") / f"{ep_id}.published.json"
+        if path.exists():
+            return
+        path.parent.mkdir(parents=True, exist_ok=True)
+        video_id = str(hit.get("id") or "")
+        path.write_text(_json.dumps({
+            "episode_id": ep_id,
+            "youtube_video_id": video_id,
+            "youtube_url": f"https://www.youtube.com/watch?v={video_id}",
+            "privacy_status": "public",
+            "published_at_utc": str(hit.get("published_at") or _dt.datetime.now(_dt.timezone.utc).isoformat()),
+            "source": "duplicate_guard_reconciled",
+            "cleaned_up": False,
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        print(f"  recorded reconciled receipt for {ep_id} -> {video_id} (selection will skip it from now on)")
+    except BaseException as exc:  # noqa: BLE001 - bookkeeping must never break the guard
+        print(f"  (could not record reconciled receipt: {type(exc).__name__})")
+
+
 def guard(episode: dict[str, Any]) -> int:
     """Exit non-zero when this episode must not be uploaded."""
     existing: list[dict] = []
@@ -116,6 +153,7 @@ def guard(episode: dict[str, Any]) -> int:
         return 0
 
     if hit:
+        _record_reconciled_receipt(episode, hit)
         print(f"BLOCKED: this topic is already on the channel as {hit['id']} "
               f"({hit['views']} views) - '{hit['title'][:70]}'")
         with open(os.environ.get("GITHUB_OUTPUT", "/dev/null"), "a", encoding="utf-8") as fh:
