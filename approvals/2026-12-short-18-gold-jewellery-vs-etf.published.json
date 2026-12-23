@@ -5,5 +5,19 @@
   "privacy_status": "public",
   "published_at_utc": "2026-12-10T04:55:37Z",
   "source": "duplicate_guard_reconciled",
-  "cleaned_up": false
+  "cleaned_up": true,
+  "cleaned_at_utc": "2026-12-23T22:45:30.208710+00:00",
+  "cleanup_summary": {
+    "local_files_deleted": 0,
+    "local_bytes_freed": 0,
+    "github_artifacts_deleted": 1,
+    "github_artifact_names": [
+      "episode-2026-12-short-18-gold-jewellery-vs-etf-51422024986"
+    ],
+    "github_artifact_bytes_freed": 16769645,
+    "github_release_assets_deleted": 0,
+    "github_release_bytes_freed": 0,
+    "total_bytes_freed": 16769645,
+    "errors": []
+  }
 }
