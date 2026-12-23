@@ -97,7 +97,8 @@ jobs:
           python3 scripts/publish_prepared.py "${EP}" "output/${EP}"
           ls "episodes/${EP}"
 
-      - name: Note whether this topic is already live (informational only)
+      - name: Refuse an exact-title duplicate that is already live
+        id: dupe
         if: steps.dl.outputs.found == 'true' && steps.dl.outputs.episode_id != ''
         env:
           EP: ${{ steps.dl.outputs.episode_id }}
@@ -110,11 +111,21 @@ jobs:
           # prepared path publishes exactly one asset from exactly one release, so the worst this check can
           # correctly detect is a double dispatch of the same release - not worth the risk of blocking real
           # content. It now only records what it saw; duplicate protection lives in the factory instead.
-          timeout 120 python3 scripts/guard_report.py "${EP}" 2>&1 | tail -30 || \
-            echo "duplicate check skipped (no verdict needed on this path)"
+          timeout 120 python3 scripts/guard_report.py "${EP}" > /tmp/guard.txt 2>&1 || true
+          tail -30 /tmp/guard.txt
+          # Only an IDENTICAL normalized title blocks. Fuzzy matching on this channel's formulaic
+          # titles blocked brand-new episodes for days (Dec 2026), but an exact-title match means the
+          # same episode is already public - which is exactly how a second upload of long-08 slipped
+          # through when the watchdog fired factory and publish-prepared in the same minute.
+          if grep -q "^EXACT_MATCH" /tmp/guard.txt; then
+            echo "duplicate=true" >> "$GITHUB_OUTPUT"
+            echo "an identical title is already live - refusing this upload"
+          else
+            echo "duplicate=false" >> "$GITHUB_OUTPUT"
+          fi
 
       - name: Publish to YouTube
-        if: steps.dl.outputs.found == 'true'
+        if: steps.dl.outputs.found == 'true' && steps.dupe.outputs.duplicate != 'true'
         id: pub
         env:
           PYTHONPATH: src

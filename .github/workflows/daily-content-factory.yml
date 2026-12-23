@@ -250,9 +250,52 @@ jobs:
           (pathlib.Path("output") / ep_id / "review_issue.md").write_text(md, encoding="utf-8")
           PY
 
+      - name: Re-check origin/main for a receipt committed during the render
+        id: recheck
+        env:
+          PYTHONPATH: src
+        run: |
+          # The gate job checked at run start, but a render takes minutes and another path
+          # (publish-prepared via the watchdog) can publish the same episode meanwhile and commit its
+          # receipt. On 2026-12-23 both paths uploaded the same Long this way; the factory's own receipt
+          # commit then failed, leaving an unrecorded duplicate. Re-reading origin/main here closes
+          # most of that window - the live-title guard in the upload step covers the rest.
+          git fetch origin main -q
+          python3 - <<'PYEOF'
+          import datetime as dt, json, os, subprocess
+          ist = dt.timezone(dt.timedelta(hours=5, minutes=30))
+          today = dt.datetime.now(ist).date()
+          published = "false"
+          names = []
+          try:
+              names = subprocess.run(
+                  ["git", "ls-tree", "-r", "--name-only", "origin/main", "approvals"],
+                  capture_output=True, text=True, timeout=60).stdout.splitlines()
+          except Exception:
+              names = []
+          for name in names:
+              if not name.endswith(".published.json"):
+                  continue
+              try:
+                  raw = subprocess.run(
+                      ["git", "show", f"origin/main:{name}"],
+                      capture_output=True, text=True, timeout=60).stdout
+                  rec = json.loads(raw)
+                  when = dt.datetime.fromisoformat(
+                      str(rec.get("published_at_utc", "")).replace("Z", "+00:00")).astimezone(ist)
+              except Exception:
+                  continue
+              if when.date() == today:
+                  published = "true"
+                  print(f"already published today on origin/main: {rec.get('episode_id')} ({rec.get('youtube_video_id')}) - this run will not upload")
+                  break
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+              fh.write(f"published={published}\n")
+          PYEOF
+
       - name: Auto-Publish to YouTube + Custom Thumbnail + Topic Playlist (Hands-Free)
         id: autopub
-        if: ${{ steps.plan.outputs.auto_publish == 'true' }}
+        if: ${{ steps.plan.outputs.auto_publish == 'true' && steps.recheck.outputs.published != 'true' }}
         env:
           PYTHONPATH: src
           EP_ID: ${{ steps.build.outputs.episode_id }}
@@ -471,7 +514,7 @@ jobs:
           fi
 
       - name: Fallback — Open Review Issue Only If Autopilot Paused or Upload Failed
-        if: ${{ steps.autopub.outputs.published != 'true' && steps.autopub.outputs.published != 'duplicate_blocked' }}
+        if: ${{ steps.autopub.outputs.published != 'true' && steps.autopub.outputs.published != 'duplicate_blocked' && steps.recheck.outputs.published != 'true' }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EP_ID: ${{ steps.build.outputs.episode_id }}

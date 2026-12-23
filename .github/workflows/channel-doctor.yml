@@ -11,6 +11,10 @@ on:
         description: "Video ID to inspect in detail (title/desc/tags/views)"
         required: false
         default: ""
+      delete_video_ids:
+        description: "Comma-separated IDs to delete after printing title/views (refused at/above protect floor)"
+        required: false
+        default: ""
   schedule:
     # Mon 11:10 IST — after the morning publish, before the day gets busy.
     - cron: "40 5 * * 1"
@@ -72,6 +76,41 @@ jobs:
               except Exception as exc:
                   print(f"could not delete {r['id']}: {str(exc)[:140]}")
           PY
+
+      - name: Delete explicitly listed duplicate videos
+        if: inputs.delete_video_ids != ''
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          DELETE_IDS: ${{ inputs.delete_video_ids }}
+        run: |
+          # For duplicates the weekly removable list cannot see (e.g. an equal-views pair uploaded by
+          # two racing paths in the same minute). Every target is printed first and refused when it is
+          # at or above the protect floor, so a well-viewed video can never be deleted through here.
+          python3 - <<'PYEOF'
+          import json, os, pathlib, sys
+          sys.path.insert(0, "src"); sys.path.insert(0, "scripts")
+          import channel_doctor_dupes as doc
+
+          verdict = json.loads(pathlib.Path("/tmp/doctor/verdict.json").read_text(encoding="utf-8"))
+          floor = verdict.get("protect_floor", 0)
+          y = doc.client()
+          for vid in [v.strip() for v in os.environ["DELETE_IDS"].split(",") if v.strip()]:
+              items = y.videos().list(part="snippet,statistics,status", id=vid).execute().get("items") or []
+              if not items:
+                  print(f"{vid}: not found (already deleted?)")
+                  continue
+              v = items[0]
+              views = int((v.get("statistics") or {}).get("viewCount", 0) or 0)
+              title = (v.get("snippet") or {}).get("title", "")
+              print(f"{vid}: '{title[:70]}' views={views} protect_floor={floor}")
+              if views >= floor:
+                  print("  SKIP - at or above the protect floor; winners are never touched")
+                  continue
+              y.videos().delete(id=vid).execute()
+              print("  deleted")
+          PYEOF
 
       - name: Inspect one video in full
         if: inputs.verify_video_id != ''
