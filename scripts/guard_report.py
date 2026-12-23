@@ -39,9 +39,13 @@ def main() -> int:
 
     print(f"live videos compared: {len(videos)}\n")
     hit = None
+    exact = []
     for v in videos:
         if v.get("privacy") != "public":
             continue
+        if dg.norm(ep.get("title", "")) and dg.norm(ep.get("title", "")) == dg.norm(v.get("title", "")):
+            exact.append(v)
+            print(f"EXACT_MATCH {v['id']}  {v['title'][:70]}")
         same = dg.titles_match(ep.get("title", ""), v.get("title", ""))
         if same:
             hit = v
@@ -50,6 +54,7 @@ def main() -> int:
     if not hit:
         print("  no title matched any live video")
     print()
+    print(f"exact title matches: {len(exact)}")
     print("VERDICT:", f"BLOCK (duplicate of {hit['id']})" if hit else "ALLOW")
     return 1 if hit else 0
 

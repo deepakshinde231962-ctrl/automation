@@ -70,8 +70,11 @@ jobs:
           PY
 
   long_backfill:
-    needs: format_gate
-    if: needs.format_gate.outputs.needs_long == 'true' && needs.format_gate.outputs.long_done == 'false'
+    # Sequential after the watchdog job, never parallel with it: on 2026-12-23 this job dispatched the
+    # factory while the watchdog job dispatched publish-prepared in the same minute, and both uploaded
+    # the same Long. One dispatcher per miss, in a fixed order: prepared render first, factory second.
+    needs: [format_gate, watchdog]
+    if: needs.format_gate.outputs.needs_long == 'true' && needs.format_gate.outputs.long_done == 'false' && needs.watchdog.outputs.action_taken != 'dispatched'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -86,6 +89,8 @@ jobs:
   watchdog:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      action_taken: ${{ steps.refire.outputs.action_taken }}
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -186,6 +191,7 @@ jobs:
           cat /tmp/live_out.txt
 
       - name: Re-fire Daily Content Factory if the day has no publish
+        id: refire
         if: steps.check.outputs.published == 'false' || steps.live.outputs.confirmed != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -207,6 +213,7 @@ jobs:
             ACTION="re-fired the content factory (nothing was prepared for ${TODAY})"
           fi
           echo "Watchdog action for ${TODAY}: ${ACTION}"
+          echo "action_taken=dispatched" >> "$GITHUB_OUTPUT"
           {
             echo "No video is publicly live on YouTube for **${TODAY} IST** (checked against the live API, not just the local receipt), so the watchdog dispatched the factory manually."
             echo ""
