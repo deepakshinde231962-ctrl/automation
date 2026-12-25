@@ -5,5 +5,19 @@
   "privacy_status": "public",
   "published_at_utc": "2026-12-16T19:36:53Z",
   "source": "duplicate_guard_reconciled",
-  "cleaned_up": false
+  "cleaned_up": true,
+  "cleaned_at_utc": "2026-12-25T13:28:04.631534+00:00",
+  "cleanup_summary": {
+    "local_files_deleted": 0,
+    "local_bytes_freed": 0,
+    "github_artifacts_deleted": 1,
+    "github_artifact_names": [
+      "episode-2026-12-short-26-index-vs-active-funds-spiva-51784816415"
+    ],
+    "github_artifact_bytes_freed": 16756806,
+    "github_release_assets_deleted": 0,
+    "github_release_bytes_freed": 0,
+    "total_bytes_freed": 16756806,
+    "errors": []
+  }
 }
