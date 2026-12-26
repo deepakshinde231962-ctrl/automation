@@ -54,6 +54,11 @@ def main() -> int:
     if not hit:
         print("  no title matched any live video")
     print()
+    if exact:
+        # Retire this episode properly: without a receipt, selection keeps re-offering it forever -
+        # prepare renders it, the gate blocks it, the watchdog re-fires the same asset, and the day
+        # ends with nothing published (2026-12-24/25). The receipt is committed by the caller.
+        dg._record_reconciled_receipt(ep, exact[0])
     print(f"exact title matches: {len(exact)}")
     print("VERDICT:", f"BLOCK (duplicate of {hit['id']})" if hit else "ALLOW")
     return 1 if hit else 0

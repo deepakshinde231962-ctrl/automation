@@ -1,0 +1,65 @@
+name: Reconcile receipts for already-live episodes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  reconcile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Match receipt-less episodes against the live channel
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: python3 scripts/reconcile_receipts.py /tmp/reconcile_summary.json
+
+      - name: Commit reconciled receipts
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git config user.name "deep-explains-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add approvals/
+          if git diff --cached --quiet; then
+            echo "no new receipts - pool was already clean"
+            exit 0
+          fi
+          git commit -m "chore: reconciled receipts for already-live episodes [skip ci]"
+          git pull --rebase --autostash -q || true
+          git push
+
+      - name: Report the genuine pool
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          python3 - <<'PY'
+          import json, pathlib
+          try:
+              s = json.loads(pathlib.Path("/tmp/reconcile_summary.json").read_text(encoding="utf-8"))
+          except Exception:
+              print("no summary file - reconcile step did not complete")
+              raise SystemExit(0)
+          lines = ["### Receipt reconciliation", "",
+                   f"- already-live episodes retired: **{len(s['retired'])}**",
+                   f"- genuinely unpublished episodes: **{len(s['genuine'])}**", ""]
+          if s["genuine"]:
+              lines += ["**Safe to publish next:**", ""]
+              lines += [f"- `{g['episode_id']}` ({g['format']}) — {g['title']}" for g in s["genuine"]]
+          pathlib.Path("/tmp/recon.md").write_text("\n".join(lines), encoding="utf-8")
+          print("\n".join(lines))
+          PY
+          gh issue create --title "[RECONCILE] receipts synced with live channel" --body-file /tmp/recon.md || true

@@ -246,14 +246,17 @@ jobs:
           if [ -n "$TELEGRAM_BOT_TOKEN" ]; then python3 scripts/telegram_notify.py --file /tmp/diag.md || true; fi
 
       - name: Clean up the prepared asset
-        if: steps.pub.outputs.published == 'true'
+        # Also consumed when the exact-title gate blocked the upload: keeping the asset made the
+        # watchdog re-dispatch the same blocked release at every slot for two days (2026-12-24/25),
+        # so the day never fell through to the factory. A blocked ghost asset is spent either way.
+        if: steps.pub.outputs.published == 'true' || steps.dupe.outputs.duplicate == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           TAG: ${{ steps.res.outputs.tag }}
         run: gh release delete "$TAG" --yes --cleanup-tag || true
 
       - name: Commit the receipt
-        if: steps.pub.outputs.published == 'true'
+        if: steps.pub.outputs.published == 'true' || steps.dupe.outputs.duplicate == 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
