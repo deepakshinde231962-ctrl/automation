@@ -4985,8 +4985,16 @@
       "badge": "FD KA ASLI SACH",
       "thumb_headline": "₹10 Lakh FD = ₹0?",
       "thumb_subheadline": "Inflation + Tax = असली कमाई",
-      "metric_left": "FD 7%",
-      "metric_right": "Real ₹0",
+      "metric_left": {
+        "label": "FD RATE",
+        "value": "7%",
+        "tone": "gold"
+      },
+      "metric_right": {
+        "label": "REAL RETURN",
+        "value": "₹0",
+        "tone": "danger"
+      },
       "tags": [
         "fd vs inflation hindi",
         "fixed deposit real return",

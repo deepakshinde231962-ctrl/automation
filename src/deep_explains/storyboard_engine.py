@@ -68,8 +68,19 @@ def generate_thumbnail_svg(episode: dict[str, Any]) -> str:
     badge_cx = 72 + badge_w // 2
     headline = html.escape(str(thumb.get("headline", episode.get("title", "")[:24])))
     subheadline = html.escape(str(thumb.get("subheadline", "")))
-    left = thumb.get("metric_left", {"label": "LOSS", "value": "₹2,100", "tone": "danger"})
-    right = thumb.get("metric_right", {"label": "REAL VALUE", "value": "₹900", "tone": "safe"})
+    # Metrics arrive as dicts from well-formed specs, but a shorthand string ("FD 7%") crashed the whole
+    # render with AttributeError here - the 2026-12-27 Long prepare died exactly like this. Normalize
+    # instead of trusting the shape.
+    def _metric(v, label, value, tone):
+        if isinstance(v, str):
+            return {"label": label, "value": v, "tone": tone}
+        if isinstance(v, dict):
+            return {"label": str(v.get("label", label)), "value": str(v.get("value", value)),
+                    "tone": str(v.get("tone", tone))}
+        return {"label": label, "value": value, "tone": tone}
+
+    left = _metric(thumb.get("metric_left"), "LOSS", "₹2,100", "danger")
+    right = _metric(thumb.get("metric_right"), "REAL VALUE", "₹900", "safe")
 
     tone_colors = {
         "danger": ("#FF4D5A", "#3B1120"),
