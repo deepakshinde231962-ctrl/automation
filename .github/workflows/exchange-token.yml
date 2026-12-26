@@ -120,17 +120,17 @@ jobs:
                   with urllib.request.urlopen(req, timeout=30) as r:
                       installed = (r.status == 201 or r.status == 204)
                   emit(f"YOUTUBE_TOKEN_JSON secret installed: {installed}")
-            except Exception as e:
-                emit(f"secret install FAILED: {type(e).__name__}: {e}")
-            if not installed:
-                # GITHUB_TOKEN cannot write repo secrets (403). Fallback: payload goes
-                # into the masked-report issue; the agent (owner-authorized gh) installs
-                # the secret from it and DELETES the issue immediately after.
-                emit("PAYLOAD FALLBACK: token JSON below — installing agent deletes this issue right after secret install.")
-                emit("TOKEN_JSON_BEGIN")
-                emit(json.dumps(payload, indent=2))
-                emit("TOKEN_JSON_END")
-            if installed:
+              except Exception as e:
+                  emit(f"secret install FAILED: {type(e).__name__}: {e}")
+              if not installed:
+                  # GITHUB_TOKEN cannot write repo secrets (403). Fallback: payload goes
+                  # into the masked-report issue; the agent (owner-authorized gh) installs
+                  # the secret from it and DELETES the issue immediately after.
+                  emit("PAYLOAD FALLBACK: token JSON below — installing agent deletes this issue right after secret install.")
+                  emit("TOKEN_JSON_BEGIN")
+                  emit(json.dumps(payload, indent=2))
+                  emit("TOKEN_JSON_END")
+              if installed:
                   try:
                       req = urllib.request.Request(
                           f"https://api.github.com/repos/{os.environ['REPO']}/actions/workflows/token-check.yml/dispatches",
