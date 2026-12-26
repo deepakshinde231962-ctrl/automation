@@ -150,6 +150,22 @@ jobs:
           echo "episode_id=${EP}" >> "$GITHUB_OUTPUT"
           test -d "output/${EP}" && echo "output dir exists" || { echo "no render output"; exit 1; }
 
+      - name: Report a failed render where it can be read
+        if: failure() && steps.build.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Render failures used to be invisible: the step fails, the log download is unreliable, and
+          # the excerpt dumper never reaches the render section. Put the tail where humans look.
+          {
+            echo "### prepare render failed"
+            echo '```'
+            tail -60 /tmp/prepare.log 2>/dev/null || echo "(no prepare.log captured)"
+            echo '```'
+          } > /tmp/prep_fail.md
+          cat /tmp/prep_fail.md
+          gh issue create --title "[PREPARE FAIL] ${{ steps.plan.outputs.publish_date }} render failed" --body-file /tmp/prep_fail.md || true
+
       - name: Keep the render for tomorrow
         id: keep
         env:
