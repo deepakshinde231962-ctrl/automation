@@ -9,7 +9,7 @@
     "build:pilot": "python3 -m deep_explains build episodes/2026-11-short-01-credit-card-trap",
     "dashboard": "python3 -m deep_explains dashboard --host 0.0.0.0 --port 8080",
     "security": "python3 scripts/security_check.py",
-    "test": "python3 -m unittest discover -s tests -v",
+    "test": "python3 -m pytest tests/ -q",
     "install:hyperframes": "npm install -g hyperframes",
     "install:cinematic-skill": "npx skills add Moh4696/cinematic-skill"
   }

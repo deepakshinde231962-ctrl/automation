@@ -19,10 +19,18 @@ jobs:
       - name: Enforce Zero Secret Leaks
         run: python3 scripts/security_check.py
 
+      # CI must install test deps: tests/test_renderer_motion.py imports pytest, and
+      # `unittest discover` on a bare runner died at collection (36/36 runs red).
+      # The studio core is stdlib-only, but the optional render deps + pytest are
+      # required for the full suite (unittest discover also silently ran only
+      # 59 of 134 tests — pytest runs them all).
+      - name: Install Test Dependencies
+        run: python3 -m pip install -q -r requirements.txt pytest
+
       - name: Run Studio Unit Tests
         env:
           PYTHONPATH: src
-        run: python3 -m unittest discover -s tests -v
+        run: python3 -m pytest tests/ -q
 
       - name: Run Hindi Script QC & Copyright/YPP Shield on All Episodes
         env:
