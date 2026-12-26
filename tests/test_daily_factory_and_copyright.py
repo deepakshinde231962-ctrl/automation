@@ -211,3 +211,29 @@ class TestSelectionStaleMarkers(unittest.TestCase):
                 preferred_format="long", episodes_dir=eps, approvals_dir=apps,
                 topic_bank_path=Path(tmp) / "no-bank.json")
             self.assertEqual(picked.name, "2027-01-long-08-second")
+
+
+class TestStringMetricsDoNotCrashThumbnail(unittest.TestCase):
+    """A bank spec with shorthand string metrics ("FD 7%") crashed generate_thumbnail_svg with
+    AttributeError and silently killed the 2026-12-27 Long prepare. Both the builder and the
+    thumbnail renderer now normalize instead of trusting the shape."""
+
+    def test_long15_bank_spec_builds_and_renders_thumbnail(self) -> None:
+        from deep_explains.storyboard_engine import generate_thumbnail_svg
+
+        bank = json.loads(TOPIC_BANK_PATH.read_text(encoding="utf-8"))
+        spec = next(t for t in bank["topics"] if t["slug"] == "2027-01-long-15-fd-real-return-inflation-truth")
+        ep = build_episode_from_topic_spec(spec)
+        self.assertIsInstance(ep["thumbnail"]["metric_left"], dict)
+        svg = generate_thumbnail_svg(ep)
+        self.assertIn("<svg", svg)
+
+    def test_thumbnail_accepts_string_metrics_directly(self) -> None:
+        from deep_explains.storyboard_engine import generate_thumbnail_svg
+
+        ep = {"title": "FD ka sach", "thumbnail": {
+            "badge": "TEST", "headline": "FD = 0?", "subheadline": "sach",
+            "metric_left": "7%", "metric_right": "₹0"}}
+        svg = generate_thumbnail_svg(ep)
+        self.assertIn("7%", svg)
+        self.assertIn("₹0", svg)

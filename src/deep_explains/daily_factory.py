@@ -301,8 +301,10 @@ def build_episode_from_topic_spec(spec: dict[str, Any]) -> dict[str, Any]:
             "badge": str(spec.get("badge", "DEEP EXPLAINS")),
             "headline": str(spec["thumb_headline"]),
             "subheadline": str(spec["thumb_subheadline"]),
-            "metric_left": spec["metric_left"],
-            "metric_right": spec["metric_right"],
+            "metric_left": spec["metric_left"] if isinstance(spec.get("metric_left"), dict)
+            else {"label": "", "value": str(spec.get("metric_left") or ""), "tone": "danger"},
+            "metric_right": spec["metric_right"] if isinstance(spec.get("metric_right"), dict)
+            else {"label": "", "value": str(spec.get("metric_right") or ""), "tone": "safe"},
         },
         "description": "\n".join(desc_lines),
         "tags": tags,
