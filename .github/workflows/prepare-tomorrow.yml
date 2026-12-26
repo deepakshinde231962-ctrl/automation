@@ -132,6 +132,7 @@ jobs:
           GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
+          set -o pipefail
           CMD=(python3 -m deep_explains daily-prepare --format "${TARGET_FMT}" --tts-provider auto --render-mp4 --fps "${TARGET_FPS}" --run-url "${RUN_URL}")
           if [ -n "${EXPLICIT_DIR}" ]; then
             CMD+=(--episode-dir "episodes/${EXPLICIT_DIR}")
@@ -171,6 +172,11 @@ jobs:
           SIZE=$(du -m "$ZIP" | cut -f1)
           echo "size_mb=${SIZE}" >> "$GITHUB_OUTPUT"
           if [ "$SIZE" -gt 1900 ]; then echo "render too big for a release asset: ${SIZE}MB"; exit 1; fi
+          # A "successful" render with no MP4 inside is a failed render (the 2026-12-27 prepare shipped a
+          # 13KB storyboard-only tarball this way). Fail loudly instead of storing an unpublishable asset
+          # that the morning slot would then choke on.
+          if [ "$SIZE" -lt 5 ]; then echo "render too small (${SIZE}MB) - no MP4 was produced, failing loudly"; exit 1; fi
+          if ! tar -tzf "$ZIP" | grep -q '\.mp4$'; then echo "archive contains no .mp4 - render did not complete"; exit 1; fi
           # A GitHub Release asset is durable and free; artifacts expire in days.
           TAG="prepared-${PUB_DATE}"
           if ! gh release view "$TAG" >/dev/null 2>&1; then
