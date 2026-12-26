@@ -5106,6 +5106,134 @@
       ]
     },
     {
+      "slug": "2027-01-long-16-credit-card-debt-payoff-roadmap",
+      "format": "long",
+      "title": "₹80,000 Card Bill पर Minimum Due = ₹1.6 Lakh ब्याज Extra! (Poora Payoff Roadmap)",
+      "ab_title_variants": [
+        "₹3,200 Minimum Due भरा तो ₹80K Bill 4 साल तक खिंचेगा! Card Debt Payoff Plan",
+        "Credit Card Debt India: Avalanche vs Snowball — 22 महीने में Zero Bill कैसे?"
+      ],
+      "badge": "CREDIT CARD SACH",
+      "thumb_headline": "Minimum Due = JAAL?",
+      "thumb_subheadline": "₹80K bill ka poora payoff plan",
+      "metric_left": {
+        "label": "TOTAL BILL",
+        "value": "₹80,000",
+        "tone": "danger"
+      },
+      "metric_right": {
+        "label": "MINIMUM DUE TRAP",
+        "value": "4 SAAL",
+        "tone": "gold"
+      },
+      "tags": [
+        "credit card debt payoff india hindi",
+        "minimum due trap math hindi",
+        "credit card bill kaise bharein",
+        "avalanche vs snowball debt payoff",
+        "credit card interest calculation hindi",
+        "karz mukti plan hindi"
+      ],
+      "pinned_comment": "Aapka card bill kitna hai aur minimum due kitna aata hai? Comment mein likhein — payoff mahine wahi se nikaal kar dunga.",
+      "chapters": [
+        {
+          "id": "ch1_hook",
+          "duration": 110,
+          "layout": "shock_hero",
+          "badge": "SHOCKING MATH",
+          "headline": "₹80K Bill, Sirf ₹3,200 Minimum Due?",
+          "subtext": "Bank ki sabse meethi chaal yahi hai",
+          "counter_from": 3200,
+          "counter_to": 80000,
+          "accent": "gold",
+          "caption": "Credit card debt • minimum due trap • payoff roadmap",
+          "narration": "₹80,000 ka credit card bill aaya hai. Bank ne neeche ek chhota sa number likha hai — minimum due, sirf ₹3,200. Man karta hai, bas yehi bhar do, baaki agle mahine. Lekin ruk jao. Ye ₹3,200 hi is video ka sabse bada jaal hai. Agar har mahine sirf minimum due bhara, to ye ₹80,000 ka bill chaar saal tak kheenchega — aur beech me lagbhag ek lakh saath hazaar rupaye sirf byaaj mein chale jayenge. Matlab aap ₹80,000 ki cheezon ke liye kul ₹2,40,000 chukaoge. Teen guna. Aaj hum poora hisaab samjhenge — card ka byaaj banta kaise hai, minimum due itna chhota kyun hota hai, aur do saalon ke andar is karz ko khatm karne ka exact roadmap kya hai. Number ek-ek karke kholenge, koi salah baad me nahi, pehle ganit. Ek asal paristhiti dekhte hain. Rohit ne phone EMI par liya, dost ki shaadi me kharcha card se kiya, aur teen mahine me bill assi hazaar tak pahunch gaya. Usne socha, minimum due bhar dunga, tankha badhegi to ek saath nipta dunga. Do saal baad bill ab bhi saath hazaar ke upar hai — kyunki har mahine naya byaaj purane bill par judta gaya. Rohit akele nahi hai. Hazaaron log yahi soch kar shuru karte hain. Fark sirf itna hai ki kuchh log dusre mahine hi hisaab khol lete hain, aur kuchh chaar saal baad jaagte hain. Aap aaj jaag rahe ho — yehi sabse sasta waqt hai."
+        },
+        {
+          "id": "ch2_minimum_trap",
+          "duration": 112,
+          "layout": "split_compare",
+          "badge": "STEP 1 — MINIMUM DUE TRAP",
+          "headline": "₹3,200/माह = 4 Saal Ka Karz",
+          "left_label": "Minimum Due Plan",
+          "left_value": "48 Mahine",
+          "left_pct": 100,
+          "right_label": "Interest Extra",
+          "right_value": "₹1.6 Lakh+",
+          "right_pct": 55,
+          "accent": "danger",
+          "caption": "Minimum due = sabse mehenga rasta",
+          "narration": "Pehle ye samjho ki minimum due aata kahan se hai. Bank aam taur par kul bill ka lagbhag paanch percent maangta hai — byaaj milakar. ₹80,000 bill par paanch percent matlab chaar hazaar ke aas-paas. Lekin card ka byaaj har mahine lagbhag teen-point-paanch percent baita hai — saal ka byaaj chaalees-beentaalees percent. To jab aap ₹3,200 bharte ho, usme se pehle byaaj kat-ta hai, bachi hui rakam asal bill kam karti hai. Bill dheere-dheere ghata hai, kabhi-kabhi badhta bhi dikhta hai kyunki naya byaaj purane bill par lagta hai. Chaar saal kehne ka matlab ye hai ki aise hi chalta raha to bill khatm hone me teen-chaar saal lag jayenge, aur byaaj ke roop me ek lakh saath hazaar se zyada nikal jayega. Aur ek aur chhupa dhakka — jab aap sirf minimum due bharte hain to nayi khareedari par bhi grace period khatm ho jata hai, matlab har nayi cheez par pehle din se byaaj. Bank haar nahi raha, bank aapki pehli kisht se hi jeet raha hai. Ek aur nuance samjho. Jab aap minimum due bharte hain, bank use 'samay par bhugtan' maanta hai, isliye CIBIL turant nahi girta. Lekin byaaj compounding hota rehta hai — jaise ek ped par har mahine naye patte judte hain. Isi liye statement me kabhi kabhi bill ghatne ke bajaye badhta dikhta hai, chahe aapne kuchh khareeda hi na ho. Aur late fee alag se lagti hai agar minimum due bhi samay par na bharein. Matlab rasta do hi hain — ya to byaaj ko haraane ke liye extra rakam daalo, ya byaaj dar ghata kar loan me badlo. Beech ka koi rasta nahi bachta jahan aap sirf minimum due bhar kar jeet jao. Bank ne ye number aapki suvidha ke liye nahi, apni aamdani ke liye rakha hai."
+        },
+        {
+          "id": "ch3_two_methods",
+          "duration": 115,
+          "layout": "comparison_cards",
+          "badge": "STEP 2 — DO RASTE",
+          "headline": "Avalanche ya Snowball? Dono Ka Math",
+          "left_label": "Avalanche (Sabse Mehenga Pehle)",
+          "left_value": "22 Mahine",
+          "left_pct": 70,
+          "right_label": "Snowball (Sabse Chhota Pehle)",
+          "right_value": "26 Mahine",
+          "right_pct": 85,
+          "accent": "gold",
+          "caption": "Avalanche sasta, snowball aasan — choose karo",
+          "narration": "Ab do raston ki baat karte hain. Maan lo aapke paas teen bill hain — ek card par assi hazaar, dusre par pachaas hazaar, teesre par tees hazaar. Avalanche tareeka kehta hai: sabse zyada byaaj wale bill ko pehle khatm karo, chahe wo sabse bada kyun na ho. Isse kul byaaj sabse kam banta hai, aur ganit ke hisaab se ye hamesha jeet-ta hai. Snowball tareeka kehta hai: sabse chhota bill pehle khatm karo, chahe byaaj zyada kyun na ho. Isse pehli jeet jald milti hai, ek bill band hota hai, dimaag ko sukoon milta hai — aur zyadatar log yahi lambi race jeet paate hain kyunki wo rukte nahi. Sach ye hai ki sabse acha tareeka wo hai jise aap sach me pura karo. Agar aapka swabhav number dekh kar chalta hai to avalanche lo. Agar aapko chhoti jeet chahiye taaki himmat bani rahe, to snowball lo. Dono hi minimum due wale raste se lakhon saste hain. Galat sirf ek hi faisla hai — aur wo hai kuchh bhi na karna. Ek practical tareeka bhi de lo. Teen billon ki list banao — rakam, byaaj dar, aur minimum due, teeno kagaz par. Phir har tankha par ek hi niyam rakho: chhote billon ka minimum due to bharta hi raho, aur bachi hui saari rakam sirf ek bill par lagao. Dusre billon par ek rupaya extra mat daalo jab tak pehla khatm na ho. Logon ki aam galti ye hoti hai ki wo har card par thoda-thoda extra bharte hain — isse koi bill band nahi hota, himmat toot ti hai, aur byaaj chalta rehta hai. Ek bill band hona matlab ek minimum due khatm, matlab agle mahine se wo paisa seedha dusre bill par. Yahi snowball ka pahiya hai — pehle dheere ghumta hai, phir tezi pakadta hai."
+        },
+        {
+          "id": "ch4_consolidation",
+          "duration": 118,
+          "layout": "split_compare",
+          "badge": "STEP 3 — BYAAJ KA KHEL",
+          "headline": "42% Card Byaaj vs 14% Personal Loan",
+          "left_label": "Credit Card Byaaj",
+          "left_value": "42% APR",
+          "left_pct": 100,
+          "right_label": "Personal Loan Byaaj",
+          "right_value": "14% APR",
+          "right_pct": 35,
+          "accent": "danger",
+          "caption": "Byaaj dar hi asli dushman hai",
+          "narration": "Ab ek seedha sawaal — kyun na saara card karz ek personal loan me badal dein? Card par byaaj chaalees-beentaalees percent hai. Personal loan aam taur par baarah-chau-dah percent par mil jata hai. Wahi ₹80,000 agar chau-dah percent par lo to mahine ki kisht lagbhag ₹3,800 aayegi aur karz lagbhag bais mahine me khatm. Card wale raste par wahi kisht lagbhag chaar saal chalegi. Antar? Lagbhag ek lakh rupaye se zyada byaaj ki bachat — sirf dar badalne se. Lekin ek chetaavni zaroor samjho. Loan lekar card band karna padega, warna kharcha wapas badhega aur aap do karzon ke bojh tale dab jaoge. CIBIL par bhi iska asar padta hai — naya loan ek baar score gira sakta hai, lekin samay par kisht bharein to score wapas upar utha hai. Aur sabse zaroori: loan lene se pehle kharcha band karo. Card freeze karo, UPI limit ghatao, aur ek mahine ka kharcha likh kar dikhao. Bina is anushaasan ke consolidation sirf karz ko naya naam dena hai, khatm karna nahi. Consolidation lene se pehle ek kasauti aur lagao. Kya aap teen mahine tak kharcha likh kar dikhaa sakte ho? Kya card ka limit kam karwane ko taiyaar ho? Agar jawab haan hai, to loan lena ganit ke hisaab se sahi hai. Agar nahi, to pehle chhah mahine sirf avalanche ya snowball par chalo, stabil hone ke baad loan socho. Ek aur chhupa fayda — ek fixed kisht dimaag ko saaf rakhti hai. Card bill har mahine badalta hai, mann bhatakta hai. Loan ki kisht fix hoti hai, tareekh fix hoti hai, aur khatm hone ki tareekh pehle se pata hoti hai. Isi nishchitata ko aadat banao — karz ka bojh aksar rakam se nahi, anishchitata se bhaari lagta hai."
+        },
+        {
+          "id": "ch5_restart",
+          "duration": 120,
+          "layout": "comparison_cards",
+          "badge": "STEP 4 — KARZ KE BAAD",
+          "headline": "Karzmuki ke Baad Paisa Kahan?",
+          "left_label": "Wahi ₹12K SIP Restart",
+          "left_value": "₹9.5 Lakh*",
+          "left_pct": 80,
+          "right_label": "Card Wapas Nikala To",
+          "right_value": "Zero Corpus",
+          "right_pct": 15,
+          "accent": "safe",
+          "caption": "Bachaa hua byaaj ab aapke liye kamaega",
+          "narration": "Maan lo baais mahine me karz khatm ho gaya. Ab wahi baaraah hazaar rupaye jo pehle byaaj me ja rahe the, SIP me daalna shuru karo. Baaraah hazaar mahine ki SIP, baarah percent ke anumaanit return par, paanch saal me lagbhag nau-point-paanch lakh ban sakti hai — jabki aapne daale sirf saat lakh bees hazaar. Dus saal me yehi rakam dedh crore ko paar karti hai. Dhyan do, ye jaadu nahi hai — ye wahi paisa hai jo pehle bank ki jeb me ja raha tha, ab aapke corpus me ja raha hai. Isi liye payoff roadmap ka aakhiri padav sabse zaroori hai: karz khatm hote hi pehli tankha par SIP autopay laga do. Der mat karo, rukawat mat banao. Aur ek aur baat — emergency fund alag rakho, chahe chhota hi sahi. Bina buffer ke ek chhoti museebat phir card nikalwa degi, aur pura khel wapas shuru ho jayega. Pehle chhota buffer, phir SIP, phir dheere-dheere bada corpus — yahi kram hai. Ek aur kadam yahan jod lo — card ko band mat karo, limit ghatao. Poora band karne se credit history par asar pad sakta hai, lekin poora limit rakhna bhi jokhim hai. Beech ka rasta — limit kam karwao, online khareedari band karo, aur card sirf ek chhoti, pehle se tay ki hui khareedari ke liye rakho, jaise bijli bill. Aur autopay hamesha kul bill par lagao, minimum due par nahi. Autopay galtiyon ko rokta hai, late fee se bachata hai, aur aapko har mahine statement padhne par majboor karta hai. Karz khatm hone ke baad yehi adatein aapko dubara usi daldal me jaane se rokengi. Corpus banana adha kaam hai, use bachaye rakhna poora kaam hai."
+        },
+        {
+          "id": "ch6_checklist",
+          "duration": 108,
+          "layout": "checklist_cta",
+          "badge": "FINAL CHECKLIST",
+          "headline": "Aaj Se 5 Pakke Kadam",
+          "accent": "safe",
+          "caption": "Card debt payoff — 5 pakke kadam",
+          "cta": "Apna bill aaj likhein — comment mein batayein",
+          "items": [
+            "1. Har card ka bill, byaaj dar aur minimum due aaj likh lo — kagaz par number dekhna pehla kadam hai.",
+            "2. Ek tareeka chuno — avalanche (sasta) ya snowball (aasan) — aur dusra card tab tak bandh rakho.",
+            "3. Minimum due kabhi nahi — bill ka kam se kam aadha hissa bharein, warna byaaj jeetega.",
+            "4. 14% loan se consolidation tabhi jab card band karne ka pakka irada ho.",
+            "5. Karz khatm? Pehli tankha se SIP autopay — byaaj ab aapke liye kamaega."
+          ],
+          "narration": "To aaj ka sar ye hai. ₹80,000 ka bill dekh kar ghabrana nahi hai, bas minimum due wala jaal pehchanna hai. Number kagaz par likho, ek tareeka chuno, byaaj dar ghatao, aur karz khatm hote hi wahi paisa apne corpus me ghuma do. Chaar saal wala rasta aur bais mahine wala rasta — dono aapke saamne hain, fark sirf aaj ke ek faisle ka hai. Aur haan, ye video us dost ko bhejo jo har mahine minimum due bhar kar khush hota hai — use pata hi nahi hai ki bank uski khushi ke peeche kitna kama raha hai. Comment me apna bill aur minimum due likh dein, hum wahi se aapka payoff mahina nikaal kar denge. Agle video me milte hain, ek naye hisaab ke saath. Ek antim baat — sharm ko is khel se bahar rakho. Karz lena koi kamzori nahi hai, karz me phanse rehna bina hisaab ke ziada mehenga padta hai. Hazaaron padhe-likhe, kaamyaab log is jaal me hain — fark sirf itna hai ki kuchh ne mahine pehle hisaab khola, kuchh ne saal baad. Aaj kagaz kholo, number likho, ek tareeka chuno. Chhah mahine baad aap khud dekhoge ki bill ghata hai, neend achhi aati hai, aur byaaj ka paisa aapki jeb me wapas aane laga hai. Yahi asal jeet hai — rakam se badi."
+        }
+      ]
+    },
+    {
       "slug": "2027-01-long-17-rent-vs-buy-india-15yr-math",
       "format": "long",
       "title": "Rent ₹25K vs Buy ₹80 Lakh Flat: 15 साल में असली जीता कौन? (Poora Hisaab)",
@@ -5358,6 +5486,131 @@
             "4. Parents ka alag health cover 25 Lakh+ lo"
           ],
           "narration": "Aakhiri checklist. Ek: aaj hi kagaz par likho — parents ka mahine ka kharcha kitna, pension kitni, bachat kitni. Gap bina likhe plan nahi banta. Do: unke naam SCSS ya senior FD ladder shuru karo, chhoti rakam se hi sahi. Teen: apni SIP ka autopay salary ke agle din fix karo — pachees hazaar se shuru karo, badhao jab tankha badhe. Chaar: parents ka alag health cover lo, pachees lakh se kam nahi — kyunki ek hospital bill retirement ki saari mehnat kha sakta hai. Yaad rakho, ye plan aapke liye tension nahi hai — ye wohi pyaar hai jo system mein badal gaya hai. Parents ne aapko bada karne mein saalon lagaye; ye barah saal ka plan unke araam ka hisaab hai. Comment mein likhein — aapke parents pension par hain ya aap support karte ho? Agla video sabse zyada aaye hue sawal par hoga. Ek antim baat — ye plan sirf paiso ka nahi hai. Jab parents ko pata chalta hai ki unka kharcha ek vyavastha se chal raha hai, unki neend sukhi hoti hai. Aur aapko har month transfer karte waqt wohi purani uljhan nahi hoti — paisa system se aata hai, aapki jeb se ghate hue guilt ke saath nahi. Isiliye pehla kadam aaj hi lo: ek kagaz lo, teen column banao — kharcha, aamdani, gap. Dusra kadam: parents ke naam ek khata shuru karo. Teesra: apni SIP ka autopay fix karo. Chaar kadam, ek baithak, aur saalon ka aaraam. Aur haan, ye video apne bhai-behen ko bhi bhejo — retirement plan ek vyakti ka bojh nahi hota, poore parivar ki zimmedari hoti hai. Milkar banaya plan hi lambe samay tak tikta hai."
+        }
+      ]
+    },
+    {
+      "slug": "2027-01-long-19-emergency-shield-complete-plan",
+      "format": "long",
+      "title": "Raat Ko Hospital Bill ₹4.2 Lakh? Emergency Shield Ke 3 Layer Pakke Karo (Poora Plan)",
+      "ab_title_variants": [
+        "Emergency Fund ₹2.7 Lakh + ₹25 Lakh Health Cover = Ek Raat Wali Museebat Zero?",
+        "Bina Emergency Shield Ke Ek Hospital Bill Poora Corpus Kha Jayega — 3 Layer Plan Hindi"
+      ],
+      "badge": "EMERGENCY SHIELD",
+      "thumb_headline": "₹4.2L Bill = Ek Raat?",
+      "thumb_subheadline": "3-layer emergency shield plan",
+      "metric_left": {
+        "label": "MONTHLY KHARCHA",
+        "value": "₹45,000",
+        "tone": "danger"
+      },
+      "metric_right": {
+        "label": "FUND TARGET",
+        "value": "₹2.7 Lakh",
+        "tone": "safe"
+      },
+      "tags": [
+        "emergency fund kitna hona chahiye hindi",
+        "health insurance india hindi plan",
+        "term insurance kitna lein hindi",
+        "emergency shield complete plan",
+        "6 mahine kharcha buffer hindi",
+        "hospital bill protection india"
+      ],
+      "pinned_comment": "Aapke paas emergency fund me kitne mahine ka kharcha hai — 0, 3 ya 6? Comment me likhein, hisaab wahi se shuru hoga.",
+      "chapters": [
+        {
+          "id": "ch1_hook",
+          "duration": 110,
+          "layout": "shock_hero",
+          "badge": "SHOCKING MATH",
+          "headline": "Raat 2 Baje Hospital = ₹4.2 Lakh Bill?",
+          "subtext": "Account mein kitna tha? Sirf ₹38,000",
+          "counter_from": 38000,
+          "counter_to": 420000,
+          "accent": "danger",
+          "caption": "Emergency shield • 3 layer plan • poora hisaab",
+          "narration": "Raat ke do baje phone aata hai — parivar ka ek sadasya hospital me bharti hai. Teen din baad bill aata hai, chaar lakh bees hazaar rupaye. Aur account me kitna tha? Sirf adtis hazaar. Baaki paisa kahan se aaya? SIP todi gayi, doston se udhaar maanga gaya, aur ek saal ki mehnat ek raat me dhul gayi. Ye kahani kisi ki nahi, har dusre parivar ki hai. Museebat kabhi calendar dekh kar nahi aati — naukri ja sakti hai, hospital ka bill aa sakta hai, gaadi kharab ho sakti hai. Aaj hum ek poora emergency shield banayenge — teen layer me. Pehla layer chhota cash buffer, dusra bada emergency fund, teesra sahi health aur term cover. Har layer ka number nikaalenge, kagaz par. Taaki agla phone aaye to tension ke saath ye sawal na ho — paisa kahan se aayega. Ek aur asal udaharan suno. Kavita ki tankha saath hazaar hai, kharcha lagbhag pachaas hazaar. Uske paas emergency fund ke naam par sirf savers me tees hazaar the. Ek din uski naukri gayi — company ne team chhoti kar di. Teen mahine me nayi naukri mili, lekin beech ke teen mahine udhaar aur card ke byaaj me kate. Agar uske paas chhah mahine ka buffer hota, to wo teen mahine bina udhaar aur bina card ke byaaj ke sukoon se bita sakti. Yehi antar hai fund hone aur na hone ka. Museebat aana tay hai — sawal sirf ye hai ki aap taiyaar hain ya nahi."
+        },
+        {
+          "id": "ch2_emergency_fund",
+          "duration": 112,
+          "layout": "split_compare",
+          "badge": "LAYER 1 — EMERGENCY FUND",
+          "headline": "6 Mahine Kharcha = ₹2.7 Lakh",
+          "left_label": "Monthly Kharcha",
+          "left_value": "₹45,000",
+          "left_pct": 60,
+          "right_label": "Fund Target (6 Mahine)",
+          "right_value": "₹2,70,000",
+          "right_pct": 100,
+          "accent": "gold",
+          "caption": "6 mahine ka kharcha = pehli suraksha",
+          "narration": "Pehla layer samjho. Apna mahine ka kharcha likho — rent, rashan, bill, baccho ki fees, petrol, sab mila kar. Maan lo ye paintaalees hazaar aata hai. Emergency fund ka target hai iska chhah guna — do lakh sattar hazaar rupaye. Kyun chhah mahine? Kyunki naukri gayi to nayi naukri dhundhne me aksar teen-chaar mahine lagte hain, aur hospital wali museebat me parivar ko kam se kam chay saalon ka sahara chahiye hota hai. Teen mahine ka fund shuruaat ke liye theek hai, lekin poora suraksha chhah mahine par banti hai. Aur ek baat dhyan se suno — ye paisa investment nahi hai. Ye paisa SIP me nahi jayega, share bazaar me to bilkul nahi. Ye savings account ya liquid fund me rakha jayega, taaki raat ko do baje kaam aaye. Return yahan dusra number hai, upalabdhta pehla. Har mahine tankha aate hi ek nishchit hissa pehle is fund me daalo, baad me kharcha karo — ulta karoge to fund kabhi banega hi nahi. Fund banate waqt ek aur galti se bacho — kharcha kam likhna. Log aksar sirf rent aur rashan gin te hain, bijli, petrol, fees, dawai, aur tyohar ke kharche bhool jate hain. Asal kharcha hamesha likhe hue kharche se paanch-dus hazaar zyada nikla aata hai. Isiliye target me thoda sa margin rakho. Dusri baat — fund ko parivar ke saath baith kar banao. Agar jeevansathi ko pata hi nahi ki fund kahan hai, museebat ki raat wo kaam nahi aayega. Teesri baat — fund har saal review karo. Kharcha badha hai to target bhi badhao. Mehngai ke saath fund wahi purana raha to chhah mahine ka buffer teen mahine ka reh jayega, pata bhi nahi chalega."
+        },
+        {
+          "id": "ch3_health_cover",
+          "duration": 115,
+          "layout": "comparison_cards",
+          "badge": "LAYER 2 — HEALTH COVER",
+          "headline": "₹25 Lakh Cover = ₹18K Saal Premium?",
+          "left_label": "Ek Hospital Bharti Bill",
+          "left_value": "₹18K/साल*",
+          "left_pct": 70,
+          "right_label": "₹25L Health Cover Premium",
+          "right_pct": 25,
+          "accent": "safe",
+          "caption": "Health cover = hospital bill ka jawab",
+          "narration": "Dusra layer health cover hai. Ek aam hospital bharti — do-teen din, kuchh jaanchein, ek chhota operation — aaj do-teen lakh rupaye kha jati hai. Bade sheheron me ye rakam chaar-paanch lakh aam hai. Iski tulna me pachees lakh rupaye ka health cover tees saal ke vyakti ko saal me lagbhag atharaah hazaar rupaye me milta hai — matlab dedh hazaar mahina. Ek raat ka bill aur saal bhar ki ye chhoti kisht — ganit khud bolta hai. Cover lete waqt teen cheezein pakki karo. Pehli — room rent limit kam nahi honi chahiye, warna har bill par katauti lagegi. Dusri — waiting period samjho, purani bimariyon par aksar do-chaar saal ka intezaar hota hai, isiliye cover aaj lo jab tak sehat theek hai. Teesri — cashless network hospital apne sheher me hai ya nahi, ye list pehle check karo. Aur yaad rakho, maa-baap ke liye alag senior citizen policy ka premium zyada hota hai aur ayu seema bhi hoti hai — isiliye unka cover jald se jald pakka karo, der ismein sabse mehenga sauda hai. Cover lete waqt ek aur chhoti baat bahut badi padti hai — claim settlement ka record. Sirf premium mat dekho, company kitne claim aasani se deti hai ye bhi dekho. Network hospital ki list apne sheher ki rakho, aur policy ke kagaz ek jagah sambhaal kar rakho — museebat me kagaz dhoondhne ka waqt nahi hota. Aur pariwar ke liye ek hi bada cover aksar behtar padta hai, alag-alag chhote covers se. Budget kam ho to pehle khud ke liye pachees lakh ka cover pakka karo, phir maa-baap ka. Ulta mat karo — apne hospital bill ko udhaar se bharna sabse pehle aata hai, kyunki aamdani aapki hi band hogi to poora ghar rukega."
+        },
+        {
+          "id": "ch4_term_layer",
+          "duration": 118,
+          "layout": "split_compare",
+          "badge": "LAYER 3 — TERM COVER",
+          "headline": "1 Crore Term = ₹1,000/माह Ke Aas-Paas?",
+          "left_label": "Term Cover (30 Saal, 1 Cr)",
+          "left_value": "₹80 Lakh+",
+          "left_pct": 40,
+          "right_label": "Parivar Ka 15 Saal Kharcha",
+          "right_pct": 100,
+          "accent": "gold",
+          "caption": "Term insurance = parivar ki aamdani ka badal",
+          "narration": "Teesra layer term insurance hai. Socho — aapki tankha band ho gayi hamesha ke liye, to parivar ka kharcha kaun uthayega? Paintees saal ki umar par ek crore ka term cover saal me lagbhag baarah hazaar rupaye me milta hai — matlab hazaar rupaye mahina. Iske badle me parivar ko pandraah-bees saal ka sahara milta hai. Ab ek aam galti bhi samjho — bahut se log money-back ya ULIP policy ko insurance samajh lete hain. Unme beech ka kharcha itna hota hai ki cover chhota reh jata hai aur return bhi kam. Term insurance ka kaam sirf ek hai — sabse sasta sabse bada suraksha kavach. Kitna cover lein? Aam niyam ye hai — apni saal bhar ki aamdani se das guna. Agar aap saal me nau lakh kamate ho to cover lagbhag ek crore ke aas-paas hona chahiye. Aur is layer ko emergency fund se alag rakho — fund roz ki museebat ke liye hai, term cover sabse badi museebat ke liye. Dono mil kar poora shield banate hain. Term lete waqt umar ka khel samjho. Tees saal ki umar par jo cover baarah hazaar me milta hai, wahi paitaalees par tees hazaar se upar chala jata hai — aur kuchh saal baad milna hi mushkil ho jata hai. Isiliye term ko 'baad me dekhenge' wali list me mat rakho. Ek aur faisla — cover ki muddat. Jab tak bacche chhote hain aur home loan chal raha hai, tab tak cover poora rakho. Loan khatm aur bacche kaammaaji ho jayein to cover ghata sakte ho. Aur medical jaanch se gabhrayein mat — jaanch me nikli chhoti takleef ko policy me saaf likh kar do. Chhupane se claim ke waqt museebat hoti hai. Saaf kagaz, saaf claim — yahi niyam hai."
+        },
+        {
+          "id": "ch5_where_to_keep",
+          "duration": 120,
+          "layout": "comparison_cards",
+          "badge": "FUND KAHAN RAKHEIN",
+          "headline": "Paisa Rakhein Kahan? Instant Access",
+          "left_label": "Liquid Fund / Sweep-In FD",
+          "left_value": "Galat Jagah!",
+          "left_pct": 90,
+          "right_label": "Share Bazaar / SIP Mein",
+          "right_pct": 20,
+          "accent": "danger",
+          "caption": "Emergency paisa = turant uplabdh paisa",
+          "narration": "Ab sawal — ye fund rakhein kahan? Teen vikalp samjho. Savings account sabse aasan hai, paisa turant milta hai, lekin byaaj kam hai aur kharcha karne ka lalach bhi zyada. Doosra, sweep-in FD — ek rakam FD me rehti hai, byaaj zyada milta hai, aur zaroorat par hissa apne aap account me aa jata hai. Teesra, liquid mutual fund — byaaj savings se thoda zyada, paisa ek din me wapas, lekin ek din ka intezaar kabhi kabhi mehenga pad sakta hai. Meri vyavastha ye rehni chahiye — ek mahine ka kharcha savings me, baaki sweep-in FD ya liquid fund me. Aur share bazaar me emergency paisa bilkul mat rakho. Museebat aksar bazaar ki giri hui haalat me hi aati hai — naukri bhi tabhi jaati hai jab bazaar gira hota hai. Tab fund todna matlab ghate me bechna. Fund ka kaam bada hona nahi, upalabdh hona hai. Do percent extra return ke peeche raat do baje wali museebat mat bhool jana. Fund ki jagah tay karte waqt ek aur kasauti lagao — kya ye paisa hustle ke bina ek ghante me milega? Savings account is kasauti par sabse aage hai. Sweep-in FD dusre number par hai — hissa turant khulta hai, byaaj thoda zyada. Liquid fund teesre par — ek din ka samay lagta hai, byaaj aur acha, lekin raat wali museebat me ek din lamba lagta hai. Isiliye vyavastha ye rakho — ek mahine ka kharcha savings me hamesha, baaki sweep-in ya liquid me. Aur fund ko dusre kharchon se alag rakho — alag account ya alag naam se. Mila hua paisa kabhi fund nahi banta, wo kharch ho jata hai. Alag rakha paisa hi museebat me kaam aata hai."
+        },
+        {
+          "id": "ch6_checklist",
+          "duration": 108,
+          "layout": "checklist_cta",
+          "badge": "FINAL CHECKLIST",
+          "headline": "Shield Pakka — 5 Pakke Kadam",
+          "accent": "safe",
+          "caption": "Emergency shield — 3 layer, 5 kadam",
+          "cta": "Apna kharcha aaj likhein — kitne mahine ka buffer hai batayein",
+          "items": [
+            "1. Mahine ka kharcha likho — fund target uska 6 guna hoga, aaj hi kagaz par utaaro.",
+            "2. Tankha aate hi pehle fund me daalo — baad me kharcha, ulta nahi.",
+            "3. Health cover aaj lo jab sehat theek hai — waiting period pehle din se chalna chahiye.",
+            "4. Term cover = 10 guna saal aamdani — ULIP ke peeche mat jaao, term hi sasta kavach hai.",
+            "5. Fund hamesha turant uplabdh jagah rakho — bazaar girne par kaam aane wala paisa bazaar me nahi."
+          ],
+          "narration": "To aaj ka sar ye hai. Ek raat wala phone kabhi bhi aa sakta hai — sawal ye hai ki us raat aapke paas system hoga ya sirf tension. Teen layer pakke karo — chhah mahine ka fund, sahi health cover, aur das guna term cover. Ye teeno mil kar wo deewar banate hain jiske peeche parivar nischint sota hai. Shuru aaj se karo — pehla kagaz lo, kharcha likho, target nikaalo. Chhota kadam, pakka kadam. Aur haan, ye video apne bhai-behen aur doston ko bhi bhejo — emergency shield ek vyakti ki nahi, poore parivar ki suraksha hai. Comment me batayein, aapke fund me kitne mahine ka buffer hai — zero, teen ya chhah? Hisaab wahi se shuru hoga. Agle video me milte hain, ek naye hisaab ke saath. Ek antim baat — ye shield ek din me nahi banta, aur bann bhi nahi sakta. Chhah mahine ka fund banane me saal bhar lag sakta hai. Lekin har mahina ek kadam aage badhta hai, aur har kadam ke saath neend gehri hoti hai. Aaj buffer do mahine ka hai, kal teen ka hoga. Health cover aaj liya to waiting period aaj se chalega. Term aaj liya to premium aaj wali umar par lagega. Der karne ki keemat har saal badhti hai. Isiliye pehla kadam aaj hi lo — ek kagaz, teen column: kharcha, fund, cover. Teenon likh lo, aur lagatar aage badho. Suraksha koi ek khareed nahi hai, ye roz ki aadat hai."
         }
       ]
     }

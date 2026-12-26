@@ -213,6 +213,84 @@ class TestSelectionStaleMarkers(unittest.TestCase):
             self.assertEqual(picked.name, "2027-01-long-08-second")
 
 
+class TestLiveAwareSelectionRetiresGhosts(unittest.TestCase):
+    """Receipt-only selection handed out already-live 'ghost' episodes for three days
+    (24-26 Dec 2026): each publish slot burned retiring one ghost at the gate.
+    When the caller can see the live channel, selection must retire ALL exact-title
+    ghosts up front (receipts written) and pick a genuine episode in the same pass.
+    Fuzzy-similar titles must NOT retire a genuine episode, and with no live list
+    the old receipt-based behavior is unchanged.
+    """
+
+    def _episode(self, root: Path, ep_id: str, title: str, fmt: str = "short") -> None:
+        d = root / ep_id
+        d.mkdir(parents=True)
+        (d / "episode.json").write_text(json.dumps(
+            {"episode_id": ep_id, "format": fmt, "title": title}), encoding="utf-8")
+
+    def test_live_ghost_dir_retired_and_genuine_picked(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            self._episode(eps, "2027-01-short-01-ghost", "Ghost Video Title Real Math")
+            self._episode(eps, "2027-01-short-02-genuine", "Totally Different Genuine Topic")
+            live = [{"id": "VIDGHOST1", "title": "Ghost Video Title Real Math — Hindi",
+                     "privacy": "public", "published_at": "2026-12-01T00:00:00Z"}]
+            picked, generated = select_or_generate_next_episode(
+                preferred_format="short", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=Path(tmp) / "no-bank.json", live_videos=live)
+            self.assertFalse(generated)
+            self.assertEqual(picked.name, "2027-01-short-02-genuine")
+            receipt = json.loads((apps / "2027-01-short-01-ghost.published.json").read_text(encoding="utf-8"))
+            self.assertEqual(receipt["youtube_video_id"], "VIDGHOST1")
+            self.assertEqual(receipt["source"], "live_reconcile_selection")
+
+    def test_bank_topic_ghost_retired_without_materializing(self) -> None:
+        bank = json.loads(TOPIC_BANK_PATH.read_text(encoding="utf-8"))
+        specs = [t for t in bank["topics"] if t.get("format") == "short"][:2]
+        self.assertEqual(len(specs), 2)
+        ghost, genuine = dict(specs[0]), dict(specs[1])
+        ghost["slug"] = "2099-01-short-01-ghost"
+        genuine["slug"] = "2099-01-short-02-genuine"
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            bank_path = Path(tmp) / "bank.json"
+            bank_path.write_text(json.dumps({"topics": [ghost, genuine]}), encoding="utf-8")
+            live = [{"id": "VIDBANK1", "title": ghost["title"], "privacy": "public",
+                     "published_at": "2026-12-02T00:00:00Z"}]
+            picked, generated = select_or_generate_next_episode(
+                preferred_format="short", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=bank_path, live_videos=live)
+            self.assertTrue(generated)
+            self.assertEqual(picked.name, "2099-01-short-02-genuine")
+            self.assertTrue((apps / "2099-01-short-01-ghost.published.json").exists())
+            self.assertFalse((eps / "2099-01-short-01-ghost").exists())
+
+    def test_fuzzy_similar_title_does_not_retire_genuine(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            self._episode(eps, "2027-01-short-01-genuine", "Emergency Fund 6 Mahine Ka Buffer Plan")
+            live = [{"id": "VIDOTHER1", "title": "Emergency Fund Kaise Banayein Step By Step Guide",
+                     "privacy": "public", "published_at": "2026-12-01T00:00:00Z"}]
+            picked, _generated = select_or_generate_next_episode(
+                preferred_format="short", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=Path(tmp) / "no-bank.json", live_videos=live)
+            self.assertEqual(picked.name, "2027-01-short-01-genuine")
+            self.assertFalse((apps / "2027-01-short-01-genuine.published.json").exists())
+
+    def test_no_live_list_keeps_receipt_only_behavior(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            self._episode(eps, "2027-01-short-01-first", "First Episode Title")
+            picked, _generated = select_or_generate_next_episode(
+                preferred_format="short", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=Path(tmp) / "no-bank.json")
+            self.assertEqual(picked.name, "2027-01-short-01-first")
+
+
 class TestStringMetricsDoNotCrashThumbnail(unittest.TestCase):
     """A bank spec with shorthand string metrics ("FD 7%") crashed generate_thumbnail_svg with
     AttributeError and silently killed the 2026-12-27 Long prepare. Both the builder and the

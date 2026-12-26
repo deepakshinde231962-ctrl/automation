@@ -5,7 +5,12 @@ A pan that runs past the canvas shows black bars, so these tests pin both the mo
 import sys
 import pathlib
 
-import pytest
+try:
+    import pytest
+except ImportError:  # bare `unittest discover` without pytest installed must skip, not die
+    import unittest as _unittest
+
+    raise _unittest.SkipTest("pytest is not installed — install it (pip install pytest) or run via pytest")
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))

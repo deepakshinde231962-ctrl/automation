@@ -18,7 +18,9 @@ from __future__ import annotations
 
 import datetime as dt
 import json
+import os
 import re
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -340,12 +342,134 @@ def _review_marker_is_fresh(episode_id: str, approvals_dir: Path) -> bool:
     return (dt.datetime.now(dt.timezone.utc) - when) < dt.timedelta(hours=24)
 
 
+def _title_norm(text: Any) -> str:
+    """Normalized title for exact-match ghost detection; mirrors scripts/duplicate_guard.norm."""
+    try:
+        scripts_dir = str(Path(__file__).resolve().parents[2] / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        from duplicate_guard import norm as _guard_norm  # noqa: PLC0415
+
+        return _guard_norm(str(text or ""))
+    except Exception:
+        cleaned = re.sub(r"#\w+", " ", str(text or "").lower())
+        return " ".join(w for w in cleaned.split() if len(w) > 2)
+
+
+def _retire_live_ghosts(
+    live_videos: list[dict[str, Any]],
+    ep_root: Path,
+    app_root: Path,
+    bank_path: Path,
+) -> list[str]:
+    """Retire every already-live episode that has no receipt, in ONE pass.
+
+    Selection trusts `approvals/*.published.json`, so an episode that is live on the
+    channel but receipt-less (lost commit, pre-receipt upload) kept being re-selected
+    and burned whole publish slots on exact-title blocks at the gate — the 24-26 Dec
+    2026 stall. When the caller can see the live channel, prove those episodes live
+    here (exact normalized-title match only — never fuzzy, a genuine new video must
+    never be retired by resemblance) and write the reconciled receipt where selection
+    looks for it. Returns the retired episode ids. Never raises.
+    """
+    retired: list[str] = []
+    try:
+        live_by_norm: dict[str, dict[str, Any]] = {}
+        for video in live_videos or []:
+            if video.get("privacy") not in (None, "public"):
+                continue
+            key = _title_norm(video.get("title"))
+            video_id = str(video.get("id") or "")
+            if key and video_id:
+                live_by_norm.setdefault(key, video)
+        if not live_by_norm:
+            return retired
+
+        candidates: list[tuple[str, str]] = []  # (episode_id, title)
+        if ep_root.exists():
+            for ep_json in sorted(ep_root.glob("*/episode.json")):
+                try:
+                    ep_data = json.loads(ep_json.read_text(encoding="utf-8"))
+                except Exception:
+                    continue
+                candidates.append(
+                    (str(ep_data.get("episode_id", ep_json.parent.name)), str(ep_data.get("title", "")))
+                )
+        if bank_path.exists():
+            try:
+                bank = json.loads(bank_path.read_text(encoding="utf-8"))
+                for spec in bank.get("topics", []):
+                    slug = str(spec.get("slug") or "")
+                    if slug:
+                        candidates.append((slug, str(spec.get("title", ""))))
+            except Exception:
+                pass
+
+        seen: set[str] = set()
+        for ep_id, title in candidates:
+            if not ep_id or ep_id in seen:
+                continue
+            seen.add(ep_id)
+            if published_manifest_path(ep_id, app_root).exists():
+                continue
+            hit = live_by_norm.get(_title_norm(title))
+            if not hit:
+                continue
+            video_id = str(hit.get("id") or "")
+            receipt_path = published_manifest_path(ep_id, app_root)
+            receipt_path.parent.mkdir(parents=True, exist_ok=True)
+            receipt_path.write_text(
+                json.dumps(
+                    {
+                        "episode_id": ep_id,
+                        "youtube_video_id": video_id,
+                        "youtube_url": f"https://www.youtube.com/watch?v={video_id}",
+                        "privacy_status": "public",
+                        "published_at_utc": str(
+                            hit.get("published_at") or dt.datetime.now(dt.timezone.utc).isoformat()
+                        ),
+                        "source": "live_reconcile_selection",
+                        "cleaned_up": False,
+                    },
+                    indent=2,
+                    ensure_ascii=False,
+                )
+                + "\n",
+                encoding="utf-8",
+            )
+            retired.append(ep_id)
+            print(
+                f"[live-reconcile] retired already-live {ep_id} -> {video_id} "
+                "(receipt written; selection will skip it)"
+            )
+    except Exception as exc:  # noqa: BLE001 - bookkeeping must never break selection
+        print(f"[live-reconcile] skipped ({type(exc).__name__}: {exc}) — receipt-based selection continues")
+    return retired
+
+
+def _fetch_live_videos_failopen() -> list[dict[str, Any]] | None:
+    """Best-effort live-channel fetch for ghost retirement. None on any failure."""
+    try:
+        scripts_dir = str(Path(__file__).resolve().parents[2] / "scripts")
+        if scripts_dir not in sys.path:
+            sys.path.insert(0, scripts_dir)
+        import channel_doctor_dupes as _doc  # noqa: PLC0415
+
+        videos = _doc.all_uploads(_doc.client())
+        print(f"[live-reconcile] fetched {len(videos)} live videos for ghost check")
+        return videos
+    except Exception as exc:  # noqa: BLE001 - fail open to receipt-based selection
+        print(f"[live-reconcile] live fetch unavailable ({type(exc).__name__}: {exc}) — receipt-based selection continues")
+        return None
+
+
 def select_or_generate_next_episode(
     preferred_format: str | None = None,
     episodes_dir: Path | None = None,
     approvals_dir: Path | None = None,
     topic_bank_path: Path | None = None,
     include_already_queued: bool = False,
+    live_videos: list[dict[str, Any]] | None = None,
 ) -> tuple[Path, bool]:
     """Return `(episode_dir, newly_generated)` for the next unposted episode.
 
@@ -356,6 +480,11 @@ def select_or_generate_next_episode(
     ep_root = episodes_dir or EPISODES_DIR
     app_root = approvals_dir or APPROVALS_DIR
     bank_path = topic_bank_path or TOPIC_BANK_PATH
+
+    # 0. Live-aware: if the caller can see the channel, retire ALL already-live
+    #    receipt-less episodes up front so selection never hands out a ghost.
+    if live_videos:
+        _retire_live_ghosts(live_videos, ep_root, app_root, bank_path)
 
     # 1. Check existing episode folders first
     if ep_root.exists():
@@ -500,11 +629,20 @@ def prepare_daily_episode(
 
     newly_generated = False
     if episode_dir is None:
+        # Opt-in live-aware selection (factory workflow sets this): when runtime
+        # YouTube credentials are present, retire already-live receipt-less ghosts
+        # before picking, so a ghost can never burn a publish slot. Fail-open.
+        live_videos = (
+            _fetch_live_videos_failopen()
+            if os.environ.get("DEEP_EXPLAINS_LIVE_RECONCILE") == "1"
+            else None
+        )
         episode_dir, newly_generated = select_or_generate_next_episode(
             preferred_format=preferred_format,
             episodes_dir=ep_root,
             approvals_dir=app_root,
             topic_bank_path=topic_bank_path,
+            live_videos=live_videos,
         )
 
     ep_json = episode_dir / "episode.json"
