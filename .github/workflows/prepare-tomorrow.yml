@@ -54,6 +54,9 @@ jobs:
         env:
           INPUT_DIR: ${{ inputs.episode_dir }}
           INPUT_DATE: ${{ inputs.publish_on }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
         run: |
           python3 - <<'PY'
           import datetime as dt, json, os, pathlib
@@ -68,17 +71,42 @@ jobs:
           explicit = (os.environ.get("INPUT_DIR") or "").strip().strip("/")
 
           pick = ""
+          reconciled = 0
           if explicit:
               pick = pathlib.Path(explicit).name
           else:
-              # Prefer an unpublished episode whose id matches tomorrow's format.
+              # Prefer an unpublished episode whose id matches tomorrow's format - but skip episodes
+              # that are ALREADY LIVE without a receipt. Receipt-only selection kept handing prepare
+              # the same ghost every day (rendered, then blocked at the publish gate), and 13 ghosts
+              # queued ahead of the genuine episodes burned 2026-12-24/25 entirely. One live read per
+              # run retires every ghost it passes (receipt written here, committed by a later step);
+              # any API failure falls back to the old first-unpublished pick, never to no pick.
+              candidates = []
               for folder in sorted(pathlib.Path("episodes").glob("*/")):
                   if not (folder / "episode.json").exists() or folder.name in published:
                       continue
                   ep = json.loads((folder / "episode.json").read_text(encoding="utf-8"))
                   if str(ep.get("format", "")).lower() == fmt:
-                      pick = folder.name
-                      break
+                      candidates.append(ep)
+              live = None
+              try:
+                  import sys as _sys
+                  _sys.path.insert(0, "scripts"); _sys.path.insert(0, "src")
+                  import channel_doctor_dupes as _doc
+                  import duplicate_guard as _dg
+                  live = _doc.all_uploads(_doc.client())
+              except BaseException as exc:
+                  print(f"live check unavailable ({type(exc).__name__}) - picking first unpublished as before")
+              for ep in candidates:
+                  if live is not None:
+                      hit = _dg.already_published(ep, live)
+                      if hit:
+                          _dg._record_reconciled_receipt(ep, hit)
+                          reconciled += 1
+                          print(f"  already live ({hit['id']}) - retired {ep.get('episode_id')}, trying next")
+                          continue
+                  pick = str(ep.get("episode_id") or "")
+                  break
 
           out = pathlib.Path(os.environ["GITHUB_OUTPUT"])
           with out.open("a") as fh:
@@ -87,6 +115,7 @@ jobs:
               fh.write(f"weekday={day.strftime('%A')}\n")
               fh.write(f"episode_id={pick}\n")
               fh.write(f"explicit={'true' if explicit else 'false'}\n")
+              fh.write(f"reconciled={reconciled}\n")
           print(f"publish date : {day} ({day.strftime('%A')}) -> {fmt}")
           print(f"episode      : {pick or '(none ready — will generate one)'}")
           PY
@@ -151,6 +180,21 @@ jobs:
           fi
           gh release upload "$TAG" "$ZIP" --clobber
           echo "stored as release asset: $TAG / $(basename "$ZIP")"
+
+      - name: Commit reconciled receipts from the live-aware pick
+        if: steps.plan.outputs.reconciled != '' && steps.plan.outputs.reconciled != '0'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Receipts the plan step wrote for already-live episodes must reach origin/main, or the
+          # next run picks the same ghosts again. Scoped to approvals/ only.
+          git config user.name "deep-explains-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add approvals/
+          git diff --cached --quiet && exit 0
+          git commit -m "chore: reconciled receipts for already-live episodes [skip ci]"
+          git pull --rebase --autostash -q || true
+          git push || echo "push failed (next factory slot will reconcile again)"
 
       - name: Tell the owner
         if: always()

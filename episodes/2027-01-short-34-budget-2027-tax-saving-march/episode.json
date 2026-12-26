@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-34-budget-2027-tax-saving-march",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "March में Tax बचाने की हड़बड़ी = ₹15 Lakh का Loss! 3 Smart Checks",
+  "ab_title_variants": [
+    "Jan–March Tax Proof Season: 80C के नाम पर ये 1 गलती लाखों डुबो देती है!",
+    "HR को Investment Proof देना है? खराब Policy मत लेना — ये 3 बेहतर Options देखो!"
+  ],
+  "thumbnail": {
+    "badge": "TAX SEASON ALERT",
+    "headline": "MARCH TAX TRAP!",
+    "subheadline": "हड़बड़ी में ग़लत Policy मत लेना",
+    "metric_left": {
+      "label": "PANIC POLICY",
+      "value": "5% Return",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "ELSS / PPF",
+      "value": "7.1%–12%",
+      "tone": "safe"
+    }
+  },
+  "description": "March में Tax बचाने की हड़बड़ी = ₹15 Lakh का Loss! 3 Smart Checks\n\n₹15 Lakh के पीछे का असली गणित: जनवरी से मार्च के बीच सबसे ज़्यादा Miss-Selling होती है Old Regime में EPF + Term Plan + ELSS Direct SIP सबसे साफ़ रास्ता है Tax Proof Season के 3 स्मार्ट कदम ₹1.5 Lakh Tax Saving: Panic Policy vs Smart Options हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपने कभी Tax बचाने की जल्दबाज़ी में कोई Policy खरीदी जिसका बाद में पछतावा हुआ?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "tax saving tips india march",
+    "section 80c mistakes hindi",
+    "elss vs endowment policy",
+    "hr investment proof india",
+    "deep explains",
+    "tax saving tips india",
+    "80c 80d deduction hindi",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "क्या आपने कभी Tax बचाने की जल्दबाज़ी में कोई Policy खरीदी जिसका बाद में पछतावा हुआ?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "TAX SEASON ALERT",
+      "headline": "HR ने Tax Proof माँगा और आपने 15 साल की खराब Policy ले ली?",
+      "subtext": "जनवरी से मार्च के बीच सबसे ज़्यादा Miss-Selling होती है",
+      "counter_from": 0,
+      "counter_to": 150000,
+      "accent": "danger",
+      "narration": "क्या जनवरी-फरवरी आते ही एचआर से इन्वेस्टमेंट प्रूफ़ का ईमेल आ गया है? सावधान! इसी समय बैंक और एजेंट टैक्स बचाने के नाम पर सबसे ज़्यादा पाँच परसेंट रिटर्न वाली लंबी पॉलिसीज़ बेचते हैं।",
+      "caption": "Jan–March में Tax Proof की हड़बड़ी = सबसे बड़ा Miss-Selling Trap!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹1.5 Lakh Tax Saving: Panic Policy vs Smart Options",
+      "left_label": "15-Year Endowment Policy",
+      "left_value": "5% रिटर्न + 15 साल Lock-In",
+      "left_pct": 42,
+      "right_label": "ELSS Direct / PPF / VPF",
+      "right_value": "कम Lock-In + ज़्यादा Wealth!",
+      "right_pct": 94,
+      "accent": "gold",
+      "narration": "पैंतालीस हज़ार टैक्स बचाने के चक्कर में अगर आप पंद्रह साल तक हर साल डेढ़ लाख खराब पॉलिसी में फँसाते हैं, तो आप पंद्रह लाख से ज़्यादा वेल्थ खो देते हैं। पहले यह भी जांचें कि क्या आप न्यू टैक्स रेजीम में हैं — क्योंकि न्यू रेजीम में एटीसी के लिए कुछ ख़रीदने की ज़रूरत ही नहीं होती!",
+      "caption": "New Tax Regime में हैं? तो 80C के लिए कुछ खरीदने की ज़रूरत ही नहीं!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "APRIL PLANNING RULE",
+      "headline": "Tax Planning मार्च में नहीं — अप्रैल में SIP की तरह शुरू होती है!",
+      "stamp": "PLAN TAX IN APRIL",
+      "subtext": "Old Regime में EPF + Term Plan + ELSS Direct SIP सबसे साफ़ रास्ता है",
+      "accent": "danger",
+      "narration": "अगर आप ओल्ड टैक्स रेजीम में हैं, तो पहले देखें कि आपका ईपीएफ़, बच्चों की ट्यूशन फ़ीस और होम लोन प्रिंसिपल पहले ही डेढ़ लाख की सीमा पूरी कर रहा है या नहीं। बचा हिस्सा ईएलएसएस डायरेक्ट फंड या पीपीएफ में डालें।",
+      "caption": "पहले अपना EPF + Tuition Fee + Term Plan जोड़कर 80C Limit चेक करें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Tax Proof Season के 3 स्मार्ट कदम",
+      "items": [
+        "1. पहले तय करें Old vs New Regime — New में 80C ज़रूरी नहीं",
+        "2. Old Regime में बचे 80C के लिए Direct ELSS (3-yr lock-in) या PPF चुनें",
+        "3. कभी किसी एजेंट के दबाव में 10–15 साल की Policy न लें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "अप्रैल से ही अपनी टैक्स बचत को मासिक एसआईपी में बाँट दें, ताकि अगले साल मार्च में कोई आपको ग़लत प्लान न बेच सके।",
+      "caption": "अप्रैल से Monthly Tax Plan बनाओ — मार्च की हड़बड़ी ख़त्म!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने कभी मार्च में टैक्स बचाने के लिए जल्दबाज़ी में कोई पॉलिसी ली है? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "UrU7SPU0SCc",
+          "title": "₹10 Lakh FD का असली Return ₹0?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
