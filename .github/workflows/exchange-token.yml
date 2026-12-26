@@ -90,6 +90,7 @@ jobs:
 
           rt = (tok or {}).get("refresh_token")
           installed = False
+          payload_json = None
           if rt:
               emit(f"REFRESH TOKEN OK len={len(rt)} prefix={rt[:12]}... (MASKED — payload kabhi issue/log me nahi jayega)")
               payload = {
@@ -100,6 +101,7 @@ jobs:
                   "client_secret": csec,
                   "scopes": (tok.get("scope") or "").split(),
               }
+              payload_json = json.dumps(payload, indent=2)
               # Seedha secret install (install-token workflow wala hi tareeka),
               # payload kahin print/post nahi hota.
               try:
@@ -144,7 +146,17 @@ jobs:
                       emit(f"token-check dispatch note: {type(e).__name__}")
 
           title = "[TOKEN] renewed OK (masked)" if installed else "[TOKEN] exchange result"
-          md = f"### OAuth exchange result\n\n```\n" + "\n".join(lines) + "\n```\n"
+          if payload_json and not installed:
+              # Sirf JSON wala code-box: owner Copy button dabayega to exact JSON paste hoga
+              # (pichli baar poora log copy ho gaya tha aur secret kharab hua tha).
+              md = ("### Token install \u2014 sirf neeche wala code-box copy karo\n\n"
+                    "Neeche wale code block par **Copy** button dabao (usme sirf JSON hai). "
+                    "Phir GitHub Settings \u2192 Secrets and variables \u2192 Actions \u2192 "
+                    "**YOUTUBE_TOKEN_JSON** kholo, purani value delete karke paste karo, "
+                    "Update secret dabao. Paste ke baad pehla character `{` hona chahiye.\n\n"
+                    "```json\n" + payload_json + "\n```\n")
+          else:
+              md = f"### OAuth exchange result\n\n```\n" + "\n".join(lines) + "\n```\n"
           req = urllib.request.Request(
               f"https://api.github.com/repos/{os.environ['REPO']}/issues",
               data=json.dumps({"title": title, "body": md}).encode(),
