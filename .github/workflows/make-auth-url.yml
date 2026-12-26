@@ -1,0 +1,77 @@
+name: Make Google consent link (owner tap-karo flow)
+# Owner script nahi chala sakta (phone-only) — ye workflow stored credentials
+# secret se client_id padh kar ek consent URL banata hai aur issue me daalta hai.
+# client_id SECRET nahi hai (browser URL me waise bhi dikhta hai), isliye URL
+# issue me public rakhna safe hai. Owner link kholta hai, channel account se
+# consent deta hai, localhost redirect se `code` copy karke
+# "Exchange OAuth code for refresh token" workflow me paste karta hai.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  make-url:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Build consent URL and post issue
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, urllib.parse, urllib.request
+
+          raw = os.environ.get("YOUTUBE_CREDENTIALS_JSON", "")
+          if not raw.strip():
+              raise SystemExit("YOUTUBE_CREDENTIALS_JSON secret missing — cannot build consent link")
+          cfg = json.loads(raw)
+          body = cfg.get("installed") or cfg.get("web") or cfg
+          cid = body["client_id"]
+
+          params = {
+              "client_id": cid,
+              "redirect_uri": "http://localhost:8123/",
+              "response_type": "code",
+              "scope": " ".join([
+                  "https://www.googleapis.com/auth/youtube.upload",
+                  "https://www.googleapis.com/auth/youtube",
+              ]),
+              "access_type": "offline",
+              "prompt": "consent",
+              "include_granted_scopes": "true",
+          }
+          url = "https://accounts.google.com/o/oauth2/v2/auth?" + urllib.parse.urlencode(params)
+          print(url)
+
+          md = (
+              "### Google consent link (owner ke liye — 2 minute ka kaam)\n\n"
+              "1. Neeche wala link **channel wale Google account** se kholo (wahi account jo "
+              "@DeepExplainsOfficial chalata hai).\n"
+              "2. **Allow / Continue** dabao. Agar \"Access blocked\" aaye to **Advanced → "
+              "Go to Deep Explains (unsafe)** par tap karo.\n"
+              "3. Browser `http://localhost:8123/?code=...` par jayega aur error page dega — "
+              "**ye normal hai, ghabrana nahi**. Upar URL bar me `code=` ke baad wali lambi "
+              "string copy karo (`code=` se `&` tak).\n"
+              "4. Actions → **Exchange OAuth code for refresh token** → ▶ Run workflow → "
+              "code paste karo (client_secret wala box KHALI chhod sakte ho) → naya token "
+              "auto-install ho jayega.\n\n"
+              f"**Consent link:** {url}\n"
+          )
+          req = urllib.request.Request(
+              f"https://api.github.com/repos/{os.environ['REPO']}/issues",
+              data=json.dumps({
+                  "title": "[AUTH] Google consent link — owner tap karo",
+                  "body": md,
+              }).encode(),
+              method="POST",
+              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                       "Accept": "application/vnd.github+json",
+                       "Content-Type": "application/json"})
+          with urllib.request.urlopen(req, timeout=25) as r:
+              print("posted issue:", json.loads(r.read()).get("html_url"))
+          PY

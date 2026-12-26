@@ -1,4 +1,9 @@
 name: Exchange OAuth code for refresh token
+# Owner sirf `code` paste karta hai. client_secret_b64 OPTIONAL hai — khaali
+# chhodne par workflow stored YOUTUBE_CREDENTIALS_JSON secret use karta hai
+# (phone-only owner ke liye base64 jhanjhat khatm). Naya token payload issue
+# me KABHI nahi likha jata (purane #192/#194 issues me secret public para tha,
+# isliye ye workflow seedha secret install karke sirf masked report post karta hai).
 on:
   workflow_dispatch:
     inputs:
@@ -6,12 +11,14 @@ on:
         description: "Authorization code from the localhost callback URL"
         required: true
       client_secret_b64:
-        description: "base64 of the client_secret JSON"
-        required: true
+        description: "OPTIONAL: base64 of client_secret JSON (empty = stored secret use hoga)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
   issues: write
+  actions: write
 
 jobs:
   exchange:
@@ -22,12 +29,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: pip install --no-cache-dir requests
+      - run: pip install --no-cache-dir requests pynacl
 
-      - name: Exchange and report (single process)
+      - name: Exchange, install secret, report masked
         env:
           CODE: ${{ inputs.code }}
           CS_B64: ${{ inputs.client_secret_b64 }}
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           REPO: ${{ github.repository }}
         run: |
@@ -40,11 +48,23 @@ jobs:
               print(s, flush=True)
               lines.append(s)
 
-          cfg = json.loads(base64.b64decode(os.environ["CS_B64"]).decode())
+          def load_cfg():
+              raw_b64 = (os.environ.get("CS_B64") or "").strip()
+              if raw_b64:
+                  return json.loads(base64.b64decode(raw_b64).decode())
+              raw = (os.environ.get("YOUTUBE_CREDENTIALS_JSON") or "").strip()
+              if not raw:
+                  raise SystemExit("no client_secret_b64 input and no stored credentials secret")
+              try:
+                  return json.loads(raw)
+              except Exception:
+                  return json.loads(base64.b64decode(raw).decode())
+
+          cfg = load_cfg()
           body = cfg.get("installed") or cfg.get("web") or cfg
           cid, csec = body["client_id"], body["client_secret"]
           emit(f"client_id: {cid[:34]}...")
-          emit(f"redirect_uri: http://localhost:8123/")
+          emit("redirect_uri: http://localhost:8123/")
 
           data = urllib.parse.urlencode({
               "code": os.environ["CODE"],
@@ -69,9 +89,9 @@ jobs:
               emit(f"TRANSPORT ERROR {type(e).__name__}: {e}")
 
           rt = (tok or {}).get("refresh_token")
+          installed = False
           if rt:
-              emit("")
-              emit(f"REFRESH TOKEN OK  len={len(rt)}  prefix={rt[:16]}...")
+              emit(f"REFRESH TOKEN OK len={len(rt)} prefix={rt[:12]}... (MASKED — payload kabhi issue/log me nahi jayega)")
               payload = {
                   "token": tok.get("access_token"),
                   "refresh_token": rt,
@@ -80,25 +100,53 @@ jobs:
                   "client_secret": csec,
                   "scopes": (tok.get("scope") or "").split(),
               }
-              emit("")
-              emit("TOKEN_JSON_BEGIN")
-              emit(json.dumps(payload, indent=2))
-              emit("TOKEN_JSON_END")
+              # Seedha secret install (install-token workflow wala hi tareeka),
+              # payload kahin print/post nahi hota.
+              try:
+                  import nacl.encoding, nacl.public
+                  repo = os.environ["REPO"]
+                  hdr = {"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                         "Accept": "application/vnd.github+json"}
+                  base = f"https://api.github.com/repos/{repo}/actions/secrets"
+                  with urllib.request.urlopen(urllib.request.Request(f"{base}/public-key", headers=hdr), timeout=30) as r:
+                      key = json.loads(r.read())
+                  value = json.dumps(payload).encode()
+                  pk = nacl.public.PublicKey(key["key"].encode(), nacl.encoding.Base64Encoder())
+                  enc = base64.b64encode(nacl.public.SealedBox(pk).encrypt(value)).decode()
+                  req = urllib.request.Request(
+                      f"{base}/YOUTUBE_TOKEN_JSON",
+                      data=json.dumps({"encrypted_value": enc, "key_id": key["key_id"]}).encode(),
+                      method="PUT", headers={**hdr, "Content-Type": "application/json"})
+                  with urllib.request.urlopen(req, timeout=30) as r:
+                      installed = (r.status == 201 or r.status == 204)
+                  emit(f"YOUTUBE_TOKEN_JSON secret installed: {installed}")
+              except Exception as e:
+                  emit(f"secret install FAILED: {type(e).__name__}: {e}")
+              if installed:
+                  try:
+                      req = urllib.request.Request(
+                          f"https://api.github.com/repos/{os.environ['REPO']}/actions/workflows/token-check.yml/dispatches",
+                          data=json.dumps({"ref": "main"}).encode(), method="POST",
+                          headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                                   "Accept": "application/vnd.github+json",
+                                   "Content-Type": "application/json"})
+                      with urllib.request.urlopen(req, timeout=30) as r:
+                          emit(f"token-check dispatched: HTTP {r.status}")
+                  except Exception as e:
+                      emit(f"token-check dispatch note: {type(e).__name__}")
 
-          body_md = "\n".join(lines)
-          md = f"### OAuth exchange result\n\n```\n{body_md}\n```\n"
+          title = "[TOKEN] renewed OK (masked)" if installed else "[TOKEN] exchange result"
+          md = f"### OAuth exchange result\n\n```\n" + "\n".join(lines) + "\n```\n"
           req = urllib.request.Request(
               f"https://api.github.com/repos/{os.environ['REPO']}/issues",
-              data=json.dumps({"title": "[TOKEN] exchange result",
-                               "body": md}).encode(),
+              data=json.dumps({"title": title, "body": md}).encode(),
               method="POST",
               headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}",
                        "Accept": "application/vnd.github+json",
                        "Content-Type": "application/json"})
           try:
               with urllib.request.urlopen(req, timeout=25) as r:
-                  n = json.loads(r.read()).get("number")
-                  print(f"\nposted issue #{n}", flush=True)
+                  print(f"\nposted masked issue #{json.loads(r.read()).get('number')}", flush=True)
           except Exception as e:
               print(f"\nissue post failed: {e}", flush=True)
           PY
