@@ -5104,6 +5104,262 @@
           "caption": "FD kab sahi hai — 4 practical rules"
         }
       ]
+    },
+    {
+      "slug": "2027-01-long-17-rent-vs-buy-india-15yr-math",
+      "format": "long",
+      "title": "Rent ₹25K vs Buy ₹80 Lakh Flat: 15 साल में असली जीता कौन? (Poora Hisaab)",
+      "ab_title_variants": [
+        "₹25,000 Rent 15 साल = ₹65 Lakh! Flat खरीदना सच में सही है?",
+        "Rent vs Buy India: EMI, Down Payment aur SIP — 15 साल का Full Math"
+      ],
+      "badge": "GHAR KA SACH",
+      "thumb_headline": "Rent vs Buy = KD?",
+      "thumb_subheadline": "15 साल का poora hisaab",
+      "metric_left": {
+        "label": "15 SAAL RENT",
+        "value": "₹65 Lakh",
+        "tone": "danger"
+      },
+      "metric_right": {
+        "label": "FLAT VALUE",
+        "value": "₹1.9 Cr+",
+        "tone": "safe"
+      },
+      "tags": [
+        "rent vs buy india hindi",
+        "ghar khareedna chahiye ya rent",
+        "home loan emi math hindi",
+        "flat 80 lakh emi calculator",
+        "rent pe rehna vs ghar lena",
+        "property investment india",
+        "deep explains"
+      ],
+      "pinned_comment": "आप rent par hain ya apne flat me? Sheher aur rent/EMI comment me likhein — hisaab wahi se milega.",
+      "chapters": [
+        {
+          "id": "ch1_hook",
+          "duration": 110,
+          "layout": "shock_hero",
+          "badge": "SHOCKING MATH",
+          "headline": "15 साल Rent = ₹65 Lakh Gayab?",
+          "subtext": "Flat lena kab sahi, kab galat?",
+          "counter_from": 6500000,
+          "counter_to": 8000000,
+          "accent": "gold",
+          "caption": "Rent vs Buy • 15-year math • poora hisaab",
+          "narration": "Pachchis hazaar rupaye mahina rent. Pandraah saal. Kaun sa number dimaag mein aata hai? Zyadatar log kehte hain — paine... matlab pachchis hazaar guna baarah guna pandraah — panchchalis lakh. Lekin rent har saal badhta hai. Paanch percent ki badhotri ke saath pandraah saal mein kul rent lagbhag paisanth lakh rupaye ho jata hai. Paisanth lakh — ek flat ki aadhi keemat, hawa mein. Isi liye saval uthhhta hai: kya apna flat lena hi sahi jawab hai? Lekin ruko. Flat lene mein bhi chhupe kharche hain — down payment, registration, maintenance, aur pandraah saal ki EMI ka pahad. Aaj hum dono taraf ka poora hisaab kholenge — koi broker nahi, koi builder nahi, sirf ganit. Aur aakhir mein ek saaf jawab milega ki aapke liye rent sahi hai ya buy — kyunki jawab salary par nahi, aapke sheher aur aapke saalon par nirbhar hai. Ek asal example lete hain. Pune mein ek 2BHK ka rent pachchis hazaar hai, aur wahi flat khareedne par keemat lagbhag assi lakh aati hai. Agar aapki tankha nabbe hazaar rupaye hai, to flat lene par EMI ke baad haath mein sirf battis hazaar bachega — ghar kharcha, bijli, aur emergency ke liye. Rent par rehte hue wahi nabbe hazaar tankha mein pachchis hazaar rent jaata hai aur saath hazaar se zyada aapke paas rehta hai. Yehi antar hai jo aage ke pandraah saalon mein lakhon mein badal jata hai. Isi liye hum aaj poora hisaab ek hi vyakti par chalenge — taaki aap apne numbers usi mein daal sako."
+        },
+        {
+          "id": "ch2_rent_math",
+          "duration": 112,
+          "layout": "split_compare",
+          "badge": "STEP 1 — RENT KA TOTAL",
+          "headline": "₹25K × 15 Saal ≈ ₹65 Lakh",
+          "left_label": "Flat Rent (5% Hike)",
+          "left_value": "₹65 Lakh",
+          "left_pct": 100,
+          "right_label": "Security Deposit",
+          "right_value": "₹1.25 Lakh",
+          "right_pct": 20,
+          "accent": "danger",
+          "caption": "15 years rent ≈ ₹65 lakh out",
+          "narration": "Step ek: rent ka asal total. Pachchis hazaar se shuru karo. Har saal paanch percent badhotri maano — ye Bharat ke bade sheharon ka aam hisaab hai. Pehle saal teen lakh, dusre saal teen lakh pandraah hazaar... pandraah saal jodo to kul lagbhag paisanth lakh rupaye banta hai. Iske upar security deposit — aam taur par pachpan... matlab do mahine ke rent ke barabar, lagbhag sawa lakh. Deposit wapas mil jata hai, maano use ek taraf. Asal nuksaan paisanth lakh hai jo gaya — uske badle mein mila rehne ka sukh, badalne ki aazadi, aur sheher badalne ki suvidha. Lekin dhyan do: is paisanth lakh mein se ek paisa bhi aapka asset nahi bana. Flat mein jo paisa jata hai, uska bada hissa asset banta hai. Fark yahi se shuru hota hai — lekin flat wala hisaab bhi itna seedha nahi hai, aage dekho. Ek baat aur dhyaan dene wali hai. Rent badhne ki raftaar sheher-dar-sheher alag hoti hai. IT hubs mein paanch se saat percent badhotri aam hai, chhote sheharon mein teen-chaar percent. Agar badhotri saat percent ho jaye to pandraah saal ka total rent sattar lakh ko paar kar jata hai. Lekin uljhan ye hai ki rent badhna aapke haath mein nahi hai — makaan maalak jab chahe badha sakta hai. Dusri baat: rent ke saath-saath aap chaaho to sheher ke behtar hisse mein shift ho sakte ho, school ke paas ja sakte ho, ya badi jagah le sakte ho — ye aazadi bhi ek keemat rakhti hai, chahe uska bill na aata ho."
+        },
+        {
+          "id": "ch3_buy_cost",
+          "duration": 115,
+          "layout": "comparison_cards",
+          "badge": "STEP 2 — BUY KA TOTAL",
+          "headline": "₹80L Flat ke Peeche ₹1.4 Cr?",
+          "left_label": "Down Payment 20%",
+          "left_value": "₹16 Lakh",
+          "left_pct": 35,
+          "right_label": "Loan 80% EMI",
+          "right_value": "₹57,600/माह",
+          "right_pct": 80,
+          "accent": "gold",
+          "caption": "Flat ke peeche chhupe kharche",
+          "narration": "Step do: flat khareedne ka poora bill. Assi lakh ka flat — bees percent down payment matlab solah lakh rupaye pehle din niklenge. Baaki chausath lakh loan, nau percent byaaj, bees saal ki muddat par EMI banti hai lagbhag sataavan hazaar chhah sau rupaye — rent se duguni se zyada. Aur ye sirf shuruaat hai. Registration aur stamp duty par lagbhag chhah-saat lakh. Society maintenance, property tax, aur kabhi-kabhi lift-repair jaise kharche alag. Pandraah saal mein EMI ki kul rakam paune ek crore se upar chali jayegi — haan, usmein asal mool bhi ghatega, lekin jeb se nikalne wala paisa itna hi hai. To sawal seedha hai: kya aapki salary sataavan hazaar ki EMI aur baaki kharche aaram se jhel sakti hai? Agar EMI salary ke tees percent se upar jaati hai, to flat asset nahi, bojh ban jata hai. Yehisaan har khareeddar ko pehle karna chahiye. Registration aur stamp duty ke alava ek kharcha aur chhupa hota hai — griha pravesh, interiors, aur pehle saal ki marammat. Naye flat mein ghuste hi aksar do-teen lakh rupaye furniture aur setup par chale jaate hain. Maintenance har saal badhta hai — paanch hazaar mahina aaj hai to pandraah saal mein aath-nau hazaar ho jayega. Aur sabse bada chhupa kharcha: down payment ke liye jama ki hui rakam par jo byaaj aap kama sakte the, wo gaya. Solah lakh rupaye agar saat percent FD mein rehte to pandraah saal mein lagbhag adtais lakh ban jaate. Flat lene ka matlab sirf EMI nahi hai — matlab hai chaar-paanch jagah se paise nikaalna. Isiliye pehle saal ka poora cash-flow kagaz par likhna sabse zaroori kadam hai."
+        },
+        {
+          "id": "ch4_invest_compare",
+          "duration": 118,
+          "layout": "split_compare",
+          "badge": "STEP 3 — INVEST WALA HISAB",
+          "headline": "Bacha Hua Paisa Invest Karo To?",
+          "left_label": "Rent + SIP Gap",
+          "left_value": "₹32K/माह",
+          "left_pct": 55,
+          "right_label": "Flat Value 15Y",
+          "right_value": "₹1.9 Cr+",
+          "right_pct": 100,
+          "accent": "safe",
+          "caption": "Rent bacha kar invest — doosra rasta",
+          "narration": "Step teen: wo hisaab jo aksar bhool jate hain. Agar aap rent par rehte ho aur har mahine EMI aur rent ke antar — lagbhag battis hazaar rupaye — SIP mein daalte ho, to pandraah saal mein baarah percent return par ye rakam ek crore ke aas-paas ban sakti hai. Dusri taraf flat: agar uski keemat chhah percent saal badhe, to assi lakh ka flat pandraah saal mein lagbhag ek karod nabbe lakh ka ho jayega. Lekin us flat par abhi bhi loan bacha hoga — lagbhag adtis lakh. Matlab hisse ki sad... matlab aapki equity lagbhag dedh crore. Ye numbers dikhate hain ki dono raste paise bana sakte hain — flat zyada jeetta hai jab aap wahin lambe samay tak rehte ho aur keemat badhti rehti hai; rent jeetta hai jab aap sheher badalte ho, job badalti hai, ya bacha hua paisa waqai invest karte ho. Asli jeet paisa invest karne wale ki hoti hai, rent ya buy ki nahi. Ab ek aur pehlu samjho — tax ka fayda. Home loan par byaaj aur mool par tax chhoot milti hai, jisse EMI ka asal bojh thoda halka padta hai. Lekin ye fayda unhi ko milta hai jin ki tax slab unchi hai aur jo purani tax regime mein hain. Nayi regime mein ye fayda lagbhag gayab hai. Dusri taraf rent par rehne wale ko HRA ka fayda mil sakta hai agar office HRA deta hai. Matlab dono taraf tax ka khel hai — apni regime dekh kar hisaab lagana padega. Aur ek baat: flat ki keemat hamesha nahi badhti. Kisi area mein supply zyada aane par keemat saalon tak wahin ruki rehti hai. Isiliye chhah percent appreciation ek anumaan hai, guarantee nahi — aur yahi anumaan poore buy wale hisaab ki neev hai."
+        },
+        {
+          "id": "ch5_verdict",
+          "duration": 120,
+          "layout": "comparison_cards",
+          "badge": "STEP 4 — FAISLA KAB",
+          "headline": "5-7 Saal Wahi Rukoge? Buy Socho",
+          "left_label": "Rent Sahi Kab",
+          "left_value": "Job/Sheher Badle",
+          "left_pct": 60,
+          "right_label": "Buy Sahi Kab",
+          "right_value": "7+ Saal Stay",
+          "right_pct": 85,
+          "accent": "gold",
+          "caption": "Stay duration hi faisla hai",
+          "narration": "Step chaar: faisle ka asli rule. Flat khareedne ke pehle paanch-saat saal mein aap jo bharte ho, uska zyada hissa byaaj jata hai, mool bahut kam ghatta hai. Agar aap paanch saal mein sheher badal lo, to registration, brokerage aur resale ka nuksaan mila kar flat aapko rent se mehenga padega. Isiliye pehla sawal keemat nahi hai — pehla sawal hai, aap is sheher mein, is job mein, kitne saal rukoge? Agar jawab saat saal se zyada hai, EMI salary ke tees percent ke andar hai, aur down payment ke baad bhi chhah mahine ka emergency fund bacha hai — tab buy socho. Agar jawab anishchit hai, job transfer wali hai, ya salary abhi badh rahi hai — rent par raho aur antar wala paisa invest karo. Rent ko haar mat samjho; galat samay par buy karna asal haar hai, kyunki flat bechna loan bandhne se zyada mushkil hota hai. Ab ek asal paristhiti dekhte hain. Rohit ki tankha nabbe hazaar hai, Pune mein rent par rehta hai, aur har mahine battis hazaar SIP karta hai. Uska dost Amit ne assi lakh ka flat liya, EMI sataavan hazaar bharta hai, aur SIP zero hai. Pandraah saal baad dono ke paas kya hoga? Rohit ke paas ek crore ke aas-paas ka portfolio hoga jo wo kahin bhi le ja sakta hai. Amit ke paas ek flat hoga jiki keemat dedh crore ho sakti hai, lekin loan bhi chalis lakh bacha hoga aur use wahi sheher, wahi job pakadna padega. Dono ne galat nahi kiya — dono ne apne jeevan ke hisaab se faisla liya. Fark sirf itna hai ki Rohit ka paisa liquid hai aur Amit ka paisa deewaron mein bandha hai. Aapko kaunsa bandhan aur kaun si aazadi suit karti hai — yahi asal sawal hai."
+        },
+        {
+          "id": "ch6_checklist",
+          "duration": 108,
+          "layout": "checklist_cta",
+          "badge": "FINAL CHECKLIST",
+          "headline": "Buy se Pehle 4 Check Pakke",
+          "accent": "safe",
+          "caption": "Buy decision — 4 pakke checks",
+          "cta": "Apna hisaab aaj likhein",
+          "items": [
+            "1. 7+ saal wahin rukoge — tabhi buy socho",
+            "2. EMI salary ke 30% ke andar rakho",
+            "3. Down payment ke baad 6 mahine ka fund bacha?",
+            "4. Rent par ho to antar wala paisa SIP me daalo"
+          ],
+          "narration": "Aakhiri checklist khol lo. Ek: saat saal se zyada wahin rukoge — tabhi buy ka matlab banta hai. Do: EMI hamesha salary ke tees percent ke andar rakho, chahe flat thoda chhota kyun na ho. Teen: down payment ke baad chhah mahine ka emergency fund bacha hai ya nahi — agar zero ho gaya, to flat lene ka matlab ek museebat par dusri museebat bulana hai. Chaar: rent par ho to sharam nahi — antar wala paisa har mahine invest karo, wahi paisa future ka down payment banega. To faisla ab aapke haath mein hai: ya to saat saal ka ghar khareedo, ya saat saal ka investor ban jao. Dono raste sahi hain — galat sirf beech wala hai, EMI bhi jhhelna aur invest bhi na karna. Comment mein likhein, aap rent par ho ya flat mein, aur sheher kaunsa hai — agla video sabse zyada poochhe gaye sheher par hoga. Ek aakhiri baat — ghar sirf paisa nahi hota, ye bhavna bhi hoti hai. Apne ghar mein deewar tod sakte ho, rang kar sakte ho, parents ko bula sakte ho — ye sukh rent ke kagaz par nahi dikhta. Lekin bhavna ko ganit se alag rakhna bhi zaroori hai: pehle hisaab pass karo, phir dil ki suno. Ulta karoge to EMI bhavna par bhari padegi. Aur ek practical salah: flat lene se pehle usi society mein ek saal rent par reh kar dekho — paani, aawaz, safai, sadak — kagaz par ye sab nahi dikhta. Jo log ye karte hain, unke faisle lambe chalte hain. Aur rent par rehne walon ke liye ek antim salah: makaan maalak se rent agreement hamesha likhit mein rakho, aur badhotri ki seema pehle saal se tay karo — ye chhota kadam pandraah saal mein lakhon bacha sakta hai."
+        }
+      ]
+    },
+    {
+      "slug": "2027-01-long-18-parents-retirement-plan",
+      "format": "long",
+      "title": "माता-पिता की Retirement आपकी ज़िम्मेदारी है? ₹50K/महीना खर्च का असली Plan",
+      "ab_title_variants": [
+        "Parents ko ₹50,000/महिना chahiye — Pension sirf ₹15,000! Gap kaise bharein?",
+        "माता-पिता की retirement fund: बेटे-बेटी का 12 साल का SIP plan"
+      ],
+      "badge": "PARENTS KA PLAN",
+      "thumb_headline": "Parents Retirement = ?",
+      "thumb_subheadline": "₹50K/महीना ka poora plan",
+      "metric_left": {
+        "label": "MONTHLY KHARCH",
+        "value": "₹50,000",
+        "tone": "danger"
+      },
+      "metric_right": {
+        "label": "12 SAAL CORPUS",
+        "value": "₹80 Lakh+",
+        "tone": "safe"
+      },
+      "tags": [
+        "parents retirement planning hindi",
+        "maa baap ka retirement fund",
+        "senior citizen investment india",
+        "pension gap kaise bharein",
+        "parents ke liye NPS SCSS",
+        "retirement planning hindi",
+        "deep explains"
+      ],
+      "pinned_comment": "आपके माता-पिता का pension कितना है और kharcha kitna? Gap likhein — plan usi par banega.",
+      "chapters": [
+        {
+          "id": "ch1_hook",
+          "duration": 110,
+          "layout": "shock_hero",
+          "badge": "SABSE BADA GAP",
+          "headline": "Pension ₹15K, Kharcha ₹50K?",
+          "subtext": "₹35,000 ka gap kaun bharega?",
+          "counter_from": 50000,
+          "counter_to": 15000,
+          "accent": "danger",
+          "caption": "Parents retirement • pension gap • poora plan",
+          "narration": "Ek ek... ek pal socho. Aapke mummy-papa ka mahine ka kharcha pachaas hazaar rupaye hai — ghar kharcha, dawai, bijli, chhota-mota safar. Aur unki pension? Sirf pandraah hazaar. Beech mein paintis hazaar ka gap har mahine — aur ye gap aap bharte ho. Aaj nahi to kal, jab aapki apni zimmedariyan badhengi, ye gap aur bada hoga, kyunki kharcha badhega — mehngai chhah percent saal se. Barah saal baad unka kharcha lagbhag ek lakh mahina ho jayega. Abhi se plan nahi banaya, to barah saal baad ye ek lakh aapki tankha se katega — har mahine, bina rukawat. Aaj ke video mein hum wahi gap bharne ka poora plan banayenge: pehle gap kitna hai sach mein, phir corpus kitna chahiye, phir wo corpus banega kaise — SIP se, SCSS se, ya dono se. Ye video aapke parents ke liye hai, aur aapke liye bhi. Ek kahani suno. Ramesh ke papa retired hain, pension atharah hazaar aati hai. Kharcha pachaas hazaar hai. Har mahine Ramesh battis hazaar bhejta hai — bina soche, bina hisaab ke. Dus saal baad kharcha dedh guna ho jayega, aur Ramesh tab apne baccho ki padhai bhi bharega. Ye bojh aaj bada nahi lagta, lekin ye har mahine badhta hai. Isiliye sawal ye nahi hai ki aap support karte ho ya nahi — sawal ye hai ki support system bana hai ya sirf mahine-dar-mahine jugad chal raha hai. Jugad ek din thak jata hai. System nahi thakta. Aaj hum wahi system banayenge, kagaz par, number dar number."
+        },
+        {
+          "id": "ch2_gap_math",
+          "duration": 112,
+          "layout": "split_compare",
+          "badge": "STEP 1 — GAP KITNA",
+          "headline": "Kharcha ₹50K − Pension ₹15K",
+          "left_label": "Monthly Kharcha",
+          "left_value": "₹50,000",
+          "left_pct": 100,
+          "right_label": "Pension Income",
+          "right_value": "₹15,000",
+          "right_pct": 30,
+          "accent": "danger",
+          "caption": "Pension gap = har mahine ₹35,000",
+          "narration": "Step ek: gap ko kagaz par utaaro. Kharcha pachaas hazaar — ismein ghar ka rashan, dawaiyaan, bijli-paani, aur phone-recharge sab mila lo. Pension pandraah hazaar. Gap paintis hazaar har mahine. Saal ka saade chaar lakh. Aur mehngai is gap ko har saal chhah percent badha degi. Ab retirement corpus ka seedha usool samjho — aam taur par saal ke kharche ka pachaas... matlab pachees guna corpus maana jata hai, jisse chaar percent nikala ja sake. Aaj ke kharche par hi corpus banta hai lagbhag ek karod pachaas lakh ke aas-paas... lekin dhyan do, ye corpus ek din mein nahi banta, aur aapko poora corpus akela nahi banana — parents ki apni bachat, unki FD, aur aapki SIP, teeno milkar bante hain. Pehla kadam sharmana nahi hai — pehla kadam hai sach likhna: mahine ka kharcha kitna, pension kitni, bachat kitni. Ab is gap ko saal ke hisaab mein dekho. Paintis hazaar mahina matlab saal ke chaar lakh bees hazaar. Dus saal mein chaalees lakh se zyada sirf gap bharne mein jayega — bina koi corpus banaye. Agar yehi paisa aaj se kisi yojana mein lagaya hota, to dus saal baad ye corpus khud kharcha uthata. Dusri baat: kharche ka andaz aksar kam nikla aata hai. Dawai, jaanch, aur chhoti-moti marammat mila kar asal kharcha hamesha likhe hue kharche se paanch-dus hazaar zyada hota hai. Isiliye gap likhte waqt thoda zyada likho — kam likhoge to plan hamesha peeche rahega. Aur ek aur sach: parents aksar apna kharcha chhupate hain, taaki baccho par bojh na pade. Isiliye saaf baithak zaroori hai — kharcha khul kar likha jaye, bina sharam ke."
+        },
+        {
+          "id": "ch3_corpus",
+          "duration": 115,
+          "layout": "comparison_cards",
+          "badge": "STEP 2 — CORPUS TARGET",
+          "headline": "12 Saal me ₹80 Lakh+ Kaise?",
+          "left_label": "SIP ₹25K/माह",
+          "left_value": "~₹80 Lakh",
+          "left_pct": 80,
+          "right_label": "SCSS + FD Ladder",
+          "right_value": "₹30 Lakh+",
+          "right_pct": 45,
+          "accent": "gold",
+          "caption": "Corpus target — SIP + SCSS dono",
+          "narration": "Step do: corpus banega kaise. Maan lo aap har mahine pachees hazaar rupaye ki SIP karte ho — index fund mein, barah percent ke aam anumaan par. Barah saal baad ye rakam lagbhag assi lakh rupaye ban sakti hai. Assi lakh — sunne mein bada lagta hai, lekin ye wohi SIP hai jo aap roz chai peete hui... subah ki chai se sasti hai, mahine mein sirf pachees hazaar. Dusri taraf parents ke naam par SCSS aur senior-citizen FD ladder rakho — tees lakh ke aas-paas ka hissa surakshit byaaj par, jisse unki dawai aur chhote kharche chalte rahein. Teesri parat: NPS unke naam par agar umar saath ke andar hai to byaaj aur pension dono ka fayda milta hai. Teeno paraton ko jodo — SIP ka corpus, SCSS ka byaaj, aur pension — paintis hazaar ka gap dheere-dheere band hota jayega, aur dabav aapki tankha se hat jayega. SCSS ki ek seema yaad rakho — ek vyakti adhiktam tees lakh tak hi daal sakta hai, aur joint account mein dono ke naam mila sakte hain. Byaaj har teen mahine mein aata hai, jo kharche mein seedha kaam aata hai. Senior citizen FD par aksar aam FD se aadha-chaara percent zyada byaaj milta hai, aur bank varishtha nagrikon ko alag counter aur sahayta bhi deta hai. NPS mein saath saal ke baad pension shuru hoti hai, aur tax ka fayda bhi milta hai — lekin paisa lock rehta hai, isiliye NPS hissa chhota rakho. Sabse zaroori baat: ye saare khaate parents ke naam par hi kholo. Unka paisa unka rahega, aur aapka bojh system utha lega, mansik dabav nahi badhega. Kagaz saaf rahenge to rishta saaf rahega."
+        },
+        {
+          "id": "ch4_three_buckets",
+          "duration": 118,
+          "layout": "split_compare",
+          "badge": "STEP 3 — TEEN BUCKET",
+          "headline": "SIP + SCSS + Pension = Plan",
+          "left_label": "Growth Bucket",
+          "left_value": "SIP 12%",
+          "left_pct": 70,
+          "right_label": "Income Bucket",
+          "right_value": "SCSS 8%+",
+          "right_pct": 55,
+          "accent": "safe",
+          "caption": "Teen bucket — growth, income, suraksha",
+          "narration": "Step teen: teen bucket wala system, jisse paisa bhi badhega aur mahine ka kharcha bhi chalega. Pehla bucket growth — aapki SIP, index fund mein, lambe samay ke liye. Ye paisa baarah saal tak chhuna nahi hai; ye corpus banayega. Dusra bucket income — parents ke naam SCSS, senior citizen FD, aur monthly income scheme. Yahan se har teen mahine byaaj aata hai jo unke kharche ka hissa banta hai. Teesra bucket suraksha — parents ka alag health cover, kam se kam pachees lakh ka, kyunki ek badi hospital bill poori retirement plan ko ek raat mein khatam kar sakti hai. Teenon bucket ka kaam alag hai: ek badhata hai, ek chalata hai, ek bachata hai. Galti ye hoti hai ki sab paisa ek hi jagah — aksar sirf FD mein — daal diya jata hai, jahan mehngai dheere-dheere use kha jati hai. System banao, ek khata nahi. Ek aur chhupa kharcha samjho — swasthya. Saath saal ke baad ek hospital bharti aam hai, aur uska bill aksar do-teen lakh se upar jata hai. Agar alag health cover nahi hai to ye bill seedha aapki SIP se katega, aur corpus waisi ki waisi peeche hat jayegi. Isiliye pachees lakh ka alag health cover is plan ka hissa hai, extra nahi hai. Dusri baat: parents ke kharche mein dawaiyon ka hissa saal-dar-saal badhta hai — aaj jo kharcha das hazaar dawai par hai, dus saal baad wahi atharah hazaar hoga. Isi liye mehngai ka chhah percent wala andaz kam nahi hai. Plan ke teenon bucket isi badhti ko dekh kar bane hain — growth bucket mehngai ko haraane ke liye, income bucket roz ke kharche ke liye, aur suraksha bucket ek raat ki museebat ke liye."
+        },
+        {
+          "id": "ch5_family_system",
+          "duration": 120,
+          "layout": "comparison_cards",
+          "badge": "STEP 4 — PARIVAR SYSTEM",
+          "headline": "Ek Khata, Teen Bucket, Zero Tension",
+          "left_label": "Alag Joint Account",
+          "left_value": "Parents Ke Naam",
+          "left_pct": 75,
+          "right_label": "Autopay SIP",
+          "right_value": "Salary Day+1",
+          "right_pct": 65,
+          "accent": "gold",
+          "caption": "System banao — good intentions nahi",
+          "narration": "Step chaar: parivar ka system. Paisa bhej dena plan nahi hota — system plan hota hai. Pehla: parents ke naam ek alag joint account rakho jismein pension aur SCSS ka byaaj aaye; kharcha wahin se ho, taaki har mahina saaf dikhe kya aaya kya gaya. Dusra: aapki SIP ka autopay salary wale din ke agle din fix karo — paisa aate hi nikal jaye to kharcha hone ka sawal hi nahi. Teesra: saal mein ek baar, Diwali par, poora plan review karo — kharcha badha to SIP badhao, pension badhi to bojh ghatao. Chautha: bhai-behen hain to hissa pehle tay karo — kaun SIP bharrega, kaun dawai dekhega, kaun bill. Ye baatein sunne mein mushkil lagti hain, lekin ek baithak mein tay ho jati hain. Sabse badi rahat ye hai ki parents ko apni pension par jeena nahi padta aur aapko har mahine guilt ke saath transfer nahi karna padta. Ab ek asal parivar ka example dekhte hain. Sunita ki tankha ek lakh bees hazaar hai. Uske papa ki pension bees hazaar hai, kharcha pachaas hazaar. Gap tees hazaar ka. Sunita ne kya kiya? Papa ke naam SCSS mein bees lakh daal diye — byaaj se lagbhag chaudah hazaar mahina aane laga. Apni SIP pachees hazaar se badha kar tees hazaar ki, aur dus saal mein corpus taiyaar hone laga. Bhai ke saath tay kiya ki dawai ka kharcha aadha-aadha hoga. Aaj teen saal baad gap das hazaar reh gaya hai, aur plan khud chalta hai. Dhyan do — Sunita ne koi jaadu nahi kiya. Usne sirf teen kaam kiye: gap likha, bucket banaye, aur autopay laga diya. Yehi udaharan har parivar par lagu hota hai, chahe rakam chhoti ho ya badi."
+        },
+        {
+          "id": "ch6_checklist",
+          "duration": 108,
+          "layout": "checklist_cta",
+          "badge": "FINAL CHECKLIST",
+          "headline": "Aaj Se 4 Kadam Pakke",
+          "accent": "safe",
+          "caption": "Parents retirement — aaj ke 4 kadam",
+          "cta": "Aaj hi khata kholein",
+          "items": [
+            "1. Kharcha aur pension likho — gap sach me jaano",
+            "2. Parents ke naam SCSS/FD ladder shuru karo",
+            "3. Apni SIP salary day +1 autopay fix karo",
+            "4. Parents ka alag health cover 25 Lakh+ lo"
+          ],
+          "narration": "Aakhiri checklist. Ek: aaj hi kagaz par likho — parents ka mahine ka kharcha kitna, pension kitni, bachat kitni. Gap bina likhe plan nahi banta. Do: unke naam SCSS ya senior FD ladder shuru karo, chhoti rakam se hi sahi. Teen: apni SIP ka autopay salary ke agle din fix karo — pachees hazaar se shuru karo, badhao jab tankha badhe. Chaar: parents ka alag health cover lo, pachees lakh se kam nahi — kyunki ek hospital bill retirement ki saari mehnat kha sakta hai. Yaad rakho, ye plan aapke liye tension nahi hai — ye wohi pyaar hai jo system mein badal gaya hai. Parents ne aapko bada karne mein saalon lagaye; ye barah saal ka plan unke araam ka hisaab hai. Comment mein likhein — aapke parents pension par hain ya aap support karte ho? Agla video sabse zyada aaye hue sawal par hoga. Ek antim baat — ye plan sirf paiso ka nahi hai. Jab parents ko pata chalta hai ki unka kharcha ek vyavastha se chal raha hai, unki neend sukhi hoti hai. Aur aapko har month transfer karte waqt wohi purani uljhan nahi hoti — paisa system se aata hai, aapki jeb se ghate hue guilt ke saath nahi. Isiliye pehla kadam aaj hi lo: ek kagaz lo, teen column banao — kharcha, aamdani, gap. Dusra kadam: parents ke naam ek khata shuru karo. Teesra: apni SIP ka autopay fix karo. Chaar kadam, ek baithak, aur saalon ka aaraam. Aur haan, ye video apne bhai-behen ko bhi bhejo — retirement plan ek vyakti ka bojh nahi hota, poore parivar ki zimmedari hoti hai. Milkar banaya plan hi lambe samay tak tikta hai."
+        }
+      ]
     }
   ]
 }
