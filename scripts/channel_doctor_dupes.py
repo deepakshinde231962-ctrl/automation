@@ -77,6 +77,7 @@ def all_uploads(y) -> list[dict]:
                 "published_at": (v.get("snippet") or {}).get("publishedAt", ""),
                 "tags": (v.get("snippet") or {}).get("tags", []),
                 "privacy": (v.get("status") or {}).get("privacyStatus", ""),
+                "publish_at": (v.get("status") or {}).get("publishAt", ""),
                 "duration": (v.get("contentDetails") or {}).get("duration", ""),
                 "views": int(st.get("viewCount", 0) or 0),
                 "likes": int(st.get("likeCount", 0) or 0),
