@@ -46,6 +46,7 @@ jobs:
 
       - name: Materialize runtime OAuth files
         env:
+          PYTHONPATH: src
           YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
           YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
           REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
