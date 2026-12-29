@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-41-5-signs-you-are-doing-better-financially",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "अगर आपके पास ये 5 चीज़ें हैं, तो आप 90% Indians से आगे हैं! Score Check",
+  "ab_title_variants": [
+    "क्या आप सच में Financial Progress कर रहे हैं? 5 Signs जो Instagram नहीं दिखाता!",
+    "सिर्फ़ ₹1 Lakh Savings भी आपको Top 10% में क्यों रखती है? Honest Score Check!"
+  ],
+  "thumbnail": {
+    "badge": "FINANCIAL HEALTH TEST",
+    "headline": "TOP 10% SCORE CHECK!",
+    "subheadline": "5 Signs जो असली अमीरी बताते हैं",
+    "metric_left": {
+      "label": "FAKE RICH",
+      "value": "iPhone on EMI",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "REAL RICH",
+      "value": "0 Debt + Peace",
+      "tone": "safe"
+    }
+  },
+  "description": "अगर आपके पास ये 5 चीज़ें हैं, तो आप 90% Indians से आगे हैं! Score Check\n\nआज का असली Money Math: रुकिए — ये 5 Signs चेक कीजिए, शायद आप Top 10% में पहले ही हैं! चाहे ₹2,000 से ही शुरू किया हो — आप सही दिशा में दौड़ रहे हैं अपना Score गिनें (0 से 5) दिखावटी अमीरी vs असली Financial Health हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: ईमानदारी से अपना Financial Health Score कमेंट में लिखें — 0/5 से 5/5 के बीच कितना आया?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "signs you are financially healthy",
+    "real wealth vs fake rich hindi",
+    "middle class financial progress india",
+    "money mindset hindi",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "ईमानदारी से अपना Financial Health Score कमेंट में लिखें — 0/5 से 5/5 के बीच कितना आया?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "FINANCIAL HEALTH TEST",
+      "headline": "सोशल मीडिया देखकर लगता है सब अमीर हैं और सिर्फ़ आप पीछे हैं?",
+      "subtext": "रुकिए — ये 5 Signs चेक कीजिए, शायद आप Top 10% में पहले ही हैं!",
+      "counter_from": 0,
+      "counter_to": 5,
+      "accent": "danger",
+      "narration": "इंस्टाग्राम पर दूसरों की नई कारें और विदेश यात्राएँ देखकर क्या आपको लगता है कि आप पैसे के मामले में पीछे रह गए हैं? रुकिए! अगर आपके पास ये पाँच चीज़ें हैं, तो आप पहले ही भारत के नब्बे परसेंट लोगों से आगे हैं!",
+      "caption": "Instagram का दिखावा छोड़ो — ये 5 असली Financial Signs चेक करो!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "दिखावटी अमीरी vs असली Financial Health",
+      "left_label": "दिखावा (High EMI + 0 Sleep)",
+      "left_value": "हर महीने सैलरी का इंतज़ार",
+      "left_pct": 85,
+      "right_label": "असली मज़बूती (Zero Bad Debt)",
+      "right_value": "कवच + Auto-SIP + शांत नींद",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "नंबर एक — आपके ऊपर कोई क्रेडिट कार्ड या पर्सनल लोन का कर्ज़ नहीं है। नंबर दो — आपके पास तीन से छह महीने का इमरजेंसी फंड अलग रखा है। नंबर तीन — आपके परिवार के पास हेल्थ और टर्म इंश्योरेंस का कवच है।",
+      "caption": "Sign 1: Zero Bad Debt | Sign 2: Emergency Fund | Sign 3: Insurance!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SIGNS 4 & 5",
+      "headline": "ऑटो-SIP चल रही है + रात को पैसों की चिंता किए बिना नींद आती है!",
+      "stamp": "REAL WEALTH = PEACE",
+      "subtext": "चाहे ₹2,000 से ही शुरू किया हो — आप सही दिशा में दौड़ रहे हैं",
+      "accent": "danger",
+      "narration": "नंबर चार — आप हर महीने चाहे दो हज़ार ही सही, लेकिन नियमित रूप से अपने भविष्य में निवेश कर रहे हैं। और नंबर पाँच — आप अपनी कमाई से कम खर्च करते हैं और रात को बिना ईएमआई के डर के सुकून से सोते हैं।",
+      "caption": "असली दौलत महँगे लोगो में नहीं — शांत नींद और आज़ादी में है!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "अपना Score गिनें (0 से 5)",
+      "items": [
+        "1. Score 4–5/5: शानदार! अब बस Step-Up SIP और धैर्य बनाए रखें",
+        "2. Score 2–3/5: अच्छी शुरुआत — अगला लक्ष्य Bad Debt और Shield पूरा करें",
+        "3. Score 0–1/5: घबराएं नहीं — आज से 1 छोटा कदम शुरू करें!"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "दूसरों के हाइलाइट रील से अपनी तुलना बंद करें और अपने पिछले साल से अपनी तुलना करें।",
+      "caption": "दूसरों से नहीं — अपने पिछले साल से तुलना करो!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "इन पाँच में से आपका स्कोर कितना आया? कमेंट में ज़रूर लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
