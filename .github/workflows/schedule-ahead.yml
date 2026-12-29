@@ -71,10 +71,15 @@ jobs:
       - name: Advance-schedule upcoming videos
         env:
           PYTHONPATH: src
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GOOGLE_API_KEY: ${{ secrets.GOOGLE_API_KEY }}
+          EDGE_TTS_VOICE: ${{ vars.EDGE_TTS_VOICE || 'hi-IN-SwaraNeural' }}
+          GOOGLE_TTS_VOICE: ${{ vars.GOOGLE_TTS_VOICE || 'hi-IN-Chirp3-HD-Aoede' }}
           INPUT_FROM: ${{ inputs.from_date }}
-          HORIZON: ${{ inputs.horizon_days || '10' }}
+          HORIZON: ${{ inputs.horizon_days || '35' }}
           MAX_ITEMS: ${{ inputs.max_items || '4' }}
         run: |
+          set -o pipefail
           FROM_DATE="${INPUT_FROM:-$(TZ=Asia/Kolkata date -d tomorrow +%F)}"
           echo "from_date=$FROM_DATE horizon_days=$HORIZON max_items=$MAX_ITEMS"
           python3 scripts/bulk_schedule.py --from-date "$FROM_DATE" --horizon-days "$HORIZON" --max-items "$MAX_ITEMS" 2>&1 | tee /tmp/bulk_schedule.log

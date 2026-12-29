@@ -59,6 +59,35 @@ def covered_state() -> tuple[set[str], set[str]]:
     return eps, dates
 
 
+def release_covered_dates() -> set[str]:
+    """IST dates that already have a prepared-<date> release asset (fail-open).
+
+    The daily prepare chain renders tomorrow's video into a release BEFORE it
+    publishes (no receipt exists yet). Without this check the scheduler could
+    pick a different episode for that same date and tomorrow would get two
+    videos. publish-prepared only blocks same-episode receipts and exact-title
+    live matches, so this guard has to live here. Any failure (no gh, no
+    token, network) returns an empty set and scheduling proceeds as before.
+    """
+    try:
+        out = subprocess.run(
+            ["gh", "release", "list", "--limit", "100", "--json", "tagName"],
+            cwd=ROOT, capture_output=True, text=True, timeout=60, check=True,
+        )
+        dates: set[str] = set()
+        for item in json.loads(out.stdout or "[]"):
+            tag = str(item.get("tagName") or "")
+            if tag.startswith("prepared-"):
+                try:
+                    dates.add(dt.date.fromisoformat(tag[len("prepared-"):]).isoformat())
+                except ValueError:
+                    continue
+        return dates
+    except Exception as exc:  # noqa: BLE001 - fail open
+        print(f"release check unavailable ({type(exc).__name__}) - prepared assets not treated as covered", flush=True)
+        return set()
+
+
 def git_commit_push(msg: str) -> None:
     subprocess.run(["git", "add", "episodes/", "approvals/"], cwd=ROOT, check=False)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
@@ -85,6 +114,10 @@ def main() -> int:
     today_ist = dt.datetime.now(IST).date()
     horizon_end = today_ist + dt.timedelta(days=args.horizon_days)
     done_eps, done_dates = covered_state()
+    rel_dates = release_covered_dates()
+    if rel_dates:
+        print(f"prepared-release dates also covered: {sorted(rel_dates)}", flush=True)
+        done_dates |= rel_dates
     print(f"schedule-ahead: from={start} horizon_end={horizon_end} max_items={args.max_items}", flush=True)
     print(f"already receipted: {len(done_eps)} episodes, {len(done_dates)} dates covered", flush=True)
 
