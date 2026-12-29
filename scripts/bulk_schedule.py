@@ -60,33 +60,55 @@ def covered_state() -> tuple[set[str], set[str]]:
     return eps, dates
 
 
-def release_covered_dates() -> set[str]:
-    """IST dates that already have a prepared-<date> release asset (fail-open).
+def release_state() -> tuple[set[str], set[str]]:
+    """(covered dates, destined episode ids) from prepared-<date> releases.
 
-    The daily prepare chain renders tomorrow's video into a release BEFORE it
-    publishes (no receipt exists yet). Without this check the scheduler could
-    pick a different episode for that same date and tomorrow would get two
-    videos. publish-prepared only blocks same-episode receipts and exact-title
-    live matches, so this guard has to live here. Any failure (no gh, no
-    token, network) returns an empty set and scheduling proceeds as before.
+    Dates: every prepared tag's date is covered - its video publishes via the
+    daily chain, so the scheduler must not book another episode that day.
+    Episode ids: for tags dated >= today (IST), parse asset names
+    '<slug>-<date>.zip'. Those episodes are already destined for their slot;
+    selecting them for a DIFFERENT date double-publishes the same episode
+    (2026-12-29 incident: long-16, prepared for Dec-30, got advance-scheduled
+    again for Jan-03). Callers pass them as selection exclusions.
+    Fail-open everywhere: no gh/token/network -> empty sets.
     """
+    dates: set[str] = set()
+    eps: set[str] = set()
     try:
         out = subprocess.run(
             ["gh", "release", "list", "--limit", "100", "--json", "tagName"],
             cwd=ROOT, capture_output=True, text=True, timeout=60, check=True,
         )
-        dates: set[str] = set()
-        for item in json.loads(out.stdout or "[]"):
-            tag = str(item.get("tagName") or "")
-            if tag.startswith("prepared-"):
-                try:
-                    dates.add(dt.date.fromisoformat(tag[len("prepared-"):]).isoformat())
-                except ValueError:
-                    continue
-        return dates
+        tags = [str(item.get("tagName") or "") for item in json.loads(out.stdout or "[]")]
     except Exception as exc:  # noqa: BLE001 - fail open
         print(f"release check unavailable ({type(exc).__name__}) - prepared assets not treated as covered", flush=True)
-        return set()
+        return dates, eps
+
+    today_s = dt.datetime.now(IST).date().isoformat()
+    for tag in tags:
+        if not tag.startswith("prepared-"):
+            continue
+        d = tag[len("prepared-"):]
+        try:
+            dates.add(dt.date.fromisoformat(d).isoformat())
+        except ValueError:
+            continue
+        if d < today_s:
+            continue  # past prepared releases never publish again; don't blacklist their episodes
+        try:
+            out = subprocess.run(
+                ["gh", "release", "view", tag, "--json", "assets"],
+                cwd=ROOT, capture_output=True, text=True, timeout=60, check=True,
+            )
+            for asset in json.loads(out.stdout or "{}").get("assets", []):
+                name = str(asset.get("name") or "")
+                if name.endswith(".zip"):
+                    stem = name[: -len(".zip")]
+                    if stem.endswith(d) and len(stem) > len(d) + 1:
+                        eps.add(stem[: -(len(d) + 1)])
+        except Exception as exc:  # noqa: BLE001 - fail open per release
+            print(f"release asset check failed for {tag} ({type(exc).__name__}) - continuing fail-open", flush=True)
+    return dates, eps
 
 
 def git_commit_push(msg: str) -> None:
@@ -120,10 +142,13 @@ def main() -> int:
     today_ist = dt.datetime.now(IST).date()
     horizon_end = today_ist + dt.timedelta(days=args.horizon_days)
     done_eps, done_dates = covered_state()
-    rel_dates = release_covered_dates()
+    rel_dates, rel_eps = release_state()
     if rel_dates:
         print(f"prepared-release dates also covered: {sorted(rel_dates)}", flush=True)
         done_dates |= rel_dates
+    if rel_eps:
+        print(f"prepared-release episodes excluded from selection: {sorted(rel_eps)}", flush=True)
+        done_eps |= rel_eps
     print(f"schedule-ahead: from={start} horizon_end={horizon_end} max_items={args.max_items}", flush=True)
     print(f"already receipted: {len(done_eps)} episodes, {len(done_dates)} dates covered", flush=True)
 
@@ -145,7 +170,7 @@ def main() -> int:
         fmt = fmt_for(day)
         try:
             ep_dir, generated = select_or_generate_next_episode(
-                preferred_format=fmt, live_videos=live
+                preferred_format=fmt, live_videos=live, exclude_episodes=done_eps
             )
         except RuntimeError as exc:
             print(f"{day} ({fmt}): bank exhausted for this format - {exc}", flush=True)

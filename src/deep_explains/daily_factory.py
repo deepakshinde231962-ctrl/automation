@@ -470,12 +470,16 @@ def select_or_generate_next_episode(
     topic_bank_path: Path | None = None,
     include_already_queued: bool = False,
     live_videos: list[dict[str, Any]] | None = None,
+    exclude_episodes: set[str] | None = None,
 ) -> tuple[Path, bool]:
     """Return `(episode_dir, newly_generated)` for the next unposted episode.
 
     Order:
     1. Existing `episodes/<slug>/episode.json` that is NOT published (and not already queued).
     2. Next uncreated topic in `episodes/daily-topic-bank.json` matching `preferred_format` (or any).
+
+    `exclude_episodes` hard-skips slugs in both passes (advance-scheduling passes
+    episodes already destined via a prepared-release asset for another date).
     """
     ep_root = episodes_dir or EPISODES_DIR
     app_root = approvals_dir or APPROVALS_DIR
@@ -491,6 +495,8 @@ def select_or_generate_next_episode(
         for ep_json in sorted(ep_root.glob("*/episode.json")):
             ep_data = json.loads(ep_json.read_text(encoding="utf-8"))
             ep_id = str(ep_data.get("episode_id", ep_json.parent.name))
+            if exclude_episodes and ep_id in exclude_episodes:
+                continue
             if preferred_format and ep_data.get("format") != preferred_format:
                 continue
             if published_manifest_path(ep_id, app_root).exists():
@@ -514,6 +520,8 @@ def select_or_generate_next_episode(
             if slug in seen:
                 continue
             seen.add(slug)
+            if exclude_episodes and slug in exclude_episodes:
+                continue
             if published_manifest_path(slug, app_root).exists():
                 continue
             ep_dir = ep_root / slug

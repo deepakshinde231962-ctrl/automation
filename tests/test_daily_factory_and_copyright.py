@@ -259,6 +259,47 @@ class TestSelectionStaleMarkers(unittest.TestCase):
             self.assertEqual(picked.name, "2027-01-long-08-second")
 
 
+
+class TestSelectionExcludeEpisodes(unittest.TestCase):
+    """exclude_episodes hard-skips slugs in BOTH selection passes.
+
+    Regression (2026-12-29): long-16 was destined for Dec-30 via a prepared
+    release (no receipt yet) and advance-scheduling selected it AGAIN for
+    Jan-03 - the same episode would have published twice. bulk_schedule now
+    passes prepared-release episodes as exclusions.
+    """
+
+    def _episode(self, root: Path, ep_id: str) -> None:
+        d = root / ep_id
+        d.mkdir(parents=True)
+        (d / "episode.json").write_text(json.dumps(
+            {"episode_id": ep_id, "format": "long", "title": ep_id}), encoding="utf-8")
+
+    def test_excluded_existing_dir_is_skipped(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            self._episode(eps, "2027-01-long-16-destined-elsewhere")
+            self._episode(eps, "2027-01-long-17-next")
+            picked, generated = select_or_generate_next_episode(
+                preferred_format="long", episodes_dir=eps, approvals_dir=apps,
+                topic_bank_path=Path(tmp) / "no-bank.json",
+                exclude_episodes={"2027-01-long-16-destined-elsewhere"})
+            self.assertFalse(generated)
+            self.assertEqual(picked.name, "2027-01-long-17-next")
+
+    def test_excluded_bank_slug_is_skipped(self) -> None:
+        bank = json.loads(TOPIC_BANK_PATH.read_text(encoding="utf-8"))
+        first_long = next(t["slug"] for t in bank["topics"] if t.get("format") == "long")
+        with tempfile.TemporaryDirectory() as tmp:
+            eps = Path(tmp) / "episodes"
+            apps = Path(tmp) / "approvals"
+            picked, _generated = select_or_generate_next_episode(
+                preferred_format="long", episodes_dir=eps, approvals_dir=apps,
+                exclude_episodes={first_long})
+            self.assertNotEqual(picked.name, first_long)
+
+
 class TestLiveAwareSelectionRetiresGhosts(unittest.TestCase):
     """Receipt-only selection handed out already-live 'ghost' episodes for three days
     (24-26 Dec 2026): each publish slot burned retiring one ghost at the gate.
