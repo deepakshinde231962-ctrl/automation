@@ -224,20 +224,20 @@ jobs:
           # that stalled 24-26 Dec 2026). Fail-open: any hiccup falls back to
           # receipt-based selection. The always() shred step removes these files.
           if [ -n "$YOUTUBE_CREDENTIALS_JSON" ] && { [ -n "$YOUTUBE_TOKEN_JSON" ] || [ -n "$REFRESH_TOKEN" ]; }; then
-            python3 - <<'PY' || echo "live-reconcile token materialization skipped (fail-open)"
-            import json, os, pathlib
-            from deep_explains.youtube_publisher import build_runtime_token_payload
-            cred_payload, tok_payload = build_runtime_token_payload(
-                credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
-                token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
-                refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
-            )
-            cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
-            (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
-            (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
-            print("live-reconcile: runtime OAuth files materialized for selection")
-            PY
-            export DEEP_EXPLAINS_LIVE_RECONCILE=1
+          python3 - <<'PY' || echo "live-reconcile token materialization skipped (fail-open)"
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          print("live-reconcile: runtime OAuth files materialized for selection")
+          PY
+          export DEEP_EXPLAINS_LIVE_RECONCILE=1
           fi
           CMD=(python3 -m deep_explains daily-prepare --format "${TARGET_FMT}" --tts-provider auto --render-mp4 --fps "${TARGET_FPS}" --run-url "${RUN_URL}")
           if [ -n "${EXPLICIT_DIR}" ]; then

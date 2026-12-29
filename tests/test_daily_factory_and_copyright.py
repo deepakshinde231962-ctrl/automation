@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sys
 import tempfile
 import unittest
@@ -158,6 +159,51 @@ class TestCopyrightAndDailyFactory(unittest.TestCase):
                 self.assertIn("jobs", parsed, f"{wf.name} missing jobs key")
             except ImportError:
                 pass
+
+    def test_workflow_heredoc_terminators_align_with_block_base(self) -> None:
+        """An indented heredoc terminator (`  PY`) never matches bash's expected
+        delimiter at column 0 after YAML dedent — the whole rest of the script is
+        swallowed as heredoc body and the step dies with 'unexpected EOF from if'.
+        This silently broke the factory build step on 2026-12-28 (5 failed runs).
+        Every heredoc terminator must sit exactly at its run-block's base indent.
+        """
+        wf_dir = ROOT_DIR / ".github" / "workflows"
+        offenders: list[str] = []
+        for wf in sorted(wf_dir.glob("*.yml")):
+            lines = wf.read_text(encoding="utf-8").splitlines()
+            i = 0
+            while i < len(lines):
+                if not re.search(r"\brun:\s*[|>]-\s*$|\brun:\s*[|>]\s*$", lines[i]):
+                    i += 1
+                    continue
+                j = i + 1
+                while j < len(lines) and not lines[j].strip():
+                    j += 1
+                if j >= len(lines):
+                    break
+                base = len(lines[j]) - len(lines[j].lstrip())
+                k = j
+                while k < len(lines) and (
+                    not lines[k].strip()
+                    or (len(lines[k]) - len(lines[k].lstrip())) >= base
+                ):
+                    m = re.search(r"<<-?\s*'?\"?([A-Za-z_][A-Za-z0-9_]*)'?\"?", lines[k])
+                    if m and "<<" in lines[k]:
+                        delim = m.group(1)
+                        t = k + 1
+                        while t < len(lines) and lines[t].strip() != delim:
+                            t += 1
+                        if t >= len(lines):
+                            offenders.append(f"{wf.name}:{k + 1} heredoc '{delim}' has no terminator")
+                        else:
+                            tindent = len(lines[t]) - len(lines[t].lstrip())
+                            if tindent != base:
+                                offenders.append(
+                                    f"{wf.name}:{t + 1} terminator '{delim}' indent {tindent} != block base {base}"
+                                )
+                    k += 1
+                i = k
+        self.assertEqual(offenders, [], "misaligned heredoc terminators:\n" + "\n".join(offenders))
 
 
 if __name__ == "__main__":
