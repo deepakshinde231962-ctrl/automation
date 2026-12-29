@@ -57,6 +57,38 @@ class TestApprovalAndSecurity(unittest.TestCase):
             with self.assertRaises(UploadBlockedError):
                 upload_video(ep_copy, privacy_status="private", dry_run=True, approvals_dir=approvals)
 
+    def test_scheduled_publish_at_requires_private_and_sets_publishat(self) -> None:
+        """Advance-scheduling (bulk_schedule) relies on publishAt + private:
+        the payload must carry publishAt verbatim, and publishAt with public
+        must be blocked before any API call (YouTube would reject it anyway)."""
+        src_ep = ROOT / "episodes" / "2026-11-short-01-credit-card-trap"
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            ep_copy = tmp_path / "ep"
+            shutil.copytree(src_ep, ep_copy)
+            approvals = tmp_path / "approvals"
+            create_approval(ep_copy / "episode.json", approved_by="Deepak", allow_public=True, approvals_dir=approvals)
+
+            res = upload_video(
+                ep_copy,
+                privacy_status="private",
+                dry_run=True,
+                approvals_dir=approvals,
+                publish_at="2027-01-01T04:00:00Z",
+            )
+            status = res["payload_preview"]["status"]
+            self.assertEqual(status["publishAt"], "2027-01-01T04:00:00Z")
+            self.assertEqual(status["privacyStatus"], "private")
+
+            with self.assertRaises(UploadBlockedError):
+                upload_video(
+                    ep_copy,
+                    privacy_status="public",
+                    dry_run=True,
+                    approvals_dir=approvals,
+                    publish_at="2027-01-01T04:00:00Z",
+                )
+
     def test_paid_tts_blocked_without_explicit_permission(self) -> None:
         ep = json.loads(
             (ROOT / "episodes" / "2026-11-short-01-credit-card-trap" / "episode.json").read_text(

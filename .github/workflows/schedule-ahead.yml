@@ -1,0 +1,86 @@
+name: Schedule ahead - advance-schedule upcoming videos
+# YouTube quota = 10,000 units/day, ek upload = 1,600 units → ek din me ~5 videos.
+# Isliye pura month ek saath nahi ho sakta: ye workflow roz quota-reset (08:00 UTC)
+# ke baad agle N din ki videos 09:30 IST slot par advance-schedule karta hai aur
+# horizon (default 10 din) tak buffer banaye rakhta hai. Manual dispatch se
+# turant ke liye from_date/max_itemsbadha sakte hain (quota jitna bachega utna hoga).
+on:
+  workflow_dispatch:
+    inputs:
+      from_date:
+        description: "Pehli IST date jahan se schedule karna hai (YYYY-MM-DD). Khaali = kal."
+        required: false
+        default: ""
+      horizon_days:
+        description: "Aaj se kitne din aage tak schedule rakhein"
+        required: false
+        default: "10"
+      max_items:
+        description: "Is run me maximum uploads (quota! default 4)"
+        required: false
+        default: "4"
+  schedule:
+    - cron: "30 8 * * *"  # 14:00 IST - quota reset (08:00 UTC) ke baad
+
+permissions:
+  contents: write
+  issues: write
+  actions: write
+
+concurrency:
+  group: schedule-ahead
+  cancel-in-progress: false
+
+jobs:
+  schedule-ahead:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg fonts-deva >/dev/null
+      - run: pip install --no-cache-dir -r requirements.txt
+
+      - name: Materialize runtime OAuth files
+        env:
+          YOUTUBE_CREDENTIALS_JSON: ${{ secrets.YOUTUBE_CREDENTIALS_JSON }}
+          YOUTUBE_TOKEN_JSON: ${{ secrets.YOUTUBE_TOKEN_JSON }}
+          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+        run: |
+          if [ -z "$YOUTUBE_CREDENTIALS_JSON" ] || { [ -z "$YOUTUBE_TOKEN_JSON" ] && [ -z "$REFRESH_TOKEN" ]; }; then
+            echo "::warning::YouTube secrets missing - schedule-ahead skipped (publish chain unaffected)."
+            exit 0
+          fi
+          python3 - <<'PY'
+          import json, os, pathlib
+          from deep_explains.youtube_publisher import build_runtime_token_payload
+          cred_payload, tok_payload = build_runtime_token_payload(
+              credentials_json_str=os.environ["YOUTUBE_CREDENTIALS_JSON"],
+              token_json_str=os.environ.get("YOUTUBE_TOKEN_JSON", ""),
+              refresh_token_str=os.environ.get("REFRESH_TOKEN", ""),
+          )
+          cfg = pathlib.Path("config"); cfg.mkdir(exist_ok=True)
+          (cfg / "credentials.json").write_text(json.dumps(cred_payload), encoding="utf-8")
+          (cfg / "token.json").write_text(json.dumps(tok_payload), encoding="utf-8")
+          print("runtime OAuth files materialized")
+          PY
+
+      - name: Advance-schedule upcoming videos
+        env:
+          PYTHONPATH: src
+          INPUT_FROM: ${{ inputs.from_date }}
+          HORIZON: ${{ inputs.horizon_days || '10' }}
+          MAX_ITEMS: ${{ inputs.max_items || '4' }}
+        run: |
+          FROM_DATE="${INPUT_FROM:-$(TZ=Asia/Kolkata date -d tomorrow +%F)}"
+          echo "from_date=$FROM_DATE horizon_days=$HORIZON max_items=$MAX_ITEMS"
+          python3 scripts/bulk_schedule.py --from-date "$FROM_DATE" --horizon-days "$HORIZON" --max-items "$MAX_ITEMS" 2>&1 | tee /tmp/bulk_schedule.log
+
+      - name: Shred runtime OAuth files
+        if: always()
+        run: |
+          rm -f config/credentials.json config/token.json
+          rm -rf output/

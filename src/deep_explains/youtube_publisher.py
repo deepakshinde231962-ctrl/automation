@@ -415,6 +415,7 @@ def upload_video(
     privacy_status: str = "private",
     dry_run: bool = True,
     approvals_dir: Path | None = None,
+    publish_at: str | None = None,
 ) -> dict[str, Any]:
     """Upload an approved episode to YouTube via Data API v3 (defaults to dry-run + private)."""
     episode_json = episode_dir / "episode.json"
@@ -540,6 +541,14 @@ def upload_video(
             "selfDeclaredMadeForKids": False,
         },
     }
+    if publish_at:
+        # Scheduled publish: YouTube only accepts publishAt together with
+        # privacyStatus=private; the video flips public at that instant.
+        if privacy_status != "private":
+            raise UploadBlockedError(
+                "publish_at requires privacy_status='private' (YouTube scheduled publishing)."
+            )
+        payload["status"]["publishAt"] = publish_at
 
     if dry_run:
         return {
