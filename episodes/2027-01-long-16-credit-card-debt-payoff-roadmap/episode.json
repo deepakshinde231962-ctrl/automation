@@ -1,0 +1,172 @@
+{
+  "episode_id": "2027-01-long-16-credit-card-debt-payoff-roadmap",
+  "profile": "deep-explains-finance",
+  "format": "long",
+  "aspect_ratio": "16:9",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹80,000 Card Bill पर Minimum Due = ₹1.6 Lakh ब्याज Extra! (Poora Payoff Roadmap)",
+  "ab_title_variants": [
+    "₹3,200 Minimum Due भरा तो ₹80K Bill 4 साल तक खिंचेगा! Card Debt Payoff Plan",
+    "Credit Card Debt India: Avalanche vs Snowball — 22 महीने में Zero Bill कैसे?"
+  ],
+  "thumbnail": {
+    "badge": "CREDIT CARD SACH",
+    "headline": "Minimum Due = JAAL?",
+    "subheadline": "₹80K bill ka poora payoff plan",
+    "metric_left": {
+      "label": "TOTAL BILL",
+      "value": "₹80,000",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "MINIMUM DUE TRAP",
+      "value": "4 SAAL",
+      "tone": "gold"
+    }
+  },
+  "description": "₹80,000 Card Bill पर Minimum Due = ₹1.6 Lakh ब्याज Extra! (Poora Payoff Roadmap)\n\n₹80,000  के पीछे का असली गणित: हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nTimestamps / Chapters:\n00:00 - ₹80K Bill, Sirf ₹3,200 Minimum Due?\n01:50 - ₹3,200/माह = 4 Saal Ka Karz\n03:42 - Avalanche ya Snowball? Dono Ka Math\n05:37 - 42% Card Byaaj vs 14% Personal Loan\n07:35 - Karzmuki ke Baad Paisa Kahan?\n09:35 - Aaj Se 5 Pakke Kadam\n11:23 - वीडियो पसंद आया? ये 2 ज़रूर देखें 👇\n\nकमेंट में बताएं: Aapka card bill kitna hai aur minimum due kitna aata hai? Comment mein likhein — payoff mahine wahi se nikaal kar dunga.\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #WealthBuildingIndia #FinancialEducationHindi",
+  "tags": [
+    "credit card debt payoff india hindi",
+    "minimum due trap math hindi",
+    "credit card bill kaise bharein",
+    "avalanche vs snowball debt payoff",
+    "credit card interest calculation hindi",
+    "karz mukti plan hindi",
+    "personal finance hindi",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "Aapka card bill kitna hai aur minimum due kitna aata hai? Comment mein likhein — payoff mahine wahi se nikaal kar dunga.",
+  "scenes": [
+    {
+      "id": "ch1_hook",
+      "start": 0.0,
+      "end": 110.0,
+      "layout": "shock_hero",
+      "badge": "SHOCKING MATH",
+      "headline": "₹80K Bill, Sirf ₹3,200 Minimum Due?",
+      "accent": "gold",
+      "narration": "₹80,000 ka credit card bill aaya hai. Bank ne neeche ek chhota sa number likha hai — minimum due, sirf ₹3,200. Man karta hai, bas yehi bhar do, baaki agle mahine. Lekin ruk jao. Ye ₹3,200 hi is video ka sabse bada jaal hai. Agar har mahine sirf minimum due bhara, to ye ₹80,000 ka bill chaar saal tak kheenchega — aur beech me lagbhag ek lakh saath hazaar rupaye sirf byaaj mein chale jayenge. Matlab aap ₹80,000 ki cheezon ke liye kul ₹2,40,000 chukaoge. Teen guna. Aaj hum poora hisaab samjhenge — card ka byaaj banta kaise hai, minimum due itna chhota kyun hota hai, aur do saalon ke andar is karz ko khatm karne ka exact roadmap kya hai. Number ek-ek karke kholenge, koi salah baad me nahi, pehle ganit. Ek asal paristhiti dekhte hain. Rohit ne phone EMI par liya, dost ki shaadi me kharcha card se kiya, aur teen mahine me bill assi hazaar tak pahunch gaya. Usne socha, minimum due bhar dunga, tankha badhegi to ek saath nipta dunga. Do saal baad bill ab bhi saath hazaar ke upar hai — kyunki har mahine naya byaaj purane bill par judta gaya. Rohit akele nahi hai. Hazaaron log yahi soch kar shuru karte hain. Fark sirf itna hai ki kuchh log dusre mahine hi hisaab khol lete hain, aur kuchh chaar saal baad jaagte hain. Aap aaj jaag rahe ho — yehi sabse sasta waqt hai.",
+      "caption": "Credit card debt • minimum due trap • payoff roadmap",
+      "subtext": "Bank ki sabse meethi chaal yahi hai",
+      "counter_from": 3200,
+      "counter_to": 80000
+    },
+    {
+      "id": "ch2_minimum_trap",
+      "start": 110.0,
+      "end": 222.0,
+      "layout": "split_compare",
+      "badge": "STEP 1 — MINIMUM DUE TRAP",
+      "headline": "₹3,200/माह = 4 Saal Ka Karz",
+      "accent": "danger",
+      "narration": "Pehle ye samjho ki minimum due aata kahan se hai. Bank aam taur par kul bill ka lagbhag paanch percent maangta hai — byaaj milakar. ₹80,000 bill par paanch percent matlab chaar hazaar ke aas-paas. Lekin card ka byaaj har mahine lagbhag teen-point-paanch percent baita hai — saal ka byaaj chaalees-beentaalees percent. To jab aap ₹3,200 bharte ho, usme se pehle byaaj kat-ta hai, bachi hui rakam asal bill kam karti hai. Bill dheere-dheere ghata hai, kabhi-kabhi badhta bhi dikhta hai kyunki naya byaaj purane bill par lagta hai. Chaar saal kehne ka matlab ye hai ki aise hi chalta raha to bill khatm hone me teen-chaar saal lag jayenge, aur byaaj ke roop me ek lakh saath hazaar se zyada nikal jayega. Aur ek aur chhupa dhakka — jab aap sirf minimum due bharte hain to nayi khareedari par bhi grace period khatm ho jata hai, matlab har nayi cheez par pehle din se byaaj. Bank haar nahi raha, bank aapki pehli kisht se hi jeet raha hai. Ek aur nuance samjho. Jab aap minimum due bharte hain, bank use 'samay par bhugtan' maanta hai, isliye CIBIL turant nahi girta. Lekin byaaj compounding hota rehta hai — jaise ek ped par har mahine naye patte judte hain. Isi liye statement me kabhi kabhi bill ghatne ke bajaye badhta dikhta hai, chahe aapne kuchh khareeda hi na ho. Aur late fee alag se lagti hai agar minimum due bhi samay par na bharein. Matlab rasta do hi hain — ya to byaaj ko haraane ke liye extra rakam daalo, ya byaaj dar ghata kar loan me badlo. Beech ka koi rasta nahi bachta jahan aap sirf minimum due bhar kar jeet jao. Bank ne ye number aapki suvidha ke liye nahi, apni aamdani ke liye rakha hai.",
+      "caption": "Minimum due = sabse mehenga rasta",
+      "left_label": "Minimum Due Plan",
+      "left_value": "48 Mahine",
+      "left_pct": 100,
+      "right_label": "Interest Extra",
+      "right_value": "₹1.6 Lakh+",
+      "right_pct": 55
+    },
+    {
+      "id": "ch3_two_methods",
+      "start": 222.0,
+      "end": 337.0,
+      "layout": "comparison_cards",
+      "badge": "STEP 2 — DO RASTE",
+      "headline": "Avalanche ya Snowball? Dono Ka Math",
+      "accent": "gold",
+      "narration": "Ab do raston ki baat karte hain. Maan lo aapke paas teen bill hain — ek card par assi hazaar, dusre par pachaas hazaar, teesre par tees hazaar. Avalanche tareeka kehta hai: sabse zyada byaaj wale bill ko pehle khatm karo, chahe wo sabse bada kyun na ho. Isse kul byaaj sabse kam banta hai, aur ganit ke hisaab se ye hamesha jeet-ta hai. Snowball tareeka kehta hai: sabse chhota bill pehle khatm karo, chahe byaaj zyada kyun na ho. Isse pehli jeet jald milti hai, ek bill band hota hai, dimaag ko sukoon milta hai — aur zyadatar log yahi lambi race jeet paate hain kyunki wo rukte nahi. Sach ye hai ki sabse acha tareeka wo hai jise aap sach me pura karo. Agar aapka swabhav number dekh kar chalta hai to avalanche lo. Agar aapko chhoti jeet chahiye taaki himmat bani rahe, to snowball lo. Dono hi minimum due wale raste se lakhon saste hain. Galat sirf ek hi faisla hai — aur wo hai kuchh bhi na karna. Ek practical tareeka bhi de lo. Teen billon ki list banao — rakam, byaaj dar, aur minimum due, teeno kagaz par. Phir har tankha par ek hi niyam rakho: chhote billon ka minimum due to bharta hi raho, aur bachi hui saari rakam sirf ek bill par lagao. Dusre billon par ek rupaya extra mat daalo jab tak pehla khatm na ho. Logon ki aam galti ye hoti hai ki wo har card par thoda-thoda extra bharte hain — isse koi bill band nahi hota, himmat toot ti hai, aur byaaj chalta rehta hai. Ek bill band hona matlab ek minimum due khatm, matlab agle mahine se wo paisa seedha dusre bill par. Yahi snowball ka pahiya hai — pehle dheere ghumta hai, phir tezi pakadta hai.",
+      "caption": "Avalanche sasta, snowball aasan — choose karo",
+      "left_label": "Avalanche (Sabse Mehenga Pehle)",
+      "left_value": "22 Mahine",
+      "left_pct": 70,
+      "right_label": "Snowball (Sabse Chhota Pehle)",
+      "right_value": "26 Mahine",
+      "right_pct": 85
+    },
+    {
+      "id": "ch4_consolidation",
+      "start": 337.0,
+      "end": 455.0,
+      "layout": "split_compare",
+      "badge": "STEP 3 — BYAAJ KA KHEL",
+      "headline": "42% Card Byaaj vs 14% Personal Loan",
+      "accent": "danger",
+      "narration": "Ab ek seedha sawaal — kyun na saara card karz ek personal loan me badal dein? Card par byaaj chaalees-beentaalees percent hai. Personal loan aam taur par baarah-chau-dah percent par mil jata hai. Wahi ₹80,000 agar chau-dah percent par lo to mahine ki kisht lagbhag ₹3,800 aayegi aur karz lagbhag bais mahine me khatm. Card wale raste par wahi kisht lagbhag chaar saal chalegi. Antar? Lagbhag ek lakh rupaye se zyada byaaj ki bachat — sirf dar badalne se. Lekin ek chetaavni zaroor samjho. Loan lekar card band karna padega, warna kharcha wapas badhega aur aap do karzon ke bojh tale dab jaoge. CIBIL par bhi iska asar padta hai — naya loan ek baar score gira sakta hai, lekin samay par kisht bharein to score wapas upar utha hai. Aur sabse zaroori: loan lene se pehle kharcha band karo. Card freeze karo, UPI limit ghatao, aur ek mahine ka kharcha likh kar dikhao. Bina is anushaasan ke consolidation sirf karz ko naya naam dena hai, khatm karna nahi. Consolidation lene se pehle ek kasauti aur lagao. Kya aap teen mahine tak kharcha likh kar dikhaa sakte ho? Kya card ka limit kam karwane ko taiyaar ho? Agar jawab haan hai, to loan lena ganit ke hisaab se sahi hai. Agar nahi, to pehle chhah mahine sirf avalanche ya snowball par chalo, stabil hone ke baad loan socho. Ek aur chhupa fayda — ek fixed kisht dimaag ko saaf rakhti hai. Card bill har mahine badalta hai, mann bhatakta hai. Loan ki kisht fix hoti hai, tareekh fix hoti hai, aur khatm hone ki tareekh pehle se pata hoti hai. Isi nishchitata ko aadat banao — karz ka bojh aksar rakam se nahi, anishchitata se bhaari lagta hai.",
+      "caption": "Byaaj dar hi asli dushman hai",
+      "left_label": "Credit Card Byaaj",
+      "left_value": "42% APR",
+      "left_pct": 100,
+      "right_label": "Personal Loan Byaaj",
+      "right_value": "14% APR",
+      "right_pct": 35
+    },
+    {
+      "id": "ch5_restart",
+      "start": 455.0,
+      "end": 575.0,
+      "layout": "comparison_cards",
+      "badge": "STEP 4 — KARZ KE BAAD",
+      "headline": "Karzmuki ke Baad Paisa Kahan?",
+      "accent": "safe",
+      "narration": "Maan lo baais mahine me karz khatm ho gaya. Ab wahi baaraah hazaar rupaye jo pehle byaaj me ja rahe the, SIP me daalna shuru karo. Baaraah hazaar mahine ki SIP, baarah percent ke anumaanit return par, paanch saal me lagbhag nau-point-paanch lakh ban sakti hai — jabki aapne daale sirf saat lakh bees hazaar. Dus saal me yehi rakam dedh crore ko paar karti hai. Dhyan do, ye jaadu nahi hai — ye wahi paisa hai jo pehle bank ki jeb me ja raha tha, ab aapke corpus me ja raha hai. Isi liye payoff roadmap ka aakhiri padav sabse zaroori hai: karz khatm hote hi pehli tankha par SIP autopay laga do. Der mat karo, rukawat mat banao. Aur ek aur baat — emergency fund alag rakho, chahe chhota hi sahi. Bina buffer ke ek chhoti museebat phir card nikalwa degi, aur pura khel wapas shuru ho jayega. Pehle chhota buffer, phir SIP, phir dheere-dheere bada corpus — yahi kram hai. Ek aur kadam yahan jod lo — card ko band mat karo, limit ghatao. Poora band karne se credit history par asar pad sakta hai, lekin poora limit rakhna bhi jokhim hai. Beech ka rasta — limit kam karwao, online khareedari band karo, aur card sirf ek chhoti, pehle se tay ki hui khareedari ke liye rakho, jaise bijli bill. Aur autopay hamesha kul bill par lagao, minimum due par nahi. Autopay galtiyon ko rokta hai, late fee se bachata hai, aur aapko har mahine statement padhne par majboor karta hai. Karz khatm hone ke baad yehi adatein aapko dubara usi daldal me jaane se rokengi. Corpus banana adha kaam hai, use bachaye rakhna poora kaam hai.",
+      "caption": "Bachaa hua byaaj ab aapke liye kamaega",
+      "left_label": "Wahi ₹12K SIP Restart",
+      "left_value": "₹9.5 Lakh*",
+      "left_pct": 80,
+      "right_label": "Card Wapas Nikala To",
+      "right_value": "Zero Corpus",
+      "right_pct": 15
+    },
+    {
+      "id": "ch6_checklist",
+      "start": 575.0,
+      "end": 683.0,
+      "layout": "checklist_cta",
+      "badge": "FINAL CHECKLIST",
+      "headline": "Aaj Se 5 Pakke Kadam",
+      "accent": "safe",
+      "narration": "To aaj ka sar ye hai. ₹80,000 ka bill dekh kar ghabrana nahi hai, bas minimum due wala jaal pehchanna hai. Number kagaz par likho, ek tareeka chuno, byaaj dar ghatao, aur karz khatm hote hi wahi paisa apne corpus me ghuma do. Chaar saal wala rasta aur bais mahine wala rasta — dono aapke saamne hain, fark sirf aaj ke ek faisle ka hai. Aur haan, ye video us dost ko bhejo jo har mahine minimum due bhar kar khush hota hai — use pata hi nahi hai ki bank uski khushi ke peeche kitna kama raha hai. Comment me apna bill aur minimum due likh dein, hum wahi se aapka payoff mahina nikaal kar denge. Agle video me milte hain, ek naye hisaab ke saath. Ek antim baat — sharm ko is khel se bahar rakho. Karz lena koi kamzori nahi hai, karz me phanse rehna bina hisaab ke ziada mehenga padta hai. Hazaaron padhe-likhe, kaamyaab log is jaal me hain — fark sirf itna hai ki kuchh ne mahine pehle hisaab khola, kuchh ne saal baad. Aaj kagaz kholo, number likho, ek tareeka chuno. Chhah mahine baad aap khud dekhoge ki bill ghata hai, neend achhi aati hai, aur byaaj ka paisa aapki jeb me wapas aane laga hai. Yahi asal jeet hai — rakam se badi.",
+      "caption": "Card debt payoff — 5 pakke kadam",
+      "items": [
+        "1. Har card ka bill, byaaj dar aur minimum due aaj likh lo — kagaz par number dekhna pehla kadam hai.",
+        "2. Ek tareeka chuno — avalanche (sasta) ya snowball (aasan) — aur dusra card tab tak bandh rakho.",
+        "3. Minimum due kabhi nahi — bill ka kam se kam aadha hissa bharein, warna byaaj jeetega.",
+        "4. 14% loan se consolidation tabhi jab card band karne ka pakka irada ho.",
+        "5. Karz khatm? Pehli tankha se SIP autopay — byaaj ab aapke liye kamaega."
+      ],
+      "cta": "Apna bill aaj likhein — comment mein batayein"
+    },
+    {
+      "id": "scene_end_card",
+      "start": 683.0,
+      "end": 698.0,
+      "layout": "end_card",
+      "badge": "आगे देखें — 1 Click में Play होगा",
+      "headline": "वीडियो पसंद आया? ये 2 ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "वीडियो पसंद आया तो आगे ये दो वीडियो आपके लिए सबसे ज़्यादा ज़रूरी हैं — पहला हमारा flagship deep-dive और दूसरा आपकी अगली money mistake रोकने वाला video। Description में दिए link पर click करके अभी देखें और Deep Explains को subscribe करना न भूलें।",
+      "caption": "अगले 2 Videos — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        }
+      ]
+    }
+  ]
+}
