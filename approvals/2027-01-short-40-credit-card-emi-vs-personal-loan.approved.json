@@ -1,0 +1,11 @@
+{
+  "episode_id": "2027-01-short-40-credit-card-emi-vs-personal-loan",
+  "title": "Emergency में Cash चाहिए? Card ATM (42%) vs Overdraft vs FD Loan (8%)",
+  "episode_sha256": "f4c620a5f2c9586c07115ac66a07f0fd0ec98ba918d83ec5d27dfe0a1c952069",
+  "qc_score": 100,
+  "approved_by": "bulk_schedule_ahead (owner-approved autopilot)",
+  "approved_at_utc": "2026-12-29T14:08:22.385029+00:00",
+  "allow_private_upload": true,
+  "allow_public": true,
+  "notes": "Scheduled publish 2027-01-01 09:30 IST via schedule-ahead."
+}

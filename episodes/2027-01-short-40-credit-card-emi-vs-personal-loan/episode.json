@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-40-credit-card-emi-vs-personal-loan",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "Emergency में Cash चाहिए? Card ATM (42%) vs Overdraft vs FD Loan (8%)",
+  "ab_title_variants": [
+    "ATM से Credit Card Cash निकाला = Day 1 से 42% ब्याज! ये 2 सस्ते विकल्प जानो",
+    "अचानक ₹1 Lakh की ज़रूरत पड़े तो सबसे सस्ता Loan कौन सा है? 50-Second Guide!"
+  ],
+  "thumbnail": {
+    "badge": "CHEAPEST EMERGENCY LOAN",
+    "headline": "ATM CARD CASH = 42%!",
+    "subheadline": "Emergency में सबसे सस्ता Loan कौन सा?",
+    "metric_left": {
+      "label": "CREDIT CARD CASH",
+      "value": "42% + Fee",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "LOAN AGAINST FD",
+      "value": "~8–9% Only",
+      "tone": "safe"
+    }
+  },
+  "description": "Emergency में Cash चाहिए? Card ATM (42%) vs Overdraft vs FD Loan (8%)\n\nआज का असली Money Math: गलती से भी मत करना: Day 1 से 42% ब्याज + ₹500 Fee तुरंत कटती है! दूसरा सुरक्षित विकल्प: Public Sector Bank Gold Loan (~9–10%) Emergency Cash Priority List सेव करें ₹1 Lakh Emergency Cash: सबसे महंगा vs सबसे सस्ता हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपको पता था कि आप बिना FD तोड़े सिर्फ़ 1-2% extra पर Loan Against FD ले सकते हैं?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "loan against fd india",
+    "credit card cash withdrawal charges",
+    "cheapest emergency loan india",
+    "gold loan vs personal loan",
+    "deep explains",
+    "loan emi calculation hindi",
+    "debt trap india",
+    "car loan india",
+    "car buying mistakes",
+    "personal finance hindi"
+  ],
+  "pinned_comment": "क्या आपको पता था कि आप बिना FD तोड़े सिर्फ़ 1-2% extra पर Loan Against FD ले सकते हैं?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "CHEAPEST EMERGENCY LOAN",
+      "headline": "अचानक ₹1 Lakh चाहिए — क्या Credit Card से ATM Cash निकाल लें?",
+      "subtext": "गलती से भी मत करना: Day 1 से 42% ब्याज + ₹500 Fee तुरंत कटती है!",
+      "counter_from": 8,
+      "counter_to": 42,
+      "accent": "danger",
+      "narration": "अचानक एक लाख रुपये की ज़रूरत पड़ने पर क्या आप क्रेडिट कार्ड से एटीएम कैश निकालने की सोच रहे हैं? रुकिए — इससे पाँच गुना सस्ता रास्ता पहले से आपके बैंक में मौजूद है!",
+      "caption": "Credit Card ATM Cash पर 0 Interest-Free Days — Day 1 से 42% ब्याज!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹1 Lakh Emergency Cash: सबसे महंगा vs सबसे सस्ता",
+      "left_label": "Credit Card ATM / Instant App",
+      "left_value": "36%–48% सालाना ब्याज!",
+      "left_pct": 98,
+      "right_label": "Loan Against FD / Gold Loan",
+      "right_value": "सिर्फ़ 8%–10% ब्याज, 0 Penalty!",
+      "right_pct": 25,
+      "accent": "gold",
+      "narration": "क्रेडिट कार्ड कैश पर कोई पैंतालीस दिन की फ्री अवधि नहीं होती — पहले ही मिनट से बयालीस परसेंट ब्याज और ढाई परसेंट निकासी फ़ीस लगती है। इसके बजाय अगर आपके पास एफडी है, तो बैंक ऐप से दो मिनट में एफडी के बदले ओवरड्राफ्ट मिलता है — सिर्फ़ एफडी रेट से एक-दो परसेंट ऊपर, और एफडी तोड़नी भी नहीं पड़ती!",
+      "caption": "Loan Against FD = ~8–9% ब्याज + आपकी FD भी ब्याज कमाती रहती है!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "ZERO FORECLOSURE TRAP",
+      "headline": "Overdraft में सिर्फ़ उतने दिन का ब्याज लगता है जितने दिन पैसा इस्तेमाल किया!",
+      "stamp": "NEVER USE CARD ATM",
+      "subtext": "दूसरा सुरक्षित विकल्प: Public Sector Bank Gold Loan (~9–10%)",
+      "accent": "danger",
+      "narration": "तीसरे नंबर पर आता है सरकारी बैंक का गोल्ड लोन जो नौ से दस परसेंट पर मिलता है और पैसा आते ही बिना किसी पेनल्टी के बंद हो जाता है। अनरजिस्टर्ड सात-दिन वाले लोन ऐप्स से हमेशा दूर रहें।",
+      "caption": "Priority Order: Emergency Fund → FD Overdraft → Bank Gold Loan!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Emergency Cash Priority List सेव करें",
+      "items": [
+        "1. सबसे पहले अपना 6-Month Emergency Fund इस्तेमाल करें (0% Cost)",
+        "2. दूसरा विकल्प: Loan/Overdraft Against FD (~8–9%) या Bank Gold Loan",
+        "3. कभी नहीं: Credit Card ATM Cash (42%) या Unregulated 7-Day Loan Apps"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "मुसीबत में सही जानकारी आपको चालीस परसेंट के कर्ज़ के दलदल में फँसने से बचा लेती है।",
+      "caption": "सही जानकारी = मुसीबत में 42% कर्ज़ के जाल से बचाव!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपको लोन अगेंस्ट एफडी के बारे में पहले पता था? कमेंट करें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
