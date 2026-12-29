@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-42-nominee-vs-legal-heir-india",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "Bank/Demat में Nominee बनाने से पैसा उनका नहीं होता! Indian Law Truth",
+  "ab_title_variants": [
+    "₹1 Lakh Crore से ज़्यादा Unclaimed Money बैंकों में फँसा है! Nominee vs Will Rule",
+    "Nominee सिर्फ़ Caretaker है, मालिक नहीं! हर Indian Family के लिए 50-Second Rule"
+  ],
+  "thumbnail": {
+    "badge": "LEGAL MONEY FACT",
+    "headline": "NOMINEE ≠ OWNER!",
+    "subheadline": "₹1 Lakh Cr+ Unclaimed फँसा है!",
+    "metric_left": {
+      "label": "UNCLAIMED INDIA",
+      "value": "₹1L Cr+",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "15-MIN FIX",
+      "value": "Nominee + Will",
+      "tone": "safe"
+    }
+  },
+  "description": "Bank/Demat में Nominee बनाने से पैसा उनका नहीं होता! Indian Law Truth\n\nआज का असली Money Math: जवाब: नहीं! सुप्रीम कोर्ट के अनुसार Nominee सिर्फ़ Caretaker होता है Bank, EPF, PPF, Demat, Mutual Funds, Term Plan — सबकी लिस्ट 1 जगह इस हफ्ते के 3 ज़रूरी कदम Nominee बनाम Legal Heir / Will हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपने अपने Bank, EPF और Mutual Funds में e-Nomination पूरा कर लिया है?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "nominee vs legal heir india",
+    "unclaimed money rbi udgam",
+    "family financial checklist india",
+    "estate planning hindi",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या आपने अपने Bank, EPF और Mutual Funds में e-Nomination पूरा कर लिया है?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "LEGAL MONEY FACT",
+      "headline": "क्या Bank और Demat में Nominee बनाने से पैसा कानूनी रूप से उनका हो जाता है?",
+      "subtext": "जवाब: नहीं! सुप्रीम कोर्ट के अनुसार Nominee सिर्फ़ Caretaker होता है",
+      "counter_from": 0,
+      "counter_to": 100000,
+      "accent": "danger",
+      "narration": "क्या आप जानते हैं भारत के बैंकों, पीएफ़ और म्यूचुअल फंड में एक लाख करोड़ रुपये से ज़्यादा अनक्लेम्ड पैसा पड़ा है? और इससे भी बड़ा कानूनी सच — नॉमिनी असली मालिक नहीं होता!",
+      "caption": "भारत में ₹1 Lakh Crore+ पैसा Unclaimed फँसा हुआ है!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Nominee बनाम Legal Heir / Will",
+      "left_label": "सिर्फ़ Nominee (Caretaker)",
+      "left_value": "पैसा निकालने का अस्थायी अधिकार",
+      "left_pct": 55,
+      "right_label": "Nominee + सादा Will (वसीयत)",
+      "right_value": "100% साफ मालिकाना हक़, Zero विवाद",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "कानूनन नॉमिनी सिर्फ़ एक ट्रस्टी यानी केयरटेकर होता है जिसे बैंक आसानी से पैसा सौंप देता है ताकि कोर्ट के चक्कर न लगें। लेकिन उस पैसे पर अंतिम कानूनी हक़ उत्तराधिकार कानून या आपकी लिखी वसीयत यानी विल के अनुसार कानूनी वारिसों का होता है।",
+      "caption": "Nominee से पैसा जल्दी मिलता है — Will से मालिकाना हक़ तय होता है!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "FAMILY MONEY SHEET",
+      "headline": "सिर्फ़ 1 पेज की 'Family Asset Sheet' आपके परिवार को सालों के चक्कर से बचाएगी!",
+      "stamp": "UPDATE NOMINEES TODAY",
+      "subtext": "Bank, EPF, PPF, Demat, Mutual Funds, Term Plan — सबकी लिस्ट 1 जगह",
+      "accent": "danger",
+      "narration": "आजकल लोगों के पास पाँच ऐप, तीन बैंक, पीएफ़ और ऑनलाइन इंश्योरेंस होता है, लेकिन घर में किसी को पूरी लिस्ट नहीं पता होती। एक सादे कागज़ पर सभी अकाउंट नंबर, पॉलिसी नंबर और नॉमिनी लिखकर सुरक्षित फ़ोल्डर में रखना हर कमाने वाले की ज़िम्मेदारी है।",
+      "caption": "1-Page Family Asset List (बिना Password/PIN के) आज ही बनाएं!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "इस हफ्ते के 3 ज़रूरी कदम",
+      "items": [
+        "1. Bank, EPF, PPF, Demat और Insurance में Nominee अपडेट करें",
+        "2. सभी खातों और Policies की 1-Page लिस्ट परिवार को बताकर रखें",
+        "3. बड़ी संपत्ति/प्रॉपर्टी हो तो सादी लिखित Will (2 गवाहों के साथ) बनाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "संपत्ति बनाना जितना ज़रूरी है, उसे सही समय पर अपने परिवार तक बिना परेशानी पहुँचाना भी उतना ही ज़रूरी है।",
+      "caption": "पैसा कमाना + परिवार के लिए सुरक्षित छोड़ना = असली ज़िम्मेदारी!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपके सभी खातों में नॉमिनी अपडेट है? कमेंट में Yes या No लिखें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
