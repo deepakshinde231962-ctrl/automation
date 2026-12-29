@@ -60,7 +60,7 @@ jobs:
           RID: ${{ inputs.run_id }}
         run: |
           { echo "### publish log for run ${RID}"; echo '```'
-            cat /tmp/excerpt.txt 2>/dev/null | tail -90
+            cat /tmp/excerpt.txt 2>/dev/null | tail -250
             echo '```'
           } > /tmp/b.md
           gh issue create --title "[LOG] run ${RID}" --body-file /tmp/b.md || true
