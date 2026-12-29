@@ -24,6 +24,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
+import traceback
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
@@ -211,5 +212,36 @@ def main() -> int:
     return 0
 
 
+def _report_failure(exc: BaseException) -> None:
+    """Persist the traceback where it can be read (log zips keep EOF-ing).
+
+    Mirrors prepare-tomorrow's [PREPARE FAIL] pattern: a GitHub issue with
+    the traceback tail. Fail-open - reporting must never mask the real error.
+    """
+    tb = "".join(traceback.format_exception(type(exc), exc, exc.__traceback__))
+    print(tb, flush=True)
+    try:
+        body = (
+            "### schedule-ahead crashed\n\n"
+            f"Args: `{' '.join(sys.argv[1:])}`\n\n"
+            "```\n" + "\n".join(tb.splitlines()[-60:]) + "\n```\n"
+        )
+        body_path = pathlib.Path("/tmp/schedule_fail.md")
+        body_path.write_text(body, encoding="utf-8")
+        subprocess.run(
+            ["gh", "issue", "create", "--title", "[SCHEDULE FAIL] advance-scheduling crashed",
+             "--body-file", str(body_path)],
+            cwd=ROOT, capture_output=True, text=True, timeout=120, check=False,
+        )
+    except Exception:  # noqa: BLE001 - reporting is best-effort
+        pass
+
+
 if __name__ == "__main__":
-    raise SystemExit(main())
+    try:
+        raise SystemExit(main())
+    except SystemExit:
+        raise
+    except BaseException as exc:  # noqa: BLE001 - report then fail visibly
+        _report_failure(exc)
+        raise SystemExit(1)
