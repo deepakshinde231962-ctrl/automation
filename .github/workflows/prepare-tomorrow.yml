@@ -120,8 +120,45 @@ jobs:
           print(f"episode      : {pick or '(none ready — will generate one)'}")
           PY
 
+      # Advance-scheduled dates (YouTube publishAt) already have their video
+      # uploaded - rendering a daily-prepared duplicate for the same date is
+      # wasted quota/time and publish-prepared would block it. Skip render +
+      # keep when the target date already has a scheduled/published receipt.
+      - name: Check whether target date is already covered
+        id: covered
+        env:
+          PUB_DATE: ${{ steps.plan.outputs.publish_date }}
+        run: |
+          python3 - <<'PY'
+          import glob, json, os
+          from datetime import datetime, timedelta, timezone
+          IST = timezone(timedelta(hours=5, minutes=30))
+          target = os.environ["PUB_DATE"]
+          covered = False
+          ep = ""
+          for f in glob.glob("approvals/*.published.json"):
+              try:
+                  r = json.load(open(f, encoding="utf-8"))
+              except Exception:
+                  continue
+              ts = r.get("published_at_utc", "")
+              try:
+                  dt = datetime.fromisoformat(ts.replace("Z", "+00:00"))
+              except Exception:
+                  continue
+              if dt.astimezone(IST).date().isoformat() == target:
+                  covered = True
+                  ep = r.get("episode_id", "")
+                  break
+          with open(os.environ["GITHUB_OUTPUT"], "a") as fh:
+              fh.write(f"covered={'true' if covered else 'false'}\n")
+              fh.write(f"episode_id={ep}\n")
+          print(f"target {target} covered={covered} episode={ep or '-'}")
+          PY
+
       - name: Render today (no publish)
         id: build
+        if: steps.covered.outputs.covered != 'true'
         env:
           PYTHONPATH: src
           TARGET_FMT: ${{ steps.plan.outputs.format }}
@@ -168,6 +205,7 @@ jobs:
 
       - name: Keep the render for tomorrow
         id: keep
+        if: steps.covered.outputs.covered != 'true'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           EP: ${{ steps.build.outputs.episode_id }}
