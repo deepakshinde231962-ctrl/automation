@@ -37,6 +37,12 @@ jobs:
           print(f"public videos: {len(pub)}\n")
           for v in pub:
               print(f"{v['published_at'][:10]}  {v['views']:>5} views  {v['id']}  {v['title'][:58]}")
+          # Non-public (private/scheduled) - advance-scheduled videos live here
+          # until their slot; listing them keeps orphans findable/receiptable.
+          rest = [v for v in vs if v.get("privacy") != "public"]
+          print(f"\nnon-public videos: {len(rest)}\n")
+          for v in rest:
+              print(f"{v.get('privacy','?'):>9}  publishAt={v.get('publish_at','') or '-'}  {v['id']}  {v['title'][:58]}")
           pathlib.Path("/tmp/pub.json").write_text(json.dumps(pub, ensure_ascii=False))
           PY
           { echo "### live channel"; echo '```'; cat /tmp/cl.txt; echo '```'; } > /tmp/b.md

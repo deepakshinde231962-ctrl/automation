@@ -90,6 +90,11 @@ def release_covered_dates() -> set[str]:
 
 
 def git_commit_push(msg: str) -> None:
+    # Actions checkouts have no git identity configured - without this the
+    # commit dies with exit 128 AFTER the upload, orphaning the scheduled
+    # video (uploaded but no receipt). Set it explicitly, like the factory.
+    subprocess.run(["git", "config", "user.name", "deep-explains-bot"], cwd=ROOT, check=False)
+    subprocess.run(["git", "config", "user.email", "bot@users.noreply.github.com"], cwd=ROOT, check=False)
     subprocess.run(["git", "add", "episodes/", "approvals/"], cwd=ROOT, check=False)
     if subprocess.run(["git", "diff", "--cached", "--quiet"], cwd=ROOT).returncode == 0:
         return
