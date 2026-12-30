@@ -1,0 +1,171 @@
+{
+  "episode_id": "2027-01-long-18-parents-retirement-plan",
+  "profile": "deep-explains-finance",
+  "format": "long",
+  "aspect_ratio": "16:9",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "माता-पिता की Retirement आपकी ज़िम्मेदारी है? ₹50K/महीना खर्च का असली Plan",
+  "ab_title_variants": [
+    "Parents ko ₹50,000/महिना chahiye — Pension sirf ₹15,000! Gap kaise bharein?",
+    "माता-पिता की retirement fund: बेटे-बेटी का 12 साल का SIP plan"
+  ],
+  "thumbnail": {
+    "badge": "PARENTS KA PLAN",
+    "headline": "Parents Retirement = ?",
+    "subheadline": "₹50K/महीना ka poora plan",
+    "metric_left": {
+      "label": "MONTHLY KHARCH",
+      "value": "₹50,000",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "12 SAAL CORPUS",
+      "value": "₹80 Lakh+",
+      "tone": "safe"
+    }
+  },
+  "description": "माता-पिता की Retirement आपकी ज़िम्मेदारी है? ₹50K/महीना खर्च का असली Plan\n\n₹50K के पीछे का असली गणित: हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nTimestamps / Chapters:\n00:00 - Pension ₹15K, Kharcha ₹50K?\n01:50 - Kharcha ₹50K − Pension ₹15K\n03:42 - 12 Saal me ₹80 Lakh+ Kaise?\n05:37 - SIP + SCSS + Pension = Plan\n07:35 - Ek Khata, Teen Bucket, Zero Tension\n09:35 - Aaj Se 4 Kadam Pakke\n11:23 - वीडियो पसंद आया? ये 2 ज़रूर देखें 👇\n\nकमेंट में बताएं: आपके माता-पिता का pension कितना है और kharcha kitna? Gap likhein — plan usi par banega.\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #WealthBuildingIndia #FinancialEducationHindi",
+  "tags": [
+    "parents retirement planning hindi",
+    "maa baap ka retirement fund",
+    "senior citizen investment india",
+    "pension gap kaise bharein",
+    "parents ke liye NPS SCSS",
+    "retirement planning hindi",
+    "deep explains",
+    "personal finance hindi",
+    "money tips india",
+    "financial literacy hindi"
+  ],
+  "pinned_comment": "आपके माता-पिता का pension कितना है और kharcha kitna? Gap likhein — plan usi par banega.",
+  "scenes": [
+    {
+      "id": "ch1_hook",
+      "start": 0.0,
+      "end": 110.0,
+      "layout": "shock_hero",
+      "badge": "SABSE BADA GAP",
+      "headline": "Pension ₹15K, Kharcha ₹50K?",
+      "accent": "danger",
+      "narration": "Ek ek... ek pal socho. Aapke mummy-papa ka mahine ka kharcha pachaas hazaar rupaye hai — ghar kharcha, dawai, bijli, chhota-mota safar. Aur unki pension? Sirf pandraah hazaar. Beech mein paintis hazaar ka gap har mahine — aur ye gap aap bharte ho. Aaj nahi to kal, jab aapki apni zimmedariyan badhengi, ye gap aur bada hoga, kyunki kharcha badhega — mehngai chhah percent saal se. Barah saal baad unka kharcha lagbhag ek lakh mahina ho jayega. Abhi se plan nahi banaya, to barah saal baad ye ek lakh aapki tankha se katega — har mahine, bina rukawat. Aaj ke video mein hum wahi gap bharne ka poora plan banayenge: pehle gap kitna hai sach mein, phir corpus kitna chahiye, phir wo corpus banega kaise — SIP se, SCSS se, ya dono se. Ye video aapke parents ke liye hai, aur aapke liye bhi. Ek kahani suno. Ramesh ke papa retired hain, pension atharah hazaar aati hai. Kharcha pachaas hazaar hai. Har mahine Ramesh battis hazaar bhejta hai — bina soche, bina hisaab ke. Dus saal baad kharcha dedh guna ho jayega, aur Ramesh tab apne baccho ki padhai bhi bharega. Ye bojh aaj bada nahi lagta, lekin ye har mahine badhta hai. Isiliye sawal ye nahi hai ki aap support karte ho ya nahi — sawal ye hai ki support system bana hai ya sirf mahine-dar-mahine jugad chal raha hai. Jugad ek din thak jata hai. System nahi thakta. Aaj hum wahi system banayenge, kagaz par, number dar number.",
+      "caption": "Parents retirement • pension gap • poora plan",
+      "subtext": "₹35,000 ka gap kaun bharega?",
+      "counter_from": 50000,
+      "counter_to": 15000
+    },
+    {
+      "id": "ch2_gap_math",
+      "start": 110.0,
+      "end": 222.0,
+      "layout": "split_compare",
+      "badge": "STEP 1 — GAP KITNA",
+      "headline": "Kharcha ₹50K − Pension ₹15K",
+      "accent": "danger",
+      "narration": "Step ek: gap ko kagaz par utaaro. Kharcha pachaas hazaar — ismein ghar ka rashan, dawaiyaan, bijli-paani, aur phone-recharge sab mila lo. Pension pandraah hazaar. Gap paintis hazaar har mahine. Saal ka saade chaar lakh. Aur mehngai is gap ko har saal chhah percent badha degi. Ab retirement corpus ka seedha usool samjho — aam taur par saal ke kharche ka pachaas... matlab pachees guna corpus maana jata hai, jisse chaar percent nikala ja sake. Aaj ke kharche par hi corpus banta hai lagbhag ek karod pachaas lakh ke aas-paas... lekin dhyan do, ye corpus ek din mein nahi banta, aur aapko poora corpus akela nahi banana — parents ki apni bachat, unki FD, aur aapki SIP, teeno milkar bante hain. Pehla kadam sharmana nahi hai — pehla kadam hai sach likhna: mahine ka kharcha kitna, pension kitni, bachat kitni. Ab is gap ko saal ke hisaab mein dekho. Paintis hazaar mahina matlab saal ke chaar lakh bees hazaar. Dus saal mein chaalees lakh se zyada sirf gap bharne mein jayega — bina koi corpus banaye. Agar yehi paisa aaj se kisi yojana mein lagaya hota, to dus saal baad ye corpus khud kharcha uthata. Dusri baat: kharche ka andaz aksar kam nikla aata hai. Dawai, jaanch, aur chhoti-moti marammat mila kar asal kharcha hamesha likhe hue kharche se paanch-dus hazaar zyada hota hai. Isiliye gap likhte waqt thoda zyada likho — kam likhoge to plan hamesha peeche rahega. Aur ek aur sach: parents aksar apna kharcha chhupate hain, taaki baccho par bojh na pade. Isiliye saaf baithak zaroori hai — kharcha khul kar likha jaye, bina sharam ke.",
+      "caption": "Pension gap = har mahine ₹35,000",
+      "left_label": "Monthly Kharcha",
+      "left_value": "₹50,000",
+      "left_pct": 100,
+      "right_label": "Pension Income",
+      "right_value": "₹15,000",
+      "right_pct": 30
+    },
+    {
+      "id": "ch3_corpus",
+      "start": 222.0,
+      "end": 337.0,
+      "layout": "comparison_cards",
+      "badge": "STEP 2 — CORPUS TARGET",
+      "headline": "12 Saal me ₹80 Lakh+ Kaise?",
+      "accent": "gold",
+      "narration": "Step do: corpus banega kaise. Maan lo aap har mahine pachees hazaar rupaye ki SIP karte ho — index fund mein, barah percent ke aam anumaan par. Barah saal baad ye rakam lagbhag assi lakh rupaye ban sakti hai. Assi lakh — sunne mein bada lagta hai, lekin ye wohi SIP hai jo aap roz chai peete hui... subah ki chai se sasti hai, mahine mein sirf pachees hazaar. Dusri taraf parents ke naam par SCSS aur senior-citizen FD ladder rakho — tees lakh ke aas-paas ka hissa surakshit byaaj par, jisse unki dawai aur chhote kharche chalte rahein. Teesri parat: NPS unke naam par agar umar saath ke andar hai to byaaj aur pension dono ka fayda milta hai. Teeno paraton ko jodo — SIP ka corpus, SCSS ka byaaj, aur pension — paintis hazaar ka gap dheere-dheere band hota jayega, aur dabav aapki tankha se hat jayega. SCSS ki ek seema yaad rakho — ek vyakti adhiktam tees lakh tak hi daal sakta hai, aur joint account mein dono ke naam mila sakte hain. Byaaj har teen mahine mein aata hai, jo kharche mein seedha kaam aata hai. Senior citizen FD par aksar aam FD se aadha-chaara percent zyada byaaj milta hai, aur bank varishtha nagrikon ko alag counter aur sahayta bhi deta hai. NPS mein saath saal ke baad pension shuru hoti hai, aur tax ka fayda bhi milta hai — lekin paisa lock rehta hai, isiliye NPS hissa chhota rakho. Sabse zaroori baat: ye saare khaate parents ke naam par hi kholo. Unka paisa unka rahega, aur aapka bojh system utha lega, mansik dabav nahi badhega. Kagaz saaf rahenge to rishta saaf rahega.",
+      "caption": "Corpus target — SIP + SCSS dono",
+      "left_label": "SIP ₹25K/माह",
+      "left_value": "~₹80 Lakh",
+      "left_pct": 80,
+      "right_label": "SCSS + FD Ladder",
+      "right_value": "₹30 Lakh+",
+      "right_pct": 45
+    },
+    {
+      "id": "ch4_three_buckets",
+      "start": 337.0,
+      "end": 455.0,
+      "layout": "split_compare",
+      "badge": "STEP 3 — TEEN BUCKET",
+      "headline": "SIP + SCSS + Pension = Plan",
+      "accent": "safe",
+      "narration": "Step teen: teen bucket wala system, jisse paisa bhi badhega aur mahine ka kharcha bhi chalega. Pehla bucket growth — aapki SIP, index fund mein, lambe samay ke liye. Ye paisa baarah saal tak chhuna nahi hai; ye corpus banayega. Dusra bucket income — parents ke naam SCSS, senior citizen FD, aur monthly income scheme. Yahan se har teen mahine byaaj aata hai jo unke kharche ka hissa banta hai. Teesra bucket suraksha — parents ka alag health cover, kam se kam pachees lakh ka, kyunki ek badi hospital bill poori retirement plan ko ek raat mein khatam kar sakti hai. Teenon bucket ka kaam alag hai: ek badhata hai, ek chalata hai, ek bachata hai. Galti ye hoti hai ki sab paisa ek hi jagah — aksar sirf FD mein — daal diya jata hai, jahan mehngai dheere-dheere use kha jati hai. System banao, ek khata nahi. Ek aur chhupa kharcha samjho — swasthya. Saath saal ke baad ek hospital bharti aam hai, aur uska bill aksar do-teen lakh se upar jata hai. Agar alag health cover nahi hai to ye bill seedha aapki SIP se katega, aur corpus waisi ki waisi peeche hat jayegi. Isiliye pachees lakh ka alag health cover is plan ka hissa hai, extra nahi hai. Dusri baat: parents ke kharche mein dawaiyon ka hissa saal-dar-saal badhta hai — aaj jo kharcha das hazaar dawai par hai, dus saal baad wahi atharah hazaar hoga. Isi liye mehngai ka chhah percent wala andaz kam nahi hai. Plan ke teenon bucket isi badhti ko dekh kar bane hain — growth bucket mehngai ko haraane ke liye, income bucket roz ke kharche ke liye, aur suraksha bucket ek raat ki museebat ke liye.",
+      "caption": "Teen bucket — growth, income, suraksha",
+      "left_label": "Growth Bucket",
+      "left_value": "SIP 12%",
+      "left_pct": 70,
+      "right_label": "Income Bucket",
+      "right_value": "SCSS 8%+",
+      "right_pct": 55
+    },
+    {
+      "id": "ch5_family_system",
+      "start": 455.0,
+      "end": 575.0,
+      "layout": "comparison_cards",
+      "badge": "STEP 4 — PARIVAR SYSTEM",
+      "headline": "Ek Khata, Teen Bucket, Zero Tension",
+      "accent": "gold",
+      "narration": "Step chaar: parivar ka system. Paisa bhej dena plan nahi hota — system plan hota hai. Pehla: parents ke naam ek alag joint account rakho jismein pension aur SCSS ka byaaj aaye; kharcha wahin se ho, taaki har mahina saaf dikhe kya aaya kya gaya. Dusra: aapki SIP ka autopay salary wale din ke agle din fix karo — paisa aate hi nikal jaye to kharcha hone ka sawal hi nahi. Teesra: saal mein ek baar, Diwali par, poora plan review karo — kharcha badha to SIP badhao, pension badhi to bojh ghatao. Chautha: bhai-behen hain to hissa pehle tay karo — kaun SIP bharrega, kaun dawai dekhega, kaun bill. Ye baatein sunne mein mushkil lagti hain, lekin ek baithak mein tay ho jati hain. Sabse badi rahat ye hai ki parents ko apni pension par jeena nahi padta aur aapko har mahine guilt ke saath transfer nahi karna padta. Ab ek asal parivar ka example dekhte hain. Sunita ki tankha ek lakh bees hazaar hai. Uske papa ki pension bees hazaar hai, kharcha pachaas hazaar. Gap tees hazaar ka. Sunita ne kya kiya? Papa ke naam SCSS mein bees lakh daal diye — byaaj se lagbhag chaudah hazaar mahina aane laga. Apni SIP pachees hazaar se badha kar tees hazaar ki, aur dus saal mein corpus taiyaar hone laga. Bhai ke saath tay kiya ki dawai ka kharcha aadha-aadha hoga. Aaj teen saal baad gap das hazaar reh gaya hai, aur plan khud chalta hai. Dhyan do — Sunita ne koi jaadu nahi kiya. Usne sirf teen kaam kiye: gap likha, bucket banaye, aur autopay laga diya. Yehi udaharan har parivar par lagu hota hai, chahe rakam chhoti ho ya badi.",
+      "caption": "System banao — good intentions nahi",
+      "left_label": "Alag Joint Account",
+      "left_value": "Parents Ke Naam",
+      "left_pct": 75,
+      "right_label": "Autopay SIP",
+      "right_value": "Salary Day+1",
+      "right_pct": 65
+    },
+    {
+      "id": "ch6_checklist",
+      "start": 575.0,
+      "end": 683.0,
+      "layout": "checklist_cta",
+      "badge": "FINAL CHECKLIST",
+      "headline": "Aaj Se 4 Kadam Pakke",
+      "accent": "safe",
+      "narration": "Aakhiri checklist. Ek: aaj hi kagaz par likho — parents ka mahine ka kharcha kitna, pension kitni, bachat kitni. Gap bina likhe plan nahi banta. Do: unke naam SCSS ya senior FD ladder shuru karo, chhoti rakam se hi sahi. Teen: apni SIP ka autopay salary ke agle din fix karo — pachees hazaar se shuru karo, badhao jab tankha badhe. Chaar: parents ka alag health cover lo, pachees lakh se kam nahi — kyunki ek hospital bill retirement ki saari mehnat kha sakta hai. Yaad rakho, ye plan aapke liye tension nahi hai — ye wohi pyaar hai jo system mein badal gaya hai. Parents ne aapko bada karne mein saalon lagaye; ye barah saal ka plan unke araam ka hisaab hai. Comment mein likhein — aapke parents pension par hain ya aap support karte ho? Agla video sabse zyada aaye hue sawal par hoga. Ek antim baat — ye plan sirf paiso ka nahi hai. Jab parents ko pata chalta hai ki unka kharcha ek vyavastha se chal raha hai, unki neend sukhi hoti hai. Aur aapko har month transfer karte waqt wohi purani uljhan nahi hoti — paisa system se aata hai, aapki jeb se ghate hue guilt ke saath nahi. Isiliye pehla kadam aaj hi lo: ek kagaz lo, teen column banao — kharcha, aamdani, gap. Dusra kadam: parents ke naam ek khata shuru karo. Teesra: apni SIP ka autopay fix karo. Chaar kadam, ek baithak, aur saalon ka aaraam. Aur haan, ye video apne bhai-behen ko bhi bhejo — retirement plan ek vyakti ka bojh nahi hota, poore parivar ki zimmedari hoti hai. Milkar banaya plan hi lambe samay tak tikta hai.",
+      "caption": "Parents retirement — aaj ke 4 kadam",
+      "items": [
+        "1. Kharcha aur pension likho — gap sach me jaano",
+        "2. Parents ke naam SCSS/FD ladder shuru karo",
+        "3. Apni SIP salary day +1 autopay fix karo",
+        "4. Parents ka alag health cover 25 Lakh+ lo"
+      ],
+      "cta": "Aaj hi khata kholein"
+    },
+    {
+      "id": "scene_end_card",
+      "start": 683.0,
+      "end": 698.0,
+      "layout": "end_card",
+      "badge": "आगे देखें — 1 Click में Play होगा",
+      "headline": "वीडियो पसंद आया? ये 2 ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "वीडियो पसंद आया तो आगे ये दो वीडियो आपके लिए सबसे ज़्यादा ज़रूरी हैं — पहला हमारा flagship deep-dive और दूसरा आपकी अगली money mistake रोकने वाला video। Description में दिए link पर click करके अभी देखें और Deep Explains को subscribe करना न भूलें।",
+      "caption": "अगले 2 Videos — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "maxJ9zL0LP0",
+          "title": "₹40,000 Salary के 5 Money Traps (11 min)",
+          "label": "BEST LONG #2"
+        },
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        }
+      ]
+    }
+  ]
+}
