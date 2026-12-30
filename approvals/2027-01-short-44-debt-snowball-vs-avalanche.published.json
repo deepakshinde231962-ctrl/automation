@@ -1,0 +1,15 @@
+{
+  "episode_id": "2027-01-short-44-debt-snowball-vs-avalanche",
+  "youtube_video_id": "qBunXtrdXJo",
+  "youtube_url": "https://www.youtube.com/watch?v=qBunXtrdXJo",
+  "privacy_status": "scheduled",
+  "published_at_utc": "2027-01-07T09:30:00+05:30",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2026-12-31T16:46:04.883688+00:00",
+  "source": "bulk_schedule_ahead",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null,
+  "scheduled_upload": true,
+  "uploaded_at_utc": "2026-12-30T16:46:04.884107+00:00"
+}
