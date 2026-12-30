@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-43-4-percent-fire-india-math",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "45 की उम्र में Early Retirement (FIRE) के लिए कितना पैसा चाहिए? 33× Rule",
+  "ab_title_variants": [
+    "भारत में Early Retirement (FIRE) के लिए ₹3 Crore काफ़ी है या ₹5 Crore? असली Math!",
+    "नौकरी से जल्दी आज़ादी (FIRE India): 6% Inflation पर कितना Corpus चाहिए?"
+  ],
+  "thumbnail": {
+    "badge": "FIRE INDIA MATH",
+    "headline": "EARLY RETIRE AT 45!",
+    "subheadline": "भारत में कितना Corpus चाहिए — असली नियम",
+    "metric_left": {
+      "label": "US RULE (3% INF)",
+      "value": "25× Expense",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "INDIA SAFE RULE",
+      "value": "33×–35×",
+      "tone": "safe"
+    }
+  },
+  "description": "45 की उम्र में Early Retirement (FIRE) के लिए कितना पैसा चाहिए? 33× Rule\n\nआज का असली Money Math: अमेरिका का 25× नियम भारत की 6% महंगाई में कम पड़ सकता है! जब Invested पैसा खुद रिटायरमेंट तक बढ़ सके, तो आप मनपसंद कम-तनाव काम चुन सकते हैं Early Freedom के 3 ठोस कदम ₹50,000/महीना (₹6 Lakh/साल) खर्च के लिए Target हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आप किस उम्र (Age) में Financial Freedom हासिल करना चाहते हैं? कमेंट में लिखें!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "fire movement india hindi",
+    "early retirement calculation india",
+    "how much money to retire at 45 india",
+    "33x rule india",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "आप किस उम्र (Age) में Financial Freedom हासिल करना चाहते हैं? कमेंट में लिखें!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "FIRE INDIA MATH",
+      "headline": "अगर आपका सालाना खर्च ₹6 Lakh है, तो Early Retirement के लिए कितना पैसा चाहिए?",
+      "subtext": "अमेरिका का 25× नियम भारत की 6% महंगाई में कम पड़ सकता है!",
+      "counter_from": 15000000,
+      "counter_to": 20000000,
+      "accent": "danger",
+      "narration": "क्या आप भी पैंतालीस साल की उम्र में नौकरी के तनाव से आज़ाद यानी फ़ायर होना चाहते हैं? तो अमेरिका का पच्चीस गुना नियम भारत में सीधा कॉपी मत कीजिए — आइए भारत का असली गणित देखते हैं!",
+      "caption": "भारत की 6% महंगाई के लिए US का 25× Rule छोटा पड़ सकता है!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹50,000/महीना (₹6 Lakh/साल) खर्च के लिए Target",
+      "left_label": "US 25× Rule (4% निकासी)",
+      "left_value": "₹1.50 Crore (Risky in India)",
+      "left_pct": 65,
+      "right_label": "Indian 33×–35× Rule (3% निकासी)",
+      "right_value": "₹2.0–₹2.1 Crore + Home/Health!",
+      "right_pct": 95,
+      "accent": "gold",
+      "narration": "अमेरिका में महंगाई दो-तीन परसेंट है, लेकिन भारत में सामान्य महंगाई छह परसेंट और मेडिकल महंगाई बारह से चौदह परसेंट है। इसलिए पैंतालीस की उम्र में अगले चालीस साल सुरक्षित रहने के लिए अपने सालाना खर्च का कम से कम तैंतीस से पैंतीस गुना कॉर्पस — यानी छह लाख खर्च पर दो करोड़ रुपये — के साथ अलग हेल्थ कवर और कर्ज़-मुक्त घर होना चाहिए।",
+      "caption": "Indian FIRE Formula: 33× Annual Expense + Health Shield + 0 Debt!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "BARISTA / COAST FIRE",
+      "headline": "100% काम छोड़ना ज़रूरी नहीं — 'Coast FIRE' 38 की उम्र में आज़ादी देता है!",
+      "stamp": "BUILD FREEDOM OPTIONS",
+      "subtext": "जब Invested पैसा खुद रिटायरमेंट तक बढ़ सके, तो आप मनपसंद कम-तनाव काम चुन सकते हैं",
+      "accent": "danger",
+      "narration": "असली आज़ादी खाली बैठना नहीं, बल्कि वह ताक़त है कि आप बॉस के डर से नहीं, बल्कि अपनी पसंद से काम करें। इसके लिए ज़रूरी है पैतीस से चालीस परसेंट सेविंग्स रेट और लगातार स्किल ग्रोथ।",
+      "caption": "FIRE का असली मतलब = मर्ज़ी से काम करने की आज़ादी!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Early Freedom के 3 ठोस कदम",
+      "items": [
+        "1. अपना सालाना खर्च × 33 से आज ही अपना Freedom Number निकालें",
+        "2. Savings Rate 20% से धीरे-धीरे 35–40% तक ले जाएं",
+        "3. Children Education और Medical Buffer को अलग Goal में रखें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "चाहे आप साठ में रिटायर हों या पैंतालीस में, अपना फ़्रीडम नंबर पता होना आपको हर महीने फ़ोकस देता है।",
+      "caption": "आज अपना Freedom Number (सालाना खर्च × 33) कैलकुलेट करें!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आप किस उम्र में फ़ाइनेंशियल फ़्रीडम हासिल करना चाहते हैं? कमेंट में उम्र लिखें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}

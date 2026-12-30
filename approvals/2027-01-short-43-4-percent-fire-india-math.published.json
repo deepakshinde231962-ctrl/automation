@@ -1,0 +1,15 @@
+{
+  "episode_id": "2027-01-short-43-4-percent-fire-india-math",
+  "youtube_video_id": "nGSwtrsc8-4",
+  "youtube_url": "https://www.youtube.com/watch?v=nGSwtrsc8-4",
+  "privacy_status": "scheduled",
+  "published_at_utc": "2027-01-05T09:30:00+05:30",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2026-12-31T16:35:08.939080+00:00",
+  "source": "bulk_schedule_ahead",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null,
+  "scheduled_upload": true,
+  "uploaded_at_utc": "2026-12-30T16:35:08.939466+00:00"
+}
