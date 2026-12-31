@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-47-inflation-shock-2006-vs-2026",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "2006 में ₹10K = 2026 में ₹35,000! Indian Inflation ने क्या 4× किया?",
+  "ab_title_variants": [
+    "2006 vs 2026 Indian Prices: दूध, पेट्रोल, स्कूल फ़ीस — Cash रखने वालों का कितना नुकसान?",
+    "घर में या Savings Account में रखा ₹5 Lakh 15 साल में आधा क्यों रह जाता है?"
+  ],
+  "thumbnail": {
+    "badge": "20-YEAR PRICE SHOCK",
+    "headline": "₹10K → ₹35,000!",
+    "subheadline": "20 साल में महंगाई ने सब 3.5× किया",
+    "metric_left": {
+      "label": "2006 COST",
+      "value": "₹10,000",
+      "tone": "safe"
+    },
+    "metric_right": {
+      "label": "2026 SAME LIFE",
+      "value": "₹35,000+",
+      "tone": "danger"
+    }
+  },
+  "description": "2006 में ₹10K = 2026 में ₹35,000! Indian Inflation ने क्या 4× किया?\n\n₹10K के पीछे का असली गणित: नोट वही है — पर महंगाई ने उसकी ताक़त 70% कम कर दी! जो पैसा 5+ साल के लिए है, उसे Equity + Gold में बढ़ना ही होगा महंगाई को हराने के 3 आसान नियम 20 साल में भारत में किसकी रफ़्तार कितनी रही? हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: पिछले 10 साल में आपके अनुभव में सबसे ज़्यादा महंगाई किस चीज़ पर बढ़ी — किराया, पढ़ाई, या मेडिकल?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "inflation in india 2006 vs 2026",
+    "purchasing power of rupee hindi",
+    "why investing is mandatory india",
+    "personal finance awareness",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "पिछले 10 साल में आपके अनुभव में सबसे ज़्यादा महंगाई किस चीज़ पर बढ़ी — किराया, पढ़ाई, या मेडिकल?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "20-YEAR PRICE SHOCK",
+      "headline": "2006 में जो घर ₹10,000 में चलता था, आज ₹35,000 में भी मुश्किल क्यों है?",
+      "subtext": "नोट वही है — पर महंगाई ने उसकी ताक़त 70% कम कर दी!",
+      "counter_from": 10000,
+      "counter_to": 35000,
+      "accent": "danger",
+      "narration": "क्या आपको याद है बीस साल पहले दो हज़ार छह में दस हज़ार रुपये कितनी बड़ी रकम लगती थी? आज वही घर चलाने के लिए पैंतीस से चालीस हज़ार रुपये लगते हैं! यही है महंगाई का चुपचाप हमला।",
+      "caption": "2006 का ₹10,000 = आज का ₹35,000+ (70% ताक़त कम)!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "20 साल में भारत में किसकी रफ़्तार कितनी रही?",
+      "left_label": "Savings Account (3%) / Cash (0%)",
+      "left_value": "हर साल आपकी अमीरी घटी!",
+      "left_pct": 25,
+      "right_label": "Medical (12%) & Education (10%)",
+      "right_value": "हर 6–7 साल में दोगुना खर्च!",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "अख़बारों में सरकारी महंगाई पाँच-छह परसेंट दिखती है, लेकिन एक मिडिल क्लास परिवार की असली महंगाई — स्कूल फ़ीस, डॉक्टर बिल, किराया और सब्ज़ी — आठ से दस परसेंट की रफ़्तार से बढ़ती है। इसलिए अगर आपका पैसा सिर्फ़ तीन परसेंट सेविंग्स अकाउंट में है, तो आप सुरक्षित नहीं बल्कि हर साल ग़रीब हो रहे हैं!",
+      "caption": "Middle Class की असली महंगाई ~8% — 3% Savings Account में Loss पक्का!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "THE ONLY DEFENSE",
+      "headline": "Investing कोई 'अमीरों का शौक' नहीं — यह Inflation से बचने की मजबूरी है!",
+      "stamp": "BEAT 8% INFLATION",
+      "subtext": "जो पैसा 5+ साल के लिए है, उसे Equity + Gold में बढ़ना ही होगा",
+      "accent": "danger",
+      "narration": "लोग सोचते हैं कि निवेश करना रिस्की है। असली सबसे बड़ा रिस्क यह है कि आप कुछ न करें और महंगाई आपके बीस साल की मेहनत की कमाई को आधा कर दे।",
+      "caption": "सबसे बड़ा Risk = Invest न करना और Cash पर बैठे रहना!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "महंगाई को हराने के 3 आसान नियम",
+      "items": [
+        "1. Savings Account में सिर्फ़ 1–2 महीने का खर्च रखें, बाकी काम पर लगाएं",
+        "2. 5+ साल के लक्ष्यों के लिए Equity Index SIP (12% औसत) चुनें",
+        "3. अपनी Skills और Income हर साल Inflation से तेज़ बढ़ाएं"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही चेक करें कि आपका कितना पैसा तीन परसेंट सेविंग्स खाते में सो रहा है, और उसे सही जगह काम पर लगाएं।",
+      "caption": "सोते हुए पैसे को जगाओ — Inflation को हराओ!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपके शहर में पिछले दस साल में सबसे ज़्यादा किस चीज़ का दाम बढ़ा है? कमेंट में बताएं और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}

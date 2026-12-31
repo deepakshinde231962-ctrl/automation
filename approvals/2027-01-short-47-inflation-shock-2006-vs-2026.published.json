@@ -1,0 +1,15 @@
+{
+  "episode_id": "2027-01-short-47-inflation-shock-2006-vs-2026",
+  "youtube_video_id": "U2a8K_fXf3s",
+  "youtube_url": "https://www.youtube.com/watch?v=U2a8K_fXf3s",
+  "privacy_status": "scheduled",
+  "published_at_utc": "2027-01-11T09:30:00+05:30",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2027-01-01T16:52:14.987330+00:00",
+  "source": "bulk_schedule_ahead",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null,
+  "scheduled_upload": true,
+  "uploaded_at_utc": "2026-12-31T16:52:14.987732+00:00"
+}
