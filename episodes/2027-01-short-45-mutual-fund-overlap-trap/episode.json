@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-45-mutual-fund-overlap-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "आपके पास 8 Mutual Funds हैं — पर वही 30 Shares! Portfolio Overlap Trap",
+  "ab_title_variants": [
+    "10 Mutual Funds लेने से Risk कम नहीं होता! 70% Overlap का छुपा नुकसान देखो",
+    "Mutual Fund Portfolio में कितने Funds होने चाहिए? 3-Fund Indian Rule!"
+  ],
+  "thumbnail": {
+    "badge": "PORTFOLIO CLEANUP",
+    "headline": "8 FUNDS = SAME STOCKS!",
+    "subheadline": "Over-Diversification का छुपा नुकसान",
+    "metric_left": {
+      "label": "8–12 FUNDS",
+      "value": "70% Overlap",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "2–4 FUNDS",
+      "value": "Clean & Focused",
+      "tone": "safe"
+    }
+  },
+  "description": "आपके पास 8 Mutual Funds हैं — पर वही 30 Shares! Portfolio Overlap Trap\n\nआज का असली Money Math: गलत! ज़्यादातर Large & Flexi-Cap Funds में वही 25–30 कंपनियाँ होती हैं! 1 Nifty 50 Index + 1 Flexi/Mid-Cap + 1 Debt/PPF + 1 Gold ETF अपना Portfolio साफ़ करने के 3 कदम 10-Fund खिचड़ी vs Clean 3-Fund Portfolio हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आपका Mutual Fund Portfolio कितने Funds का है — 1–3, 4–6, या 7 से ज़्यादा?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "mutual fund portfolio overlap hindi",
+    "how many mutual funds should i have",
+    "over diversification mutual fund",
+    "simple mutual fund portfolio india",
+    "deep explains",
+    "mutual fund mistakes hindi",
+    "expense ratio impact",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "आपका Mutual Fund Portfolio कितने Funds का है — 1–3, 4–6, या 7 से ज़्यादा?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "PORTFOLIO CLEANUP",
+      "headline": "आपके Portfolio में 8 से 12 Mutual Funds हैं — क्या इससे Risk कम हो गया?",
+      "subtext": "गलत! ज़्यादातर Large & Flexi-Cap Funds में वही 25–30 कंपनियाँ होती हैं!",
+      "counter_from": 10,
+      "counter_to": 3,
+      "accent": "danger",
+      "narration": "क्या आपने भी यूट्यूब और दोस्तों के कहने पर आठ से दस अलग-अलग म्यूचुअल फंड ख़रीद रखे हैं? रुकिए! आपने रिस्क कम नहीं किया — बल्कि ज़्यादा फ़ीस देकर वही तीस कंपनियाँ बार-बार ख़रीद ली हैं!",
+      "caption": "8–10 Mutual Funds = वही Top 30 Companies बार-बार!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "10-Fund खिचड़ी vs Clean 3-Fund Portfolio",
+      "left_label": "10 अलग Funds (60–75% Overlap)",
+      "left_value": "ज़्यादा Expense + Zero Extra Return",
+      "left_pct": 92,
+      "right_label": "Clean 2–3 Core Funds",
+      "right_value": "आसान Tracking + कम Fee + बेहतर Focus",
+      "right_pct": 95,
+      "accent": "gold",
+      "narration": "इसे पोर्टफोलियो ओवरलैप कहते हैं। तीन अलग लार्ज-कैप और तीन फ़्लेक्सी-कैप फंड्स में साठ से सत्तर परसेंट वही एचडीएफसी, रिलायंस, आईसीआईसीआई और इंफोसिस भरे होते हैं। नतीजा — आप एक्टिव फंड की ऊँची फ़ीस देते हैं और रिटर्न सिर्फ़ औसत इंडेक्स जैसा मिलता है!",
+      "caption": "Active Fee देकर सिर्फ़ Index जैसा Return = Hidden Loss!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SIMPLE WINS",
+      "headline": "₹10 Lakh हो या ₹1 Crore — 3 से 4 अच्छे Funds काफ़ी होते हैं!",
+      "stamp": "3–4 FUNDS ARE ENOUGH",
+      "subtext": "1 Nifty 50 Index + 1 Flexi/Mid-Cap + 1 Debt/PPF + 1 Gold ETF",
+      "accent": "danger",
+      "narration": "अधिकतर करोड़पति निवेशकों का पोर्टफोलियो बेहद सादा होता है। एक निफ़्टी इंडेक्स फंड, एक फ़्लेक्सी या मिड-कैप फंड, सुरक्षित हिस्से में पीपीएफ या डेट और दस परसेंट गोल्ड ईटीएफ — बस यही पूरा पोर्टफोलियो संभाल लेता है।",
+      "caption": "कम Funds = आसान Tracking + कम Fee + ज़्यादा Discipline!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "अपना Portfolio साफ़ करने के 3 कदम",
+      "items": [
+        "1. Free Online Overlap Tool पर अपने Funds का % Overlap चेक करें",
+        "2. 40%+ Overlap वाले डुप्लीकेट Funds में नई SIP तुरंत रोकें",
+        "3. Tax-free LTCG सीमा और Exit Load देखकर धीरे-धीरे 3–4 Funds में समेटें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "ध्यान रखें — पुराने फंड तुरंत बेचकर अनावश्यक टैक्स न दें, बल्कि डुप्लीकेट फंड्स की एसआईपी रोककर तीन-चार कोर फंड्स पर केंद्रित करें।",
+      "caption": "Duplicate SIP बंद करो — Core 3–4 Funds पर Focus करो!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आज आपके पोर्टफोलियो में कितने म्यूचुअल फंड हैं? कमेंट में संख्या बताएं और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}

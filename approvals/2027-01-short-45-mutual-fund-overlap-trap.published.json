@@ -1,0 +1,15 @@
+{
+  "episode_id": "2027-01-short-45-mutual-fund-overlap-trap",
+  "youtube_video_id": "aUDv3Rtu-Kg",
+  "youtube_url": "https://www.youtube.com/watch?v=aUDv3Rtu-Kg",
+  "privacy_status": "scheduled",
+  "published_at_utc": "2027-01-08T09:30:00+05:30",
+  "retention_hours": 24.0,
+  "cleanup_after_utc": "2027-01-01T16:41:30.402385+00:00",
+  "source": "bulk_schedule_ahead",
+  "cleaned_up": false,
+  "cleaned_at_utc": null,
+  "cleanup_summary": null,
+  "scheduled_upload": true,
+  "uploaded_at_utc": "2026-12-31T16:41:30.402776+00:00"
+}
