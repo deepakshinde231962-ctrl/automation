@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-46-dividend-vs-growth-mf-trap",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "'IDCW Dividend' चुनने की सज़ा = 20 साल में ₹35 Lakh कम Wealth!",
+  "ab_title_variants": [
+    "Mutual Fund में Growth vs IDCW Option: ग़लत टिक करने से ₹35 Lakh Loss!",
+    "Mutual Fund Dividend सच में Extra कमाई नहीं — वो आपका ही पैसा काटकर देते हैं!"
+  ],
+  "thumbnail": {
+    "badge": "GROWTH VS IDCW",
+    "headline": "IDCW = ₹35L LOSS!",
+    "subheadline": "Dividend आपका ही पैसा वापस देता है!",
+    "metric_left": {
+      "label": "IDCW OPTION",
+      "value": "Tax + कम Growth",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "GROWTH OPTION",
+      "value": "Full Compounding",
+      "tone": "safe"
+    }
+  },
+  "description": "'IDCW Dividend' चुनने की सज़ा = 20 साल में ₹35 Lakh कम Wealth!\n\n₹35 Lakh के पीछे का असली गणित: सबसे बड़ा भ्रम: वह आपका ही NAV घटाकर आपका ही पैसा लौटाता है! अगर Monthly Cash चाहिए तो Growth Plan में SWP करें — कम Tax लगेगा अभी चेक करने के 3 कदम NAV ₹100 पर ₹5 Dividend मिलने का असली सच हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आपके Mutual Fund में 'Direct Growth' लिखा है? अभी ऐप में चेक करके बताएं!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "growth vs idcw mutual fund hindi",
+    "mutual fund dividend trap",
+    "direct growth mutual fund india",
+    "compounding tax tips",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या आपके Mutual Fund में 'Direct Growth' लिखा है? अभी ऐप में चेक करके बताएं!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "GROWTH VS IDCW",
+      "headline": "क्या Mutual Fund का Dividend (IDCW) आपको Extra कमाई देता है?",
+      "subtext": "सबसे बड़ा भ्रम: वह आपका ही NAV घटाकर आपका ही पैसा लौटाता है!",
+      "counter_from": 0,
+      "counter_to": 3500000,
+      "accent": "danger",
+      "narration": "क्या आप म्यूचुअल फंड में डिविडेंड यानी आईडीसीडब्ल्यू ऑप्शन को एक्स्ट्रा कमाई समझते हैं? बीस साल में यह एक ग़लत टिक आपका पैंतीस लाख रुपये का कंपाउंडिंग नुकसान कर देता है!",
+      "caption": "Mutual Fund का IDCW Option = Extra Income नहीं, Compounding Break!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "NAV ₹100 पर ₹5 Dividend मिलने का असली सच",
+      "left_label": "IDCW (Dividend Payout)",
+      "left_value": "NAV गिरकर ₹95 + Slab Tax तुरंत!",
+      "left_pct": 48,
+      "right_label": "Direct Growth Option",
+      "right_value": "पूरे ₹100 पर लगातार Compounding!",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "असली गणित देखिए। अगर फंड का एनएवी सौ रुपये है और वह पाँच रुपये आईडीसीडब्ल्यू देता है, तो अगले दिन एनएवी गिरकर पंचानवे रुपये हो जाता है! यानी यह कोई बोनस नहीं, आपका ही पैसा निकालकर दिया गया — और ऊपर से उस पर हर साल आपके इनकम टैक्स स्लैब के हिसाब से तीस परसेंट तक टैक्स कट जाता है!",
+      "caption": "₹5 मिला → NAV ₹5 गिरा → ऊपर से Income Slab Tax कटा!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "ALWAYS PICK GROWTH",
+      "headline": "Wealth बनानी हो तो हमेशा 'Direct Growth' ही चुनें!",
+      "stamp": "DIRECT GROWTH ONLY",
+      "subtext": "अगर Monthly Cash चाहिए तो Growth Plan में SWP करें — कम Tax लगेगा",
+      "accent": "danger",
+      "narration": "सेबी ने खुद इसका नाम डिविडेंड से बदलकर आईडीसीडब्ल्यू यानी इनकम डिस्ट्रीब्यूशन कम कैपिटल विड्रॉल किया है, ताकि निवेशक भ्रम में न पड़ें।",
+      "caption": "निवेश के 2 सुनहरे शब्द हमेशा याद रखो: 'Direct' + 'Growth'!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "अभी चेक करने के 3 कदम",
+      "items": [
+        "1. अपने सभी Mutual Funds में देखें कि 'Growth' लिखा है या 'IDCW'",
+        "2. किसी भी नई SIP में हमेशा Direct + Growth ऑप्शन ही चुनें",
+        "3. Regular Income चाहिए तो IDCW नहीं, Growth Plan पर SWP चुनें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "सिर्फ़ यह दो शब्द डायरेक्ट और ग्रोथ याद रखिए — बीस साल में यही आपको लाखों रुपये एक्स्ट्रा दिलाएंगे।",
+      "caption": "हमेशा Direct Growth चुनें — Tax बचाएं और Compounding बढ़ाएं!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "क्या आपने कभी आईडीसीडब्ल्यू और ग्रोथ का फ़र्क चेक किया था? कमेंट में बताएं और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "TJDoMCDD8_I",
+          "title": "Psychology of Money: 7 Niyam (11 min)",
+          "label": "BEST LONG #1"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
