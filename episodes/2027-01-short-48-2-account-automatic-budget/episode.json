@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-48-2-account-automatic-budget",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "Excel Budget फेल होता है! 2-Bank Account Trick बिना मेहनत Save कराएगी",
+  "ab_title_variants": [
+    "हर खर्च लिखना भूल जाते हो? 2-Account Money System अपनाओ — 0 Effort Savings!",
+    "बचत करने का सबसे आलसी और सबसे सफल तरीका — 2-Account Indian Rule!"
+  ],
+  "thumbnail": {
+    "badge": "ZERO-EFFORT SAVING",
+    "headline": "2 ACCOUNTS = AUTO SAVE!",
+    "subheadline": "बिना Excel लिखे हर महीने पक्की बचत",
+    "metric_left": {
+      "label": "1 BANK ACCOUNT",
+      "value": "सब खर्च हो जाता है",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "2-ACCOUNT RULE",
+      "value": "Auto 25% Saved!",
+      "tone": "safe"
+    }
+  },
+  "description": "Excel Budget फेल होता है! 2-Bank Account Trick बिना मेहनत Save कराएगी\n\nआज का असली Money Math: Excel छोड़िए — बस 2 Bank Account का सिस्टम सब अपने आप कर देगा! आपकी Savings और SIP पहले ही सुरक्षित Vault में लॉक हो चुकी होती हैं आज सेट करने के 3 आसान स्टेप Account 1 (Vault) बनाम Account 2 (Daily Spend) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: क्या आप Salary और Daily UPI खर्च के लिए अलग-अलग Bank Account रखते हैं?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "2 bank account budgeting trick",
+    "how to save money without budgeting",
+    "automatic salary saving india",
+    "upi budget control",
+    "deep explains",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india",
+    "financial literacy hindi",
+    "middle class india"
+  ],
+  "pinned_comment": "क्या आप Salary और Daily UPI खर्च के लिए अलग-अलग Bank Account रखते हैं?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "ZERO-EFFORT SAVING",
+      "headline": "क्या आप हर महीने Budget बनाते हैं और 7 दिन में खर्च लिखना छोड़ देते हैं?",
+      "subtext": "Excel छोड़िए — बस 2 Bank Account का सिस्टम सब अपने आप कर देगा!",
+      "counter_from": 0,
+      "counter_to": 25,
+      "accent": "danger",
+      "narration": "क्या आप भी दस रुपये की चाय का हिसाब लिखते-लिखते एक हफ्ते में थक जाते हैं? बजटिंग छोड़िए! यह दो-बैंक-अकाउंट वाला सिस्टम बिना एक शब्द लिखे हर महीने पच्चीस परसेंट पैसा अपने आप बचाएगा।",
+      "caption": "Budget App मत लिखो — 2-Bank-Account System लगाओ!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "Account 1 (Vault) बनाम Account 2 (Daily Spend)",
+      "left_label": "Account 1: Salary & Wealth Vault",
+      "left_value": "EMI + Bills + Auto-SIP (UPI बंद!)",
+      "left_pct": 70,
+      "right_label": "Account 2: Monthly Spend Wallet",
+      "right_value": "तय Monthly बजट (सिर्फ़ यहाँ UPI!)",
+      "right_pct": 30,
+      "accent": "gold",
+      "narration": "तरीका बेहद सरल है। अकाउंट वन में आपकी सैलरी आती है — यहाँ से किराया, बिल्स और ऑटो-एसआईपी कटता है, और इस खाते का यूपीआई अपने फ़ोन से हटा दें! हर महीने की दो तारीख़ को सिर्फ़ तय खर्च का बजट — मान लीजिए पंद्रह हज़ार रुपये — अकाउंट टू में ऑटो-ट्रांसफर करें, और पूरे महीने उसी से यूपीआई करें।",
+      "caption": "Account 1 से UPI हटाओ — Account 2 में सिर्फ़ तय खर्च का बजट रखो!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "AUTOMATIC BRAKE",
+      "headline": "जब Account 2 खाली होने लगे, तो बिना Excel देखे पता चल जाता है कि रुकना है!",
+      "stamp": "NO WILLPOWER NEEDED",
+      "subtext": "आपकी Savings और SIP पहले ही सुरक्षित Vault में लॉक हो चुकी होती हैं",
+      "accent": "danger",
+      "narration": "इस सिस्टम का सबसे बड़ा जादू यह है कि आपको हर छोटी चाय-कॉफ़ी लिखने की ज़रूरत ही नहीं। अकाउंट टू का बैलेंस खुद आपका लाइव बजट मीटर बन जाता है और आपकी बचत को कोई छू नहीं पाता।",
+      "caption": "Account 2 का Balance = आपका Live Automatic Budget Meter!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "आज सेट करने के 3 आसान स्टेप",
+      "items": [
+        "1. Salary Account (Account 1) से Shopping/UPI Apps Disconnect करें",
+        "2. 2 तारीख़ को Auto-SIP और तय Spend Transfer सेट करें",
+        "3. पूरा महीना सिर्फ़ Account 2 (Zero-Balance/UPI Lite) से खर्च करें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "आज ही इस दो-अकाउंट सिस्टम को आज़माएं — पहले ही महीने आपको अपने खाते में फर्क साफ़ दिखेगा!",
+      "caption": "1 बार सेट करो → हर महीने बिना मेहनत के पक्की बचत!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आप अभी कितने बैंक अकाउंट इस्तेमाल करते हैं? कमेंट में बताएं और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vdBrksBG6Hw",
+          "title": "Joseph Murphy: 30-Day Money Reset (12 min)",
+          "label": "MURPHY MASTER"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
