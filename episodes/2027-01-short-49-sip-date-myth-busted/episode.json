@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-49-sip-date-myth-busted",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "SIP की Best Date कौन सी है — 1, 10 या 25? 20-Year Nifty Data Proof!",
+  "ab_title_variants": [
+    "महीने की किस तारीख़ को SIP करने से सबसे ज़्यादा Return मिलता है? 20-Year Data!",
+    "1st vs 15th vs 28th SIP Date: असल में कितना फ़र्क पड़ता है? 50-Second Proof!"
+  ],
+  "thumbnail": {
+    "badge": "SIP DATE MYTH",
+    "headline": "BEST SIP DATE?!",
+    "subheadline": "20 साल के Nifty Data का असली जवाब",
+    "metric_left": {
+      "label": "ANY DATE DIFF",
+      "value": "<0.15%",
+      "tone": "gold"
+    },
+    "metric_right": {
+      "label": "REAL WINNER",
+      "value": "Salary + 2 दिन",
+      "tone": "safe"
+    }
+  },
+  "description": "SIP की Best Date कौन सी है — 1, 10 या 25? 20-Year Nifty Data Proof!\n\nआज का असली Money Math: 20 साल के Nifty 50 डेटा ने यह सबसे बड़ा Myth तोड़ दिया है! पैसा खर्च होने से पहले ही Invest हो जाता है + Zero Bounce Penalty SIP सेटअप के 3 पक्के नियम 20 साल की Nifty 50 SIP (1 से 28 तारीख़ तक) हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: आपकी SIP महीने की किस तारीख़ को Auto-Debit होती है? कमेंट में नंबर लिखें!\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "best date for sip in india",
+    "sip date 20 year nifty data",
+    "mutual fund sip tips hindi",
+    "sip bounce charges",
+    "deep explains",
+    "sip calculator hindi",
+    "best sip for beginners",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "आपकी SIP महीने की किस तारीख़ को Auto-Debit होती है? कमेंट में नंबर लिखें!",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "SIP DATE MYTH",
+      "headline": "क्या महीने की 25 तारीख़ या 1 तारीख़ को SIP करने से लाखों का फ़र्क पड़ता है?",
+      "subtext": "20 साल के Nifty 50 डेटा ने यह सबसे बड़ा Myth तोड़ दिया है!",
+      "counter_from": 1,
+      "counter_to": 28,
+      "accent": "danger",
+      "narration": "क्या महीने की पाँच तारीख़ या सत्ताईस तारीख़ को एसआईपी करने से लाखों का फ़र्क पड़ता है? बीस साल के निफ़्टी फिफ़्टी के असली डेटा में सच क्या निकला — आइए पचास सेकंड में देखते हैं!",
+      "caption": "1st vs 15th vs 27th SIP — 20 साल के Data में क्या सच निकला?"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "20 साल की Nifty 50 SIP (1 से 28 तारीख़ तक)",
+      "left_label": "सबसे बेस्ट बनाम सबसे खराब Date",
+      "left_value": "सिर्फ़ ~0.10%–0.15% का अंतर!",
+      "left_pct": 18,
+      "right_label": "सैलरी आने के 2 दिन बाद SIP",
+      "right_value": "0 Bounce + 100% Discipline!",
+      "right_pct": 98,
+      "accent": "gold",
+      "narration": "बीस साल के ऐतिहासिक आंकड़ों में एक तारीख़ से अट्ठाईस तारीख़ तक किसी भी दिन की एसआईपी के बीच सालाना रिटर्न का अंतर सिर्फ़ शून्य दशमलव एक परसेंट से भी कम निकला! यानी तारीख़ से अमीर नहीं बनते। लेकिन अगर आप पच्चीस तारीख़ चुनते हैं तो तब तक अकाउंट खाली हो चुका होता है और एसआईपी बाउंस होकर पाँच सौ रुपये पेनल्टी लग जाती है!",
+      "caption": "तारीख़ से 0.1% फर्क — पर 25 तारीख़ तक Account खाली = Bounce Risk!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "BEHAVIORAL WINNER",
+      "headline": "सबसे Best SIP Date = आपकी Salary आने के ठीक 2 दिन बाद!",
+      "stamp": "SALARY DATE + 2 DAYS",
+      "subtext": "पैसा खर्च होने से पहले ही Invest हो जाता है + Zero Bounce Penalty",
+      "accent": "danger",
+      "narration": "इसलिए सबसे बेहतरीन एसआईपी तारीख़ वह है जब आपके खाते में सैलरी आती है — उसके दो दिन बाद। अगर एक तारीख़ को सैलरी आती है तो तीन या चार तारीख़ सेट करें, ताकि पैसा खर्च होने से पहले ही निवेश हो जाए।",
+      "caption": "1 तारीख़ Salary → 3 या 4 तारीख़ Auto-SIP = सबसे Best Date!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "SIP सेटअप के 3 पक्के नियम",
+      "items": [
+        "1. परफ़ेक्ट तारीख़ के चक्कर में मत पड़ो — Salary Date + 2 दिन सेट करो",
+        "2. बाउंस चार्ज से बचने को Bank में हमेशा थोड़ा Buffer रखें",
+        "3. तारीख़ से 100× ज़्यादा ज़रूरी है 10% Annual Step-Up और 15 साल धैर्य!"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "याद रखिए, तारीख़ से ज़्यादा ताक़तवर है टाइम इन द मार्केट और हर साल दस परसेंट स्टेप-अप।",
+      "caption": "Best Date ढूँढना छोड़ो — 15 साल तक लगातार चलाओ!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपकी एसआईपी महीने की किस तारीख़ को कटती है? कमेंट में तारीख़ लिखें और Deep Explains को सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "lrmiOnvzmq4",
+          "title": "₹10K × 20 साल: FD vs SIP असली Data (12 min)",
+          "label": "BEST LONG #3"
+        },
+        {
+          "id": "64hIaMjDk4w",
+          "title": "₹50 Lakh का घर = ₹93 Lakh Cost?",
+          "label": "TOP SHORT"
+        }
+      ]
+    }
+  ]
+}
