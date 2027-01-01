@@ -1,0 +1,132 @@
+{
+  "episode_id": "2027-01-short-50-used-car-vs-new-car-math",
+  "profile": "deep-explains-finance",
+  "format": "short",
+  "aspect_ratio": "9:16",
+  "resolution": [
+    1080,
+    1920
+  ],
+  "fps": 24,
+  "language": "hi-IN",
+  "title": "₹12L नई Car vs ₹7L Used Car: ₹14 Lakh Wealth का चौंकाने वाला फ़र्क!",
+  "ab_title_variants": [
+    "नई Car खरीदते ही 2 साल में ₹4 Lakh कैसे उड़ जाते हैं? Used Car Smart Math!",
+    "₹12 Lakh की नई Car vs Certified Used Car: 10 साल बाद कौन ज़्यादा अमीर?"
+  ],
+  "thumbnail": {
+    "badge": "SMART CAR MATH",
+    "headline": "SAVE ₹14 LAKH ON CAR!",
+    "subheadline": "New Car vs 2-Year Used Car Math",
+    "metric_left": {
+      "label": "NEW CAR (2 YR)",
+      "value": "-30% Drop",
+      "tone": "danger"
+    },
+    "metric_right": {
+      "label": "₹5L SAVED IN SIP",
+      "value": "₹15.5L (10 Yr)",
+      "tone": "safe"
+    }
+  },
+  "description": "₹12L नई Car vs ₹7L Used Car: ₹14 Lakh Wealth का चौंकाने वाला फ़र्क!\n\n₹12 के पीछे का असली गणित: पहले मालिक को सबसे भारी Depreciation झेलना पड़ता है! Authorized Service Center से ₹1,000 देकर Full Inspection ज़रूर कराएं Used Car लेने के 3 पक्के नियम ₹12 Lakh बजट: नई Car vs 2-साल पुरानी Car हिंदी में Indian Personal Finance, EMI, Credit Card, SIP, Salary Budgeting और Tax की आसान व्याख्या — बिना किसी हाइप के।\n\nकमेंट में बताएं: ₹12 Lakh बजट में आप नई Car लेंगे या ₹7L की 2-साल पुरानी Used Car + ₹5L Investment?\n\nरोज़ाना ऐसे ही असली Personal Finance & Money Reality वीडियो के लिए Deep Explains (@DeepExplainsOfficial) को Subscribe करें।\n\nDisclaimer: यह वीडियो केवल शिक्षा और सामान्य जानकारी (educational purpose) के लिए है, व्यक्तिगत वित्तीय या निवेश सलाह (financial advice) नहीं है। किसी भी वित्तीय निर्णय से पहले स्वयं जांच करें या SEBI-पंजीकृत सलाहकार से परामर्श लें।\n\n#DeepExplains #PersonalFinanceHindi #MoneyRealityIndia #Shorts #YouTubeShorts #FinanceShorts",
+  "tags": [
+    "used car vs new car india",
+    "car depreciation math hindi",
+    "smart car buying india",
+    "middle class car advice",
+    "deep explains",
+    "car loan india",
+    "car buying mistakes",
+    "personal finance hindi",
+    "money mistakes india",
+    "money tips india"
+  ],
+  "pinned_comment": "₹12 Lakh बजट में आप नई Car लेंगे या ₹7L की 2-साल पुरानी Used Car + ₹5L Investment?",
+  "scenes": [
+    {
+      "id": "scene1_hook",
+      "start": 0.0,
+      "end": 10.0,
+      "layout": "shock_hero",
+      "badge": "SMART CAR MATH",
+      "headline": "शोरूम से नई ₹12 Lakh की Car बाहर निकालते ही पहले 2 साल में ₹4 Lakh गायब?",
+      "subtext": "पहले मालिक को सबसे भारी Depreciation झेलना पड़ता है!",
+      "counter_from": 500000,
+      "counter_to": 1550000,
+      "accent": "danger",
+      "narration": "क्या आप जानते हैं बारह लाख की नई कार शोरूम से बाहर निकालने के सिर्फ़ दो साल बाद ही उसकी कीमत आठ लाख रह जाती है? पहले मालिक ने चार लाख रुपये सीधे डेप्रिसिएशन में खो दिए!",
+      "caption": "नई Car के पहले 2 साल में ही 30% Value गायब हो जाती है!"
+    },
+    {
+      "id": "scene2_compare",
+      "start": 10.0,
+      "end": 21.0,
+      "layout": "split_compare",
+      "badge": "असली गणित",
+      "headline": "₹12 Lakh बजट: नई Car vs 2-साल पुरानी Car",
+      "left_label": "नई ₹12 Lakh Car (Loan + GST/RTO)",
+      "left_value": "5 साल बाद ₹5.5L बची (₹6.5L+ Loss)",
+      "left_pct": 94,
+      "right_label": "₹7L Used Car + ₹5L 12% Index Fund",
+      "right_value": "वही कार + 10 साल में ₹15.5L Wealth!",
+      "right_pct": 92,
+      "accent": "gold",
+      "narration": "दूसरी तरफ़, अगर आप दो से तीन साल पुरानी, सिंगल-ओनर, कंपनी-सर्विस-रिकॉर्ड वाली कार सात लाख में लेते हैं, तो आप पहले ही दिन पांच लाख रुपये बचा लेते हैं। अगर वही पाँच लाख दस साल के लिए इंडेक्स फंड में लगा दें, तो वह पंद्रह लाख पचास हज़ार रुपये बन जाता है — यानी आपकी अगली कार पूरी तरह फ़्री!",
+      "caption": "बचे ₹5 Lakh का 10 साल में ₹15.5 Lakh = अगली Car Free!"
+    },
+    {
+      "id": "scene3_reveal",
+      "start": 21.0,
+      "end": 32.0,
+      "layout": "stamp_reveal",
+      "badge": "SMART CHECKLIST",
+      "headline": "Used Car तभी स्मार्ट है जब Service History और Flood/Accident Check 100% साफ़ हो!",
+      "stamp": "VERIFY SERVICE HISTORY",
+      "subtext": "Authorized Service Center से ₹1,000 देकर Full Inspection ज़रूर कराएं",
+      "accent": "danger",
+      "narration": "सावधानी ज़रूरी है — कभी बिना जांच के सस्ती सेकंड-हैंड कार न लें। हमेशा सिंगल-ओनर, तीस हज़ार किलोमीटर से कम चली हुई कार चुनें और कंपनी के अधिकृत सर्विस सेंटर से एक हज़ार रुपये में पूरा मैकेनिकल और एक्सीडेंट रिकॉर्ड चेक कराएं।",
+      "caption": "हमेशा Authorized Service History + Single Owner चेक करें!"
+    },
+    {
+      "id": "scene4_action",
+      "start": 32.0,
+      "end": 43.0,
+      "layout": "checklist_cta",
+      "badge": "ACTION PLAN",
+      "headline": "Used Car लेने के 3 पक्के नियम",
+      "items": [
+        "1. 2–3 साल पुरानी, Single-Owner और <35,000 km चली Car चुनें",
+        "2. Authorized Service Center से Full Record और Odometer Check कराएं",
+        "3. Used Car पर महंगा 14% Loan न लें — Cash या कम लोन पर लें"
+      ],
+      "cta": "अभी इसे सेव करें",
+      "accent": "safe",
+      "narration": "याद रखिए, नई कार की खुशबू सिर्फ़ पंद्रह दिन रहती है, लेकिन पाँच लाख रुपये की बचत आपकी ज़िंदगी भर काम आती है।",
+      "caption": "नई Car की खुशबू 15 दिन — ₹5L बचत का फ़ायदा जीवनभर!"
+    },
+    {
+      "id": "scene5_cta",
+      "start": 43.0,
+      "end": 55.0,
+      "layout": "end_card",
+      "badge": "आगे देखें 👇",
+      "headline": "अगला Video ज़रूर देखें 👇",
+      "accent": "gold",
+      "narration": "आपकी अगली कार कैसी होगी — ब्रांड न्यू या दो-तीन साल पुरानी स्मार्ट यूज़्ड कार? कमेंट करें और Deep Explains सब्सक्राइब करें!",
+      "caption": "आगे देखें — Description में Link 👇 • Subscribe 🔔",
+      "end_suggestions": [
+        {
+          "id": "vYvmF57Yu9A",
+          "title": "Richest Man in Babylon: 7 नियम (11 min)",
+          "label": "BABYLON MASTER"
+        },
+        {
+          "id": "93RB8wrXTWk",
+          "title": "₹60K Credit Card Trap: ₹3K भरे तो ₹900 ही घटा",
+          "label": "MOST VIEWED SHORT"
+        }
+      ]
+    }
+  ]
+}
