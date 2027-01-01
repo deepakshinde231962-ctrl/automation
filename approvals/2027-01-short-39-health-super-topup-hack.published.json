@@ -9,8 +9,18 @@
   "source": "bulk_schedule_ahead",
   "retention_hours": 24.0,
   "cleanup_after_utc": "2027-01-01T09:30:00+05:30",
-  "cleaned_up": false,
-  "cleaned_at_utc": null,
-  "cleanup_summary": null,
+  "cleaned_up": true,
+  "cleaned_at_utc": "2027-01-01T06:18:43.354691+00:00",
+  "cleanup_summary": {
+    "local_files_deleted": 0,
+    "local_bytes_freed": 0,
+    "github_artifacts_deleted": 0,
+    "github_artifact_names": [],
+    "github_artifact_bytes_freed": 0,
+    "github_release_assets_deleted": 0,
+    "github_release_bytes_freed": 0,
+    "total_bytes_freed": 0,
+    "errors": []
+  },
   "recovered_note": "Uploaded by schedule-ahead run 52535251395 (scheduled 2026-12-31T04:00:00Z); receipt failed to commit (git identity exit 128, fixed in PR #464). Duplicate upload 76iD7Tp9_Vs from run 52532969885 deleted via channel-doctor. Receipt written manually 2026-12-29."
 }
